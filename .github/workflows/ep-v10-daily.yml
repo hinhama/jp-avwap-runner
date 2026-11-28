@@ -1,4 +1,4 @@
-name: EP v10 daily
+name: EP v12 daily
 on:
   workflow_dispatch:
   schedule:
@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install pandas yfinance
+      - run: pip install pandas yfinance exchange-calendars
       - uses: actions/download-artifact@v5
         with:
           pattern: ep-v8-part-*
@@ -84,25 +84,66 @@ jobs:
           candidates['market_gate']='unknown'
           candidates['e_anchor_verified']=candidates.e_source.isin(['tdnet_verified_manual'])
           candidates.sort_values('ep_ev',ascending=False).to_csv(dest/'ep_watchlist.csv',index=False,encoding='utf-8-sig')
-          # Nikkei trend is evaluated separately; never promote an unverified anchor.
+          import json, time
+          from pathlib import Path
+          import pandas as pd
           import yfinance as yf
-          gate={'grade':'unknown','asof':report['asof'][0],'reason':'not evaluated'}
-          try:
-              h=yf.Ticker('^N225').history(period='2y',auto_adjust=False)
-              h=h[h.index.strftime('%Y-%m-%d')<=gate['asof']]
-              c=h.Close.dropna()
-              if len(c)<205 or str(c.index[-1].date())!=gate['asof']: raise ValueError('Nikkei date/history mismatch')
-              ma={n:float(c.tail(n).mean()) for n in [5,25,75,200]}
-              close=float(c.iloc[-1]); rising=ma[25]>float(c.iloc[:-5].tail(25).mean())
-              grade='A' if close>ma[5]>ma[25]>ma[75]>ma[200] and rising else ('C' if close<ma[25] and not rising else 'B')
-              gate.update(grade=grade,close=close,ma=ma,ma25_rising=rising,reason='provisional daily MA gate; no hysteresis')
-          except Exception as e: gate['reason']=str(e)
+          p=dest
+          report=json.loads((p/'summary.json').read_text())
+          assert not report['issues'] and report['shards']==20 and len(report['asof'])==1
+          asof=report['asof'][0]; end=pd.Timestamp(asof)+pd.Timedelta(days=1); start=end-pd.Timedelta(days=730)
+          gate={'grade':'unknown','asof':asof,'attempts':[]}
+          for attempt in range(3):
+              for method in ['history','download']:
+                  try:
+                      kw=dict(start=start.strftime('%Y-%m-%d'),end=end.strftime('%Y-%m-%d'),auto_adjust=False)
+                      h=yf.Ticker('^N225').history(**kw) if method=='history' else yf.download('^N225',**kw,progress=False,threads=False)
+                      c=h['Close']; c=c.iloc[:,0] if isinstance(c,pd.DataFrame) else c
+                      idx=pd.DatetimeIndex(c.index)
+                      if idx.tz is not None: idx=idx.tz_convert('Asia/Tokyo').tz_localize(None)
+                      c.index=idx.normalize(); c=c.dropna().sort_index(); c=c[~c.index.duplicated(keep='last')]; c=c[c.index<=pd.Timestamp(asof)]
+                      last=str(c.index[-1].date()) if len(c) else None
+                      gate['attempts'].append({'method':method,'rows':len(c),'last':last})
+                      if len(c)<205 or last!=asof: continue
+                      ma={n:float(c.tail(n).mean()) for n in [5,25,75,200]}; close=float(c.iloc[-1]); rising=ma[25]>float(c.iloc[:-5].tail(25).mean())
+                      raw=[]
+                      for i in range(205,len(c)+1):
+                          q=c.iloc[:i]; m={n:float(q.tail(n).mean()) for n in [5,25,75,200]}; r=m[25]>float(q.iloc[:-5].tail(25).mean()); z=float(q.iloc[-1])
+                          raw.append('A' if z>m[5]>m[25]>m[75]>m[200] and r else ('C' if z<m[25] and not r else 'B'))
+                      grade='C'; streak=0
+                      for x in raw:
+                          if x=='C': grade='C'; streak=0
+                          elif grade=='C':
+                              streak+=1
+                              if streak>=2: grade='B'; streak=0
+                          elif grade=='A':
+                              if x=='B': grade='B'
+                              streak=0
+                          else:
+                              streak=streak+1 if x=='A' else 0
+                              if streak>=3: grade='A'; streak=0
+                      gate['raw_grade']=raw[-1]
+                      gate.update(grade=grade,close=close,ma=ma,ma25_rising=rising,reason='daily MA gate with 2/3 session confirmation',source='Yahoo Finance ^N225')
+                      break
+                  except Exception as e: gate['attempts'].append({'method':method,'error':str(e)})
+              if gate['grade']!='unknown': break
+              time.sleep(5*(attempt+1))
+          import exchange_calendars as xc
+          now=pd.Timestamp.now(tz='Asia/Tokyo')
+          day=now.tz_localize(None).normalize()
+          if now.hour<16: day-=pd.Timedelta(days=1)
+          expected=str(xc.get_calendar('XTKS').date_to_session(day,direction='previous').date())
+          gate['expected_asof']=expected
+          gate['fresh']=asof==expected
+          if not gate['fresh']: gate.update(grade='unknown',reason='stale market data')
           candidates['market_gate']=gate['grade']
+          candidates['decision']='watch_only'
           candidates.sort_values('ep_ev',ascending=False).to_csv(dest/'ep_watchlist.csv',index=False,encoding='utf-8-sig')
           (dest/'market_gate.json').write_text(json.dumps(gate,ensure_ascii=False,indent=2))
+          if gate['grade']=='unknown': raise SystemExit('Market gate not verified')
           PYCODE
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: EP-v10-daily-results
+          name: EP-v12-daily-results
           path: ep_results/
