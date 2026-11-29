@@ -1,4 +1,4 @@
-name: EP v12 daily
+name: EP v13 daily
 on:
   workflow_dispatch:
   schedule:
@@ -35,6 +35,8 @@ jobs:
           name: ep-v8-part-${{ matrix.shard }}
           path: ep_results/
   merge:
+    permissions:
+      contents: write
     needs: scan
     if: always()
     runs-on: ubuntu-latest
@@ -147,3 +149,36 @@ jobs:
         with:
           name: EP-v12-daily-results
           path: ep_results/
+      - name: Publish verified EP snapshot
+        if: success()
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          p=Path('ep_results')
+          s=json.loads((p/'summary.json').read_text())
+          g=json.loads((p/'market_gate.json').read_text())
+          w=pd.read_csv(p/'ep_watchlist.csv',dtype={'code':str})
+          assert not s['issues'] and s['shards']==20
+          assert s['asof']==[g['asof']] and g['fresh'] and g['grade'] in ('A','B','C')
+          assert not w.code.duplicated().any()
+          assert w.decision.eq('watch_only').all()
+          (p/'ep_index.json').write_text(json.dumps({'asof':g['asof'],'grade':g['grade'],'watch_count':len(w),'run_id':__import__('os').environ['GITHUB_RUN_ID'],'paths':['data/ep/summary.json','data/ep/market_gate.json','data/ep/ep_watchlist.csv']},ensure_ascii=False,indent=2))
+          PYCODE
+          tmp=$(mktemp -d)
+          cp ep_results/{summary.json,market_gate.json,ep_watchlist.csv,ep_index.json} "$tmp/"
+          git fetch origin "$TARGET_BRANCH"
+          git worktree add --detach "$tmp/repo" "origin/$TARGET_BRANCH"
+          cd "$tmp/repo"
+          mkdir -p data/ep
+          cp "$tmp/"*.json "$tmp/"*.csv data/ep/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/ep
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish verified EP daily snapshot'
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
