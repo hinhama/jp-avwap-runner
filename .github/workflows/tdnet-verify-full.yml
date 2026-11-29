@@ -1,0 +1,92 @@
+name: TDnet full-market verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tdnet-full-verification
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python market_prepare.py --limit 0 --shards 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tdnet-tickers
+          path: market_shards/
+  verify:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ['00','01','02','03','04','05','06','07']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pypdf cryptography pymupdf
+      - uses: actions/download-artifact@v4
+        with:
+          name: tdnet-tickers
+          path: market_shards/
+      - uses: actions/cache@v4
+        with:
+          path: pilot/verified_cache.json
+          key: tdnet-e2-v18-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: tdnet-e2-v18-${{ matrix.shard }}-
+      - run: mkdir -p pilot
+      - run: python tdnet_market.py
+        env:
+          TDNET_TICKERS_FILE: market_shards/tickers_${{ matrix.shard }}.csv
+          TDNET_OUTPUT_FILE: pilot/candidates.csv
+          TDNET_SLEEP: '1'
+      - run: python tdnet_verify.py pilot/candidates.csv pilot/verified.csv
+        env:
+          TDNET_VERIFY_LIMIT: '0'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tdnet-verified-${{ matrix.shard }}
+          path: |
+            pilot/candidates.csv
+            pilot/verified.csv
+  merge:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tdnet-verified-*
+          path: shards/
+      - run: |
+          python - <<'PY'
+          import csv,json,collections
+          from pathlib import Path
+          paths=sorted(Path('shards').glob('*/verified.csv'))
+          assert len(paths)==8
+          rows=[r for p in paths for r in csv.DictReader(p.open(encoding='utf-8-sig'))]
+          candidates=[r for p in Path('shards').glob('*/candidates.csv') for r in csv.DictReader(p.open(encoding='utf-8-sig'))]
+          assert len(candidates)>=3000 and len({r['code'] for r in candidates})==len(candidates)
+          assert len({r['code'] for r in rows})==len(rows)
+          assert {r['code'] for r in rows}=={r['code'] for r in candidates if r['status']=='candidate_unverified'}
+          with open('verified.csv','w',encoding='utf-8-sig',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          s={'universe':len(candidates),'candidate_status':dict(collections.Counter(r['status'] for r in candidates)),'tested':len(rows),'verification':dict(collections.Counter(r['verification'] for r in rows)),'reasons':dict(collections.Counter(r['reason'] for r in rows))}
+          Path('summary.json').write_text(json.dumps(s,ensure_ascii=False,indent=2))
+          print(s)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TDnet-full-verification
+          path: |
+            verified.csv
+            summary.json
