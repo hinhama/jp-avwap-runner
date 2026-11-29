@@ -1,0 +1,49 @@
+name: TDnet PDF verification pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pypdf
+      - run: python market_prepare.py --limit 200 --shards 8
+      - name: Fetch candidates from four shards
+        run: |
+          mkdir -p pilot
+          for i in 00 01 02 03; do
+            TDNET_TICKERS_FILE=market_shards/tickers_${i}.csv TDNET_OUTPUT_FILE=pilot/candidates_${i}.csv TDNET_SLEEP=1 python tdnet_market.py
+          done
+          python - <<'PY'
+          import csv,glob
+          rows=[]
+          for p in sorted(glob.glob('pilot/candidates_*.csv')):
+              with open(p,encoding='utf-8-sig') as f: rows.extend(csv.DictReader(f))
+          assert rows and len({r['code'] for r in rows})==len(rows)
+          with open('pilot/candidates.csv','w',encoding='utf-8-sig',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          print('Fetched',len(rows),'rows')
+          PY
+      - run: python tdnet_verify.py pilot/candidates.csv pilot/verified.csv
+      - name: Summarize verification
+        run: |
+          python - <<'PY'
+          import csv,json,collections
+          from pathlib import Path
+          with open('pilot/verified.csv',encoding='utf-8-sig') as f: rows=list(csv.DictReader(f))
+          assert rows and len(rows)<=100
+          s={'tested':len(rows),'verification':dict(collections.Counter(r['verification'] for r in rows)),'reasons':dict(collections.Counter(r['reason'] for r in rows))}
+          Path('pilot/summary.json').write_text(json.dumps(s,ensure_ascii=False,indent=2))
+          print(s)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TDnet-verification-pilot
+          path: pilot/
