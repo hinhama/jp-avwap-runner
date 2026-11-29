@@ -7,7 +7,7 @@ concurrency:
   group: ep-v10-daily
   cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   scan:
     runs-on: ubuntu-latest
