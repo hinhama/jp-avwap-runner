@@ -33,7 +33,7 @@ def verify(r):
         matched=False
         for parser,text in texts:
             t=norm(text)
-            if not re.search(r'(?:コード番号|証券コード|コードNo\.?)[：:]?'+code+r'(?![0-9A-Z])',t): continue
+            if not re.search(r'(?:コード番号|証券コード|コードNo\.?)[：:]?'+code+r'(?![0-9A-Z])',t) and not re.search(r'(?:コード番号|証券コード|コードNo\.?)[：:]?'+code+r'(?=URL)',t): continue
             if '決算短信' not in t: continue
             if not re.search(fr'{y}年0?{m}月0?{d}日',t): continue
             out['parser']=parser; matched=True; break
