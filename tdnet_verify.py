@@ -51,7 +51,9 @@ def verify(r):
 
 def main():
     src,dst=sys.argv[1:3]
-    with open(src,encoding='utf-8-sig') as f: rows=[r for r in csv.DictReader(f) if r.get('status')=='candidate_unverified'][:100]
+    with open(src,encoding='utf-8-sig') as f: rows=[r for r in csv.DictReader(f) if r.get('status')=='candidate_unverified']
+    limit=int(os.environ.get('TDNET_VERIFY_LIMIT','100'))
+    if limit>0: rows=rows[:limit]
     if not rows: raise SystemExit('No candidates')
     cache_path=Path(os.environ.get('TDNET_VERIFY_CACHE','pilot/verified_cache.json'))
     cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
@@ -63,7 +65,7 @@ def main():
         return verify(r)
     with ThreadPoolExecutor(max_workers=3) as pool: result=list(pool.map(cached,rows))
     for r in result:
-        if r['verification']=='E2': cache[key(r)]=r
+        if r['verification']=='E2': cache[key(r)]={**r,'diagnostic_text':'','parser_errors':''}
     cache_path.parent.mkdir(parents=True,exist_ok=True)
     tmp=cache_path.with_suffix('.tmp'); tmp.write_text(json.dumps(cache,ensure_ascii=False)); tmp.replace(cache_path)
     with open(dst,'w',encoding='utf-8-sig',newline='') as f:
