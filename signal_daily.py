@@ -9,7 +9,13 @@ from signal_performance import evaluate,aggregate
 def main():
     today=datetime.now(ZoneInfo('Asia/Tokyo')).date()
     cal=xc.get_calendar('XTKS')
-    signals=[s for p in sorted(Path('data/signals').glob('*.json')) for s in json.loads(p.read_text())]
+    signals=[]
+    snapshots=sorted(Path('data/signals').glob('*.json'))
+    for p in snapshots:
+        batch=json.loads(p.read_text())
+        for s in batch:
+            if s['signal_date']!=p.stem: raise ValueError('snapshot date mismatch')
+        signals.extend(batch)
     if len({s['id'] for s in signals})!=len(signals): raise ValueError('duplicate IDs')
     rows=[]; errors={}
     for code in sorted({s['code'] for s in signals}):
@@ -32,5 +38,5 @@ def main():
             rows=[r for r in rows if r['code']!=code]
             rows.extend({**s,'status':'data_error'} for s in ss)
     p=Path('data/performance/latest.json');p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_text(json.dumps(dict(asof=today.isoformat(),price_cutoff='previous calendar day',signal_count=len(signals),errors=errors,results=rows,groups=aggregate(rows)),ensure_ascii=False,indent=2,allow_nan=False))
+    p.write_text(json.dumps(dict(asof=today.isoformat(),price_cutoff='previous calendar day',signal_count=len(signals),snapshot_count=len(snapshots),quality_status='NO_SIGNALS' if not signals else ('PARTIAL' if errors or any(r['status']=='quarantined_split' for r in rows) else 'OK'),errors=errors,results=rows,groups=aggregate(rows)),ensure_ascii=False,indent=2,allow_nan=False))
 if __name__=='__main__':main()
