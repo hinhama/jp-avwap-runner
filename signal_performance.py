@@ -21,7 +21,8 @@ def evaluate(s, bars, cost_bps=20):
             if l>limit: continue
             entry=min(o,limit); j=i
         # Entry-day target may have preceded the fill; never credit it.
-        if l<=stop: exit_price=min(o,stop) if i>j or o<=limit else stop; reason='stop'
+        if i>j and o>=target: exit_price=o; reason='target'
+        elif l<=stop: exit_price=min(o,stop) if i>j or o<=limit else stop; reason='stop'
         elif i>j and h>=target: exit_price=max(o,target); reason='target'
         elif i-j+1>=hold: exit_price=c; reason='time'
         else: continue
