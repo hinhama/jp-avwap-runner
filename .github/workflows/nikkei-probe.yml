@@ -1,0 +1,30 @@
+name: Nikkei data probe
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 10 * * 1-5"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance pandas exchange-calendars
+      - run: |
+          python - <<'PY'
+          import yfinance as yf, pandas as pd, exchange_calendars as xc
+          now=pd.Timestamp.now(tz='Asia/Tokyo')
+          day=now.tz_localize(None).normalize()
+          if now.hour<16: day-=pd.Timedelta(days=1)
+          expected=str(xc.get_calendar('XTKS').date_to_session(day,direction='previous').date())
+          for symbol in ['^N225','1321.T','1330.T']:
+              try:
+                  h=yf.Ticker(symbol).history(period='2y',auto_adjust=False)
+                  print(symbol,'expected',expected,'rows',len(h),'last',str(h.index[-1].date()) if len(h) else None)
+                  if symbol=='^N225' and len(h)>=205 and str(h.index[-1].date())==expected:
+                      print('INDEX_FRESH')
+              except Exception as e: print(symbol,repr(e))
+          PY
