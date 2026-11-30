@@ -20,11 +20,24 @@ jobs:
           day=now.tz_localize(None).normalize()
           if now.hour<16: day-=pd.Timedelta(days=1)
           expected=str(xc.get_calendar('XTKS').date_to_session(day,direction='previous').date())
+          import json
+          from pathlib import Path
+          results=[]; fresh=False
           for symbol in ['^N225','1321.T','1330.T']:
               try:
                   h=yf.Ticker(symbol).history(period='2y',auto_adjust=False)
                   print(symbol,'expected',expected,'rows',len(h),'last',str(h.index[-1].date()) if len(h) else None)
+                  results.append(dict(symbol=symbol,rows=len(h),last=str(h.index[-1].date()) if len(h) else None))
                   if symbol=='^N225' and len(h)>=205 and str(h.index[-1].date())==expected:
+                      fresh=True
                       print('INDEX_FRESH')
-              except Exception as e: print(symbol,repr(e))
+              except Exception as e:
+                  results.append(dict(symbol=symbol,error=str(e)))
+          Path('nikkei_probe.json').write_text(json.dumps(dict(expected=expected,fresh=fresh,results=results),indent=2))
+          if not fresh: raise SystemExit('Nikkei index missing or stale')
           PY
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: Nikkei-probe-results
+          path: nikkei_probe.json
