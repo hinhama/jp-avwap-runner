@@ -2,14 +2,23 @@ name: EP v13 daily
 on:
   workflow_dispatch:
   schedule:
-   - cron: "0 11 * * 1-5" # 20:00 JST
+   - cron: "30 12 * * 1-5" # 21:30 JST
 concurrency:
   group: ep-v10-daily
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --retry 3 -L https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv -o avwap_snapshot.csv
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-avwap-snapshot
+          path: avwap_snapshot.csv
   scan:
+    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -28,7 +37,10 @@ jobs:
           path: ep_financial_cache
           key: ep-v8-${{ matrix.shard }}-${{ github.run_id }}
           restore-keys: ep-v8-${{ matrix.shard }}-
-      - run: python ep_market_v8.py --limit 0 --shards 20 --shard ${{ matrix.shard }}
+      - uses: actions/download-artifact@v5
+        with:
+          name: ep-avwap-snapshot
+      - run: python ep_market_v8.py --avwap-file avwap_snapshot.csv --limit 0 --shards 20 --shard ${{ matrix.shard }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
