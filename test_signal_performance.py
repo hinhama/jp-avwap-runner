@@ -20,6 +20,12 @@ class TestPerformance(unittest.TestCase):
     def test_target(self):
         r=evaluate(S,[b('2026-01-06',98,105,95,100),b('2026-01-07',121,125,110,122)])
         self.assertEqual((r['entry'],r['exit']),(98,121))
+    def test_open_target_before_intraday_stop(self):
+        r=evaluate(S,[b('2026-01-06',100,105,95,100),b('2026-01-07',125,130,85,100)])
+        self.assertEqual((r['reason'],r['exit']),('target',125))
+    def test_margin_cost(self):
+        r=evaluate(dict(S,financing='margin',annual_financing_rate=.0365),[b('2026-01-06',100,105,95,100),b('2026-01-07',120,125,110,120)])
+        self.assertAlmostEqual(r['financing_cost'],.0002)
     def test_time(self):
         r=evaluate(S,[b('2026-01-06',100,105,95,100),b('2026-01-07',100,105,95,100),b('2026-01-08',100,110,95,108)])
         self.assertEqual(r['reason'],'time')
