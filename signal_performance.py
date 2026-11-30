@@ -25,7 +25,11 @@ def evaluate(s, bars, cost_bps=20):
         elif i>j and h>=target: exit_price=max(o,target); reason='target'
         elif i-j+1>=hold: exit_price=c; reason='time'
         else: continue
-        return {'status':'closed','entry':entry,'exit':exit_price,'entry_date':bars[j]['date'],'exit_date':b['date'],'reason':reason,'net_return':exit_price/entry-1-cost_bps/10000}
+        days=(date.fromisoformat(b['date'])-date.fromisoformat(bars[j]['date'])).days+1
+        rate=float(s.get('annual_financing_rate',0))
+        if not math.isfinite(rate) or rate<0: raise ValueError('invalid financing rate')
+        financing=rate*days/365 if s.get('financing')=='margin' else 0
+        return {'financing_cost':financing,'calendar_days':days,'status':'closed','entry':entry,'exit':exit_price,'entry_date':bars[j]['date'],'exit_date':b['date'],'reason':reason,'net_return':exit_price/entry-1-cost_bps/10000-financing}
     return {'status':'open' if entry is not None else ('expired' if len(bars)>=expiry else 'pending')}
 
 def aggregate(rows):
