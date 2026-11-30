@@ -127,10 +127,10 @@ def inspect(code, asof, official=None, sector=None):
     return dict(edinet_fields=';'.join(sorted(set(sources))),status='proxy_shares' if shares_source=='annual_shares_proxy' else ('ok' if None not in cf_values else 'partial_cf'),interest_debt=latest_debt,cash=latest_cash,nopat=nops[0],capital=caps[0],shares=shares,shares_date=shares_date,shares_source=shares_source,cf_complete=None not in cf_values,sector=info['sector'],financial_date=str(dates[0].date()),price_date=str(hist.index[-1].date()),close=close,turnover20=turnover,ep=ep,ep_previous=eps[1],ep_two_years_ago=eps[2],ep_growth=growth,ev=ev,ep_ev=ratio,spread=spread,ep_wacc8=nops[0]-.08*caps[0],base_pass=base,classification='turnaround_watch' if ep>0 and eps[1]<=0 and liquid and robust and cf_ok else 'review',basis='annual; fixed tax30%; fixed WACC6%; sensitivity8%')
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--limit',type=int,default=10); p.add_argument('--shard',type=int,default=0); p.add_argument('--shards',type=int,default=1); a=p.parse_args(); assert 0<=a.shard<a.shards
+    p=argparse.ArgumentParser(); p.add_argument('--avwap-file',default='https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv'); p.add_argument('--limit',type=int,default=10); p.add_argument('--shard',type=int,default=0); p.add_argument('--shards',type=int,default=1); a=p.parse_args(); assert 0<=a.shard<a.shards
     from market_prepare import download_listing
     df,_=download_listing(); df=df[df['市場・商品区分'].str.contains('内国株式',na=False)]
-    av=pd.read_csv('https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv',dtype={'code':str})
+    av=pd.read_csv(a.avwap_file,dtype={'code':str})
     asof=str(av.loc[av.status.eq('ok'),'price_date'].dropna().max())
     if asof=='nan': raise ValueError('no valid AVWAP reference date')
     from edinet_financial import Official
