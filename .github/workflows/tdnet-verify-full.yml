@@ -2,7 +2,7 @@ name: TDnet full-market verification
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 14 * * 1-5" # 23 JST
+    - cron: "0 12 * * 1-5" # 21 JST
 permissions:
   contents: write
 concurrency:
