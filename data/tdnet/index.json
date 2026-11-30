@@ -1,0 +1,26 @@
+{
+  "asof_jst": "2026-11-30T13:10:29.729625+09:00",
+  "run_id": "46346720459",
+  "counts": {
+    "E1_EVENT": 2641,
+    "E3": 699,
+    "E2": 214
+  },
+  "avwap_counts": {
+    "UNMATCHED": 156,
+    "E1_EVENT": 2622,
+    "E3": 696,
+    "E2": 212
+  },
+  "ep_counts": {},
+  "price_dates": [
+    "",
+    "2026-11-20",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "official_errors": {},
+  "notes": "E1_EVENT verifies listed event only, not latest release or trade eligibility. Existing anchors unchanged."
+}
