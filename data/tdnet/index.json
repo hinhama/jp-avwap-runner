@@ -1,16 +1,16 @@
 {
-  "asof_jst": "2026-11-30T13:10:29.729625+09:00",
-  "run_id": "46346720459",
+  "asof_jst": "2026-11-30T22:45:17.398933+09:00",
+  "run_id": "46423154482",
   "counts": {
-    "E1_EVENT": 2641,
-    "E3": 699,
-    "E2": 214
+    "E1_EVENT": 2739,
+    "E3": 721,
+    "E2": 219
   },
   "avwap_counts": {
-    "UNMATCHED": 156,
-    "E1_EVENT": 2622,
-    "E3": 696,
-    "E2": 212
+    "E1_EVENT": 2737,
+    "E3": 720,
+    "E2": 218,
+    "UNMATCHED": 11
   },
   "ep_counts": {},
   "price_dates": [
@@ -19,8 +19,19 @@
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-11-30"
   ],
+  "price_date_counts": {
+    "2026-11-30": 3646,
+    "2026-11-27": 26,
+    "2026-11-24": 2,
+    "2026-11-25": 2,
+    "2026-11-26": 6,
+    "": 3,
+    "2026-11-20": 1
+  },
+  "ep_source_present": false,
   "official_errors": {},
   "notes": "E1_EVENT verifies listed event only, not latest release or trade eligibility. Existing anchors unchanged."
 }
