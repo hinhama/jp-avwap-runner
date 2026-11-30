@@ -24,6 +24,6 @@ class TestPerformance(unittest.TestCase):
         r=evaluate(S,[b('2026-01-06',100,105,95,100),b('2026-01-07',100,105,95,100),b('2026-01-08',100,110,95,108)])
         self.assertEqual(r['reason'],'time')
     def test_aggregate(self):
-        r=aggregate([dict(methods=['EP','EP','Pattern-0'],regime='C',status='closed',net_return=.1)])
+        r=aggregate([dict(methods=['EP','EP','Pattern-0'],regime='C',status='closed',exit_date='2026-01-08',net_return=.1)])
         self.assertEqual(r['overlap:2']['closed'],1)
 if __name__=='__main__': unittest.main()
