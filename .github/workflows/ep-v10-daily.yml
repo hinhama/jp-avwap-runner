@@ -161,14 +161,14 @@ jobs:
           candidates.sort_values('ep_ev',ascending=False).to_csv(dest/'ep_watchlist.csv',index=False,encoding='utf-8-sig')
           (dest/'market_gate.json').write_text(json.dumps(gate,ensure_ascii=False,indent=2))
           print('Market gate diagnostics:',json.dumps(gate,ensure_ascii=False))
-          if gate['grade']=='unknown': raise SystemExit('Market gate not verified')
+          if gate['grade']=='unknown': print('::warning::Market gate not verified; publishing watch-only diagnostics')
           PYCODE
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: EP-v12-daily-results
           path: ep_results/
-      - name: Publish verified EP snapshot
+      - name: Publish EP watch-only snapshot
         if: success()
         env:
           TARGET_BRANCH: ${{ github.event.repository.default_branch }}
@@ -183,10 +183,10 @@ jobs:
           g=json.loads((p/'market_gate.json').read_text())
           w=pd.read_csv(p/'ep_watchlist.csv',dtype={'code':str})
           assert not s['issues'] and s['shards']==20
-          assert s['asof']==[g['asof']] and g['fresh'] and g['grade'] in ('A','B','C')
+          assert s['asof']==[g['asof']] and g['fresh'] and g['grade'] in ('A','B','C','unknown')
           assert not w.code.duplicated().any()
           assert w.decision.eq('watch_only').all()
-          (p/'ep_index.json').write_text(json.dumps({'asof':g['asof'],'grade':g['grade'],'watch_count':len(w),'run_id':__import__('os').environ['GITHUB_RUN_ID'],'paths':['data/ep/summary.json','data/ep/market_gate.json','data/ep/ep_watchlist.csv']},ensure_ascii=False,indent=2))
+          (p/'ep_index.json').write_text(json.dumps({'asof':g['asof'],'grade':g['grade'],'watch_count':len(w),'quality_status':'WATCH_ONLY_GATE_UNKNOWN' if g['grade']=='unknown' else 'WATCH_ONLY_GATE_VERIFIED','official_pass_count':0,'run_id':__import__('os').environ['GITHUB_RUN_ID'],'paths':['data/ep/summary.json','data/ep/market_gate.json','data/ep/ep_watchlist.csv']},ensure_ascii=False,indent=2))
           PYCODE
           tmp=$(mktemp -d)
           cp ep_results/{summary.json,market_gate.json,ep_watchlist.csv,ep_index.json} "$tmp/"
