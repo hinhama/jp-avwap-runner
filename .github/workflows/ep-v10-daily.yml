@@ -154,6 +154,7 @@ jobs:
           candidates['decision']='watch_only'
           candidates.sort_values('ep_ev',ascending=False).to_csv(dest/'ep_watchlist.csv',index=False,encoding='utf-8-sig')
           (dest/'market_gate.json').write_text(json.dumps(gate,ensure_ascii=False,indent=2))
+          print('Market gate diagnostics:',json.dumps(gate,ensure_ascii=False))
           if gate['grade']=='unknown': raise SystemExit('Market gate not verified')
           PYCODE
       - uses: actions/upload-artifact@v5
