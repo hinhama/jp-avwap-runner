@@ -42,7 +42,16 @@ def aggregate(rows):
     for k,rs in groups.items():
         v=[r['net_return'] for r in rs if r['status']=='closed']
         gains=sum(x for x in v if x>0); losses=-sum(x for x in v if x<0)
-        out[k]={'signals':len(rs),'closed':len(v),'expired':sum(r['status']=='expired' for r in rs),'pending':sum(r['status']=='pending' for r in rs),'open':sum(r['status']=='open' for r in rs),'win_rate':sum(x>0 for x in v)/len(v) if v else None,'expectancy':sum(v)/len(v) if v else None,'profit_factor':gains/losses if losses else None}
+        # Equal notional, realized P&L grouped by exit date; not portfolio NAV.
+        daily=defaultdict(float)
+        for row in rs:
+            if row['status']=='closed': daily[row['exit_date']]+=row['net_return']
+        equity=peak=1.0; dd=0.0
+        for day in sorted(daily):
+            equity+=daily[day]
+            peak=max(peak,equity)
+            dd=max(dd,(peak-equity)/peak)
+        out[k]={'realized_equal_notional_drawdown':dd if v else None,'signals':len(rs),'closed':len(v),'expired':sum(r['status']=='expired' for r in rs),'pending':sum(r['status']=='pending' for r in rs),'open':sum(r['status']=='open' for r in rs),'win_rate':sum(x>0 for x in v)/len(v) if v else None,'expectancy':sum(v)/len(v) if v else None,'profit_factor':gains/losses if losses else None}
     return out
 
 def main():
