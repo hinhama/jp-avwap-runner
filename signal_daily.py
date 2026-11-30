@@ -17,9 +17,18 @@ def main():
             if s['signal_date']!=p.stem: raise ValueError('snapshot date mismatch')
         signals.extend(batch)
     if len({s['id'] for s in signals})!=len(signals): raise ValueError('duplicate IDs')
+    p=Path('data/performance/latest.json')
+    previous=json.loads(p.read_text()) if p.exists() else {}
+    frozen={r['id']:r for r in previous.get('results',[]) if r['status'] in ('closed','expired')}
     rows=[]; errors={}
-    for code in sorted({s['code'] for s in signals}):
-        ss=[s for s in signals if s['code']==code]
+    active=[]
+    for s in signals:
+        old=frozen.get(s['id'])
+        if old is None: active.append(s); continue
+        if any(old.get(k)!=v for k,v in s.items()): raise ValueError('frozen signal changed: '+s['id'])
+        rows.append(old)
+    for code in sorted({s['code'] for s in active}):
+        ss=[s for s in active if s['code']==code]
         try:
             if not re.fullmatch(r'[0-9A-Z]{4}',code): raise ValueError('invalid code')
             start=min(s['signal_date'] for s in ss)
@@ -35,7 +44,7 @@ def main():
                 rows.append({**s,**evaluate(s,bars)})
         except Exception as e:
             errors[code]=str(e)
-            rows=[r for r in rows if r['code']!=code]
+            rows=[r for r in rows if r['id'] not in {s['id'] for s in ss}]
             rows.extend({**s,'status':'data_error'} for s in ss)
     p=Path('data/performance/latest.json');p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(dict(asof=today.isoformat(),price_cutoff='previous calendar day',signal_count=len(signals),snapshot_count=len(snapshots),quality_status='NO_SIGNALS' if not signals else ('PARTIAL' if errors or any(r['status']=='quarantined_split' for r in rows) else 'OK'),errors=errors,results=rows,groups=aggregate(rows)),ensure_ascii=False,indent=2,allow_nan=False))
