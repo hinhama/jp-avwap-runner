@@ -1,8 +1,10 @@
 name: TDnet full-market verification
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 14 * * 1-5" # 23 JST
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: tdnet-full-verification
   cancel-in-progress: false
@@ -63,6 +65,7 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: tdnet-verified-*
@@ -90,3 +93,19 @@ jobs:
           path: |
             verified.csv
             summary.json
+      - run: pip install requests beautifulsoup4
+      - run: git clone --depth 1 https://github.com/hinhama/jp-avwap-data.git public-data
+      - run: python tdnet_integrate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TDnet-integrated-results
+          path: data/tdnet/
+      - name: Publish verification sidecar
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/tdnet
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish TDnet verification sidecar'
+          git pull --rebase origin "${{ github.event.repository.default_branch }}"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
