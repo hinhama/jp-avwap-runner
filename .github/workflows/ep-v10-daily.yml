@@ -108,10 +108,17 @@ jobs:
           asof=report['asof'][0]; end=pd.Timestamp(asof)+pd.Timedelta(days=1); start=end-pd.Timedelta(days=730)
           gate={'grade':'unknown','asof':asof,'attempts':[]}
           for attempt in range(3):
-              for method in ['history','download','stooq']:
+              for method in ['history','download','fred','stooq']:
                   try:
                       kw=dict(start=start.strftime('%Y-%m-%d'),end=end.strftime('%Y-%m-%d'),auto_adjust=False)
-                      if method=='stooq':
+                      if method=='fred':
+                          import requests, io
+                          resp=requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv',params={'id':'NIKKEI225','cosd':start.strftime('%Y-%m-%d'),'coed':asof},timeout=25)
+                          resp.raise_for_status()
+                          h=pd.read_csv(io.StringIO(resp.text))
+                          h.index=pd.to_datetime(h.iloc[:,0],errors='raise')
+                          h['Close']=pd.to_numeric(h['NIKKEI225'],errors='coerce')
+                      elif method=='stooq':
                           import requests, io
                           resp=requests.get('https://stooq.com/q/d/l/',params={'s':'^nkx','i':'d','d1':start.strftime('%Y%m%d'),'d2':asof.replace('-','')},timeout=25)
                           resp.raise_for_status()
@@ -143,7 +150,7 @@ jobs:
                               streak=streak+1 if x=='A' else 0
                               if streak>=3: grade='A'; streak=0
                       gate['raw_grade']=raw[-1]
-                      gate.update(grade=grade,close=close,ma=ma,ma25_rising=rising,reason='daily MA gate with 2/3 session confirmation',source='Stooq ^NKX' if method=='stooq' else 'Yahoo Finance ^N225')
+                      gate.update(grade=grade,close=close,ma=ma,ma25_rising=rising,reason='daily MA gate with 2/3 session confirmation',source={'stooq':'Stooq ^NKX','fred':'FRED NIKKEI225'}.get(method,'Yahoo Finance ^N225'))
                       break
                   except Exception as e: gate['attempts'].append({'method':method,'error':str(e)})
               if gate['grade']!='unknown': break
