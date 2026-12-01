@@ -9,9 +9,9 @@ def ingest(db,rows):
         if r.get('docTypeCode')!='120':continue
         code=r['secCode']; published=r['submitDateTime']; dt.datetime.fromisoformat(published)
         dt.date.fromisoformat(r['periodEnd'])
-        payload=json.dumps(row,ensure_ascii=False,sort_keys=True)
+        payload=json.dumps({k:v for k,v in row.items() if k!='retrieved_at'},ensure_ascii=False,sort_keys=True)
         old=db.execute('SELECT payload FROM filings WHERE doc_id=?',(r['docID'],)).fetchone()
-        if old and old[0]!=payload:raise ValueError('immutable filing conflict')
+        if old and json.loads(old[0])!=json.loads(payload):raise ValueError('immutable filing conflict')
         db.execute('INSERT OR IGNORE INTO filings VALUES(?,?,?,?,?)',(r['docID'],code,r['periodEnd'],published,payload))
     db.commit()
 def asof(db,code,cutoff):
