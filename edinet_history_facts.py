@@ -4,6 +4,11 @@ from pathlib import Path
 import requests
 
 TAGS={
+'net_assets':{'jppfs_cor:NetAssets'},
+'minority':{'jppfs_cor:NoncontrollingInterests'},
+'options':{'jppfs_cor:SubscriptionRightsToShares'},
+'shareholders':{'jppfs_cor:ShareholdersEquity'},
+'oci':{'jppfs_cor:ValuationAndTranslationAdjustments'},
 'cash':{'jppfs_cor:CashAndCashEquivalents','jpigp_cor:CashAndCashEquivalentsIFRS'},
 'op':{'jppfs_cor:OperatingIncome','jpigp_cor:OperatingProfitLossIFRS'},
 'cf':{'jppfs_cor:NetCashProvidedByUsedInOperatingActivities','jpigp_cor:NetCashProvidedByUsedInOperatingActivitiesIFRS'},
