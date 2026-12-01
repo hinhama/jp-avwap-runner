@@ -1,0 +1,21 @@
+name: EP TTM tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_ttm.py
+      - test_ep_ttm.py
+      - ep_market_v8.py
+      - .github/workflows/ep-ttm-tests.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance requests
+      - run: python -m unittest -v test_ep_ttm
