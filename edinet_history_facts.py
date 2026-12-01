@@ -1,0 +1,42 @@
+"""Extract auditable annual facts from EDINET CSV archives. Debt components are candidates only."""
+import csv,io,json,os,zipfile,argparse,time
+from pathlib import Path
+import requests
+
+TAGS={
+'cash':{'jppfs_cor:CashAndCashEquivalents','jpigp_cor:CashAndCashEquivalentsIFRS'},
+'op':{'jppfs_cor:OperatingIncome','jpigp_cor:OperatingProfitLossIFRS'},
+'cf':{'jppfs_cor:NetCashProvidedByUsedInOperatingActivities','jpigp_cor:NetCashProvidedByUsedInOperatingActivitiesIFRS'},
+'equity':{'jpigp_cor:EquityAttributableToOwnersOfParentIFRS'},
+}
+DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','CurrentPortionOfLongTermLoansPayable','BondsPayable','CurrentPortionOfBondsPayable','CommercialPapersLiabilities','LeaseObligationsCL','LeaseObligationsNCL']}
+def extract(blob):
+    facts=[]
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for name in z.namelist():
+            if not name.lower().endswith('.csv') or not name.startswith('XBRL_TO_CSV/'):continue
+            with z.open(name) as f:
+                for r in csv.DictReader(io.TextIOWrapper(f,encoding='utf-16'),delimiter='\t'):
+                    tag=r.get('要素ID',''); ctx=r.get('コンテキストID','')
+                    if tag not in DEBT and not any(tag in tags for tags in TAGS.values()):continue
+                    if ctx not in ('CurrentYearInstant','CurrentYearDuration','Prior1YearInstant','Prior1YearDuration') or r.get('連結・個別')!='連結' or r.get('単位ID')!='JPY':continue
+                    facts.append(dict(element=tag,context=ctx,value=r.get('値'),unit='JPY',source_file=name))
+    return facts
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=20);a=p.parse_args()
+    reports=json.loads(Path('edinet_history/reports.json').read_text())
+    reports=[r for r in reports if r.get('docTypeCode')=='120' and r.get('csvFlag')=='1' and r.get('withdrawalStatus')=='0' and r.get('disclosureStatus')=='0']
+    reports=sorted(reports,key=lambda r:(r['submitDateTime'],r['docID']))[:a.limit]
+    key=os.environ['EDINET_API_KEY']; session=requests.Session();out=[]
+    for r in reports:
+        row=dict(report=r)
+        try:
+            resp=session.get('https://api.edinet-fsa.go.jp/api/v2/documents/'+r['docID'],params={'type':5,'Subscription-Key':key},timeout=60)
+            resp.raise_for_status()
+            row['facts']=extract(resp.content);row['status']='facts_found' if row['facts'] else 'no_matching_facts'
+        except Exception as e:row.update(status='error',error=type(e).__name__)
+        out.append(row);time.sleep(1)
+    Path('edinet_history/facts_pilot.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+    print('reports',len(out),'with facts',sum(r['status']=='facts_found' for r in out))
+    if not any(r['status']=='facts_found' for r in out):raise SystemExit('No matching facts')
+if __name__=='__main__':main()
