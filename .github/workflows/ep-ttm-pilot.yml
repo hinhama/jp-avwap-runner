@@ -1,0 +1,42 @@
+name: EP TTM pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_ttm.py
+      - .github/workflows/ep-ttm-pilot.yml
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance requests
+      - run: |
+          python - <<'PY'
+          import json,time
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          from ep_ttm import inspect_ttm
+          codes=['7246','7278','6101','2163','7611','7131','3150','9743','4751','6750','3393','6328','5273','2317','4826','7203','6501','8035','9432','4063']
+          asof=datetime.now(ZoneInfo('Asia/Tokyo')).date().isoformat()
+          rows=[]
+          for code in codes:
+              try: row=dict(code=code,**inspect_ttm(code,asof))
+              except Exception as e: row=dict(code=code,ttm_status='unavailable',error=str(e))
+              rows.append(row);print(row,flush=True);time.sleep(2)
+          n=sum(r['ttm_status']=='experimental' for r in rows)
+          Path('ttm_pilot.json').write_text(json.dumps(dict(asof=asof,attempted=len(rows),calculated=n,rows=rows),ensure_ascii=False,indent=2,allow_nan=False))
+          print('Calculated',n,'of',len(rows))
+          if not n: raise SystemExit('No calculable TTM observations')
+          PY
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: EP-TTM-pilot
+          path: ttm_pilot.json
