@@ -1,0 +1,22 @@
+{
+  "issues": [],
+  "shards": 20,
+  "attempted": 3693,
+  "cache": {
+    "hit": 3437,
+    "miss": 87,
+    "saved": 0
+  },
+  "status": {
+    "ok": 2494,
+    "unavailable": 518,
+    "proxy_shares": 253,
+    "excluded_financial": 169,
+    "special_capital": 116,
+    "short_history": 87,
+    "partial_cf": 56
+  },
+  "asof": [
+    "2026-12-01"
+  ]
+}

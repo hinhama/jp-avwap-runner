@@ -1,0 +1,10 @@
+{
+  "rows": 3693,
+  "comparable": 60,
+  "within_1pct": 52,
+  "within_5pct": 55,
+  "median_relative_error": 0.0,
+  "missing_reference_with_candidate": 8,
+  "adopted": 0,
+  "notes": "Agreement is diagnostic, not proof of complete debt coverage."
+}
