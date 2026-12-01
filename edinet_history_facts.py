@@ -1,5 +1,5 @@
 """Extract auditable annual facts from EDINET CSV archives. Debt components are candidates only."""
-import csv,io,json,os,zipfile,argparse,time
+import csv,io,json,os,zipfile,argparse,time,hashlib,datetime
 from pathlib import Path
 import requests
 
@@ -33,12 +33,18 @@ def main():
     reports=[r for r in reports if r.get('docTypeCode')=='120' and r.get('csvFlag')=='1' and r.get('withdrawalStatus')=='0' and r.get('disclosureStatus')=='0']
     reports=sorted(reports,key=lambda r:(r['submitDateTime'],r['docID']))[:a.limit]
     key=os.environ['EDINET_API_KEY']; session=requests.Session();out=[]
+    root=Path('edinet_history/documents');root.mkdir(exist_ok=True)
     for r in reports:
         row=dict(report=r)
         try:
             resp=session.get('https://api.edinet-fsa.go.jp/api/v2/documents/'+r['docID'],params={'type':5,'Subscription-Key':key},timeout=60)
             resp.raise_for_status()
             row['facts']=extract(resp.content);row['status']='facts_found' if row['facts'] else 'no_matching_facts'
+            row['sha256']=hashlib.sha256(resp.content).hexdigest()
+            row['retrieved_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+            path=root/(r['docID']+'_'+row['sha256']+'.json')
+            if not path.exists():
+                with path.open('x') as f: json.dump(row,f,ensure_ascii=False)
         except Exception as e:row.update(status='error',error=type(e).__name__)
         out.append(row);time.sleep(1)
     Path('edinet_history/facts_pilot.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
