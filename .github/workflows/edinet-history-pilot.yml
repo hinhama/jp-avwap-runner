@@ -1,0 +1,40 @@
+name: EDINET history pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - edinet_history.py
+      - .github/workflows/edinet-history-pilot.yml
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python edinet_history.py --start 2026-06-01 --end 2026-06-30
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+      - name: Validate metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('edinet_history')
+          s=json.loads((p/'summary.json').read_text())
+          rows=json.loads((p/'reports.json').read_text())
+          assert not s['errors'] and len(rows)==s['reports'] and rows
+          assert len({r['docID'] for r in rows})==len(rows)
+          assert all(r['submitDateTime'] and r['periodEnd'] for r in rows)
+          print(s)
+          PY
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: EDINET-history-pilot
+          path: edinet_history/
