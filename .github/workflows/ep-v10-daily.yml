@@ -163,6 +163,15 @@ jobs:
           print('Market gate diagnostics:',json.dumps(gate,ensure_ascii=False))
           if gate['grade']=='unknown': print('::warning::Market gate not verified; publishing watch-only diagnostics')
           PYCODE
+      - name: Audit EDINET debt candidates (diagnostic only)
+        if: always()
+        run: |
+          mkdir -p ep_results/debt_audit
+          if ! python ep_debt_audit.py ep_results/ep_latest.csv --output ep_results/debt_audit; then
+            echo '{"status":"UNAVAILABLE","adopted":0,"reason":"Missing comparison inputs or audit error"}' > ep_results/debt_audit/summary.json
+            echo '::warning::EDINET debt audit unavailable'
+          fi
+          cat ep_results/debt_audit/summary.json
       - uses: actions/upload-artifact@v5
         if: always()
         with:
