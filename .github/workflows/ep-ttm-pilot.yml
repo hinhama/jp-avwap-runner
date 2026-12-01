@@ -4,18 +4,21 @@ on:
   push:
     paths:
       - ep_ttm.py
+      - test_ep_ttm.py
       - .github/workflows/ep-ttm-pilot.yml
 permissions:
   contents: read
 jobs:
   pilot:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance requests
+      - run: python -m unittest -v test_ep_ttm
       - run: |
           python - <<'PY'
           import json,time
@@ -23,15 +26,28 @@ jobs:
           from zoneinfo import ZoneInfo
           from pathlib import Path
           from ep_ttm import inspect_ttm
+          import pandas as pd, yfinance as yf, math
+          from ep_market_v8 import val,debt,equity
           codes=['7246','7278','6101','2163','7611','7131','3150','9743','4751','6750','3393','6328','5273','2317','4826','7203','6501','8035','9432','4063']
           asof=datetime.now(ZoneInfo('Asia/Tokyo')).date().isoformat()
           rows=[]
           for code in codes:
               try: row=dict(code=code,**inspect_ttm(code,asof))
               except Exception as e: row=dict(code=code,ttm_status='unavailable',error=str(e))
+              try:
+                  t=yf.Ticker(code+'.T')
+                  inc,bs=t.income_stmt,t.balance_sheet
+                  d=sorted([x for x in set(inc.columns)&set(bs.columns) if x<=pd.Timestamp(asof)],reverse=True)
+                  if len(d)<2: raise ValueError('missing annual periods')
+                  cap=sum(equity(bs,x)+debt(bs,x)-val(bs,['Cash And Cash Equivalents'],x) for x in d[:2])/2
+                  ep=val(inc,['Operating Income'],d[0])*.7-.06*cap
+                  if cap<=0 or not math.isfinite(ep): raise ValueError('invalid annual EP')
+                  row.update(annual_ep=ep,annual_date=str(d[0].date()))
+                  if 'ttm_ep' in row: row['ep_difference']=row['ttm_ep']-ep
+              except Exception as e: row['annual_error']=str(e)
               rows.append(row);print(row,flush=True);time.sleep(2)
           n=sum(r['ttm_status']=='experimental' for r in rows)
-          Path('ttm_pilot.json').write_text(json.dumps(dict(asof=asof,attempted=len(rows),calculated=n,rows=rows),ensure_ascii=False,indent=2,allow_nan=False))
+          Path('ttm_pilot.json').write_text(json.dumps(dict(asof=asof,attempted=len(rows),calculated=n,annual_calculated=sum('annual_ep' in r for r in rows),paired=sum('ep_difference' in r for r in rows),basis='experimental; publication dates unverified; not backtest',rows=rows),ensure_ascii=False,indent=2,allow_nan=False))
           print('Calculated',n,'of',len(rows))
           if not n: raise SystemExit('No calculable TTM observations')
           PY
