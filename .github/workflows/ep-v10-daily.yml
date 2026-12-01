@@ -199,11 +199,14 @@ jobs:
           PYCODE
           tmp=$(mktemp -d)
           cp ep_results/{summary.json,market_gate.json,ep_watchlist.csv,ep_index.json} "$tmp/"
+          cp ep_results/debt_audit/summary.json "$tmp/debt_audit_summary.json"
+          if [ -f ep_results/debt_audit/comparison.csv ]; then cp ep_results/debt_audit/comparison.csv "$tmp/debt_audit_comparison.csv"; fi
           git fetch origin "$TARGET_BRANCH"
           git worktree add --detach "$tmp/repo" "origin/$TARGET_BRANCH"
           cd "$tmp/repo"
           mkdir -p data/ep
           cp "$tmp/"*.json "$tmp/"*.csv data/ep/
+          if [ ! -f "$tmp/debt_audit_comparison.csv" ]; then rm -f data/ep/debt_audit_comparison.csv; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/ep
