@@ -124,7 +124,14 @@ def inspect(code, asof, official=None, sector=None):
     liquid=close>=300 and turnover>=1e8
     robust=nops[0]-.08*caps[0]>0
     base=liquid and ep>0 and spread>=.03 and robust and cf_ok and growth is not None and growth>=.10 and eps[0]>eps[1]>eps[2]
-    return dict(edinet_fields=';'.join(sorted(set(sources))),status='proxy_shares' if shares_source=='annual_shares_proxy' else ('ok' if None not in cf_values else 'partial_cf'),interest_debt=latest_debt,cash=latest_cash,nopat=nops[0],capital=caps[0],shares=shares,shares_date=shares_date,shares_source=shares_source,cf_complete=None not in cf_values,sector=info['sector'],financial_date=str(dates[0].date()),price_date=str(hist.index[-1].date()),close=close,turnover20=turnover,ep=ep,ep_previous=eps[1],ep_two_years_ago=eps[2],ep_growth=growth,ev=ev,ep_ev=ratio,spread=spread,ep_wacc8=nops[0]-.08*caps[0],base_pass=base,classification='turnaround_watch' if ep>0 and eps[1]<=0 and liquid and robust and cf_ok else 'review',basis='annual; fixed tax30%; fixed WACC6%; sensitivity8%')
+    research={}
+    for key,fn in [('gross_profit',lambda:val(inc,['Gross Profit'],dates[0])),('assets',lambda:val(bs,['Total Assets'],dates[0])),('equity',lambda:eq(dates[0])),('operating_income',lambda:read('op',dates[0],lambda:val(inc,['Operating Income'],dates[0])))]:
+        try:
+            x=fn()
+            research[key]=x if math.isfinite(x) else None
+        except ValueError: research[key]=None
+    research['market_cap']=close*shares
+    return dict(**research,edinet_fields=';'.join(sorted(set(sources))),status='proxy_shares' if shares_source=='annual_shares_proxy' else ('ok' if None not in cf_values else 'partial_cf'),interest_debt=latest_debt,cash=latest_cash,nopat=nops[0],capital=caps[0],shares=shares,shares_date=shares_date,shares_source=shares_source,cf_complete=None not in cf_values,sector=info['sector'],financial_date=str(dates[0].date()),price_date=str(hist.index[-1].date()),close=close,turnover20=turnover,ep=ep,ep_previous=eps[1],ep_two_years_ago=eps[2],ep_growth=growth,ev=ev,ep_ev=ratio,spread=spread,ep_wacc8=nops[0]-.08*caps[0],base_pass=base,classification='turnaround_watch' if ep>0 and eps[1]<=0 and liquid and robust and cf_ok else 'review',basis='annual; fixed tax30%; fixed WACC6%; sensitivity8%')
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--avwap-file',default='https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv'); p.add_argument('--limit',type=int,default=10); p.add_argument('--shard',type=int,default=0); p.add_argument('--shards',type=int,default=1); a=p.parse_args(); assert 0<=a.shard<a.shards
