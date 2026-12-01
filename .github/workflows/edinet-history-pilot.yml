@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - edinet_history.py
+      - edinet_history_facts.py
       - .github/workflows/edinet-history-pilot.yml
 permissions:
   contents: read
@@ -33,6 +34,10 @@ jobs:
           assert all(r['submitDateTime'] and r['periodEnd'] for r in rows)
           print(s)
           PY
+      - name: Extract historical financial facts
+        run: python edinet_history_facts.py --limit 20
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
