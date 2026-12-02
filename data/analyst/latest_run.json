@@ -1,9 +1,9 @@
 {
-  "run_id": "46871471492",
+  "run_id": "46886897778",
   "attempt": "1",
-  "sha": "d6438c8484660e20beba8d6b29fbe9bf45d47c58",
+  "sha": "580c03fe802ca4369b178fd48dd6997a7f7c898d",
   "event": "push",
-  "recorded_at": "2026-12-02T11:28:39.157694+00:00",
+  "recorded_at": "2026-12-02T13:01:06.386072+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -15,6 +15,17 @@
     "usable": 20,
     "basic_gate": 0,
     "official_pass_count": null,
+    "field_coverage": {
+      "analyst_count": 5,
+      "consensus_5_bullish": 4,
+      "target_mean": 4,
+      "target_revision_1m": 0,
+      "target_revision_3m": 0,
+      "eps_revision_1m": 8,
+      "upgrades": 0,
+      "downgrades": 0
+    },
+    "consensus_usable": 4,
     "coverage": "PILOT"
   }
 }
