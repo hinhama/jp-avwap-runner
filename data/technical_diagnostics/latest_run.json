@@ -1,26 +1,27 @@
 {
-  "run_id": "46942144073",
-  "sha": "ed463ec985a598db18edd9154f103e66b0044a6b",
+  "run_id": "46999157170",
+  "sha": "e9057d5a6813e2dcbdb128f773c700493cd38aef",
   "event": "push",
-  "recorded_at": "2026-12-02T18:36:47.747788+00:00",
+  "recorded_at": "2026-12-02T23:57:34.718189+00:00",
   "tests": "success",
   "universe": "success",
-  "collector": "failure",
+  "collector": "success",
   "publish": "skipped",
   "summary": {
     "asof": "2026-12-02",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3686,
     "attempted": 40,
-    "usable": 0,
-    "unavailable": 40,
-    "watch_count": 0,
+    "shared_price_usable": 0,
+    "usable": 40,
+    "unavailable": 0,
+    "watch_count": 22,
     "categories": {
       "breakout_watch": 0,
-      "compression_watch": 0,
-      "trend_watch": 0,
-      "swing_pattern_watch": 0,
-      "p5_research": 0
+      "compression_watch": 2,
+      "trend_watch": 6,
+      "swing_pattern_watch": 17,
+      "p5_research": 1
     },
     "market": {
       "quality": "UNAVAILABLE",
@@ -28,27 +29,27 @@
       "reason": "invalid benchmark/stock history"
     },
     "tdnet_run_id": "46894970973",
-    "tdnet_event_verified": 0,
-    "avwap_history_usable": 0,
-    "avwap_position_usable": 0,
+    "tdnet_event_verified": 24,
+    "avwap_history_usable": 22,
+    "avwap_position_usable": 40,
     "relative_strength_usable": 0,
-    "two_week_usable": 0,
+    "two_week_usable": 40,
     "two_week_watch": 0,
     "financial_rows": 3686,
     "financial_error": null,
-    "kabuoji_usable": 0,
+    "kabuoji_usable": 29,
     "kabuoji_fujiko_overlap": 0,
-    "fujiko_usable": 0,
+    "fujiko_usable": 40,
     "fujiko_fresh": 0,
     "fujiko_watch": 0,
-    "pattern_usable": 0,
+    "pattern_usable": 40,
     "official_pass_count": null,
     "coverage": "PILOT",
     "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
-    "parts": [],
-    "failure_reasons": {
-      "short or stale history": 40
-    },
+    "parts": [
+      "part-000.json"
+    ],
+    "failure_reasons": {},
     "provider_outage": false
   }
 }
