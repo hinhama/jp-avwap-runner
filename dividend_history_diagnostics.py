@@ -6,6 +6,7 @@ import argparse, json, math, re, time
 from pathlib import Path
 import pandas as pd
 import yfinance as yf
+from dividend_forecast_gate import assess as assess_forecast
 
 def metrics(h, asof):
     end=pd.Timestamp(asof)
@@ -64,6 +65,8 @@ def main():
         raise ValueError('invalid universe')
     u=u.sort_values('code')
     if a.limit: u=u.head(a.limit)
+    evidence_path=Path('data/dividend_evidence/verified.json')
+    evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
     rows=[]
     end=pd.Timestamp(asof)+pd.Timedelta(days=1)
     start=end-pd.DateOffset(years=6,days=14)
@@ -81,6 +84,7 @@ def main():
                 frame=h[r.code+'.T'] if isinstance(h.columns,pd.MultiIndex) else (h if len(batch)==1 else pd.DataFrame())
                 row.update(metrics(frame,asof))
             except Exception as e: row.update(status='unavailable',reason=str(e)[:180],watch=False)
+            row['forecast_research']=assess_forecast(row,evidence.get(r.code),asof)
             rows.append(row)
         print('attempted',len(rows),'of',len(u),flush=True)
         time.sleep(1)
@@ -90,6 +94,8 @@ def main():
     result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],
                 attempted=len(rows),usable=ok,unavailable=len(rows)-ok,
                 watch_count=len(watch),official_pass_count=None,
+                forecast_usable=sum('forecast_ordinary_yield' in r['forecast_research'] for r in rows),
+                verified_evidence_rows=len(evidence),
                 basis='historical distributions incl possible special dividends; no forecast or CF validation',
                 coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT')
     (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
