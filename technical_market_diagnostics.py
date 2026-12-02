@@ -1,0 +1,68 @@
+"""Full-universe technical research diagnostics. Not an order or formal pass."""
+import argparse,json,re,time,math
+from pathlib import Path
+import pandas as pd
+import yfinance as yf
+from price_volume_diagnostics import features
+
+def classify(f):
+    m=f['ma']; c=f['close']
+    contraction=f['atr_contraction']
+    return dict(
+        breakout_watch=bool(f['breakout20'] and f['relative_volume']>=1.5 and c>m['25'] and f['ma25_rising']),
+        compression_watch=bool(-.05<=f['distance20_high']<=0 and contraction is not None and contraction<=.8 and c>m['25']),
+        trend_watch=bool(c>m['50']>m['200'] and f['ma25_rising']),
+        decision='diagnostic_only')
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('universe');p.add_argument('index');p.add_argument('output')
+    p.add_argument('--limit',type=int,default=0)
+    a=p.parse_args()
+    idx=json.loads(Path(a.index).read_text())
+    asof=idx['price_date']
+    u=pd.read_csv(a.universe,dtype={'code':str},encoding='utf-8-sig')
+    if len(u)!=idx['total_rows'] or u.code.duplicated().any() or not u.code.map(lambda x:isinstance(x,str) and bool(re.fullmatch(r'[0-9A-Z]{4}',x))).all():
+        raise ValueError('invalid universe')
+    u=u.sort_values('code')
+    if a.limit: u=u.head(a.limit)
+    end=pd.Timestamp(asof)+pd.Timedelta(days=1)
+    start=end-pd.Timedelta(days=440)
+    rows=[]
+    for i in range(0,len(u),40):
+        batch=u.iloc[i:i+40]
+        try:
+            h=yf.download([c+'.T' for c in batch.code],start=str(start.date()),end=str(end.date()),
+                          auto_adjust=False,group_by='ticker',threads=4,progress=False,timeout=20)
+        except Exception:
+            h=pd.DataFrame()
+        for _,r in batch.iterrows():
+            row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
+            try:
+                frame=h[r.code+'.T'] if isinstance(h.columns,pd.MultiIndex) else (h if len(batch)==1 else pd.DataFrame())
+                f=features(frame,asof)
+                row.update(status='ok',**f)
+                row.update(classify(f))
+            except Exception as e:
+                row.update(status='unavailable',reason=str(e)[:180])
+            rows.append(row)
+        print('attempted',len(rows),'of',len(u),flush=True)
+        time.sleep(1)
+    ok=[r for r in rows if r['status']=='ok']
+    keys=['breakout_watch','compression_watch','trend_watch']
+    watch=[r for r in ok if any(r[k] for k in keys)]
+    out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
+    result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],attempted=len(rows),
+                usable=len(ok),unavailable=len(rows)-len(ok),watch_count=len(watch),
+                categories={k:sum(r[k] for r in ok) for k in keys},official_pass_count=None,
+                coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT',
+                basis='OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions',parts=[])
+    (out/'all.json').write_text(json.dumps(rows,ensure_ascii=False,allow_nan=False),encoding='utf-8')
+    for i in range(0,len(watch),50):
+        name=f'part-{i//50:03d}.json'
+        (out/name).write_text(json.dumps(watch[i:i+50],ensure_ascii=False,allow_nan=False),encoding='utf-8')
+        result['parts'].append(name)
+    (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    print(json.dumps(result,ensure_ascii=False))
+    if not ok: raise RuntimeError('no usable technical data')
+if __name__=='__main__': main()
