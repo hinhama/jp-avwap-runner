@@ -73,6 +73,50 @@ def detect(frame, asof):
                 add(kind,'long',max(recent_h[-1],recent_l[-1]),upper,lower)
             if kind in ('symmetrical_triangle','descending_triangle','rising_wedge'):
                 add(kind,'short',max(recent_h[-1],recent_l[-1]),lower,upper)
+    # Flag: directional impulse followed by shallow, contracting countertrend.
+    for side in ('long','short'):
+        sign=1 if side=='long' else -1
+        pole_start=len(c)-26; pole_end=len(c)-11
+        impulse=sign*(c[pole_end]/c[pole_start]-1)
+        flag=c[pole_end+1:]
+        pullback=sign*(flag[-1]/c[pole_end]-1)
+        pole_range=max(hi[pole_start:pole_end+1])-min(lo[pole_start:pole_end+1])
+        flag_range=max(hi[pole_end+1:])-min(lo[pole_end+1:])
+        retrace=(c[pole_end]-min(lo[pole_end+1:])) if side=='long' else (max(hi[pole_end+1:])-c[pole_end])
+        if impulse>=.10 and -.08<=pullback<=0 and 0<=retrace<=.5*pole_range and flag_range<=.65*pole_range:
+            if statistics.mean(v[pole_end+1:])<=.8*statistics.mean(v[pole_start:pole_end+1]):
+                level=max(hi[pole_end:]) if side=='long' else min(lo[pole_end:])
+                invalid=min(lo[pole_end+1:]) if side=='long' else max(hi[pole_end+1:])
+                add('bull_flag' if side=='long' else 'bear_flag',side,pole_end,level,invalid)
+    # Cup with handle: separated rims, depth, rounded recovery, shallow handle.
+    n=len(c); left=max(range(n-90,n-45),key=lambda i:hi[i]) if n>=90 else None
+    if left is not None:
+        right=max(range(n-20,n-5),key=lambda i:hi[i])
+        bottom=min(range(left+1,right),key=lambda i:lo[i])
+        rim=(hi[left]+hi[right])/2
+        depth=(rim-lo[bottom])/rim
+        handle_low=min(lo[right+1:])
+        if (right-left>=35 and bottom-left>=10 and right-bottom>=10
+                and abs(hi[left]/hi[right]-1)<=.06 and .12<=depth<=.35
+                and handle_low>=rim-(rim-lo[bottom])*.35
+                and len(c)-1-right>=5):
+            mid=(lo[bottom]+rim)/2
+            if sum(z<=mid for z in lo[left:right])>=8:
+                add('cup_handle','long',right,max(hi[left],hi[right]),handle_low)
+    # Rounding: quadratic fit to 60 completed closes, with sustained curvature.
+    import numpy as np
+    y=np.asarray(c[-60:],dtype=float)/c[-60]
+    x=np.linspace(-1,1,len(y))
+    aa,bb,cc=np.polyfit(x,y,2)
+    fit=aa*x*x+bb*x+cc
+    denom=float(np.sum((y-y.mean())**2))
+    r2=1-float(np.sum((y-fit)**2))/denom if denom>0 else 0
+    vertex=-bb/(2*aa) if aa else 2
+    if r2>=.75 and abs(vertex)<=.45 and abs(aa)>=.06:
+        if aa>0 and c[-1]>c[-10]:
+            add('rounding_bottom','long',len(c)-1,max(hi[-60:-45]),min(lo[-60:]))
+        elif aa<0 and c[-1]<c[-10]:
+            add('rounding_top','short',len(c)-1,min(lo[-60:-45]),max(hi[-60:]))
     # Project moving-average convergence using only the latest completed bars.
     # 50/200 is calculated from the original history, not the 120-bar swing window.
     full=frame.copy()
