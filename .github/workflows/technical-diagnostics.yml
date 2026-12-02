@@ -6,6 +6,10 @@ on:
         description: '0 = entire universe, positive = pilot'
         default: '0'
         required: true
+  workflow_run:
+    workflows: ['EP v13 daily']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '15 13 * * 1-5'
   push:
@@ -49,10 +53,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
@@ -68,6 +75,17 @@ jobs:
           base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/$rev/data
           curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
           curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
+      - name: Verify financial snapshot after EP completion
+        if: github.event_name == 'workflow_run'
+        run: |
+          python - <<'PY'
+          import json
+          from financial_shared_reader import load
+          av=json.load(open('avwap_index.json'))
+          fin=json.load(open('data/shared_financial/index.json'))
+          print('AVWAP manifest:', {k:v for k,v in av.items() if k in ('asof','date','price_date')})
+          print('Financial snapshot:',fin['asof'],len(load('data/shared_financial',fin['asof'])))
+          PY
       - id: collector
         name: Run diagnostics
         env:
