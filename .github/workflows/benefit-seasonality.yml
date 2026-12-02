@@ -1,0 +1,25 @@
+name: December benefit seasonality
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/benefit-seasonality.yml'
+      - 'benefit_seasonality.py'
+      - 'benefit_december_universe.csv'
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance
+      - run: python benefit_seasonality.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benefit-seasonality-results
+          path: benefit_results/
