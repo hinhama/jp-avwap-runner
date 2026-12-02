@@ -17,6 +17,8 @@ on:
       - momentum_diagnostics.py
       - pattern_evidence.py
       - avwap_history_diagnostics.py
+      - avwap_grade_diagnostics.py
+      - test_avwap_grade_diagnostics.py
       - test_avwap_history_diagnostics.py
       - test_pattern_evidence.py
       - pattern_swing_diagnostics.py
@@ -40,7 +42,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
-      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics
+      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics
       - name: Pin AVWAP universe revision
         run: |
           set -euo pipefail
