@@ -6,6 +6,7 @@ import yfinance as yf
 from price_volume_diagnostics import features
 from pattern_swing_diagnostics import detect
 from pattern_scorecard import assess
+from momentum_diagnostics import momentum
 
 def classify(f):
     m=f['ma']; c=f['close']
@@ -45,6 +46,11 @@ def main():
                 f=features(frame,asof)
                 row.update(status='ok',**f)
                 row.update(classify(f))
+                try:
+                    f['momentum']=momentum(frame,asof)
+                    row['momentum']=f['momentum']
+                except (ValueError,KeyError,TypeError) as e:
+                    row['momentum_error']=str(e)[:180]
                 try:
                     row['patterns']=[{**pat,'assessment':assess(pat,f)} for pat in detect(frame,asof)]
                     row['pattern_status']='ok'
