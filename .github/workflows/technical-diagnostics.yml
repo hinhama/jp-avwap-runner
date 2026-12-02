@@ -18,6 +18,8 @@ on:
       - pattern_evidence.py
       - avwap_history_diagnostics.py
       - avwap_grade_diagnostics.py
+      - tdnet_evidence.py
+      - test_tdnet_evidence.py
       - test_avwap_grade_diagnostics.py
       - test_avwap_history_diagnostics.py
       - test_pattern_evidence.py
@@ -42,7 +44,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
-      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics
+      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence
       - name: Pin AVWAP universe revision
         run: |
           set -euo pipefail
