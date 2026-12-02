@@ -1,0 +1,79 @@
+name: Dividend history diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '0 = entire universe, positive = pilot'
+        default: '0'
+        required: true
+  schedule:
+    - cron: '15 15 * * 1-5'
+  push:
+    paths:
+      - dividend_history_diagnostics.py
+      - test_dividend_history_diagnostics.py
+      - .github/workflows/dividend-history.yml
+permissions:
+  contents: write
+concurrency:
+  group: dividend-history-diagnostics
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance exchange-calendars
+      - run: python -m unittest -v test_dividend_history_diagnostics
+      - name: Pin AVWAP universe revision
+        run: |
+          set -euo pipefail
+          rev=$(git ls-remote https://github.com/hinhama/jp-avwap-data.git refs/heads/main | cut -f1)
+          test -n "$rev"
+          base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/$rev/data
+          curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
+          curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
+      - name: Run diagnostics
+        env:
+          LIMIT: ${{ github.event_name == 'push' && '40' || github.event.inputs.limit || '0' }}
+        run: python dividend_history_diagnostics.py universe.csv avwap_index.json dividend_results --limit "$LIMIT"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: dividend-history-diagnostics
+          path: dividend_results/
+      - name: Publish full diagnostic snapshot only
+        if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+        run: |
+          python - <<'PY'
+          import json
+          import pandas as pd
+          import exchange_calendars as xc
+          x=json.load(open('dividend_results/index.json'))
+          now=pd.Timestamp.now(tz='Asia/Tokyo')
+          day=now.tz_localize(None).normalize()
+          if now.hour<16: day-=pd.Timedelta(days=1)
+          expected=str(xc.get_calendar('XTKS').date_to_session(day,direction='previous').date())
+          assert x['asof']==expected and x['coverage']=='FULL_ATTEMPT'
+          assert x['attempted']==x['universe'] and x['usable']>0
+          assert x['official_pass_count'] is None
+          PY
+          tmp=$(mktemp -d)
+          git fetch origin main
+          git worktree add --detach "$tmp/repo" origin/main
+          dest="$tmp/repo/data/dividend_diagnostics"
+          mkdir -p "$dest"
+          rm -f "$dest"/part-*.json
+          cp dividend_results/index.json "$dest/"
+          find dividend_results -name 'part-*.json' -exec cp {} "$dest/" \;
+          cd "$tmp/repo"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/dividend_diagnostics
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish historical dividend diagnostics'
+          git push origin HEAD:main
