@@ -1,37 +1,39 @@
 {
-  "asof_jst": "2026-12-01T23:27:29.311903+09:00",
-  "run_id": "46660400350",
+  "asof_jst": "2026-12-02T23:28:37.561943+09:00",
+  "run_id": "46894970973",
   "counts": {
-    "E1_EVENT": 1900,
-    "E3": 574,
-    "E2": 369
+    "E1_EVENT": 2488,
+    "E3": 719,
+    "E2": 470
   },
   "avwap_counts": {
-    "E1_EVENT": 1899,
-    "E3": 573,
-    "E2": 368,
-    "UNMATCHED": 846
+    "E1_EVENT": 2480,
+    "E3": 717,
+    "E2": 469,
+    "UNMATCHED": 20
   },
-  "ep_counts": {},
+  "ep_counts": {
+    "UNMATCHED": 17
+  },
   "price_dates": [
     "",
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-11-27",
     "2026-11-30",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
   ],
   "price_date_counts": {
-    "2026-12-01": 3635,
-    "2026-11-30": 42,
+    "2026-12-02": 3641,
+    "2026-12-01": 29,
     "2026-11-24": 1,
-    "2026-11-25": 2,
-    "2026-11-27": 1,
-    "2026-11-26": 2,
-    "": 3
+    "2026-11-30": 9,
+    "2026-11-25": 1,
+    "2026-11-26": 1,
+    "": 4
   },
-  "ep_source_present": false,
+  "ep_source_present": true,
   "official_errors": {},
   "notes": "E1_EVENT verifies listed event only, not latest release or trade eligibility. Existing anchors unchanged."
 }
