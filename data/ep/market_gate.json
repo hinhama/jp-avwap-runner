@@ -1,50 +1,34 @@
 {
-  "grade": "unknown",
-  "asof": "2026-12-01",
+  "grade": "C",
+  "asof": "2026-12-02",
   "attempts": [
     {
       "method": "history",
       "rows": 484,
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     {
       "method": "download",
       "rows": 484,
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     {
-      "method": "stooq",
-      "error": "404 Client Error: Not Found for url: https://stooq.com/q/d/l/?s=%5Enkx&i=d&d1=20241202&d2=20261201"
-    },
-    {
-      "method": "history",
-      "rows": 484,
-      "last": "2026-11-30"
-    },
-    {
-      "method": "download",
-      "rows": 484,
-      "last": "2026-11-30"
-    },
-    {
-      "method": "stooq",
-      "error": "404 Client Error: Not Found for url: https://stooq.com/q/d/l/?s=%5Enkx&i=d&d1=20241202&d2=20261201"
-    },
-    {
-      "method": "history",
-      "rows": 484,
-      "last": "2026-11-30"
-    },
-    {
-      "method": "download",
-      "rows": 484,
-      "last": "2026-11-30"
-    },
-    {
-      "method": "stooq",
-      "error": "404 Client Error: Not Found for url: https://stooq.com/q/d/l/?s=%5Enkx&i=d&d1=20241202&d2=20261201"
+      "method": "fred",
+      "rows": 485,
+      "last": "2026-12-02"
     }
   ],
-  "expected_asof": "2026-12-01",
+  "raw_grade": "B",
+  "close": 60632.73,
+  "ma": {
+    "5": 59453.920000000006,
+    "25": 60310.164800000006,
+    "75": 64155.14426666667,
+    "200": 62454.30205
+  },
+  "ma25_rising": false,
+  "reason": "daily MA gate with 2/3 session confirmation",
+  "source": "FRED NIKKEI225",
+  "expected_asof": "2026-12-02",
   "fresh": true
 }
