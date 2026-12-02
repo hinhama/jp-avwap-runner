@@ -7,6 +7,7 @@ from price_volume_diagnostics import features
 from pattern_swing_diagnostics import detect
 from pattern_scorecard import assess
 from momentum_diagnostics import momentum
+from benchmark_diagnostics import benchmark, relative
 
 def classify(f):
     m=f['ma']; c=f['close']
@@ -31,6 +32,15 @@ def main():
     if a.limit: u=u.head(a.limit)
     end=pd.Timestamp(asof)+pd.Timedelta(days=1)
     start=end-pd.Timedelta(days=440)
+    benchmark_frame=None
+    market={'quality':'UNAVAILABLE','official_grade':None}
+    try:
+        candidate=yf.Ticker('^N225').history(start=str(start.date()),end=str(end.date()),auto_adjust=False,timeout=20)
+        market=benchmark(candidate,asof)
+        market['momentum']=momentum(candidate,asof)
+        benchmark_frame=candidate
+    except Exception as e:
+        market={'quality':'UNAVAILABLE','official_grade':None,'reason':str(e)[:180]}
     rows=[]
     for i in range(0,len(u),40):
         batch=u.iloc[i:i+40]
@@ -51,6 +61,13 @@ def main():
                     row['momentum']=f['momentum']
                 except (ValueError,KeyError,TypeError) as e:
                     row['momentum_error']=str(e)[:180]
+                if benchmark_frame is not None:
+                    try:
+                        f['relative_strength']=relative(frame,benchmark_frame,asof)
+                        f['market']=market
+                        row['relative_strength']=f['relative_strength']
+                    except (ValueError,KeyError,TypeError) as e:
+                        row['relative_strength_error']=str(e)[:180]
                 try:
                     row['patterns']=[{**pat,'assessment':assess(pat,f)} for pat in detect(frame,asof)]
                     row['pattern_status']='ok'
@@ -71,6 +88,7 @@ def main():
                 usable=len(ok),unavailable=len(rows)-len(ok),watch_count=len(watch),
                 categories={**{k:sum(r[k] for r in ok) for k in keys},
                             'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok)},
+                market=market,relative_strength_usable=sum('relative_strength' in r for r in ok),
                 pattern_usable=sum(r.get('pattern_status')=='ok' for r in ok),official_pass_count=None,
                 coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT',
                 basis='OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions',parts=[])
