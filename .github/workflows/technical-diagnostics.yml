@@ -12,6 +12,8 @@ on:
     paths:
       - price_volume_diagnostics.py
       - benchmark_diagnostics.py
+      - regime_hysteresis.py
+      - test_regime_hysteresis.py
       - momentum_diagnostics.py
       - pattern_evidence.py
       - test_pattern_evidence.py
@@ -36,7 +38,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
-      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence
+      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis
       - name: Pin AVWAP universe revision
         run: |
           set -euo pipefail
