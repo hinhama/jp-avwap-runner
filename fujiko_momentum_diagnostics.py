@@ -21,7 +21,12 @@ def inputs(frame,asof):
     m50=float(c.tail(50).mean()); m150=float(c.tail(150).mean()); m200=float(c.tail(200).mean())
     stage2=bool(c.iloc[-1]>m50>m150>m200 and m200>c.iloc[:-20].tail(200).mean())
     old=float(v.iloc[-40:-20].mean()); new=float(v.tail(20).mean())
-    return dict(momentum_raw=float(now),momentum_prior=None if prior is None else float(prior),
+    atr=(h.High-h.Low)/c
+    ranges=[float(atr.iloc[-n:].mean()) for n in (5,10,20)]
+    if not all(math.isfinite(x) and x>=0 for x in ranges): raise ValueError('invalid range')
+    return dict(range_contraction=ranges[0]<ranges[1]<ranges[2],
+        volume_recent5=float(v.tail(5).mean()/new) if new>0 else None,
+        momentum_raw=float(now),momentum_prior=None if prior is None else float(prior),
         stage2_proxy=stage2,ema20_gap=float(c.iloc[-1]/ema-1),ma50_gap=float(c.iloc[-1]/m50-1),
         high52_gap=float(c.iloc[-1]/c.tail(252).max()-1),
         volume_ratio20=new/old if old>0 else None,decision='diagnostic_only')
@@ -45,5 +50,10 @@ def rank_universe(rows):
         f['overheated']=f['ema20_gap']>.10 or f['ma50_gap']>.15
         f['research_watch']=bool(f['stage2_proxy'] and f['rsr_proxy']>=65 and
             f['rank_change5'] is not None and f['rank_change5']>0 and not f['overheated'])
+        f['rsm_proxy']='rising' if f['rank_change5'] is not None and f['rank_change5']>0 else 'not_confirmed'
+        f['vcp_proxy']=bool(f['range_contraction'] and f['volume_ratio20'] is not None and f['volume_ratio20']<1 and f['volume_recent5'] is not None and f['volume_recent5']<1)
+        f['research_phase']=None
+        if f['research_watch'] and f['vcp_proxy'] and f['ema20_gap']>0:
+            f['research_phase']='ACE_PROXY' if f['rsr_proxy']>=70 else 'K_PLUS_PROXY'
         f['official_rank']=None
     return len(eligible)
