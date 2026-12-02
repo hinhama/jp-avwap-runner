@@ -1,0 +1,50 @@
+name: Analyst market diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '0 = eligible universe; positive = pilot'
+        default: '20'
+        required: true
+  push:
+    paths:
+      - analyst_market_diagnostics.py
+      - analyst_hunter_diagnostics.py
+      - analyst_consensus_input.py
+      - analyst_vendor_revisions.py
+      - analyst_revision_history.py
+      - test_analyst_*.py
+      - .github/workflows/analyst-diagnostics.yml
+permissions:
+  contents: read
+concurrency:
+  group: analyst-diagnostics
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance
+      - run: python -m unittest -v test_analyst_consensus test_analyst_revision_history test_analyst_vendor_revisions
+      - name: Pin universe
+        run: |
+          set -euo pipefail
+          rev=$(git ls-remote https://github.com/hinhama/jp-avwap-data.git refs/heads/main | cut -f1)
+          test -n "$rev"
+          base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/$rev/data
+          curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
+          curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
+      - name: Run collector
+        env:
+          LIMIT: ${{ github.event.inputs.limit || '20' }}
+        run: python analyst_market_diagnostics.py universe.csv avwap_index.json analyst_results --limit "$LIMIT"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: analyst-market-diagnostics
+          path: analyst_results/
