@@ -54,6 +54,17 @@ def assess(pattern,f):
     extra=extra_points(pattern,f) if 'ma' in f else {}
     partial=extra.pop('volume_supply_partial',None)
     points.update(extra)
-    return dict(scorecard=scorecard(points),levels=lev,stage=None,
+    # Keep experimental full-score components distinct from formal evidence.
+    research=dict(points)
+    geometry=pattern.get('geometry_research')
+    if geometry is not None: research['geometry']=geometry
+    grade=f.get('market',{}).get('hysteresis',{}).get('research_grade')
+    if grade in ('A','B','C') and side in ('long','short'):
+        research['regime']=({'A':5,'B':2.5,'C':0} if side=='long' else {'A':0,'B':2.5,'C':5})[grade]
+    av=f.get('avwap',{}).get('grade_diagnostics',{})
+    if partial is not None and av.get('research_grade') is not None:
+        favorable=av['research_grade'] in (('A+','A') if side=='long' else ('C','D'))
+        research['volume_supply']=partial+(5 if favorable else 0)
+    return dict(scorecard=scorecard(points),research_scorecard=scorecard(research),levels=lev,stage=None,
                 research_stage=stage_proxy(pattern,lev),volume_supply_partial=partial,
                 official_pass=False,decision='diagnostic_only')
