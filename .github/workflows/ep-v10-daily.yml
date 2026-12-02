@@ -188,6 +188,9 @@ jobs:
             echo '{"quality":"UNAVAILABLE","reason":"research audit failed"}' > ep_results/research/summary.json
           fi
           cat ep_results/research/summary.json
+      - name: Build shared annual financial input
+        if: success()
+        run: python financial_shared_input.py ep_results/ep_latest.csv ep_results/summary.json ep_results/shared_financial
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -219,6 +222,7 @@ jobs:
           cp ep_results/research/summary.json "$tmp/research_summary.json"
           if [ -f ep_results/research/spearman.csv ]; then cp ep_results/research/spearman.csv "$tmp/research_spearman.csv"; fi
           if [ -f ep_results/debt_audit/comparison.csv ]; then cp ep_results/debt_audit/comparison.csv "$tmp/debt_audit_comparison.csv"; fi
+          cp -r ep_results/shared_financial "$tmp/"
           git fetch origin "$TARGET_BRANCH"
           git worktree add --detach "$tmp/repo" "origin/$TARGET_BRANCH"
           cd "$tmp/repo"
@@ -228,7 +232,9 @@ jobs:
           if [ ! -f "$tmp/research_spearman.csv" ]; then rm -f data/ep/research_spearman.csv; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/ep
+          rm -rf data/shared_financial
+          cp -r "$tmp/shared_financial" data/shared_financial
+          git add data/ep data/shared_financial
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Publish verified EP daily snapshot'
           git push origin "HEAD:refs/heads/$TARGET_BRANCH"
