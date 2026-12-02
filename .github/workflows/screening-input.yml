@@ -1,0 +1,38 @@
+name: Screening input daily
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 14 * * 1-5'
+  push:
+    paths:
+      - screening_input.py
+      - test_screening_input.py
+      - .github/workflows/screening-input.yml
+permissions:
+  contents: read
+concurrency:
+  group: screening-input
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_screening_input
+      - name: Fetch consistent AVWAP snapshot
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data
+          curl -fsSL --retry 3 "$base/avwap_index.json" -o index.json
+          curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o avwap.csv
+          curl -fsSL --retry 3 "$base/avwap_index.json" -o index_after.json
+          cmp index.json index_after.json
+      - run: python screening_input.py avwap.csv index.json screening_results
+      - uses: actions/upload-artifact@v5
+        with:
+          name: screening-input
+          path: screening_results/
