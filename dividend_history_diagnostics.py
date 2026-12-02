@@ -1,0 +1,101 @@
+"""Historical dividend yield and price diagnostics; never a formal Hunter pass.
+Yahoo distributions can include special dividends and revised/split-adjusted history.
+No company forecast, dividend policy or cash-flow claim is made here.
+"""
+import argparse, json, math, re, time
+from pathlib import Path
+import pandas as pd
+import yfinance as yf
+
+def metrics(h, asof):
+    end=pd.Timestamp(asof)
+    h=h.copy()
+    ix=pd.DatetimeIndex(h.index)
+    if ix.tz is not None: ix=ix.tz_convert('Asia/Tokyo').tz_localize(None)
+    h.index=ix.normalize()
+    h=h.sort_index().loc[:end]
+    if h.index.has_duplicates: raise ValueError('duplicate dates')
+    if not {'Close','Dividends'}.issubset(h.columns): raise ValueError('missing price/distribution fields')
+    h=h.dropna(subset=['Close'])
+    if h.empty or h.index[-1]!=end: raise ValueError('stale close')
+    c=pd.to_numeric(h.Close,errors='coerce')
+    d=pd.to_numeric(h.Dividends,errors='coerce')
+    if not c.map(math.isfinite).all() or (c<=0).any() or not d.map(math.isfinite).all() or (d<0).any():
+        raise ValueError('invalid price/distribution')
+    if len(c)<252 or (end-c.index[0]).days<365: raise ValueError('short price history')
+    close=float(c.iloc[-1])
+    trailing=d.rolling('365D').sum()
+    # A historical yield observation needs a complete preceding distribution window.
+    yields=(trailing/c).loc[c.index[0]+pd.Timedelta(days=365):]
+    if yields.empty: raise ValueError('short yield history')
+    current=float(yields.iloc[-1])
+    averages={}
+    for years in (1,2,3,5):
+        start=end-pd.DateOffset(years=years)
+        q=yields.loc[start:]
+        if len(q)>=years*220 and yields.index[0]<=start+pd.Timedelta(days=7):
+            averages[str(years)]=float(q.mean())
+    if not averages: raise ValueError('no complete annual yield window')
+    avg=max(averages.values())
+    high=float(yields.quantile(.9))
+    dist=float(trailing.iloc[-1])
+    # Diagnostic prices use trailing distributions, not official forecast ordinary dividends.
+    start_price=dist/avg if avg>0 else None
+    strong_price=dist/high if high>=avg and high>0 else None
+    low=float(c.tail(252).min())
+    ma={str(n):float(c.tail(n).mean()) for n in (5,25,75,200)}
+    return dict(status='ok',close=close,distribution_365d=dist,
+                trailing_yield=current,historical_mean_yields=averages,
+                historical_yield_p90=high,proxy_start_price=start_price,
+                proxy_strong_price=strong_price,
+                near_52w_close_low=close/low-1,ma=ma,
+                watch=bool(dist>0 and avg>0 and current>=avg),
+                decision='diagnostic_only')
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('universe');p.add_argument('index');p.add_argument('output')
+    p.add_argument('--limit',type=int,default=0)
+    a=p.parse_args()
+    idx=json.loads(Path(a.index).read_text())
+    asof=idx['price_date']
+    u=pd.read_csv(a.universe,dtype={'code':str},encoding='utf-8-sig')
+    if len(u)!=idx['total_rows'] or u.code.duplicated().any() or not u.code.map(lambda x:isinstance(x,str) and bool(re.fullmatch(r'[0-9A-Z]{4}',x))).all():
+        raise ValueError('invalid universe')
+    u=u.sort_values('code')
+    if a.limit: u=u.head(a.limit)
+    rows=[]
+    end=pd.Timestamp(asof)+pd.Timedelta(days=1)
+    start=end-pd.DateOffset(years=6,days=14)
+    for i in range(0,len(u),40):
+        batch=u.iloc[i:i+40]
+        tickers=[c+'.T' for c in batch.code]
+        try:
+            h=yf.download(tickers,start=start.strftime('%Y-%m-%d'),end=end.strftime('%Y-%m-%d'),
+                          auto_adjust=False,actions=True,group_by='ticker',threads=4,progress=False,timeout=20)
+        except Exception:
+            h=pd.DataFrame()
+        for _,r in batch.iterrows():
+            row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
+            try:
+                frame=h[r.code+'.T'] if isinstance(h.columns,pd.MultiIndex) else (h if len(batch)==1 else pd.DataFrame())
+                row.update(metrics(frame,asof))
+            except Exception as e: row.update(status='unavailable',reason=str(e)[:180],watch=False)
+            rows.append(row)
+        print('attempted',len(rows),'of',len(u),flush=True)
+        time.sleep(1)
+    out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
+    ok=sum(r['status']=='ok' for r in rows)
+    watch=sorted([r for r in rows if r['watch']],key=lambda r:(-r['trailing_yield'],r['code']))
+    result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],
+                attempted=len(rows),usable=ok,unavailable=len(rows)-ok,
+                watch_count=len(watch),official_pass_count=None,
+                basis='historical distributions incl possible special dividends; no forecast or CF validation',
+                coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT')
+    (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+    (out/'all.json').write_text(json.dumps(rows,ensure_ascii=False,allow_nan=False))
+    for i in range(0,len(watch),50):
+        (out/f'part-{i//50:03d}.json').write_text(json.dumps(watch[i:i+50],ensure_ascii=False,allow_nan=False))
+    print(json.dumps(result,ensure_ascii=False))
+    if not ok: raise RuntimeError('no usable historical data')
+if __name__=='__main__': main()
