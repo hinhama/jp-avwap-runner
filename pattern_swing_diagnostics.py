@@ -44,4 +44,49 @@ def detect(frame, asof):
                     x=(max if side=='long' else min)(opposite[a+1:b]); y=(max if side=='long' else min)(opposite[b+1:d])
                     if abs(x/y-1)<=.04:
                         add('inverse_head_shoulders' if side=='long' else 'head_shoulders',side,d,(x+y)/2,vals[d])
+    # Converging boundaries fitted to confirmed pivots only.
+    import statistics
+    def line(points,values):
+        xbar=statistics.mean(points); ybar=statistics.mean(values)
+        den=sum((x-xbar)**2 for x in points)
+        if not den: raise ValueError('degenerate pivot line')
+        slope=sum((x-xbar)*(y-ybar) for x,y in zip(points,values))/den
+        return slope,ybar-slope*xbar
+    recent_h=[i for i in highs if i>=len(h)-45][-4:]
+    recent_l=[i for i in lows if i>=len(h)-45][-4:]
+    if len(recent_h)>=3 and len(recent_l)>=3:
+        uh,ub=line(recent_h,[hi[i] for i in recent_h])
+        ll,lb=line(recent_l,[lo[i] for i in recent_l])
+        n=len(h)-1; start=max(recent_h[0],recent_l[0])
+        upper=uh*n+ub; lower=ll*n+lb
+        width=upper-lower; old_width=(uh-ll)*start+ub-lb
+        fit=max(abs(hi[i]-(uh*i+ub)) for i in recent_h)+max(abs(lo[i]-(ll*i+lb)) for i in recent_l)
+        if 0<width<=.75*old_width and fit<=.03*close and lower<close<upper:
+            flat=.0005*close
+            if uh < -flat and ll > flat: kind='symmetrical_triangle'
+            elif abs(uh)<=flat and ll>flat: kind='ascending_triangle'
+            elif uh < -flat and abs(ll)<=flat: kind='descending_triangle'
+            elif uh< -flat and ll< -flat: kind='falling_wedge'
+            elif uh>flat and ll>flat: kind='rising_wedge'
+            else: kind=None
+            if kind in ('symmetrical_triangle','ascending_triangle','falling_wedge'):
+                add(kind,'long',max(recent_h[-1],recent_l[-1]),upper,lower)
+            if kind in ('symmetrical_triangle','descending_triangle','rising_wedge'):
+                add(kind,'short',max(recent_h[-1],recent_l[-1]),lower,upper)
+    # Project moving-average convergence using only the latest completed bars.
+    # 50/200 is calculated from the original history, not the 120-bar swing window.
+    full=frame.copy()
+    full.index=idx.normalize()
+    closes=full.sort_index().loc[:pd.Timestamp(asof),'Close'].dropna()
+    if len(closes)>=205 and closes.map(math.isfinite).all() and (closes>0).all():
+        for short,long in ((25,75),(50,200)):
+            spread=closes.rolling(short).mean()-closes.rolling(long).mean()
+            now=float(spread.iloc[-1]); velocity=float((spread.iloc[-1]-spread.iloc[-6])/5)
+            if velocity and now*velocity<0:
+                eta=-now/velocity
+                if 1<=eta<=10:
+                    out.append(dict(pattern='gc_forecast' if velocity>0 else 'dc_forecast',
+                                    side='long' if velocity>0 else 'short',
+                                    ma_pair=f'{short}/{long}',eta_sessions=eta,
+                                    spread=now,decision='diagnostic_only'))
     return out
