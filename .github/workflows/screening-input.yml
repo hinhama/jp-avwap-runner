@@ -7,6 +7,7 @@ on:
     paths:
       - screening_input.py
       - test_screening_input.py
+      - verify_screening_input.py
       - .github/workflows/screening-input.yml
 permissions:
   contents: write
@@ -32,6 +33,7 @@ jobs:
           curl -fsSL --retry 3 "$base/avwap_index.json" -o index_after.json
           cmp index.json index_after.json
       - run: python screening_input.py avwap.csv index.json screening_results
+      - run: python verify_screening_input.py screening_results
       - name: Check latest completed Tokyo session
         run: |
           pip install exchange-calendars
