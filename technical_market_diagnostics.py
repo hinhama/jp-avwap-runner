@@ -1,5 +1,6 @@
 """Full-universe technical research diagnostics. Not an order or formal pass."""
 from collections import Counter
+from shared_price_history import load as load_shared_price
 import argparse,json,re,time,math
 from pathlib import Path
 import pandas as pd
@@ -67,19 +68,26 @@ def main():
     consecutive_empty=0
     for i in range(0,len(u),40):
         batch=u.iloc[i:i+40]
+        shared={}
+        for code in batch.code:
+            try: shared[code]=load_shared_price('shared_price_artifacts',code,asof)
+            except (OSError,ValueError,KeyError): pass
+        missing=[c+'.T' for c in batch.code if c not in shared]
         try:
-            h=yf.download([c+'.T' for c in batch.code],start=str(start.date()),end=str(end.date()),
-                          auto_adjust=False,group_by='ticker',threads=4,progress=False,timeout=20)
+            h=yf.download(missing,start=str(start.date()),end=str(end.date()),
+                          auto_adjust=False,group_by='ticker',threads=4,progress=False,timeout=20) if missing else pd.DataFrame()
         except Exception:
             h=pd.DataFrame()
-        consecutive_empty=consecutive_empty+1 if h.empty or h.dropna(how='all').empty else 0
+        consecutive_empty=consecutive_empty+1 if not shared and (h.empty or h.dropna(how='all').empty) else 0
         if consecutive_empty>=3:
             print('DATA_PROVIDER_OUTAGE: three empty batches; stopping rather than publishing misleading results',flush=True)
             break
         for _,r in batch.iterrows():
             row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
             try:
-                frame=h[r.code+'.T'] if isinstance(h.columns,pd.MultiIndex) else (h if len(batch)==1 else pd.DataFrame())
+                frame=shared.get(r.code)
+                row['price_basis']='AVWAP_ADJUSTED_RESEARCH' if frame is not None else 'YAHOO_UNADJUSTED'
+                if frame is None: frame=h[r.code+'.T'] if isinstance(h.columns,pd.MultiIndex) else (h if len(missing)==1 else pd.DataFrame())
                 f=features(frame,asof)
                 row.update(status='ok',**f)
                 row.update(classify(f))
@@ -136,6 +144,7 @@ def main():
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     (out/'phase_state.json').write_text(json.dumps(phase_state,ensure_ascii=False,allow_nan=False),encoding='utf-8')
     result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],attempted=len(rows),
+                shared_price_usable=sum(r.get('price_basis')=='AVWAP_ADJUSTED_RESEARCH' for r in ok),
                 usable=len(ok),unavailable=len(rows)-len(ok),watch_count=len(watch),
                 categories={**{k:sum(r[k] for r in ok) for k in keys},
                             'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok),
