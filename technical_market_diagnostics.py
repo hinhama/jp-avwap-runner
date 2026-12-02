@@ -9,6 +9,7 @@ from pattern_scorecard import assess
 from momentum_diagnostics import momentum
 from benchmark_diagnostics import benchmark, relative
 from pattern_evidence import avwap_evidence
+from avwap_history_diagnostics import enrich as enrich_avwap
 from regime_hysteresis import history as regime_history
 
 def classify(f):
@@ -62,7 +63,7 @@ def main():
                 f=features(frame,asof)
                 row.update(status='ok',**f)
                 row.update(classify(f))
-                f['avwap']=avwap_evidence(r,asof,f['close'])
+                f['avwap']=enrich_avwap(avwap_evidence(r,asof,f['close']),r,frame,asof)
                 row['avwap']=f['avwap']
                 try:
                     f['momentum']=momentum(frame,asof)
@@ -96,7 +97,7 @@ def main():
                 usable=len(ok),unavailable=len(rows)-len(ok),watch_count=len(watch),
                 categories={**{k:sum(r[k] for r in ok) for k in keys},
                             'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok)},
-                market=market,avwap_position_usable=sum(r.get('avwap',{}).get('quality')=='POSITION_ONLY' for r in ok),relative_strength_usable=sum('relative_strength' in r for r in ok),
+                market=market,avwap_history_usable=sum(any(v.get('quality')=='ENDPOINT_MATCH_RESEARCH' for v in r.get('avwap',{}).get('values',{}).values()) for r in ok),avwap_position_usable=sum(r.get('avwap',{}).get('quality')=='POSITION_ONLY' for r in ok),relative_strength_usable=sum('relative_strength' in r for r in ok),
                 pattern_usable=sum(r.get('pattern_status')=='ok' for r in ok),official_pass_count=None,
                 coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT',
                 basis='OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions',parts=[])
