@@ -1,4 +1,5 @@
 """Full-universe technical research diagnostics. Not an order or formal pass."""
+from collections import Counter
 import argparse,json,re,time,math
 from pathlib import Path
 import pandas as pd
@@ -63,6 +64,7 @@ def main():
     except (OSError,ValueError,KeyError) as e:
         print('TDnet unavailable:',str(e),flush=True)
     rows=[]
+    consecutive_empty=0
     for i in range(0,len(u),40):
         batch=u.iloc[i:i+40]
         try:
@@ -70,6 +72,10 @@ def main():
                           auto_adjust=False,group_by='ticker',threads=4,progress=False,timeout=20)
         except Exception:
             h=pd.DataFrame()
+        consecutive_empty=consecutive_empty+1 if h.empty or h.dropna(how='all').empty else 0
+        if consecutive_empty>=3:
+            print('DATA_PROVIDER_OUTAGE: three empty batches; stopping rather than publishing misleading results',flush=True)
+            break
         for _,r in batch.iterrows():
             row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
             try:
@@ -150,6 +156,10 @@ def main():
         (out/name).write_text(json.dumps(watch[i:i+50],ensure_ascii=False,allow_nan=False),encoding='utf-8')
         result['parts'].append(name)
     (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    result['failure_reasons']=dict(Counter(r.get('reason','unknown') for r in rows if r['status']!='ok'))
+    result['provider_outage']=consecutive_empty>=3
+    (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
+    if consecutive_empty>=3: raise RuntimeError('data provider outage; incomplete scan')
     if not ok: raise RuntimeError('no usable technical data')
 if __name__=='__main__': main()
