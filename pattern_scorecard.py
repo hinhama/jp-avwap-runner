@@ -42,5 +42,8 @@ def assess(pattern,f):
     contraction=f.get('atr_contraction')
     points={'contraction':None if contraction is None else (10 if contraction<=.8 else 5 if contraction<=1 else 0),
             'rr':None if lev is None else (5 if lev['rr_at_least_2'] else 0)}
+    div=f.get('momentum',{}).get('divergence',{}).get(pattern.get('side'),{})
+    if div.get('rsi') is not None and div.get('macd') is not None:
+        points['divergence']=7.5*int(div['rsi'])+7.5*int(div['macd'])
     return dict(scorecard=scorecard(points),levels=lev,stage=None,
                 official_pass=False,decision='diagnostic_only')
