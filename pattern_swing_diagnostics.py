@@ -18,13 +18,15 @@ def detect(frame, asof):
     lows=[i for i in range(3,len(h)-3) if lo[i]==min(lo[i-3:i+4]) and lo[i-3:i+4].count(lo[i])==1]
     highs=[i for i in range(3,len(h)-3) if hi[i]==max(hi[i-3:i+4]) and hi[i-3:i+4].count(hi[i])==1]
     close=c[-1]; out=[]
-    def add(kind,side,anchor,level,invalid):
+    def unit(x): return min(1.0,max(0.0,float(x)))
+    def quality(*parts): return round(25*sum(unit(x) for x in parts)/len(parts),2)
+    def add(kind,side,anchor,level,invalid,geometry):
         if level<=0 or invalid<=0: return
         gap=(level-close)/level if side=='long' else (close-level)/level
         if not 0<=gap<=.06: return
         if (side=='long' and not invalid<close<=level) or (side=='short' and not level<=close<invalid): return
         out.append(dict(pattern=kind,side=side,anchor=str(h.index[anchor].date()),
-                        trigger=level,invalidation=invalid,gap=gap,decision='diagnostic_only'))
+                        trigger=level,invalidation=invalid,gap=gap,geometry_research=geometry,decision='diagnostic_only'))
     for pivots,side in [(lows,'long'),(highs,'short')]:
         vals=lo if side=='long' else hi
         opposite=hi if side=='long' else lo
@@ -34,7 +36,7 @@ def detect(frame, asof):
                 level=(max if side=='long' else min)(opposite[a+1:b])
                 depth=(level/min(vals[a],vals[b])-1) if side=='long' else (max(vals[a],vals[b])/level-1)
                 if depth>=.05:
-                    add('double_bottom' if side=='long' else 'double_top',side,b,level,(min if side=='long' else max)(vals[a],vals[b]))
+                    add('double_bottom' if side=='long' else 'double_top',side,b,level,(min if side=='long' else max)(vals[a],vals[b]),quality(1-abs(vals[a]/vals[b]-1)/.035,depth/.15,1-abs(b-a-25)/33))
         if len(pivots)>=3:
             a,b,d=pivots[-3:]
             if 5<=b-a<=40 and 5<=d-b<=40 and len(h)-1-d<=25 and abs(vals[a]/vals[d]-1)<=.05:
@@ -43,7 +45,7 @@ def detect(frame, asof):
                 if deep:
                     x=(max if side=='long' else min)(opposite[a+1:b]); y=(max if side=='long' else min)(opposite[b+1:d])
                     if abs(x/y-1)<=.04:
-                        add('inverse_head_shoulders' if side=='long' else 'head_shoulders',side,d,(x+y)/2,vals[d])
+                        add('inverse_head_shoulders' if side=='long' else 'head_shoulders',side,d,(x+y)/2,vals[d],quality(1-abs(vals[a]/vals[d]-1)/.05,1-abs(x/y-1)/.04,min(b-a,d-b)/max(b-a,d-b)))
     # Converging boundaries fitted to confirmed pivots only.
     import statistics
     def line(points,values):
@@ -70,9 +72,9 @@ def detect(frame, asof):
             elif uh>flat and ll>flat: kind='rising_wedge'
             else: kind=None
             if kind in ('symmetrical_triangle','ascending_triangle','falling_wedge'):
-                add(kind,'long',max(recent_h[-1],recent_l[-1]),upper,lower)
+                add(kind,'long',max(recent_h[-1],recent_l[-1]),upper,lower,quality(1-width/old_width,1-fit/(.03*close),min(len(recent_h),len(recent_l))/4))
             if kind in ('symmetrical_triangle','descending_triangle','rising_wedge'):
-                add(kind,'short',max(recent_h[-1],recent_l[-1]),lower,upper)
+                add(kind,'short',max(recent_h[-1],recent_l[-1]),lower,upper,quality(1-width/old_width,1-fit/(.03*close),min(len(recent_h),len(recent_l))/4))
     # Flag: directional impulse followed by shallow, contracting countertrend.
     for side in ('long','short'):
         sign=1 if side=='long' else -1
@@ -87,7 +89,7 @@ def detect(frame, asof):
             if statistics.mean(v[pole_end+1:])<=.8*statistics.mean(v[pole_start:pole_end+1]):
                 level=max(hi[pole_end:]) if side=='long' else min(lo[pole_end:])
                 invalid=min(lo[pole_end+1:]) if side=='long' else max(hi[pole_end+1:])
-                add('bull_flag' if side=='long' else 'bear_flag',side,pole_end,level,invalid)
+                add('bull_flag' if side=='long' else 'bear_flag',side,pole_end,level,invalid,quality(impulse/.25,1-retrace/pole_range,1-flag_range/pole_range))
     # Cup with handle: separated rims, depth, rounded recovery, shallow handle.
     n=len(c); left=max(range(n-90,n-45),key=lambda i:hi[i]) if n>=90 else None
     if left is not None:
@@ -102,7 +104,7 @@ def detect(frame, asof):
                 and len(c)-1-right>=5):
             mid=(lo[bottom]+rim)/2
             if sum(z<=mid for z in lo[left:right])>=8:
-                add('cup_handle','long',right,max(hi[left],hi[right]),handle_low)
+                add('cup_handle','long',right,max(hi[left],hi[right]),handle_low,quality(1-abs(hi[left]/hi[right]-1)/.06,1-abs((bottom-left)/(right-left)-.5)*2,1-(rim-handle_low)/(rim-lo[bottom])))
     # Rounding: quadratic fit to 60 completed closes, with sustained curvature.
     import numpy as np
     y=np.asarray(c[-60:],dtype=float)/c[-60]
@@ -114,9 +116,9 @@ def detect(frame, asof):
     vertex=-bb/(2*aa) if aa else 2
     if r2>=.75 and abs(vertex)<=.45 and abs(aa)>=.06:
         if aa>0 and c[-1]>c[-10]:
-            add('rounding_bottom','long',len(c)-1,max(hi[-60:-45]),min(lo[-60:]))
+            add('rounding_bottom','long',len(c)-1,max(hi[-60:-45]),min(lo[-60:]),quality(r2,1-abs(vertex)/.45,abs(aa)/.2))
         elif aa<0 and c[-1]<c[-10]:
-            add('rounding_top','short',len(c)-1,min(lo[-60:-45]),max(hi[-60:]))
+            add('rounding_top','short',len(c)-1,min(lo[-60:-45]),max(hi[-60:]),quality(r2,1-abs(vertex)/.45,abs(aa)/.2))
     # Project moving-average convergence using only the latest completed bars.
     # 50/200 is calculated from the original history, not the 120-bar swing window.
     full=frame.copy()
@@ -132,5 +134,5 @@ def detect(frame, asof):
                     out.append(dict(pattern='gc_forecast' if velocity>0 else 'dc_forecast',
                                     side='long' if velocity>0 else 'short',
                                     ma_pair=f'{short}/{long}',eta_sessions=eta,
-                                    spread=now,decision='diagnostic_only'))
+                                    spread=now,geometry_research=quality(1-eta/11,abs(velocity)*10/abs(now)),decision='diagnostic_only'))
     return out
