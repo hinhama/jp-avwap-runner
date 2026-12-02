@@ -14,6 +14,7 @@ on:
     - cron: '15 13 * * 1-5'
   push:
     paths:
+      - shared_price_history.py
       - price_volume_diagnostics.py
       - two_week_diagnostics.py
       - fujiko_momentum_diagnostics.py
@@ -48,6 +49,7 @@ on:
       - .github/workflows/technical-diagnostics.yml
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: technical-market-diagnostics
   cancel-in-progress: false
@@ -86,6 +88,15 @@ jobs:
           print('AVWAP manifest:', {k:v for k,v in av.items() if k in ('asof','date','price_date')})
           print('Financial snapshot:',fin['asof'],len(load('data/shared_financial',fin['asof'])))
           PY
+      - name: Retrieve latest successful AVWAP shard histories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shared_price_artifacts
+          run=$(gh run list --workflow market_avwap.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$run" ]; then
+            gh run download "$run" --pattern 'market-result-*' --dir shared_price_artifacts || echo 'Shared history unavailable; direct retrieval fallback'
+          fi
       - id: collector
         name: Run diagnostics
         env:
