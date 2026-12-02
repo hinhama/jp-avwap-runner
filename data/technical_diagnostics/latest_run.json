@@ -1,0 +1,163 @@
+{
+  "run_id": "46887100581",
+  "sha": "0a47534198f2d3c2c7a121f343812e768c5df7f2",
+  "event": "push",
+  "recorded_at": "2026-12-02T13:01:56.848281+00:00",
+  "tests": "success",
+  "universe": "success",
+  "collector": "success",
+  "publish": "skipped",
+  "summary": {
+    "asof": "2026-12-01",
+    "quality": "DIAGNOSTIC_ONLY",
+    "universe": 3686,
+    "attempted": 40,
+    "usable": 40,
+    "unavailable": 0,
+    "watch_count": 21,
+    "categories": {
+      "breakout_watch": 0,
+      "compression_watch": 2,
+      "trend_watch": 5,
+      "swing_pattern_watch": 17,
+      "p5_research": 1
+    },
+    "market": {
+      "asof": "2026-12-01",
+      "close": 60355.8515625,
+      "ma": {
+        "5": 58729.6984375,
+        "25": 60372.44140625,
+        "75": 64239.64401041667,
+        "200": 62422.605078125
+      },
+      "slope5": {
+        "5": 0.004234780360119039,
+        "25": -0.016656623829872652,
+        "75": -0.006527169933488675,
+        "200": 0.0021042579364995984
+      },
+      "raw_grade": "C",
+      "prior20_high": 63290.109375,
+      "prior20_low": 56436.6484375,
+      "official_grade": null,
+      "quality": "PRICE_ONLY_NO_HYSTERESIS",
+      "momentum": {
+        "rsi14": 49.09286513564264,
+        "macd": -1249.2417294779807,
+        "macd_signal": -1540.3031199992704,
+        "macd_hist": 291.0613905212897,
+        "divergence": {
+          "long": {
+            "rsi": true,
+            "macd": false
+          },
+          "short": {
+            "rsi": false,
+            "macd": false
+          }
+        },
+        "decision": "diagnostic_only"
+      },
+      "hysteresis": {
+        "asof": "2026-12-01",
+        "quality": "PRICE_ONLY_HYSTERESIS",
+        "research_grade": "C",
+        "official_grade": null,
+        "history": [
+          {
+            "date": "2026-11-17",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-18",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-19",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-20",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-24",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-25",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-26",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-27",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-01",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          }
+        ]
+      }
+    },
+    "tdnet_run_id": "46660400350",
+    "tdnet_event_verified": 24,
+    "avwap_history_usable": 22,
+    "avwap_position_usable": 40,
+    "relative_strength_usable": 40,
+    "two_week_usable": 40,
+    "two_week_watch": 0,
+    "financial_rows": 0,
+    "financial_error": "[Errno 2] No such file or directory: 'data/shared_financial/index.json'",
+    "kabuoji_usable": 0,
+    "kabuoji_fujiko_overlap": 0,
+    "fujiko_usable": 40,
+    "fujiko_fresh": 0,
+    "fujiko_watch": 0,
+    "pattern_usable": 40,
+    "official_pass_count": null,
+    "coverage": "PILOT",
+    "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
+    "parts": [
+      "part-000.json"
+    ]
+  }
+}
