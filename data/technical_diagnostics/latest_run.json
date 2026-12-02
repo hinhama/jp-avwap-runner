@@ -1,8 +1,8 @@
 {
-  "run_id": "46915288549",
-  "sha": "cec0e451c7525824848883f50cedbe7c0cc386ed",
-  "event": "workflow_run",
-  "recorded_at": "2026-12-02T15:34:04.146485+00:00",
+  "run_id": "46942144073",
+  "sha": "ed463ec985a598db18edd9154f103e66b0044a6b",
+  "event": "push",
+  "recorded_at": "2026-12-02T18:36:47.747788+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "failure",
@@ -11,9 +11,9 @@
     "asof": "2026-12-02",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3686,
-    "attempted": 3686,
+    "attempted": 40,
     "usable": 0,
-    "unavailable": 3686,
+    "unavailable": 40,
     "watch_count": 0,
     "categories": {
       "breakout_watch": 0,
@@ -43,8 +43,12 @@
     "fujiko_watch": 0,
     "pattern_usable": 0,
     "official_pass_count": null,
-    "coverage": "FULL_ATTEMPT",
+    "coverage": "PILOT",
     "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
-    "parts": []
+    "parts": [],
+    "failure_reasons": {
+      "short or stale history": 40
+    },
+    "provider_outage": false
   }
 }
