@@ -5,6 +5,7 @@ import pandas as pd
 import yfinance as yf
 from price_volume_diagnostics import features
 from pattern_swing_diagnostics import detect
+from pattern_scorecard import assess
 
 def classify(f):
     m=f['ma']; c=f['close']
@@ -45,7 +46,7 @@ def main():
                 row.update(status='ok',**f)
                 row.update(classify(f))
                 try:
-                    row['patterns']=detect(frame,asof)
+                    row['patterns']=[{**pat,'assessment':assess(pat,f)} for pat in detect(frame,asof)]
                     row['pattern_status']='ok'
                 except (ValueError,KeyError,TypeError) as e:
                     row['patterns']=[]
