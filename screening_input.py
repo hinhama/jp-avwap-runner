@@ -3,6 +3,8 @@ import argparse
 import csv
 import json
 import math
+import hashlib
+import re
 from pathlib import Path
 from datetime import date
 
@@ -13,7 +15,7 @@ def build(rows, asof):
     candidates=[]
     for row in rows:
         code=row['code']
-        if not code or code in seen:
+        if not re.fullmatch(r'[0-9A-Z]{4}',code) or code in seen:
             raise ValueError('missing or duplicate code: '+code)
         seen.add(code)
         counts['total']+=1
@@ -60,9 +62,15 @@ def main():
     rows=result.pop('candidates')
     result['candidate_count']=len(rows)
     result['parts']=[]
+    result['part_sha256']={}
+    result['part_counts']={}
     for i in range(0,len(rows),50):
         name=f'part-{i//50:03d}.json'
-        (out/name).write_text(json.dumps(rows[i:i+50],ensure_ascii=False,allow_nan=False))
+        batch=rows[i:i+50]
+        payload=json.dumps(batch,ensure_ascii=False,allow_nan=False).encode('utf-8')
+        (out/name).write_bytes(payload)
+        result['part_sha256'][name]=hashlib.sha256(payload).hexdigest()
+        result['part_counts'][name]=len(batch)
         result['parts'].append(name)
     (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
