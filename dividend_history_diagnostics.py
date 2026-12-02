@@ -2,6 +2,7 @@
 Yahoo distributions can include special dividends and revised/split-adjusted history.
 No company forecast, dividend policy or cash-flow claim is made here.
 """
+from collections import Counter
 import argparse, json, math, re, time
 from pathlib import Path
 import pandas as pd
@@ -68,6 +69,7 @@ def main():
     evidence_path=Path('data/dividend_evidence/verified.json')
     evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
     rows=[]
+    consecutive_empty=0
     end=pd.Timestamp(asof)+pd.Timedelta(days=1)
     start=end-pd.DateOffset(years=6,days=14)
     for i in range(0,len(u),40):
@@ -78,6 +80,10 @@ def main():
                           auto_adjust=False,actions=True,group_by='ticker',threads=4,progress=False,timeout=20)
         except Exception:
             h=pd.DataFrame()
+        consecutive_empty=consecutive_empty+1 if h.empty or h.dropna(how='all').empty else 0
+        if consecutive_empty>=3:
+            print('DATA_PROVIDER_OUTAGE: three empty batches; stopping rather than publishing misleading results',flush=True)
+            break
         for _,r in batch.iterrows():
             row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
             try:
@@ -102,6 +108,10 @@ def main():
     (out/'all.json').write_text(json.dumps(rows,ensure_ascii=False,allow_nan=False))
     for i in range(0,len(watch),50):
         (out/f'part-{i//50:03d}.json').write_text(json.dumps(watch[i:i+50],ensure_ascii=False,allow_nan=False))
+    result['failure_reasons']=dict(Counter(r.get('reason','unknown') for r in rows if r['status']!='ok'))
+    result['provider_outage']=consecutive_empty>=3
+    (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
+    if consecutive_empty>=3: raise RuntimeError('data provider outage; incomplete scan')
     if not ok: raise RuntimeError('no usable historical data')
 if __name__=='__main__': main()
