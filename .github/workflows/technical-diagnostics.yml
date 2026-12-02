@@ -12,6 +12,11 @@ on:
     paths:
       - price_volume_diagnostics.py
       - fujiko_momentum_diagnostics.py
+      - financial_shared_input.py
+      - financial_shared_reader.py
+      - test_financial_shared.py
+      - kabuoji_quality_diagnostics.py
+      - test_kabuoji_quality.py
       - test_fujiko_momentum.py
       - fujiko_phase_history.py
       - test_fujiko_phase_history.py
@@ -51,7 +56,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
-      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum
+      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum test_financial_shared test_kabuoji_quality
       - name: Pin AVWAP universe revision
         run: |
           set -euo pipefail
