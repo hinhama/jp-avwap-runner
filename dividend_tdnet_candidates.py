@@ -1,0 +1,44 @@
+"""Collect dividend table text from verified TDnet PDFs; candidates only."""
+import argparse,csv,json,re,hashlib,unicodedata
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import urlopen,Request
+from concurrent.futures import ThreadPoolExecutor
+import pymupdf
+
+def snippets(text):
+    lines=[unicodedata.normalize('NFKC',x).strip() for x in text.splitlines()]
+    hits=[i for i,x in enumerate(lines) if re.search(r'配当の状況|年間配当金|配当予想|配当金の内訳|特別配当|記念配当|普通配当',x)]
+    selected=sorted({j for i in hits for j in range(max(0,i-3),min(len(lines),i+32))})
+    return '\n'.join(lines[j] for j in selected)[:12000]
+
+def collect(r):
+    out={k:r[k] for k in ('code','disclosure_date','source_url','pdf_sha256')}
+    out.update(verified=False,quality='CANDIDATE_ONLY')
+    try:
+        url=r['source_url'].split('rd.php?',1)[-1]
+        u=urlsplit(url)
+        if u.scheme!='https' or u.netloc!='www.release.tdnet.info' or not re.fullmatch(r'/inbs/\d+\.pdf',u.path): raise ValueError('unsupported URL')
+        with urlopen(Request(url,headers={'User-Agent':'Dividend research'}),timeout=20) as f:
+            if urlsplit(f.geturl()).netloc!=u.netloc: raise ValueError('redirect')
+            raw=f.read(15000001)
+        if len(raw)>15000000 or hashlib.sha256(raw).hexdigest()!=r['pdf_sha256']: raise ValueError('PDF hash mismatch')
+        with pymupdf.open(stream=raw,filetype='pdf') as doc:
+            out['pages']=[dict(page=i+1,text=s) for i,p in enumerate(doc) if i<3 and (s:=snippets(p.get_text(sort=True)))]
+        out['status']='candidate' if out['pages'] else 'no_dividend_text'
+    except Exception as e: out.update(status='unavailable',reason=str(e)[:180])
+    return out
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=40);a=p.parse_args()
+    with open('data/tdnet/verification.csv',encoding='utf-8-sig') as f:
+        rows=[r for r in csv.DictReader(f) if r['verification']=='E2' and re.fullmatch('[0-9a-f]{64}',r['pdf_sha256'])]
+    if a.limit: rows=rows[:a.limit]
+    with ThreadPoolExecutor(max_workers=3) as pool: result=list(pool.map(collect,rows))
+    dest=Path('dividend_tdnet_results');dest.mkdir(exist_ok=True)
+    (dest/'candidates.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+    summary=dict(attempted=len(rows),candidate=sum(r['status']=='candidate' for r in result),quality='CANDIDATE_ONLY',official_pass_count=None)
+    (dest/'index.json').write_text(json.dumps(summary,indent=2))
+    print(summary)
+    if not summary['candidate']: raise SystemExit('No dividend evidence candidates')
+if __name__=='__main__': main()
