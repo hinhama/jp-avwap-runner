@@ -1,5 +1,7 @@
 name: Analyst market diagnostics
 on:
+  schedule:
+    - cron: '45 15 * * 1-5'
   workflow_dispatch:
     inputs:
       limit:
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install pandas yfinance
+      - run: pip install pandas yfinance exchange-calendars
       - id: tests
         run: python -m unittest -v test_analyst_consensus test_analyst_revision_history test_analyst_vendor_revisions
       - id: universe
@@ -44,13 +46,43 @@ jobs:
       - id: collector
         name: Run collector
         env:
-          LIMIT: ${{ github.event.inputs.limit || '20' }}
+          LIMIT: ${{ github.event_name == 'schedule' && '0' || github.event.inputs.limit || '20' }}
         run: python analyst_market_diagnostics.py universe.csv avwap_index.json analyst_results --limit "$LIMIT"
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: analyst-market-diagnostics
           path: analyst_results/
+      - name: Persist full eligible observation history
+        if: success() && github.ref == 'refs/heads/main' && github.event_name != 'push'
+        run: |
+          python - <<'PY'
+          import json,pandas as pd,exchange_calendars as xc
+          x=json.load(open('analyst_results/index.json'))
+          now=pd.Timestamp.now(tz='Asia/Tokyo'); day=now.tz_localize(None).normalize()
+          if now.hour<16: day-=pd.Timedelta(days=1)
+          expected=str(xc.get_calendar('XTKS').date_to_session(day,direction='previous').date())
+          assert x['asof']==expected and x['coverage']=='ELIGIBLE_ATTEMPT' and x['consensus_usable']>0
+          PY
+          tmp=$(mktemp -d)
+          for retry in 1 2 3; do
+            git fetch origin main
+            git worktree add --detach "$tmp/repo" origin/main
+            mkdir -p "$tmp/repo/data/analyst"
+            python - "$tmp/repo/data/analyst/history.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); old=json.loads(p.read_text()) if p.exists() else {}
+          new=json.load(open('analyst_results/history.json'))
+          for code,days in new.items():
+              for day,item in days.items(): old.setdefault(code,{}).setdefault(day,item)
+          p.write_text(json.dumps(old,ensure_ascii=False,separators=(',',':')))
+          PY
+            (cd "$tmp/repo"; git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; git add data/analyst/history.json; git diff --cached --quiet || git commit -m 'Persist point-in-time analyst observations'; git push origin HEAD:main) && exit 0
+            git worktree remove --force "$tmp/repo"
+            sleep 5
+          done
+          exit 1
       - name: Publish execution receipt
         if: always() && github.ref == 'refs/heads/main'
         env:
