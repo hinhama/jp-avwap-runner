@@ -1,14 +1,14 @@
 {
-  "run_id": "46887153998",
-  "sha": "8775e24be91725b221458e455dce4f21f4205e8d",
+  "run_id": "46897993714",
+  "sha": "c0bb71a6c726134ede3700065bbc297230b49b18",
   "event": "push",
-  "recorded_at": "2026-12-02T13:02:12.165378+00:00",
+  "recorded_at": "2026-12-02T14:02:40.233485+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
   "publish": "skipped",
   "summary": {
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3686,
     "attempted": 40,
@@ -16,6 +16,8 @@
     "unavailable": 0,
     "watch_count": 25,
     "official_pass_count": null,
+    "forecast_usable": 0,
+    "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
     "coverage": "PILOT"
   }
