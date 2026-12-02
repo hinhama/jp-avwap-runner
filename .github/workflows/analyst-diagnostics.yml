@@ -16,7 +16,7 @@ on:
       - test_analyst_*.py
       - .github/workflows/analyst-diagnostics.yml
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: analyst-diagnostics
   cancel-in-progress: false
@@ -30,8 +30,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance
-      - run: python -m unittest -v test_analyst_consensus test_analyst_revision_history test_analyst_vendor_revisions
-      - name: Pin universe
+      - id: tests
+        run: python -m unittest -v test_analyst_consensus test_analyst_revision_history test_analyst_vendor_revisions
+      - id: universe
+        name: Pin universe
         run: |
           set -euo pipefail
           rev=$(git ls-remote https://github.com/hinhama/jp-avwap-data.git refs/heads/main | cut -f1)
@@ -39,7 +41,8 @@ jobs:
           base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/$rev/data
           curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
           curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
-      - name: Run collector
+      - id: collector
+        name: Run collector
         env:
           LIMIT: ${{ github.event.inputs.limit || '20' }}
         run: python analyst_market_diagnostics.py universe.csv avwap_index.json analyst_results --limit "$LIMIT"
@@ -48,3 +51,42 @@ jobs:
         with:
           name: analyst-market-diagnostics
           path: analyst_results/
+      - name: Publish execution receipt
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          UNIVERSE_OUTCOME: ${{ steps.universe.outcome }}
+          COLLECTOR_OUTCOME: ${{ steps.collector.outcome }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from datetime import datetime,timezone
+          p=Path('analyst_results/index.json')
+          receipt=dict(run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                       sha=os.environ['GITHUB_SHA'],event=os.environ['GITHUB_EVENT_NAME'],
+                       recorded_at=datetime.now(timezone.utc).isoformat(),
+                       tests=os.environ['TEST_OUTCOME'],universe=os.environ['UNIVERSE_OUTCOME'],
+                       collector=os.environ['COLLECTOR_OUTCOME'],
+                       summary=json.loads(p.read_text()) if p.exists() else None)
+          Path('analyst_receipt.json').write_text(json.dumps(receipt,indent=2))
+          PY
+          tmp=$(mktemp -d)
+          for retry in 1 2 3; do
+            git fetch origin main
+            git worktree add --detach "$tmp/repo" origin/main
+            mkdir -p "$tmp/repo/data/analyst"
+            cp analyst_receipt.json "$tmp/repo/data/analyst/latest_run.json"
+            (
+              cd "$tmp/repo"
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git add data/analyst/latest_run.json
+              git diff --cached --quiet || git commit -m 'Record analyst diagnostic execution receipt'
+              git push origin HEAD:main
+            ) && exit 0
+            git worktree remove --force "$tmp/repo"
+            sleep 5
+          done
+          exit 1
