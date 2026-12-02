@@ -12,6 +12,7 @@ from pattern_evidence import avwap_evidence
 from avwap_history_diagnostics import enrich as enrich_avwap
 from avwap_grade_diagnostics import grade_avwap
 from regime_hysteresis import history as regime_history
+from tdnet_evidence import load as load_tdnet, match as match_tdnet, apply as apply_tdnet
 
 def classify(f):
     m=f['ma']; c=f['close']
@@ -49,6 +50,12 @@ def main():
             market['hysteresis']={'quality':'UNAVAILABLE','reason':str(e)}
     except Exception as e:
         market={'quality':'UNAVAILABLE','official_grade':None,'reason':str(e)[:180]}
+    tdnet={}; tdnet_run=None
+    try:
+        ti,tdnet=load_tdnet('data/tdnet/index.json','data/tdnet/avwap_verification.csv')
+        tdnet_run=ti['run_id']
+    except (OSError,ValueError,KeyError) as e:
+        print('TDnet unavailable:',str(e),flush=True)
     rows=[]
     for i in range(0,len(u),40):
         batch=u.iloc[i:i+40]
@@ -65,6 +72,7 @@ def main():
                 row.update(status='ok',**f)
                 row.update(classify(f))
                 f['avwap']=enrich_avwap(avwap_evidence(r,asof,f['close']),r,frame,asof)
+                f['avwap']=apply_tdnet(f['avwap'],match_tdnet(r,tdnet,asof))
                 f['avwap']['grade_diagnostics']=grade_avwap(f['avwap'])
                 row['avwap']=f['avwap']
                 try:
@@ -99,7 +107,7 @@ def main():
                 usable=len(ok),unavailable=len(rows)-len(ok),watch_count=len(watch),
                 categories={**{k:sum(r[k] for r in ok) for k in keys},
                             'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok)},
-                market=market,avwap_history_usable=sum(any(v.get('quality')=='ENDPOINT_MATCH_RESEARCH' for v in r.get('avwap',{}).get('values',{}).values()) for r in ok),avwap_position_usable=sum(r.get('avwap',{}).get('quality')=='POSITION_ONLY' for r in ok),relative_strength_usable=sum('relative_strength' in r for r in ok),
+                market=market,tdnet_run_id=tdnet_run,tdnet_event_verified=sum(r.get('avwap',{}).get('tdnet_event',{}).get('event_verified',False) for r in ok),avwap_history_usable=sum(any(v.get('quality')=='ENDPOINT_MATCH_RESEARCH' for v in r.get('avwap',{}).get('values',{}).values()) for r in ok),avwap_position_usable=sum(r.get('avwap',{}).get('quality')=='POSITION_ONLY' for r in ok),relative_strength_usable=sum('relative_strength' in r for r in ok),
                 pattern_usable=sum(r.get('pattern_status')=='ok' for r in ok),official_pass_count=None,
                 coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT',
                 basis='OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions',parts=[])
