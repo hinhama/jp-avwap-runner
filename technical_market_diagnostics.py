@@ -10,6 +10,7 @@ from momentum_diagnostics import momentum
 from benchmark_diagnostics import benchmark, relative
 from pattern_evidence import avwap_evidence
 from avwap_history_diagnostics import enrich as enrich_avwap
+from avwap_grade_diagnostics import grade_avwap
 from regime_hysteresis import history as regime_history
 
 def classify(f):
@@ -64,6 +65,7 @@ def main():
                 row.update(status='ok',**f)
                 row.update(classify(f))
                 f['avwap']=enrich_avwap(avwap_evidence(r,asof,f['close']),r,frame,asof)
+                f['avwap']['grade_diagnostics']=grade_avwap(f['avwap'])
                 row['avwap']=f['avwap']
                 try:
                     f['momentum']=momentum(frame,asof)
