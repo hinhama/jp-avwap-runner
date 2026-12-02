@@ -1,0 +1,48 @@
+name: Pattern research backtest
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: Backtest start
+        default: '2025-01-01'
+        required: true
+      end:
+        description: Backtest end
+        default: '2026-11-30'
+        required: true
+      limit:
+        description: Number of current-universe symbols
+        default: '40'
+        required: true
+  push:
+    paths:
+      - pattern_research_backtest.py
+      - test_pattern_research_backtest.py
+      - .github/workflows/pattern-research-backtest.yml
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy yfinance
+      - run: python -m unittest -v test_pattern_research_backtest
+      - name: Obtain universe
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv -o universe.csv
+      - name: Run research replay
+        env:
+          START: ${{ inputs.start || '2026-09-01' }}
+          END: ${{ inputs.end || '2026-11-30' }}
+          LIMIT: ${{ inputs.limit || '8' }}
+        run: python pattern_research_backtest.py universe.csv research_backtest.json --start "$START" --end "$END" --limit "$LIMIT"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: pattern-research-backtest
+          path: research_backtest.json
