@@ -24,7 +24,11 @@ def inputs(frame,asof):
     atr=(h.High-h.Low)/c
     ranges=[float(atr.iloc[-n:].mean()) for n in (5,10,20)]
     if not all(math.isfinite(x) and x>=0 for x in ranges): raise ValueError('invalid range')
-    return dict(range_contraction=ranges[0]<ranges[1]<ranges[2],
+    prev_ranges=[float(atr.iloc[-n-5:-5].mean()) for n in (5,10,20)]
+    prev_v=float(v.iloc[-25:-5].mean())
+    prev_v5=float(v.iloc[-10:-5].mean())
+    prior_contraction=prev_ranges[0]<prev_ranges[1]<prev_ranges[2] and prev_v>0 and prev_v5<prev_v
+    return dict(prior_contraction=bool(prior_contraction),range_contraction=ranges[0]<ranges[1]<ranges[2],
         volume_recent5=float(v.tail(5).mean()/new) if new>0 else None,
         momentum_raw=float(now),momentum_prior=None if prior is None else float(prior),
         stage2_proxy=stage2,ema20_gap=float(c.iloc[-1]/ema-1),ma50_gap=float(c.iloc[-1]/m50-1),
@@ -55,5 +59,6 @@ def rank_universe(rows):
         f['research_phase']=None
         if f['research_watch'] and f['vcp_proxy'] and f['ema20_gap']>0:
             f['research_phase']='ACE_PROXY' if f['rsr_proxy']>=70 else 'K_PLUS_PROXY'
+        f['pg_a_proxy']=bool(f['research_watch'] and f['vcp_proxy'] and f.get('prior_contraction') and 0<f['ema20_gap']<=.05 and f['high52_gap']>=-.10)
         f['official_rank']=None
     return len(eligible)
