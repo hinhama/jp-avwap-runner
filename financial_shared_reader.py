@@ -16,7 +16,7 @@ def load(root,asof):
         if hashlib.sha256(raw).hexdigest()!=part['sha256']: raise ValueError('financial hash mismatch')
         a=pd.read_csv(io.BytesIO(raw),dtype={'code':str})
         if len(a)!=part['count'] or not a.code.str.fullmatch('[0-9A-Z]{4}').all() or not a.code.str.startswith(name[5:7]).all():
-            raise ValueError('financial part mismatch')
+            raise ValueError(f'financial part mismatch: {name}, rows={len(a)}, expected={part["count"]}, invalid_codes={a.loc[~a.code.str.fullmatch("[0-9A-Z]{4}", na=False) | ~a.code.str.startswith(name[5:7], na=False), "code"].tolist()[:20]}')
         frames.append(a)
     if not frames: raise ValueError('empty financial manifest')
     a=pd.concat(frames,ignore_index=True)
