@@ -1,0 +1,71 @@
+name: Shared financial recovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/shared-financial-recovery.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: shared-financial-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas
+      - run: python -m unittest -v test_financial_shared
+      - name: Recover validated EP artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=$(gh run list --workflow ep-v10-daily.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$id"
+          gh run download "$id" --name EP-v12-daily-results --dir ep_results
+          echo "SOURCE_RUN=$id" >> "$GITHUB_ENV"
+          python financial_shared_input.py ep_results/ep_latest.csv ep_results/summary.json recovered
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from financial_shared_reader import load
+          idx=json.loads(Path('recovered/index.json').read_text())
+          assert len(load('recovered',idx['asof']))==idx['universe']
+          PY
+      - name: Publish recovered annual proxy only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          tmp=$(mktemp -d)
+          git worktree add --detach "$tmp/repo" origin/main
+          python - "$tmp/repo" <<'PY'
+          import json,sys,shutil,os
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          src=Path('recovered')
+          idx=json.loads((src/'index.json').read_text())
+          ep=json.loads((root/'data/ep/ep_index.json').read_text())
+          assert idx['asof']==ep['asof'], 'EP snapshot changed; refusing stale recovery'
+          dest=root/'data/shared_financial'
+          if (dest/'index.json').exists():
+              old=json.loads((dest/'index.json').read_text())
+              if old['asof']>=idx['asof']:
+                  print('Existing snapshot is same date or newer; no replacement')
+                  raise SystemExit(0)
+          shutil.copytree(src,dest,dirs_exist_ok=True)
+          receipt={'run_id':os.environ['GITHUB_RUN_ID'],'source_run_id':os.environ['SOURCE_RUN'],'asof':idx['asof'],'universe':idx['universe'],'quality':idx['quality'],'tests':'success','validation':'success','official_pass_count':None}
+          (dest/'latest_run.json').write_text(json.dumps(receipt,indent=2))
+          PY
+          cd "$tmp/repo"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/shared_financial
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Recover validated shared annual financial snapshot'
+          git push origin HEAD:refs/heads/main
