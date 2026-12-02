@@ -1,5 +1,6 @@
 """Pattern-0 research scorecard; incomplete evidence never becomes a formal signal."""
 import math
+from pattern_evidence import extra_points, stage_proxy
 
 WEIGHTS={'geometry':25,'volume_supply':20,'divergence':15,'contraction':10,
          'ma':10,'relative_strength':10,'regime':5,'rr':5}
@@ -50,5 +51,9 @@ def assess(pattern,f):
     if rs is not None and side in ('long','short'):
         sign=1 if side=='long' else -1
         points['relative_strength']=sum(w for n,w in [('5',2),('20',4),('60',4)] if sign*rs[n]>0)
+    extra=extra_points(pattern,f) if 'ma' in f else {}
+    partial=extra.pop('volume_supply_partial',None)
+    points.update(extra)
     return dict(scorecard=scorecard(points),levels=lev,stage=None,
+                research_stage=stage_proxy(pattern,lev),volume_supply_partial=partial,
                 official_pass=False,decision='diagnostic_only')
