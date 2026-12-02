@@ -45,5 +45,10 @@ def assess(pattern,f):
     div=f.get('momentum',{}).get('divergence',{}).get(pattern.get('side'),{})
     if div.get('rsi') is not None and div.get('macd') is not None:
         points['divergence']=7.5*int(div['rsi'])+7.5*int(div['macd'])
+    rs=f.get('relative_strength')
+    side=pattern.get('side')
+    if rs is not None and side in ('long','short'):
+        sign=1 if side=='long' else -1
+        points['relative_strength']=sum(w for n,w in [('5',2),('20',4),('60',4)] if sign*rs[n]>0)
     return dict(scorecard=scorecard(points),levels=lev,stage=None,
                 official_pass=False,decision='diagnostic_only')
