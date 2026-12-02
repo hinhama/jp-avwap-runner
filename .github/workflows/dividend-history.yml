@@ -28,8 +28,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
-      - run: python -m unittest -v test_dividend_history_diagnostics
-      - name: Pin AVWAP universe revision
+      - id: tests
+        run: python -m unittest -v test_dividend_history_diagnostics
+      - id: universe
+        name: Pin AVWAP universe revision
         run: |
           set -euo pipefail
           rev=$(git ls-remote https://github.com/hinhama/jp-avwap-data.git refs/heads/main | cut -f1)
@@ -37,7 +39,8 @@ jobs:
           base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/$rev/data
           curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
           curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
-      - name: Run diagnostics
+      - id: collector
+        name: Run diagnostics
         env:
           LIMIT: ${{ github.event_name == 'push' && '40' || github.event.inputs.limit || '0' }}
         run: python dividend_history_diagnostics.py universe.csv avwap_index.json dividend_results --limit "$LIMIT"
@@ -46,9 +49,11 @@ jobs:
         with:
           name: dividend-history-diagnostics
           path: dividend_results/
-      - name: Publish full diagnostic snapshot only
+      - id: publish
+        name: Publish full diagnostic snapshot only
         if: github.ref == 'refs/heads/main' && github.event_name != 'push'
         run: |
+          set -euo pipefail
           python - <<'PY'
           import json
           import pandas as pd
@@ -77,3 +82,40 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Publish historical dividend diagnostics'
           git push origin HEAD:main
+      - name: Record execution receipt
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          TESTS: ${{ steps.tests.outcome }}
+          UNIVERSE: ${{ steps.universe.outcome }}
+          COLLECTOR: ${{ steps.collector.outcome }}
+          PUBLISH: ${{ steps.publish.outcome }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from datetime import datetime,timezone
+          p=Path('dividend_results/index.json')
+          d=dict(run_id=os.environ['GITHUB_RUN_ID'],sha=os.environ['GITHUB_SHA'],event=os.environ['GITHUB_EVENT_NAME'],
+                 recorded_at=datetime.now(timezone.utc).isoformat(),tests=os.environ['TESTS'],universe=os.environ['UNIVERSE'],
+                 collector=os.environ['COLLECTOR'],publish=os.environ['PUBLISH'],summary=json.loads(p.read_text()) if p.exists() else None)
+          Path('dividend_receipt.json').write_text(json.dumps(d,indent=2))
+          PY
+          tmp=$(mktemp -d)
+          for retry in 1 2 3; do
+            git fetch origin main
+            git worktree add --detach "$tmp/repo" origin/main
+            mkdir -p "$tmp/repo/data/dividend_diagnostics"
+            cp dividend_receipt.json "$tmp/repo/data/dividend_diagnostics/latest_run.json"
+            (
+              cd "$tmp/repo"
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git add data/dividend_diagnostics/latest_run.json
+              git diff --cached --quiet || git commit -m 'Record dividend diagnostic execution receipt'
+              git push origin HEAD:main
+            ) && exit 0
+            git worktree remove --force "$tmp/repo"
+            sleep 5
+          done
+          exit 1
