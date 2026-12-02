@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 from price_volume_diagnostics import features
+from pattern_swing_diagnostics import detect
 
 def classify(f):
     m=f['ma']; c=f['close']
@@ -43,6 +44,13 @@ def main():
                 f=features(frame,asof)
                 row.update(status='ok',**f)
                 row.update(classify(f))
+                try:
+                    row['patterns']=detect(frame,asof)
+                    row['pattern_status']='ok'
+                except (ValueError,KeyError,TypeError) as e:
+                    row['patterns']=[]
+                    row['pattern_status']='unavailable'
+                    row['pattern_error']=str(e)[:180]
             except Exception as e:
                 row.update(status='unavailable',reason=str(e)[:180])
             rows.append(row)
@@ -50,11 +58,13 @@ def main():
         time.sleep(1)
     ok=[r for r in rows if r['status']=='ok']
     keys=['breakout_watch','compression_watch','trend_watch']
-    watch=[r for r in ok if any(r[k] for k in keys)]
+    watch=[r for r in ok if any(r[k] for k in keys) or r.get('patterns')]
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],attempted=len(rows),
                 usable=len(ok),unavailable=len(rows)-len(ok),watch_count=len(watch),
-                categories={k:sum(r[k] for r in ok) for k in keys},official_pass_count=None,
+                categories={**{k:sum(r[k] for r in ok) for k in keys},
+                            'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok)},
+                pattern_usable=sum(r.get('pattern_status')=='ok' for r in ok),official_pass_count=None,
                 coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT',
                 basis='OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions',parts=[])
     (out/'all.json').write_text(json.dumps(rows,ensure_ascii=False,allow_nan=False),encoding='utf-8')
