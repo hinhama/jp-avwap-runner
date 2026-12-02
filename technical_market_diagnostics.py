@@ -5,6 +5,7 @@ import pandas as pd
 import yfinance as yf
 from price_volume_diagnostics import features
 from pattern_swing_diagnostics import detect
+from pattern_completion import completed, previous_session
 from pattern_scorecard import assess
 from momentum_diagnostics import momentum
 from benchmark_diagnostics import benchmark, relative
@@ -89,6 +90,8 @@ def main():
                         row['relative_strength_error']=str(e)[:180]
                 try:
                     row['patterns']=[{**pat,'assessment':assess(pat,f)} for pat in detect(frame,asof)]
+                    prior=previous_session(frame.dropna(subset=['Close','Volume']),asof)
+                    row['completed_patterns']=completed(detect(frame,prior),frame,asof)
                     row['pattern_status']='ok'
                 except (ValueError,KeyError,TypeError) as e:
                     row['patterns']=[]
@@ -101,12 +104,13 @@ def main():
         time.sleep(1)
     ok=[r for r in rows if r['status']=='ok']
     keys=['breakout_watch','compression_watch','trend_watch']
-    watch=[r for r in ok if any(r[k] for k in keys) or r.get('patterns')]
+    watch=[r for r in ok if any(r[k] for k in keys) or r.get('patterns') or r.get('completed_patterns')]
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],attempted=len(rows),
                 usable=len(ok),unavailable=len(rows)-len(ok),watch_count=len(watch),
                 categories={**{k:sum(r[k] for r in ok) for k in keys},
-                            'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok)},
+                            'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok),
+                            'p5_research':sum(bool(r.get('completed_patterns')) for r in ok)},
                 market=market,tdnet_run_id=tdnet_run,tdnet_event_verified=sum(r.get('avwap',{}).get('tdnet_event',{}).get('event_verified',False) for r in ok),avwap_history_usable=sum(any(v.get('quality')=='ENDPOINT_MATCH_RESEARCH' for v in r.get('avwap',{}).get('values',{}).values()) for r in ok),avwap_position_usable=sum(r.get('avwap',{}).get('quality')=='POSITION_ONLY' for r in ok),relative_strength_usable=sum('relative_strength' in r for r in ok),
                 pattern_usable=sum(r.get('pattern_status')=='ok' for r in ok),official_pass_count=None,
                 coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT',
