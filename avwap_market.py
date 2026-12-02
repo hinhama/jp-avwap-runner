@@ -213,6 +213,11 @@ def main():
             if isinstance(df.columns, pd.MultiIndex):
                 df.columns = df.columns.get_level_values(0)
             df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+            # Preserve adjusted OHLCV separately; never label it unadjusted or dividend history.
+            if os.environ.get('AVWAP_SAVE_HISTORY') == '1':
+                history_dir=OUT / 'adjusted_history'
+                history_dir.mkdir(parents=True,exist_ok=True)
+                df[['Open','High','Low','Close','Volume']].dropna().sort_index().to_csv(history_dir / (code+'.csv.gz'),compression='gzip',index_label='Date')
             df = df[['High', 'Low', 'Close', 'Volume']].dropna().sort_index()
             df = df[df['Volume'] > 0]
             if len(df) < 30:
