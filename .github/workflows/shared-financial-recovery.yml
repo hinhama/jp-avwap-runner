@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - .github/workflows/shared-financial-recovery.yml
+      - financial_shared_reader.py
+      - financial_shared_input.py
+      - test_financial_shared.py
 permissions:
   contents: write
   actions: read
