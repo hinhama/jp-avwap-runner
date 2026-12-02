@@ -1,0 +1,20 @@
+{
+  "run_id": "46871471492",
+  "attempt": "1",
+  "sha": "d6438c8484660e20beba8d6b29fbe9bf45d47c58",
+  "event": "push",
+  "recorded_at": "2026-12-02T11:28:39.157694+00:00",
+  "tests": "success",
+  "universe": "success",
+  "collector": "success",
+  "summary": {
+    "asof": "2026-12-01",
+    "quality": "DIAGNOSTIC_ONLY",
+    "universe": 3686,
+    "attempted": 20,
+    "usable": 20,
+    "basic_gate": 0,
+    "official_pass_count": null,
+    "coverage": "PILOT"
+  }
+}
