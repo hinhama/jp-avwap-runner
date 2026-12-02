@@ -11,6 +11,9 @@ on:
   push:
     paths:
       - price_volume_diagnostics.py
+      - fujiko_momentum_diagnostics.py
+      - fujiko_phase_history.py
+      - test_fujiko_phase_history.py
       - benchmark_diagnostics.py
       - regime_hysteresis.py
       - test_regime_hysteresis.py
@@ -47,7 +50,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
-      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion
+      - run: python -m unittest -v test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history
       - name: Pin AVWAP universe revision
         run: |
           set -euo pipefail
@@ -88,7 +91,7 @@ jobs:
           dest="$tmp/repo/data/technical_diagnostics"
           mkdir -p "$dest"
           rm -f "$dest"/part-*.json
-          cp technical_results/index.json "$dest/"
+          cp technical_results/index.json technical_results/phase_state.json "$dest/"
           find technical_results -name 'part-*.json' -exec cp {} "$dest/" \;
           cd "$tmp/repo"
           git config user.name 'github-actions[bot]'
