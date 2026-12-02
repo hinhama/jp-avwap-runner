@@ -10,6 +10,8 @@ on:
     - cron: '15 15 * * 1-5'
   push:
     paths:
+      - dividend_forecast_gate.py
+      - test_dividend_forecast_gate.py
       - dividend_history_diagnostics.py
       - test_dividend_history_diagnostics.py
       - .github/workflows/dividend-history.yml
@@ -29,7 +31,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_dividend_history_diagnostics
+        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate
       - id: universe
         name: Pin AVWAP universe revision
         run: |
