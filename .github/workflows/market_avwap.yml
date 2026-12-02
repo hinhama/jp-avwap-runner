@@ -84,6 +84,7 @@ jobs:
           AVWAP_OUTPUT_DIR: market_results/shard_${{ matrix.shard }}
           TDNET_CANDIDATES_FILE: market_results/shard_${{ matrix.shard }}/tdnet_auto_candidates.csv
           AVWAP_SLEEP: '1.5'
+          AVWAP_SAVE_HISTORY: '1'
         run: python avwap_market.py
       - uses: actions/upload-artifact@v4
         if: always()
