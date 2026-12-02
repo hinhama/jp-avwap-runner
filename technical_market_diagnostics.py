@@ -9,6 +9,7 @@ from pattern_scorecard import assess
 from momentum_diagnostics import momentum
 from benchmark_diagnostics import benchmark, relative
 from pattern_evidence import avwap_evidence
+from regime_hysteresis import history as regime_history
 
 def classify(f):
     m=f['ma']; c=f['close']
@@ -40,6 +41,10 @@ def main():
         market=benchmark(candidate,asof)
         market['momentum']=momentum(candidate,asof)
         benchmark_frame=candidate
+        try:
+            market['hysteresis']=regime_history(candidate,asof)
+        except ValueError as e:
+            market['hysteresis']={'quality':'UNAVAILABLE','reason':str(e)}
     except Exception as e:
         market={'quality':'UNAVAILABLE','official_grade':None,'reason':str(e)[:180]}
     rows=[]
