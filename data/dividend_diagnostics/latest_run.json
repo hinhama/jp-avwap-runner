@@ -1,8 +1,8 @@
 {
-  "run_id": "46931423978",
-  "sha": "5d666bf30060236ea5f4124960e5644f17c9cea9",
-  "event": "schedule",
-  "recorded_at": "2026-12-02T17:11:49.255863+00:00",
+  "run_id": "46946224627",
+  "sha": "9f4b8364f2c349405fe3c60f376cb1164e40bf7c",
+  "event": "push",
+  "recorded_at": "2026-12-02T19:00:55.680392+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "failure",
@@ -11,14 +11,18 @@
     "asof": "2026-12-02",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3686,
-    "attempted": 3686,
+    "attempted": 40,
     "usable": 0,
-    "unavailable": 3686,
+    "unavailable": 40,
     "watch_count": 0,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
-    "coverage": "FULL_ATTEMPT"
+    "coverage": "PILOT",
+    "failure_reasons": {
+      "stale close": 40
+    },
+    "provider_outage": false
   }
 }
