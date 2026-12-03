@@ -1,22 +1,22 @@
 {
   "issues": [],
   "shards": 20,
-  "attempted": 3693,
+  "attempted": 3696,
   "cache": {
-    "hit": 3437,
-    "miss": 87,
-    "saved": 0
+    "hit": 0,
+    "miss": 3526,
+    "saved": 3429
   },
   "status": {
-    "ok": 2504,
-    "unavailable": 507,
-    "proxy_shares": 256,
-    "excluded_financial": 169,
-    "special_capital": 114,
-    "short_history": 87,
+    "ok": 2520,
+    "unavailable": 485,
+    "proxy_shares": 259,
+    "excluded_financial": 170,
+    "special_capital": 109,
+    "short_history": 97,
     "partial_cf": 56
   },
   "asof": [
-    "2026-12-02"
+    "2026-12-03"
   ]
 }
