@@ -18,6 +18,15 @@ jobs:
           python-version: '3.11'
       - run: pip install pymupdf
       - run: python dividend_tdnet_candidates.py --limit 40
+      - name: Inspect representative dividend table layouts
+        run: |
+          python - <<'PY'
+          import json
+          rows=json.load(open('dividend_tdnet_results/candidates.json'))
+          for r in [x for x in rows if x['status']=='candidate'][:5]:
+              print('CODE',r['code'],'DATE',r['disclosure_date'])
+              for p in r['pages'][:2]: print('PAGE',p['page'],p['text'][:2500])
+          PY
       - uses: actions/upload-artifact@v5
         if: always()
         with:
