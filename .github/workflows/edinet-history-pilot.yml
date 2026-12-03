@@ -5,6 +5,7 @@ on:
     paths:
       - edinet_history.py
       - edinet_history_facts.py
+      - dividend_cashflow_evidence.py
       - edinet_ledger.py
       - edinet_quality.py
       - .github/workflows/edinet-history-pilot.yml
@@ -40,6 +41,19 @@ jobs:
         run: python edinet_history_facts.py --limit 20
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+      - name: Audit dividend cash flow candidate coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from dividend_cashflow_evidence import assess
+          rows=json.load(open('edinet_history/facts_pilot.json'))
+          result=[dict(docID=r['report']['docID'],sha256=r.get('sha256'),**assess(r.get('facts',[]))) for r in rows]
+          keys=['operating_cf','investing_cf','ppe_purchase_raw','intangible_purchase_raw','cash_dividends_paid_raw','operating_plus_investing_cf']
+          coverage={k:sum(r[k] is not None for r in result) for k in keys}
+          Path('edinet_history/dividend_cashflow_candidates.json').write_text(json.dumps(result,indent=2))
+          print('Dividend cash flow coverage',coverage,'of',len(rows))
+          PY
       - name: Build point-in-time filing ledger
         run: python edinet_ledger.py
       - name: Audit financial fact quality
