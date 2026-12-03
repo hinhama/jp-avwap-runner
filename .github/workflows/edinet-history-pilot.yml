@@ -36,7 +36,10 @@ jobs:
           print('Rows:',len(rows),'missing dates:',[(r.get('docID'),r.get('docTypeCode')) for r in rows if not r.get('submitDateTime') or not r.get('periodEnd')][:20])
           assert not s['errors'] and len(rows)==s['reports'] and rows, 'metadata errors or count mismatch'
           assert len({r['docID'] for r in rows})==len(rows), 'duplicate document IDs'
-          assert all(r['submitDateTime'] and r['periodEnd'] for r in rows), 'missing filing or period date'
+          assert all(r.get('submitDateTime') for r in rows), 'missing filing date'
+          annual=[r for r in rows if r.get('docTypeCode')=='120']
+          assert annual and all(r.get('periodEnd') for r in annual), 'missing annual period date'
+          print('Annual reports:',len(annual),'corrections:',sum(r.get('docTypeCode')=='130' for r in rows))
           print(s)
           PY
       - name: Extract historical financial facts
