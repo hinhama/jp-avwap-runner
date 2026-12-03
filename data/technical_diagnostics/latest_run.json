@@ -1,8 +1,8 @@
 {
-  "run_id": "46999206572",
-  "sha": "6a56dcd099667e5b71ef5560af17f37929208e23",
+  "run_id": "47006680429",
+  "sha": "03333c21cd343ccdc722fbb79b007927f138392f",
   "event": "push",
-  "recorded_at": "2026-12-02T23:58:09.968919+00:00",
+  "recorded_at": "2026-12-03T00:51:50.231389+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -26,7 +26,7 @@
     "market": {
       "quality": "UNAVAILABLE",
       "official_grade": null,
-      "reason": "invalid benchmark/stock history"
+      "reason": "Nikkei unavailable: invalid benchmark/stock history; invalid benchmark/stock history"
     },
     "tdnet_run_id": "46894970973",
     "tdnet_event_verified": 24,
