@@ -32,9 +32,11 @@ jobs:
           p=Path('edinet_history')
           s=json.loads((p/'summary.json').read_text())
           rows=json.loads((p/'reports.json').read_text())
-          assert not s['errors'] and len(rows)==s['reports'] and rows
-          assert len({r['docID'] for r in rows})==len(rows)
-          assert all(r['submitDateTime'] and r['periodEnd'] for r in rows)
+          print('Metadata summary:',s)
+          print('Rows:',len(rows),'missing dates:',[(r.get('docID'),r.get('docTypeCode')) for r in rows if not r.get('submitDateTime') or not r.get('periodEnd')][:20])
+          assert not s['errors'] and len(rows)==s['reports'] and rows, 'metadata errors or count mismatch'
+          assert len({r['docID'] for r in rows})==len(rows), 'duplicate document IDs'
+          assert all(r['submitDateTime'] and r['periodEnd'] for r in rows), 'missing filing or period date'
           print(s)
           PY
       - name: Extract historical financial facts
