@@ -1,15 +1,15 @@
 {
-  "asof": "2026-12-02",
+  "asof": "2026-12-03",
   "quality": "INPUT_ONLY",
   "counts": {
-    "total": 3686,
-    "current": 3641,
-    "unusable": 45,
-    "above_y_s": 999,
-    "above_all_provisional": 742
+    "total": 3689,
+    "current": 3645,
+    "unusable": 44,
+    "above_y_s": 1083,
+    "above_all_provisional": 860
   },
   "official_pass_count": null,
-  "candidate_count": 999,
+  "candidate_count": 1083,
   "parts": [
     "part-000.json",
     "part-001.json",
@@ -30,29 +30,33 @@
     "part-016.json",
     "part-017.json",
     "part-018.json",
-    "part-019.json"
+    "part-019.json",
+    "part-020.json",
+    "part-021.json"
   ],
   "part_sha256": {
-    "part-000.json": "5bbfe1548ce3f30c721b5d4c9a143c52df1625292452835f3a69311b927d04e8",
-    "part-001.json": "8bd48664b79fc4894c0f4b24d67adba707ef7838aa0638ab347ceb82a052b188",
-    "part-002.json": "08afed7fc893b282e61a80e75a1c063a543264aa5b84a88000a594dc0db44572",
-    "part-003.json": "cdb197e744cea5c51c9576dc89ad2f2a7ea8938c780a4882d08f865e23d950e1",
-    "part-004.json": "3ae83d7cfa6de07bb6b4def620c67a0f64dd83155fbecad025d76f476954d3c5",
-    "part-005.json": "4bc34480e3cde82a740485780c0e12a42fc965076200a94bd7291b22c035692c",
-    "part-006.json": "2ba2e14673d493411e299cb0e682a912e770d92e72c9e8a4969ee3e61f2cea06",
-    "part-007.json": "b97817ccb32ac74e3a4af9905850abd9d47ff69fff924708dcce9ada14e820f2",
-    "part-008.json": "ef15da6d20f48ec439e14b0295a2d632e8b8d75a2493c8380b563556a5c0ec04",
-    "part-009.json": "a4365d8ae4c4587b35aa2192d4ddb7af7387ccaab5973e39ee6bcdffbad0a70b",
-    "part-010.json": "bb65f5a249fe7615e817540ddb075d6618a75cc8ca94df534b95f348df21ed6d",
-    "part-011.json": "5d5d161b8c2600573030e474fea3aff7fb7926672a85fe8c1a8b56bc5282d90a",
-    "part-012.json": "64a90cf6db2736046788b8e46c5311eab3944186f66a4a19471470587097bca8",
-    "part-013.json": "4bc9d0ba8d37311dab09a768edd435a4895f786fa9ea4fbee8d010d063c9d178",
-    "part-014.json": "c15ef247fa2c859a7828f156e621bbc7c8ddb97981336881cbed0529766967ad",
-    "part-015.json": "9ce9c26cbacb6b9c00c8fe78339acb902c77c105555a56718168dbec5f0f7792",
-    "part-016.json": "b29f42feb164778b71111883bf00c83d536d0f8f7c7926226f64615a1cb432ba",
-    "part-017.json": "108af0d8a38728989318f2d8aa0de6c8831681bd6403e9fcdc67496e02d84589",
-    "part-018.json": "8a7c3f4887d6cb97c274ca96790353b373c847d8cee1833d4bd810faa59d3256",
-    "part-019.json": "4592f5ec3a97fe26f1abce9093e5ef01f6de4a620cf8eda2f4cd4c548b66517e"
+    "part-000.json": "721dc538683853478974f5ae2313cfa60b9108c7b800c47e6df8a65ab656bafb",
+    "part-001.json": "3525a97d613b1c7f50db1a2fa88a37773bb9a718fab7e6b4485b43826fb325a8",
+    "part-002.json": "820d036040ab49d040c6b282399a818d42f0e80667675e50f5a3398ec41b1e08",
+    "part-003.json": "2e692987a418516442aa1d07422881a4aec3a18990baa19f8d96eddc1447c7a1",
+    "part-004.json": "730044e11d52f3d77b8e7eaf536a62afb7da145e62735cf0a98b74e40172d766",
+    "part-005.json": "f17ddaf9b52b57ec914432fd6506a317f37cf0e55329c76c1dc6eccfb4561b92",
+    "part-006.json": "eb9f9616ac4b119dad28572bcf210ae5d41e66053911ab634080e0f4017c530b",
+    "part-007.json": "06c3fd80e81928def2fcc3912ea4bee276bba524ce31aec1f9673275bc830b9f",
+    "part-008.json": "34a7e64ae70ec5e6f364d4b6ed52c6ce9384ff2b9eca7c279f48ba8456f0c81f",
+    "part-009.json": "37d609a6401185011cb035ccf64ec8779ef5c312070408b7acb19c66580de400",
+    "part-010.json": "a49b0ad8537dd90201a584523aacac0c03f4b93d99d6d8d8fc3303bae7b3328b",
+    "part-011.json": "dc7182528cf0a47e31d4245ed475dd52002b6cd1c6eab07ed712378a2055d1b5",
+    "part-012.json": "faa849684113e3b81bad6fc99eec38cd666147f880396ead2327320f8f843981",
+    "part-013.json": "96e99ed76b3a193b4be666cc7ba8275ce98323f5919931ad3258cc1492561068",
+    "part-014.json": "a54f9fa16ac2a0cf1c1bfc932c7e2c33a2ef9b6bf25cbb3fa24f7f4f6b76e502",
+    "part-015.json": "8861bf3737b26623651ef28d5baa55245cd5c57451e6c6f77322644a62fee923",
+    "part-016.json": "11a835847391a52a304b62f686a431714880c0c02cf52388d2143272810275ff",
+    "part-017.json": "7987623920b63fe6bd93e89b942102b50dd189540a454ed172933774de69ba73",
+    "part-018.json": "3323ca800cf211db3c80e4e2d0ef36d542f6a56b6e4d7df5c2ef850bf64015c2",
+    "part-019.json": "2ee225e9ce09dcc6a1004a9edc55c73ff7892d6a0bb0fc4b984980fc9f4a0e48",
+    "part-020.json": "300cc3911d1a1e59a7b18950fa793df8736ffd6c07ff072e4eeb6305214255f9",
+    "part-021.json": "588a1ae346fddd1e7fcbfa50903e8ba420e5b19bcbe7ece476fe73cea7c2a39f"
   },
   "part_counts": {
     "part-000.json": 50,
@@ -74,6 +78,8 @@
     "part-016.json": 50,
     "part-017.json": 50,
     "part-018.json": 50,
-    "part-019.json": 49
+    "part-019.json": 50,
+    "part-020.json": 50,
+    "part-021.json": 33
   }
 }
