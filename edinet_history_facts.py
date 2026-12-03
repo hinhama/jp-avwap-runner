@@ -12,6 +12,10 @@ TAGS={
 'cash':{'jppfs_cor:CashAndCashEquivalents','jpigp_cor:CashAndCashEquivalentsIFRS'},
 'op':{'jppfs_cor:OperatingIncome','jpigp_cor:OperatingProfitLossIFRS'},
 'cf':{'jppfs_cor:NetCashProvidedByUsedInOperatingActivities','jpigp_cor:NetCashProvidedByUsedInOperatingActivitiesIFRS'},
+'investing_cf':{'jppfs_cor:NetCashProvidedByUsedInInvestmentActivities','jpigp_cor:NetCashProvidedByUsedInInvestingActivitiesIFRS'},
+'ppe_purchase':{'jppfs_cor:PurchaseOfPropertyPlantAndEquipment','jpigp_cor:PurchaseOfPropertyPlantAndEquipmentIFRS'},
+'intangible_purchase':{'jppfs_cor:PurchaseOfIntangibleAssets','jpigp_cor:PurchaseOfIntangibleAssetsIFRS'},
+'cash_dividends_paid':{'jppfs_cor:CashDividendsPaid','jpigp_cor:DividendsPaidIFRS'},
 'equity':{'jpigp_cor:EquityAttributableToOwnersOfParentIFRS'},
 }
 DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','CurrentPortionOfLongTermLoansPayable','BondsPayable','CurrentPortionOfBondsPayable','CommercialPapersLiabilities','LeaseObligationsCL','LeaseObligationsNCL']}
