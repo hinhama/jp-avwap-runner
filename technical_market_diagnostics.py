@@ -16,6 +16,7 @@ from fujiko_momentum_diagnostics import inputs as fujiko_inputs, rank_universe
 from fujiko_phase_history import update as update_phases, load as load_phases
 from momentum_diagnostics import momentum
 from benchmark_diagnostics import benchmark, relative
+from nikkei_history import acquire as acquire_nikkei
 from pattern_evidence import avwap_evidence
 from avwap_history_diagnostics import enrich as enrich_avwap
 from avwap_grade_diagnostics import grade_avwap
@@ -48,8 +49,9 @@ def main():
     benchmark_frame=None
     market={'quality':'UNAVAILABLE','official_grade':None}
     try:
-        candidate=yf.Ticker('^N225').history(start=str(start.date()),end=str(end.date()),auto_adjust=False,timeout=20)
+        candidate,source=acquire_nikkei(yf.Ticker('^N225'),asof)
         market=benchmark(candidate,asof)
+        market['history_request']=source
         market['momentum']=momentum(candidate,asof)
         benchmark_frame=candidate
         try:
