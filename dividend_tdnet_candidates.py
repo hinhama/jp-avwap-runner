@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from urllib.request import urlopen,Request
 from concurrent.futures import ThreadPoolExecutor
 import pymupdf
+from dividend_table_parser import parse
 
 def snippets(text):
     lines=[unicodedata.normalize('NFKC',x).strip() for x in text.splitlines()]
@@ -25,6 +26,7 @@ def collect(r):
         if len(raw)>15000000 or hashlib.sha256(raw).hexdigest()!=r['pdf_sha256']: raise ValueError('PDF hash mismatch')
         with pymupdf.open(stream=raw,filetype='pdf') as doc:
             out['pages']=[dict(page=i+1,text=s) for i,p in enumerate(doc) if i<3 and (s:=snippets(p.get_text(sort=True)))]
+        out['total_dps_candidates']=[parse(p['text']) for p in out['pages']]
         out['status']='candidate' if out['pages'] else 'no_dividend_text'
     except Exception as e: out.update(status='unavailable',reason=str(e)[:180])
     return out
@@ -37,7 +39,7 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as pool: result=list(pool.map(collect,rows))
     dest=Path('dividend_tdnet_results');dest.mkdir(exist_ok=True)
     (dest/'candidates.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-    summary=dict(attempted=len(rows),candidate=sum(r['status']=='candidate' for r in result),quality='CANDIDATE_ONLY',official_pass_count=None)
+    summary=dict(attempted=len(rows),candidate=sum(r['status']=='candidate' for r in result),quality='CANDIDATE_ONLY',official_pass_count=None,parsed_total_dps=sum(any(p['forecast_total_dps'] is not None for p in r.get('total_dps_candidates',[])) for r in result))
     (dest/'index.json').write_text(json.dumps(summary,indent=2))
     print(summary)
     if not summary['candidate']: raise SystemExit('No dividend evidence candidates')
