@@ -28,6 +28,8 @@ on:
       - fujiko_phase_history.py
       - test_fujiko_phase_history.py
       - benchmark_diagnostics.py
+      - nikkei_history.py
+      - test_nikkei_history.py
       - regime_hysteresis.py
       - test_regime_hysteresis.py
       - momentum_diagnostics.py
@@ -68,7 +70,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_shared_price_history test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum test_financial_shared test_kabuoji_quality
+        run: python -m unittest -v test_nikkei_history test_shared_price_history test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum test_financial_shared test_kabuoji_quality
       - id: universe
         name: Pin AVWAP universe revision
         run: |
