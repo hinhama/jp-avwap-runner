@@ -1,8 +1,8 @@
 {
-  "run_id": "47242305436",
-  "sha": "c191c61fd67c2c102700caecf09b8b92ac8feeaf",
+  "run_id": "47243225295",
+  "sha": "6b2ede089f000e084f6c2b0abf96cb9ecd8e0e3d",
   "event": "push",
-  "recorded_at": "2026-12-04T01:18:53.978368+00:00",
+  "recorded_at": "2026-12-04T01:24:57.832399+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -22,6 +22,8 @@
     "coverage": "PILOT",
     "failure_reasons": {},
     "provider_outage": false,
+    "history_saved": 40,
+    "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
       "2026-12-03": 40
     },
