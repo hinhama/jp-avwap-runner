@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - .github/workflows/nikkei-probe.yml
+      - nikkei_history.py
   schedule:
     - cron: "0 10 * * 1-5"
 permissions:
@@ -25,7 +26,7 @@ jobs:
           if now.hour<16: day-=pd.Timedelta(days=1)
           expected=str(xc.get_calendar('XTKS').date_to_session(day,direction='previous').date())
           import json
-          from benchmark_diagnostics import closes
+          from nikkei_history import validated_frame
           from pathlib import Path
           results=[]; fresh=False
           for symbol in ['^N225','1321.T','1330.T']:
@@ -39,9 +40,9 @@ jobs:
                       q=h.copy(); q.index=ix.normalize()
                       q=q.loc[:expected,'Close'].dropna()
                       print('Nikkei audit', 'timezone',str(h.index.tz),'last_completed',str(q.index[-1]) if len(q) else None,'rows',len(q),'duplicate',q.index.has_duplicates,'nonpositive',int((q<=0).sum()),'recent_dates',list(map(str,q.index[-5:])))
-                      c=closes(h,expected)
-                      if len(c)<225: raise ValueError('insufficient warmup')
-                      c.to_frame('Close').to_csv('nikkei_history.csv',index_label='Date')
+                      c=validated_frame(h,expected)
+                      assert {'Open','High','Low','Close'}.issubset(c.columns)
+                      c[['Open','High','Low','Close']].to_csv('nikkei_history.csv',index_label='Date')
                       fresh=True
                       print('INDEX_FRESH')
               except Exception as e:
