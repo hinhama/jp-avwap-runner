@@ -1,6 +1,9 @@
 name: Nikkei data probe
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/nikkei-probe.yml
   schedule:
     - cron: "0 10 * * 1-5"
 permissions:
@@ -29,6 +32,9 @@ jobs:
                   print(symbol,'expected',expected,'rows',len(h),'last',str(h.index[-1].date()) if len(h) else None)
                   results.append(dict(symbol=symbol,rows=len(h),last=str(h.index[-1].date()) if len(h) else None))
                   if symbol=='^N225' and len(h)>=205 and str(h.index[-1].date())==expected:
+                      c=h[['Close']].copy()
+                      c.index=pd.DatetimeIndex(c.index).tz_localize(None).normalize()
+                      c.to_csv('nikkei_history.csv',index_label='Date')
                       fresh=True
                       print('INDEX_FRESH')
               except Exception as e:
@@ -40,4 +46,6 @@ jobs:
         if: always()
         with:
           name: Nikkei-probe-results
-          path: nikkei_probe.json
+          path: |
+            nikkei_probe.json
+            nikkei_history.csv
