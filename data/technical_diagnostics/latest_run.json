@@ -1,8 +1,8 @@
 {
-  "run_id": "47450264720",
-  "sha": "57043618c743e5bdf9ced28c26b22f0cb5baf1f2",
+  "run_id": "47450287929",
+  "sha": "6db3828f66f1af37da0ca7f0cc99bec66e8b51a4",
   "event": "push",
-  "recorded_at": "2026-12-04T23:53:59.758089+00:00",
+  "recorded_at": "2026-12-04T23:54:41.681659+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -24,15 +24,114 @@
       "p5_research": 1
     },
     "market": {
-      "quality": "UNAVAILABLE",
+      "asof": "2026-12-04",
+      "close": 59944.73046875,
+      "ma": {
+        "5": 60522.7921875,
+        "25": 60083.44734375,
+        "75": 63964.77046875,
+        "200": 62521.716484375
+      },
+      "slope5": {
+        "5": 0.04963800109994354,
+        "25": -0.008187104164202874,
+        "75": -0.0065189371637499605,
+        "200": 0.0026358594696125337
+      },
+      "raw_grade": "C",
+      "prior20_high": 61609.8984375,
+      "prior20_low": 56436.6484375,
       "official_grade": null,
-      "reason": "\"['High', 'Low'] not in index\""
+      "quality": "PRICE_ONLY_NO_HYSTERESIS",
+      "history_request": "same_session_probe_artifact",
+      "momentum": {
+        "quality": "UNAVAILABLE",
+        "reason": "\"['High', 'Low'] not in index\""
+      },
+      "hysteresis": {
+        "asof": "2026-12-04",
+        "quality": "PRICE_ONLY_HYSTERESIS",
+        "research_grade": "C",
+        "official_grade": null,
+        "history": [
+          {
+            "date": "2026-11-20",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-24",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-25",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-26",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-27",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-01",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-02",
+            "raw": "B",
+            "grade": "C",
+            "pending": "B",
+            "count": 1
+          },
+          {
+            "date": "2026-12-03",
+            "raw": "B",
+            "grade": "B",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-04",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          }
+        ]
+      }
     },
     "tdnet_run_id": "47339477904",
     "tdnet_event_verified": 21,
     "avwap_history_usable": 27,
     "avwap_position_usable": 37,
-    "relative_strength_usable": 0,
+    "relative_strength_usable": 37,
     "two_week_usable": 37,
     "two_week_watch": 0,
     "financial_rows": 3689,
