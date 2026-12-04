@@ -1,29 +1,32 @@
 {
-  "run_id": "47158502022",
-  "sha": "382e10210df7d535e22571079420b9d4a17963ca",
-  "event": "schedule",
-  "recorded_at": "2026-12-03T17:10:56.548082+00:00",
+  "run_id": "47242305436",
+  "sha": "c191c61fd67c2c102700caecf09b8b92ac8feeaf",
+  "event": "push",
+  "recorded_at": "2026-12-04T01:18:53.978368+00:00",
   "tests": "success",
   "universe": "success",
-  "collector": "failure",
+  "collector": "success",
   "publish": "skipped",
   "summary": {
     "asof": "2026-12-03",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
-    "attempted": 3689,
-    "usable": 0,
-    "unavailable": 3689,
-    "watch_count": 0,
+    "attempted": 40,
+    "usable": 40,
+    "unavailable": 0,
+    "watch_count": 24,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
-    "coverage": "FULL_ATTEMPT",
-    "failure_reasons": {
-      "stale close": 3681,
-      "short price history": 8
+    "coverage": "PILOT",
+    "failure_reasons": {},
+    "provider_outage": false,
+    "observed_batch_last_dates": {
+      "2026-12-03": 40
     },
-    "provider_outage": false
+    "history_sources": {
+      "batch_explicit_range": 40
+    }
   }
 }
