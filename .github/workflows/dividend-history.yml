@@ -8,6 +8,8 @@ on:
         required: true
   schedule:
     - cron: '15 15 * * 1-5'
+    # Retry next morning (05:00 JST), before morning notification.
+    - cron: '0 20 * * 1-5'
   push:
     paths:
       - dividend_forecast_gate.py
