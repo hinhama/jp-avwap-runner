@@ -69,6 +69,7 @@ def main():
     evidence_path=Path('data/dividend_evidence/verified.json')
     evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
     rows=[]
+    observed_dates=Counter()
     consecutive_empty=0
     end=pd.Timestamp(asof)+pd.Timedelta(days=1)
     start=end-pd.DateOffset(years=6,days=14)
@@ -88,7 +89,18 @@ def main():
             row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
             try:
                 frame=h[r.code+'.T'] if isinstance(h.columns,pd.MultiIndex) else (h if len(batch)==1 else pd.DataFrame())
-                row.update(metrics(frame,asof))
+                if 'Close' in frame and frame.Close.notna().any():
+                    observed_dates[str(frame.Close.dropna().index[-1].date())]+=1
+                try:
+                    row.update(metrics(frame,asof))
+                    row['history_source']='batch_explicit_range'
+                except ValueError as exc:
+                    if str(exc)!='stale close': raise
+                    fallback=yf.Ticker(r.code+'.T').history(period='max',auto_adjust=False,actions=True,timeout=20)
+                    if not fallback.empty:
+                        fallback=fallback.loc[pd.Timestamp(start).strftime('%Y-%m-%d'):]
+                    row.update(metrics(fallback,asof))
+                    row['history_source']='individual_period_fallback'
             except Exception as e: row.update(status='unavailable',reason=str(e)[:180],watch=False)
             row['forecast_research']=assess_forecast(row,evidence.get(r.code),asof)
             rows.append(row)
@@ -110,6 +122,8 @@ def main():
         (out/f'part-{i//50:03d}.json').write_text(json.dumps(watch[i:i+50],ensure_ascii=False,allow_nan=False))
     result['failure_reasons']=dict(Counter(r.get('reason','unknown') for r in rows if r['status']!='ok'))
     result['provider_outage']=consecutive_empty>=3
+    result['observed_batch_last_dates']=dict(observed_dates)
+    result['history_sources']=dict(Counter(r.get('history_source','unavailable') for r in rows))
     (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
     if consecutive_empty>=3: raise RuntimeError('data provider outage; incomplete scan')
