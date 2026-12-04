@@ -1,39 +1,39 @@
 {
-  "asof": "2026-12-03",
+  "asof": "2026-12-04",
   "quality": "DIAGNOSTIC_ONLY",
   "universe": 3689,
   "attempted": 3689,
-  "shared_price_usable": 3543,
-  "usable": 3543,
-  "unavailable": 146,
-  "watch_count": 1910,
+  "shared_price_usable": 3552,
+  "usable": 3552,
+  "unavailable": 137,
+  "watch_count": 1857,
   "categories": {
-    "breakout_watch": 28,
-    "compression_watch": 393,
-    "trend_watch": 561,
-    "swing_pattern_watch": 1307,
-    "p5_research": 114
+    "breakout_watch": 24,
+    "compression_watch": 369,
+    "trend_watch": 591,
+    "swing_pattern_watch": 1258,
+    "p5_research": 62
   },
   "market": {
     "quality": "UNAVAILABLE",
     "official_grade": null,
-    "reason": "Nikkei unavailable: invalid benchmark/stock history; invalid benchmark/stock history"
+    "reason": "\"['High', 'Low'] not in index\""
   },
-  "tdnet_run_id": "47119934848",
-  "tdnet_event_verified": 2391,
-  "avwap_history_usable": 2838,
-  "avwap_position_usable": 3543,
+  "tdnet_run_id": "47339477904",
+  "tdnet_event_verified": 2362,
+  "avwap_history_usable": 2866,
+  "avwap_position_usable": 3552,
   "relative_strength_usable": 0,
-  "two_week_usable": 3528,
-  "two_week_watch": 2,
-  "financial_rows": 3689,
-  "financial_error": null,
-  "kabuoji_usable": 2474,
+  "two_week_usable": 3537,
+  "two_week_watch": 3,
+  "financial_rows": 0,
+  "financial_error": "stale or unsupported financial data",
+  "kabuoji_usable": 0,
   "kabuoji_fujiko_overlap": 0,
-  "fujiko_usable": 3528,
-  "fujiko_fresh": 0,
-  "fujiko_watch": 33,
-  "pattern_usable": 3543,
+  "fujiko_usable": 3537,
+  "fujiko_fresh": 11,
+  "fujiko_watch": 18,
+  "pattern_usable": 3552,
   "official_pass_count": null,
   "coverage": "FULL_ATTEMPT",
   "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -75,12 +75,11 @@
     "part-034.json",
     "part-035.json",
     "part-036.json",
-    "part-037.json",
-    "part-038.json"
+    "part-037.json"
   ],
   "failure_reasons": {
-    "invalid OHLCV": 65,
-    "short or stale history": 81
+    "invalid OHLCV": 62,
+    "short or stale history": 75
   },
   "provider_outage": false
 }
