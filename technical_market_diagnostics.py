@@ -52,8 +52,11 @@ def main():
         candidate,source=acquire_nikkei(yf.Ticker('^N225'),asof)
         market=benchmark(candidate,asof)
         market['history_request']=source
-        market['momentum']=momentum(candidate,asof)
         benchmark_frame=candidate
+        try:
+            market['momentum']=momentum(candidate,asof)
+        except (KeyError,ValueError) as e:
+            market['momentum']={'quality':'UNAVAILABLE','reason':str(e)}
         try:
             market['hysteresis']=regime_history(candidate,asof)
         except ValueError as e:
