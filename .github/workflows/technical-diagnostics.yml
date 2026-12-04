@@ -100,6 +100,15 @@ jobs:
           if [ -n "$run" ]; then
             gh run download "$run" --pattern 'market-result-*' --dir shared_price_artifacts || echo 'Shared history unavailable; direct retrieval fallback'
           fi
+      - name: Retrieve Nikkei probe history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shared_nikkei
+          run=$(gh run list --workflow nikkei-probe.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$run" ]; then
+            gh run download "$run" --name Nikkei-probe-results --dir shared_nikkei || echo 'Nikkei artifact unavailable; live fallback'
+          fi
       - id: collector
         name: Run diagnostics
         env:
