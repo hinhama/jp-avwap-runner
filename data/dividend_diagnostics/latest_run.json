@@ -1,34 +1,40 @@
 {
-  "run_id": "47271181510",
-  "sha": "aed6bfd8d90b1f904e03fe54257e491e80b4263e",
-  "event": "push",
-  "recorded_at": "2026-12-04T05:05:27.682061+00:00",
+  "run_id": "47372868372",
+  "sha": "bbd09111b371d328fb995e962361f5213557d530",
+  "event": "schedule",
+  "recorded_at": "2026-12-04T16:29:46.379615+00:00",
   "tests": "success",
   "universe": "success",
-  "collector": "success",
+  "collector": "failure",
   "publish": "skipped",
   "summary": {
-    "asof": "2026-12-03",
+    "asof": "2026-12-04",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
-    "attempted": 40,
-    "usable": 40,
-    "unavailable": 0,
-    "watch_count": 24,
+    "attempted": 3689,
+    "usable": 0,
+    "unavailable": 3689,
+    "watch_count": 0,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
-    "coverage": "PILOT",
-    "failure_reasons": {},
+    "coverage": "FULL_ATTEMPT",
+    "failure_reasons": {
+      "stale close": 3686,
+      "missing price/distribution fields": 1,
+      "short price history": 2
+    },
     "provider_outage": false,
-    "history_saved": 40,
+    "history_saved": 0,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-03": 40
+      "2026-12-03": 3685,
+      "2026-12-04": 2,
+      "2026-11-30": 1
     },
     "history_sources": {
-      "batch_explicit_range": 40
+      "unavailable": 3689
     }
   }
 }
