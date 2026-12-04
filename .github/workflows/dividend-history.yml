@@ -50,7 +50,15 @@ jobs:
         if: always()
         with:
           name: dividend-history-diagnostics
-          path: dividend_results/
+          path: |
+            dividend_results/*.json
+      - uses: actions/upload-artifact@v5
+        if: steps.collector.outcome == 'success'
+        with:
+          name: dividend-price-history
+          path: dividend_results/history/
+          retention-days: 30
+          if-no-files-found: error
       - id: publish
         name: Publish full diagnostic snapshot only
         if: github.ref == 'refs/heads/main' && github.event_name != 'push'
