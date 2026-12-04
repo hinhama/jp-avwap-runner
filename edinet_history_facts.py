@@ -19,15 +19,24 @@ TAGS={
 'equity':{'jpigp_cor:EquityAttributableToOwnersOfParentIFRS'},
 }
 DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','CurrentPortionOfLongTermLoansPayable','BondsPayable','CurrentPortionOfBondsPayable','CommercialPapersLiabilities','LeaseObligationsCL','LeaseObligationsNCL']}
-def extract(blob):
+def extract(blob, audit=None):
     facts=[]
+    audit={} if audit is None else audit
+    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={})
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for name in z.namelist():
             if not name.lower().endswith('.csv') or not name.startswith('XBRL_TO_CSV/'):continue
+            audit['csv_files']+=1
             with z.open(name) as f:
-                for r in csv.DictReader(io.TextIOWrapper(f,encoding='utf-16'),delimiter='\t'):
+                reader=csv.DictReader(io.TextIOWrapper(f,encoding='utf-16'),delimiter='\t')
+                audit['headers']=reader.fieldnames
+                for r in reader:
+                    audit['rows']+=1
                     tag=r.get('要素ID',''); ctx=r.get('コンテキストID','')
                     if tag not in DEBT and not any(tag in tags for tags in TAGS.values()):continue
+                    audit['known_tags']+=1
+                    for k,v in [('contexts',ctx),('units',r.get('単位ID')),('consolidation',r.get('連結・個別'))]:
+                        v=str(v); audit[k][v]=audit[k].get(v,0)+1
                     if ctx not in ('CurrentYearInstant','CurrentYearDuration','Prior1YearInstant','Prior1YearDuration') or r.get('連結・個別')!='連結' or r.get('単位ID')!='JPY':continue
                     facts.append(dict(element=tag,context=ctx,value=r.get('値'),unit='JPY',source_file=name))
     return facts
@@ -43,14 +52,17 @@ def main():
         try:
             resp=session.get('https://api.edinet-fsa.go.jp/api/v2/documents/'+r['docID'],params={'type':5,'Subscription-Key':key},timeout=60)
             resp.raise_for_status()
-            row['facts']=extract(resp.content);row['status']='facts_found' if row['facts'] else 'no_matching_facts'
+            row['audit']={}
+            row['facts']=extract(resp.content,row['audit']);row['status']='facts_found' if row['facts'] else 'no_matching_facts'
             row['sha256']=hashlib.sha256(resp.content).hexdigest()
             row['retrieved_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
             path=root/(r['docID']+'_'+row['sha256']+'.json')
             if not path.exists():
                 with path.open('x') as f: json.dump(row,f,ensure_ascii=False)
         except Exception as e:row.update(status='error',error=type(e).__name__)
-        out.append(row);time.sleep(1)
+        out.append(row)
+        print('EDINET audit',r['docID'],r.get('secCode'),row['status'],row.get('error'),json.dumps(row.get('audit',{}),ensure_ascii=False))
+        time.sleep(1)
     Path('edinet_history/facts_pilot.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
     print('reports',len(out),'with facts',sum(r['status']=='facts_found' for r in out))
     if not any(r['status']=='facts_found' for r in out):raise SystemExit('No matching facts')
