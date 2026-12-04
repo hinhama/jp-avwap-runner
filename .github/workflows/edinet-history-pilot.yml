@@ -6,6 +6,7 @@ on:
       - edinet_history.py
       - edinet_history_facts.py
       - dividend_cashflow_evidence.py
+      - test_dividend_cashflow_evidence.py
       - edinet_ledger.py
       - edinet_quality.py
       - .github/workflows/edinet-history-pilot.yml
@@ -21,6 +22,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
+      - run: python -m unittest -v test_dividend_cashflow_evidence
       - run: python edinet_history.py --start 2026-06-01 --end 2026-06-30
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
@@ -54,7 +56,7 @@ jobs:
           from dividend_cashflow_evidence import assess
           rows=json.load(open('edinet_history/facts_pilot.json'))
           result=[dict(docID=r['report']['docID'],sha256=r.get('sha256'),**assess(r.get('facts',[]))) for r in rows]
-          keys=['operating_cf','investing_cf','ppe_purchase_raw','intangible_purchase_raw','cash_dividends_paid_raw','operating_plus_investing_cf']
+          keys=['operating_cf','investing_cf','ppe_purchase_raw','intangible_purchase_raw','cash_dividends_paid_raw','operating_plus_investing_cf','noncurrent_purchase_raw','capex_research','fcf_research','dividends_paid_research','fcf_payout_research']
           coverage={k:sum(r[k] is not None for r in result) for k in keys}
           Path('edinet_history/dividend_cashflow_candidates.json').write_text(json.dumps(result,indent=2))
           print('Dividend cash flow coverage',coverage,'of',len(rows))
