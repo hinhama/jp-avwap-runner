@@ -34,12 +34,18 @@ jobs:
                   print(symbol,'expected',expected,'rows',len(h),'last',str(h.index[-1].date()) if len(h) else None)
                   results.append(dict(symbol=symbol,rows=len(h),last=str(h.index[-1].date()) if len(h) else None))
                   if symbol=='^N225':
+                      ix=pd.DatetimeIndex(h.index)
+                      if ix.tz is not None: ix=ix.tz_convert('Asia/Tokyo').tz_localize(None)
+                      q=h.copy(); q.index=ix.normalize()
+                      q=q.loc[:expected,'Close'].dropna()
+                      print('Nikkei audit', 'timezone',str(h.index.tz),'last_completed',str(q.index[-1]) if len(q) else None,'rows',len(q),'duplicate',q.index.has_duplicates,'nonpositive',int((q<=0).sum()),'recent_dates',list(map(str,q.index[-5:])))
                       c=closes(h,expected)
                       if len(c)<225: raise ValueError('insufficient warmup')
                       c.to_frame('Close').to_csv('nikkei_history.csv',index_label='Date')
                       fresh=True
                       print('INDEX_FRESH')
               except Exception as e:
+                  print(symbol,type(e).__name__,str(e))
                   results.append(dict(symbol=symbol,error=str(e)))
           Path('nikkei_probe.json').write_text(json.dumps(dict(expected=expected,fresh=fresh,results=results),indent=2))
           if not fresh: raise SystemExit('Nikkei index missing or stale')
