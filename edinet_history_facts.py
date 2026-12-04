@@ -35,9 +35,9 @@ def extract(blob, audit=None):
                     tag=r.get('要素ID',''); ctx=r.get('コンテキストID','')
                     if tag not in DEBT and not any(tag in tags for tags in TAGS.values()):continue
                     audit['known_tags']+=1
-                    for k,v in [('contexts',ctx),('units',r.get('単位ID')),('consolidation',r.get('連結・個別'))]:
+                    for k,v in [('contexts',ctx),('units',r.get('ユニットID')),('consolidation',r.get('連結・個別'))]:
                         v=str(v); audit[k][v]=audit[k].get(v,0)+1
-                    if ctx not in ('CurrentYearInstant','CurrentYearDuration','Prior1YearInstant','Prior1YearDuration') or r.get('連結・個別')!='連結' or r.get('単位ID')!='JPY':continue
+                    if ctx not in ('CurrentYearInstant','CurrentYearDuration','Prior1YearInstant','Prior1YearDuration') or r.get('連結・個別')!='連結' or r.get('ユニットID')!='JPY':continue
                     facts.append(dict(element=tag,context=ctx,value=r.get('値'),unit='JPY',source_file=name))
     return facts
 def main():
