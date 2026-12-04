@@ -69,6 +69,8 @@ def main():
     evidence_path=Path('data/dividend_evidence/verified.json')
     evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
     rows=[]
+    history_dir=Path(a.output)/'history'/asof
+    history_dir.mkdir(parents=True,exist_ok=True)
     observed_dates=Counter()
     consecutive_empty=0
     end=pd.Timestamp(asof)+pd.Timedelta(days=1)
@@ -101,6 +103,13 @@ def main():
                         fallback=fallback.loc[pd.Timestamp(start).strftime('%Y-%m-%d'):]
                     row.update(metrics(fallback,asof))
                     row['history_source']='individual_period_fallback'
+                    frame=fallback
+                saved=frame[['Close','Dividends']].copy()
+                ix=pd.DatetimeIndex(saved.index)
+                if ix.tz is not None: ix=ix.tz_convert('Asia/Tokyo').tz_localize(None)
+                saved.index=ix.normalize()
+                saved=saved.sort_index().loc[:asof].dropna(subset=['Close'])
+                saved.to_csv(history_dir/(r.code+'.csv.gz'),index_label='Date',compression='gzip')
             except Exception as e: row.update(status='unavailable',reason=str(e)[:180],watch=False)
             row['forecast_research']=assess_forecast(row,evidence.get(r.code),asof)
             rows.append(row)
@@ -122,6 +131,8 @@ def main():
         (out/f'part-{i//50:03d}.json').write_text(json.dumps(watch[i:i+50],ensure_ascii=False,allow_nan=False))
     result['failure_reasons']=dict(Counter(r.get('reason','unknown') for r in rows if r['status']!='ok'))
     result['provider_outage']=consecutive_empty>=3
+    result['history_saved']=len(list(history_dir.glob('*.csv.gz')))
+    result['history_basis']='Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time'
     result['observed_batch_last_dates']=dict(observed_dates)
     result['history_sources']=dict(Counter(r.get('history_source','unavailable') for r in rows))
     (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
