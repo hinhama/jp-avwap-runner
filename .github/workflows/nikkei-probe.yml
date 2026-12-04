@@ -12,6 +12,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
@@ -24,6 +25,7 @@ jobs:
           if now.hour<16: day-=pd.Timedelta(days=1)
           expected=str(xc.get_calendar('XTKS').date_to_session(day,direction='previous').date())
           import json
+          from benchmark_diagnostics import closes
           from pathlib import Path
           results=[]; fresh=False
           for symbol in ['^N225','1321.T','1330.T']:
@@ -31,10 +33,10 @@ jobs:
                   h=yf.Ticker(symbol).history(period='2y',auto_adjust=False)
                   print(symbol,'expected',expected,'rows',len(h),'last',str(h.index[-1].date()) if len(h) else None)
                   results.append(dict(symbol=symbol,rows=len(h),last=str(h.index[-1].date()) if len(h) else None))
-                  if symbol=='^N225' and len(h)>=205 and str(h.index[-1].date())==expected:
-                      c=h[['Close']].copy()
-                      c.index=pd.DatetimeIndex(c.index).tz_localize(None).normalize()
-                      c.to_csv('nikkei_history.csv',index_label='Date')
+                  if symbol=='^N225':
+                      c=closes(h,expected)
+                      if len(c)<225: raise ValueError('insufficient warmup')
+                      c.to_frame('Close').to_csv('nikkei_history.csv',index_label='Date')
                       fresh=True
                       print('INDEX_FRESH')
               except Exception as e:
