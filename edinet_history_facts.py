@@ -22,7 +22,7 @@ DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','C
 def extract(blob, audit=None):
     facts=[]
     audit={} if audit is None else audit
-    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={})
+    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={},cashflow_tag_candidates={})
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for name in z.namelist():
             if not name.lower().endswith('.csv') or not name.startswith('XBRL_TO_CSV/'):continue
@@ -33,6 +33,8 @@ def extract(blob, audit=None):
                 for r in reader:
                     audit['rows']+=1
                     tag=r.get('要素ID',''); ctx=r.get('コンテキストID','')
+                    if ctx in ('CurrentYearDuration','Prior1YearDuration') and r.get('連結・個別')=='連結' and r.get('ユニットID')=='JPY' and any(k in r.get('項目名','') for k in ('固定資産の取得','無形資産の取得','配当金の支払','配当金の支払い','設備の取得')):
+                        audit['cashflow_tag_candidates'][tag]=r.get('項目名','')
                     if tag not in DEBT and not any(tag in tags for tags in TAGS.values()):continue
                     audit['known_tags']+=1
                     for k,v in [('contexts',ctx),('units',r.get('ユニットID')),('consolidation',r.get('連結・個別'))]:
