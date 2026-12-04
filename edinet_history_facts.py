@@ -13,9 +13,10 @@ TAGS={
 'op':{'jppfs_cor:OperatingIncome','jpigp_cor:OperatingProfitLossIFRS'},
 'cf':{'jppfs_cor:NetCashProvidedByUsedInOperatingActivities','jpigp_cor:NetCashProvidedByUsedInOperatingActivitiesIFRS'},
 'investing_cf':{'jppfs_cor:NetCashProvidedByUsedInInvestmentActivities','jpigp_cor:NetCashProvidedByUsedInInvestingActivitiesIFRS'},
-'ppe_purchase':{'jppfs_cor:PurchaseOfPropertyPlantAndEquipment','jpigp_cor:PurchaseOfPropertyPlantAndEquipmentIFRS'},
-'intangible_purchase':{'jppfs_cor:PurchaseOfIntangibleAssets','jpigp_cor:PurchaseOfIntangibleAssetsIFRS'},
-'cash_dividends_paid':{'jppfs_cor:CashDividendsPaid','jpigp_cor:DividendsPaidIFRS'},
+'ppe_purchase':{'jppfs_cor:PurchaseOfPropertyPlantAndEquipmentInvCF','jppfs_cor:PurchaseOfPropertyPlantAndEquipment','jpigp_cor:PurchaseOfPropertyPlantAndEquipmentIFRS'},
+'intangible_purchase':{'jppfs_cor:PurchaseOfIntangibleAssetsInvCF','jppfs_cor:PurchaseOfIntangibleAssets','jpigp_cor:PurchaseOfIntangibleAssetsIFRS'},
+'cash_dividends_paid':{'jppfs_cor:CashDividendsPaidFinCF','jppfs_cor:CashDividendsPaid','jpigp_cor:DividendsPaidIFRS'},
+'noncurrent_purchase':{'jppfs_cor:PurchaseOfNoncurrentAssetsInvCF'},
 'equity':{'jpigp_cor:EquityAttributableToOwnersOfParentIFRS'},
 }
 DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','CurrentPortionOfLongTermLoansPayable','BondsPayable','CurrentPortionOfBondsPayable','CommercialPapersLiabilities','LeaseObligationsCL','LeaseObligationsNCL']}
