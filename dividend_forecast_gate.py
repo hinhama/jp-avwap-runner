@@ -42,5 +42,7 @@ def assess(history,evidence,asof):
         ocf,fcf,payout=(number(e[k]) for k in ('operating_cf','free_cf','annual_cash_dividends'))
         out['checks'].update(operating_cf_positive=ocf>0,fcf_covers_dividend=payout>0 and fcf>=payout)
         out['decision']='research_only'
+    from dividend_policy_gate import assess as assess_policy
+    out['safety_gate']=assess_policy(e)
     out['missing'].append('formal_rule_and_market_gate_validation')
     return out
