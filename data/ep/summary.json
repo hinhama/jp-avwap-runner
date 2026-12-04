@@ -3,20 +3,20 @@
   "shards": 20,
   "attempted": 3696,
   "cache": {
-    "hit": 0,
-    "miss": 3526,
-    "saved": 3429
+    "hit": 3429,
+    "miss": 97,
+    "saved": 0
   },
   "status": {
-    "ok": 2520,
-    "unavailable": 485,
+    "ok": 2508,
+    "unavailable": 482,
     "proxy_shares": 259,
     "excluded_financial": 170,
-    "special_capital": 109,
+    "special_capital": 124,
     "short_history": 97,
     "partial_cf": 56
   },
   "asof": [
-    "2026-12-03"
+    "2026-12-04"
   ]
 }
