@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pymupdf
 from dividend_table_parser import parse
 from dividend_policy_candidates import extract as extract_policy
+from dividend_component_candidates import extract as extract_components
 
 def snippets(text):
     lines=[unicodedata.normalize('NFKC',x).strip() for x in text.splitlines()]
@@ -28,11 +29,13 @@ def collect(r):
         with pymupdf.open(stream=raw,filetype='pdf') as doc:
             out['pages']=[]
             out['policy_candidates']=[]
+            out['component_candidates']=[]
             for i,p in enumerate(doc):
                 text=p.get_text(sort=True)
                 if i<3 and (s:=snippets(text)):
                     out['pages'].append(dict(page=i+1,text=s))
                 out['policy_candidates'].extend(extract_policy(text,i+1))
+                out['component_candidates'].extend({**r,'page':i+1} for r in extract_components(text))
             out['policy_candidates']=out['policy_candidates'][:100]
         out['total_dps_candidates']=[parse(p['text']) for p in out['pages']]
         out['status']='candidate' if out['pages'] else 'no_dividend_text'
@@ -52,10 +55,11 @@ def main():
     (dest/'candidates.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     compact={}
     for r in result:
-        compact.setdefault(r['code'],[]).append({k:r.get(k) for k in ('code','disclosure_date','source_url','pdf_sha256','status','quality','verified','total_dps_candidates','policy_candidates')})
+        compact.setdefault(r['code'],[]).append({k:r.get(k) for k in ('code','disclosure_date','source_url','pdf_sha256','status','quality','verified','total_dps_candidates','policy_candidates','component_candidates')})
     (dest/'by_code.json').write_text(json.dumps(compact,ensure_ascii=False,indent=2))
     summary=dict(eligible_documents=eligible,coverage='FULL_ELIGIBLE_ATTEMPT' if len(rows)==eligible else 'PILOT',attempted=len(rows),candidate=sum(r['status']=='candidate' for r in result),quality='CANDIDATE_ONLY',official_pass_count=None,parsed_total_dps=sum(any(p['forecast_total_dps'] is not None for p in r.get('total_dps_candidates',[])) for r in result))
     summary['policy_candidate_coverage']={k:sum(any(p['kind']==k for p in r.get('policy_candidates',[])) for r in result) for k in ('progressive','doe','special','ordinary','policy_change')}
+    summary['component_candidate_documents']=sum(bool(r.get('component_candidates')) for r in result)
     (dest/'index.json').write_text(json.dumps(summary,indent=2))
     print(summary)
     if not summary['candidate']: raise SystemExit('No dividend evidence candidates')
