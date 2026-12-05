@@ -55,6 +55,7 @@ def assess(code,data,asof,close=None):
     out=dict(quality='CANDIDATE_ONLY',official_pass=None,tdnet_documents=len(td),annual_documents=len(annual),
              latest_observed_tdnet=latest,forecast_conflict=len(forecasts)>1,invalid_records=invalid,
              policy_kinds=sorted({p['kind'] for r in td+annual for p in (r.get('policy_candidates') or []) if isinstance(p,dict) and isinstance(p.get('kind'),str)}),
+             component_candidates=[dict(source=source,document=r.get('doc_id') or r.get('source_url'),source_date=r.get('submitted_jst') or r.get('disclosure_date'),**x) for source,records in (('TDNET',td),('EDINET',annual)) for r in records for x in (r.get('component_candidates') or []) if isinstance(x,dict) and x.get('verified') is False],
              missing=['verified_latest_ordinary_dps','verified_ordinary_yield_history','verified_cashflow','verified_current_policy'])
     if len(forecasts)==1:
         fiscal,a,b=next(iter(forecasts))
