@@ -1,8 +1,8 @@
 {
-  "run_id": "47517270397",
-  "sha": "9837fbe96bda596181cc301fbe16145a2b57b50b",
+  "run_id": "47517291202",
+  "sha": "c57de78dd6732a05c7e0d9fb5a31c9113172da66",
   "event": "push",
-  "recorded_at": "2026-12-05T12:00:17.542116+00:00",
+  "recorded_at": "2026-12-05T12:00:55.599073+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -34,9 +34,10 @@
     "candidate_join_counts": {
       "tdnet_documents": 25,
       "annual_documents": 14,
-      "forecast_total_dps_candidate": 15,
       "annual_candidate": 14,
-      "forecast_conflict": 0
+      "forecast_conflict": 0,
+      "component_candidates": 1,
+      "forecast_total_dps_candidate": 20
     },
     "readiness": {
       "official_pass_count": null,
