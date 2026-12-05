@@ -10,6 +10,7 @@ import yfinance as yf
 from dividend_forecast_gate import assess as assess_forecast
 from dividend_market_overlay import load as load_market, assess as assess_market
 from dividend_evidence_join import load as load_candidates, assess as assess_candidates
+from dividend_readiness import assess as assess_readiness, summarize as summarize_readiness
 
 def metrics(h, asof):
     end=pd.Timestamp(asof)
@@ -120,6 +121,7 @@ def main():
             row['forecast_research']=assess_forecast(row,evidence.get(r.code),asof)
             row['market_overlay']=assess_market(technical.get(r.code),market,asof)
             row['evidence_candidates']=assess_candidates(r.code,candidate_data,asof,row.get('close') if row.get('status')=='ok' else None)
+            row['readiness']=assess_readiness(row)
             rows.append(row)
         print('attempted',len(rows),'of',len(u),flush=True)
         time.sleep(1)
@@ -144,6 +146,9 @@ def main():
     result['candidate_source_coverage']=candidate_coverage
     result['candidate_source_errors']=candidate_errors
     result['candidate_join_counts']={k:sum(bool(r['evidence_candidates'].get(k)) for r in rows) for k in ('tdnet_documents','annual_documents','forecast_total_dps_candidate','annual_candidate','forecast_conflict')}
+    queue,readiness_summary=summarize_readiness(rows)
+    (out/'verification_queue.json').write_text(json.dumps(queue,ensure_ascii=False,allow_nan=False))
+    result['readiness']=readiness_summary
     result['history_saved']=len(list(history_dir.glob('*.csv.gz')))
     result['history_basis']='Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time'
     result['observed_batch_last_dates']=dict(observed_dates)
