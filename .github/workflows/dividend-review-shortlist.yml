@@ -1,0 +1,43 @@
+name: Dividend evidence review shortlist
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Dividend history diagnostics']
+    types: [completed]
+    branches: [main]
+  push:
+    paths:
+      - dividend_review_shortlist.py
+      - test_dividend_review_shortlist.py
+      - .github/workflows/dividend-review-shortlist.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_dividend_review_shortlist
+      - name: Download latest complete dividend snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(gh run list --workflow dividend-history.yml --branch main --status success --limit 40 --json databaseId,event,displayTitle | jq -r '[.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Run full dividend join with completed EDINET TDnet")))][0].databaseId // empty')
+          test -n "$run"
+          gh run download "$run" --name dividend-history-diagnostics --dir dividend_input
+          python dividend_review_shortlist.py dividend_input review_results
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dividend-evidence-review
+          path: review_results/
+          retention-days: 90
+          if-no-files-found: error
