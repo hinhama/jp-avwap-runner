@@ -59,7 +59,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p shared_technical
-          run=$(gh run list --workflow technical-diagnostics.yml --event workflow_run --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          run=$(gh run list --workflow technical-diagnostics.yml --branch main --status success --limit 30 --json databaseId,event,displayTitle | jq -r '[.[] | select(.event=="workflow_run" or .event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Run full technical repair with benchmark momentum fallback")))][0].databaseId // empty')
           if [ -n "$run" ]; then
             gh run download "$run" --name technical-market-diagnostics --dir shared_technical || echo 'Technical evidence unavailable'
           fi
@@ -99,7 +99,7 @@ jobs:
       - id: collector
         name: Run diagnostics
         env:
-          LIMIT: ${{ github.event_name == 'push' && '40' || github.event.inputs.limit || '0' }}
+          LIMIT: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full-dividend-join]') && '40' || github.event.inputs.limit || '0' }}
         run: python dividend_history_diagnostics.py universe.csv avwap_index.json dividend_results --limit "$LIMIT"
       - uses: actions/upload-artifact@v5
         if: always()
@@ -116,7 +116,7 @@ jobs:
           if-no-files-found: error
       - id: publish
         name: Publish full diagnostic snapshot only
-        if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+        if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[full-dividend-join]'))
         run: |
           set -euo pipefail
           python - <<'PY'
