@@ -4,6 +4,7 @@ from pathlib import Path
 import requests
 from html.parser import HTMLParser
 from dividend_policy_candidates import extract as extract_policy
+from dividend_component_candidates import extract as extract_components
 
 class Text(HTMLParser):
     def __init__(self):
@@ -33,7 +34,7 @@ DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','C
 def extract(blob, audit=None):
     facts=[]
     audit={} if audit is None else audit
-    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={},cashflow_tag_candidates={},dividend_policy_candidates=[],policy_block_tags={})
+    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={},cashflow_tag_candidates={},dividend_policy_candidates=[],policy_block_tags={},dividend_component_candidates=[])
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for name in z.namelist():
             if not name.lower().endswith('.csv') or not name.startswith('XBRL_TO_CSV/'):continue
@@ -48,7 +49,9 @@ def extract(blob, audit=None):
                     if ('DividendPolicy' in tag or 'PolicyOnDistributionOfSurplus' in tag or '配当政策' in label or '剰余金の配当' in label) and ('TextBlock' in tag or 'テキストブロック' in label):
                         audit['policy_block_tags'][tag+'|'+ctx]=label
                         if ctx.startswith('CurrentYear') or ctx in ('FilingDateInstant','FilingDateDuration'):
-                            for item in extract_policy(policy_text(r.get('値')),None):
+                            text=policy_text(r.get('値'))
+                            audit['dividend_component_candidates'].extend({**x,'element':tag,'context':ctx,'source_file':name} for x in extract_components(text))
+                            for item in extract_policy(text,None):
                                 if len(audit['dividend_policy_candidates'])>=100: break
                                 audit['dividend_policy_candidates'].append({**item,'element':tag,'context':ctx,'source_file':name})
                     if ctx in ('CurrentYearDuration','Prior1YearDuration') and r.get('連結・個別')=='連結' and r.get('ユニットID')=='JPY' and any(k in r.get('項目名','') for k in ('固定資産の取得','無形資産の取得','配当金の支払','配当金の支払い','設備の取得')):
@@ -92,7 +95,7 @@ def main():
         print('EDINET audit',r['docID'],r.get('secCode'),row['status'],row.get('error'),json.dumps(row.get('audit',{}),ensure_ascii=False))
         time.sleep(1)
     Path('edinet_history/facts_pilot.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
-    summary=dict(eligible=eligible,attempted=len(out),coverage='FULL_ELIGIBLE_ATTEMPT' if len(out)==eligible else 'PILOT',facts_found=sum(r['status']=='facts_found' for r in out),policy_candidate_reports=sum(bool(r.get('audit',{}).get('dividend_policy_candidates')) for r in out),errors=sum(r['status']=='error' for r in out),official_pass_count=None)
+    summary=dict(eligible=eligible,attempted=len(out),coverage='FULL_ELIGIBLE_ATTEMPT' if len(out)==eligible else 'PILOT',facts_found=sum(r['status']=='facts_found' for r in out),component_candidate_reports=sum(bool(r.get('audit',{}).get('dividend_component_candidates')) for r in out),policy_candidate_reports=sum(bool(r.get('audit',{}).get('dividend_policy_candidates')) for r in out),errors=sum(r['status']=='error' for r in out),official_pass_count=None)
     Path('edinet_history/extraction_summary.json').write_text(json.dumps(summary,indent=2))
     print('EDINET extraction summary',summary)
     print('reports',len(out),'with facts',sum(r['status']=='facts_found' for r in out))
