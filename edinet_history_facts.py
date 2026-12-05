@@ -33,7 +33,7 @@ DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','C
 def extract(blob, audit=None):
     facts=[]
     audit={} if audit is None else audit
-    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={},cashflow_tag_candidates={},dividend_policy_candidates=[])
+    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={},cashflow_tag_candidates={},dividend_policy_candidates=[],policy_block_tags={})
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for name in z.namelist():
             if not name.lower().endswith('.csv') or not name.startswith('XBRL_TO_CSV/'):continue
@@ -44,8 +44,10 @@ def extract(blob, audit=None):
                 for r in reader:
                     audit['rows']+=1
                     tag=r.get('要素ID',''); ctx=r.get('コンテキストID','')
-                    if tag.endswith('DividendPolicyTextBlock') or r.get('項目名','') in ('配当政策','配当政策、テキストブロック'):
-                        if ctx.startswith('CurrentYear'):
+                    label=r.get('項目名','') or ''
+                    if ('DividendPolicy' in tag or 'PolicyOnDistributionOfSurplus' in tag or '配当政策' in label or '剰余金の配当' in label) and ('TextBlock' in tag or 'テキストブロック' in label):
+                        audit['policy_block_tags'][tag+'|'+ctx]=label
+                        if ctx.startswith('CurrentYear') or ctx in ('FilingDateInstant','FilingDateDuration'):
                             for item in extract_policy(policy_text(r.get('値')),None):
                                 if len(audit['dividend_policy_candidates'])>=100: break
                                 audit['dividend_policy_candidates'].append({**item,'element':tag,'context':ctx,'source_file':name})
