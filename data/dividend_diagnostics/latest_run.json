@@ -1,8 +1,8 @@
 {
-  "run_id": "47452616344",
-  "sha": "ea3798bb68f4c3c657579e4684dcdc0ca10edcaf",
+  "run_id": "47465676996",
+  "sha": "1bc09924d6da32ffff7596b16406944494c31177",
   "event": "push",
-  "recorded_at": "2026-12-05T00:14:20.348099+00:00",
+  "recorded_at": "2026-12-05T02:08:30.708850+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -22,6 +22,10 @@
     "coverage": "PILOT",
     "failure_reasons": {},
     "provider_outage": false,
+    "market_overlay_error": "[Errno 2] No such file or directory: 'shared_technical/index.json'",
+    "market_overlay_counts": {
+      "HOLD_MISSING_REGIME": 40
+    },
     "history_saved": 40,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
