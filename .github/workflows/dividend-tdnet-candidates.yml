@@ -33,7 +33,7 @@ jobs:
       - run: python -m unittest -v test_dividend_table_parser test_dividend_policy_candidates test_dividend_component_candidates
       - run: python dividend_tdnet_candidates.py --limit "$LIMIT"
         env:
-          LIMIT: ${{ github.event_name == 'push' && '40' || github.event.inputs.limit || '0' }}
+          LIMIT: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full-tdnet-dividend]') && '40' || github.event.inputs.limit || '0' }}
       - name: Inspect representative dividend table layouts
         run: |
           python - <<'PY'
@@ -48,3 +48,11 @@ jobs:
         with:
           name: dividend-tdnet-candidates
           path: dividend_tdnet_results/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dividend-tdnet-index
+          retention-days: 90
+          path: |
+            dividend_tdnet_results/index.json
+            dividend_tdnet_results/by_code.json
+          if-no-files-found: error
