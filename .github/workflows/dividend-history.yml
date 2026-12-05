@@ -15,6 +15,8 @@ on:
       - dividend_forecast_gate.py
       - dividend_policy_gate.py
       - dividend_market_overlay.py
+      - dividend_evidence_join.py
+      - test_dividend_evidence_join.py
       - test_dividend_market_overlay.py
       - dividend_entry_plan.py
       - test_dividend_entry_plan.py
@@ -40,7 +42,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan test_dividend_market_overlay
+        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan test_dividend_market_overlay test_dividend_evidence_join
       - id: universe
         name: Pin AVWAP universe revision
         run: |
@@ -59,6 +61,28 @@ jobs:
           if [ -n "$run" ]; then
             gh run download "$run" --name technical-market-diagnostics --dir shared_technical || echo 'Technical evidence unavailable'
           fi
+      - name: Retrieve candidate dividend evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shared_dividend_tdnet shared_dividend_edinet
+          # Prefer full scheduled collections; use pilot only for diagnostics if none exists.
+          for source in tdnet edinet; do
+            if [ "$source" = tdnet ]; then
+              workflow=dividend-tdnet-candidates.yml
+              artifact=dividend-tdnet-candidates
+            else
+              workflow=edinet-history-pilot.yml
+              artifact=EDINET-history-pilot
+            fi
+            run=$(gh run list --workflow "$workflow" --event schedule --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+            if [ -z "$run" ]; then
+              run=$(gh run list --workflow "$workflow" --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+            fi
+            if [ -n "$run" ]; then
+              gh run download "$run" --name "$artifact" --dir "shared_dividend_$source" || echo "$source evidence unavailable"
+            fi
+          done
       - id: collector
         name: Run diagnostics
         env:
