@@ -16,6 +16,8 @@ on:
       - dividend_policy_gate.py
       - dividend_market_overlay.py
       - dividend_evidence_join.py
+      - dividend_readiness.py
+      - test_dividend_readiness.py
       - test_dividend_evidence_join.py
       - test_dividend_market_overlay.py
       - dividend_entry_plan.py
@@ -42,7 +44,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan test_dividend_market_overlay test_dividend_evidence_join
+        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan test_dividend_market_overlay test_dividend_evidence_join test_dividend_readiness
       - id: universe
         name: Pin AVWAP universe revision
         run: |
@@ -125,7 +127,7 @@ jobs:
           dest="$tmp/repo/data/dividend_diagnostics"
           mkdir -p "$dest"
           rm -f "$dest"/part-*.json
-          cp dividend_results/index.json "$dest/"
+          cp dividend_results/index.json dividend_results/verification_queue.json "$dest/"
           find dividend_results -name 'part-*.json' -exec cp {} "$dest/" \;
           cd "$tmp/repo"
           git config user.name 'github-actions[bot]'
