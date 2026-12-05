@@ -9,6 +9,7 @@ import pandas as pd
 import yfinance as yf
 from dividend_forecast_gate import assess as assess_forecast
 from dividend_market_overlay import load as load_market, assess as assess_market
+from dividend_evidence_join import load as load_candidates, assess as assess_candidates
 
 def metrics(h, asof):
     end=pd.Timestamp(asof)
@@ -72,6 +73,7 @@ def main():
     market={}; technical={}; market_error=None
     try: market,technical=load_market('shared_technical',asof,idx['total_rows'])
     except (OSError,ValueError,KeyError,TypeError) as e: market_error=str(e)[:180]
+    candidate_data,candidate_coverage,candidate_errors=load_candidates('shared_dividend_tdnet','shared_dividend_edinet')
     rows=[]
     history_dir=Path(a.output)/'history'/asof
     history_dir.mkdir(parents=True,exist_ok=True)
@@ -117,6 +119,7 @@ def main():
             except Exception as e: row.update(status='unavailable',reason=str(e)[:180],watch=False)
             row['forecast_research']=assess_forecast(row,evidence.get(r.code),asof)
             row['market_overlay']=assess_market(technical.get(r.code),market,asof)
+            row['evidence_candidates']=assess_candidates(r.code,candidate_data,asof,row.get('close') if row.get('status')=='ok' else None)
             rows.append(row)
         print('attempted',len(rows),'of',len(u),flush=True)
         time.sleep(1)
@@ -138,6 +141,9 @@ def main():
     result['provider_outage']=consecutive_empty>=3
     result['market_overlay_error']=market_error
     result['market_overlay_counts']=dict(Counter(r['market_overlay']['timing_research'] for r in rows))
+    result['candidate_source_coverage']=candidate_coverage
+    result['candidate_source_errors']=candidate_errors
+    result['candidate_join_counts']={k:sum(bool(r['evidence_candidates'].get(k)) for r in rows) for k in ('tdnet_documents','annual_documents','forecast_total_dps_candidate','annual_candidate','forecast_conflict')}
     result['history_saved']=len(list(history_dir.glob('*.csv.gz')))
     result['history_basis']='Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time'
     result['observed_batch_last_dates']=dict(observed_dates)
