@@ -1,0 +1,53 @@
+name: EDINET dividend rolling archive
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['EDINET history pilot']
+    types: [completed]
+    branches: [main]
+  push:
+    paths:
+      - edinet_dividend_archive.py
+      - test_edinet_dividend_archive.py
+      - .github/workflows/edinet-dividend-archive.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: edinet-dividend-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_edinet_dividend_archive
+      - name: Retrieve prior archive and full monthly indices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p sources
+          prior=$(gh run list --workflow edinet-dividend-archive.yml --status success --branch main --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$prior" ]; then
+            gh run download "$prior" --name edinet-rolling-index --dir "sources/prior-$prior" || rm -rf "sources/prior-$prior"
+          fi
+          runs=$(gh run list --workflow edinet-history-pilot.yml --status success --branch main --limit 100 --json databaseId,event,displayTitle | jq -r '.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Start June EDINET full eligible filing acquisition"))) | .databaseId')
+          for run in $runs; do
+            gh run download "$run" --name edinet-dividend-index --dir "sources/$run" || { rm -rf "sources/$run"; continue; }
+            if ! jq -e '.source_coverage=="FULL_ELIGIBLE_ATTEMPT"' "sources/$run/dividend_index.json" >/dev/null; then rm -rf "sources/$run"; fi
+          done
+          python edinet_dividend_archive.py sources/* --output rolling_edinet
+      - uses: actions/upload-artifact@v5
+        with:
+          name: edinet-rolling-index
+          path: rolling_edinet/
+          retention-days: 90
+          if-no-files-found: error
