@@ -14,6 +14,8 @@ on:
     paths:
       - dividend_forecast_gate.py
       - dividend_policy_gate.py
+      - dividend_market_overlay.py
+      - test_dividend_market_overlay.py
       - dividend_entry_plan.py
       - test_dividend_entry_plan.py
       - test_dividend_policy_gate.py
@@ -23,6 +25,7 @@ on:
       - .github/workflows/dividend-history.yml
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: dividend-history-diagnostics
   cancel-in-progress: false
@@ -47,6 +50,15 @@ jobs:
           base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/$rev/data
           curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
           curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
+      - name: Retrieve full technical evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shared_technical
+          run=$(gh run list --workflow technical-diagnostics.yml --event workflow_run --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$run" ]; then
+            gh run download "$run" --name technical-market-diagnostics --dir shared_technical || echo 'Technical evidence unavailable'
+          fi
       - id: collector
         name: Run diagnostics
         env:
