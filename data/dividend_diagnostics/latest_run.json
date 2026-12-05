@@ -1,8 +1,8 @@
 {
-  "run_id": "47501790099",
-  "sha": "e5681b50b3e4c02ac995735179bbe5b3343efae1",
+  "run_id": "47501805959",
+  "sha": "109ec86bfca4346709b03e4091275ba004b4b8e8",
   "event": "push",
-  "recorded_at": "2026-12-05T08:58:56.747964+00:00",
+  "recorded_at": "2026-12-05T08:59:26.788363+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -26,15 +26,15 @@
     "market_overlay_counts": {
       "HOLD_MISSING_REGIME": 40
     },
-    "candidate_source_coverage": {},
-    "candidate_source_errors": {
-      "tdnet": "[Errno 2] No such file or directory: 'shared_dividend_tdnet/index.json'",
-      "edinet": "[Errno 2] No such file or directory: 'shared_dividend_edinet/dividend_index.json'"
+    "candidate_source_coverage": {
+      "tdnet": "PILOT",
+      "edinet": "PILOT"
     },
+    "candidate_source_errors": {},
     "candidate_join_counts": {
-      "tdnet_documents": 0,
+      "tdnet_documents": 25,
       "annual_documents": 0,
-      "forecast_total_dps_candidate": 0,
+      "forecast_total_dps_candidate": 15,
       "annual_candidate": 0,
       "forecast_conflict": 0
     },
