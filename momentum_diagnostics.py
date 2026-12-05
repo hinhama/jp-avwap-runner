@@ -2,15 +2,16 @@
 import math
 import pandas as pd
 
-def momentum(frame,asof):
+def _momentum(frame,asof,close_only=False):
     h=frame.copy()
     idx=pd.DatetimeIndex(h.index)
     if idx.tz is not None: idx=idx.tz_convert('Asia/Tokyo').tz_localize(None)
     h.index=idx.normalize()
-    h=h.sort_index().loc[:pd.Timestamp(asof),['Close','High','Low']].dropna()
+    columns=['Close'] if close_only else ['Close','High','Low']
+    h=h.sort_index().loc[:pd.Timestamp(asof),columns].dropna()
     if h.index.has_duplicates or len(h)<80 or h.index[-1]!=pd.Timestamp(asof):
         raise ValueError('invalid momentum history')
-    if not h.apply(lambda x:x.map(math.isfinite)).all().all() or ((h.Low<=0)|(h.Low>h.Close)|(h.High<h.Close)).any():
+    if not h.apply(lambda x:x.map(math.isfinite)).all().all() or (h.Close<=0).any() or (not close_only and ((h.Low<=0)|(h.Low>h.Close)|(h.High<h.Close)).any()):
         raise ValueError('invalid momentum bars')
     c=h.Close
     d=c.diff()
@@ -28,6 +29,7 @@ def momentum(frame,asof):
     sig=macd.ewm(span=9,adjust=False,min_periods=9).mean()
     hist=macd-sig
     def divergence(side,osc):
+        if close_only: return None
         p=h.Low if side=='long' else h.High
         piv=[]
         for i in range(max(35,len(p)-70),len(p)-3):
@@ -42,4 +44,11 @@ def momentum(frame,asof):
         return bool(p.iloc[b]<p.iloc[a] and y>x) if side=='long' else bool(p.iloc[b]>p.iloc[a] and y<x)
     return dict(rsi14=float(rs.iloc[-1]),macd=float(macd.iloc[-1]),macd_signal=float(sig.iloc[-1]),
                 macd_hist=float(hist.iloc[-1]),divergence={side:{'rsi':divergence(side,rs),'macd':divergence(side,macd)} for side in ('long','short')},
-                decision='diagnostic_only')
+                quality='CLOSE_ONLY' if close_only else 'OHLC',decision='diagnostic_only')
+
+
+def momentum(frame,asof):
+    return _momentum(frame,asof)
+
+def close_momentum(frame,asof):
+    return _momentum(frame,asof,close_only=True)
