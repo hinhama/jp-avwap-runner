@@ -5,6 +5,8 @@ on:
     paths:
       - dividend_tdnet_candidates.py
       - dividend_table_parser.py
+      - dividend_policy_candidates.py
+      - test_dividend_policy_candidates.py
       - test_dividend_table_parser.py
       - .github/workflows/dividend-tdnet-candidates.yml
 permissions:
@@ -19,7 +21,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pymupdf
-      - run: python -m unittest -v test_dividend_table_parser
+      - run: python -m unittest -v test_dividend_table_parser test_dividend_policy_candidates
       - run: python dividend_tdnet_candidates.py --limit 40
       - name: Inspect representative dividend table layouts
         run: |
