@@ -61,12 +61,18 @@ def extract(blob, audit=None):
                     facts.append(dict(element=tag,context=ctx,value=r.get('値'),unit='JPY',source_file=name))
     return facts
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=20);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=20);p.add_argument('--priority-universe');a=p.parse_args()
     reports=json.loads(Path('edinet_history/reports.json').read_text())
     reports=[r for r in reports if r.get('docTypeCode')=='120' and r.get('csvFlag')=='1' and r.get('withdrawalStatus')=='0' and r.get('disclosureStatus')=='0']
     reports=sorted(reports,key=lambda r:(r['submitDateTime'],r['docID']))
     eligible=len(reports)
+    priority=set()
+    if a.limit>0 and a.priority_universe:
+        with open(a.priority_universe,encoding='utf-8-sig') as f:
+            priority=set(sorted({r['code'] for r in csv.DictReader(f)})[:40])
+        reports.sort(key=lambda r:((r.get('secCode') or '')[:4] not in priority,r['submitDateTime'],r['docID']))
     if a.limit>0: reports=reports[:a.limit]
+    print('EDINET targeted pilot priority matches',sum((r.get('secCode') or '')[:4] in priority for r in reports),'of',len(reports))
     key=os.environ['EDINET_API_KEY']; session=requests.Session();out=[]
     root=Path('edinet_history/documents');root.mkdir(exist_ok=True)
     for r in reports:
