@@ -75,8 +75,16 @@ jobs:
           print('Annual reports:',len(annual),'corrections:',sum(r.get('docTypeCode')=='130' for r in rows))
           print(s)
           PY
+      - name: Retrieve overlapping pilot universe
+        if: github.event_name == 'push'
+        run: curl -fsSL --retry 3 https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv -o pilot_universe.csv
       - name: Extract historical financial facts
-        run: python edinet_history_facts.py --limit "$LIMIT"
+        run: |
+          if [ -f pilot_universe.csv ]; then
+            python edinet_history_facts.py --limit "$LIMIT" --priority-universe pilot_universe.csv
+          else
+            python edinet_history_facts.py --limit "$LIMIT"
+          fi
         env:
           LIMIT: ${{ github.event_name == 'push' && '60' || github.event.inputs.limit || '0' }}
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
