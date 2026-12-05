@@ -85,6 +85,15 @@ jobs:
               index=dividend_index.json
             fi
             dest="shared_dividend_$source"
+            if [ "$source" = edinet ]; then
+              archive=$(gh run list --workflow edinet-dividend-archive.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)
+              if [ -n "$archive" ]; then
+                gh run download "$archive" --name edinet-rolling-index --dir "$dest" || true
+                if [ -f "$dest/dividend_index.json" ] && [ -f "$dest/dividend_by_code.json" ]; then
+                  continue
+                fi
+              fi
+            fi
             run=$(gh run list --workflow "$workflow" --branch main --status success --limit 30 --json databaseId,event,displayTitle | jq -r --arg marker "$marker" '[.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains($marker)))][0].databaseId // empty')
             if [ -n "$run" ]; then
               gh run download "$run" --name "$artifact" --dir "$dest" || gh run download "$run" --name "$legacy" --dir "$dest" || echo "$source full evidence unavailable"
