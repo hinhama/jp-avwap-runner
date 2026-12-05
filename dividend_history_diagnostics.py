@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 from dividend_forecast_gate import assess as assess_forecast
+from dividend_market_overlay import load as load_market, assess as assess_market
 
 def metrics(h, asof):
     end=pd.Timestamp(asof)
@@ -68,6 +69,9 @@ def main():
     if a.limit: u=u.head(a.limit)
     evidence_path=Path('data/dividend_evidence/verified.json')
     evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else {}
+    market={}; technical={}; market_error=None
+    try: market,technical=load_market('shared_technical',asof,idx['total_rows'])
+    except (OSError,ValueError,KeyError,TypeError) as e: market_error=str(e)[:180]
     rows=[]
     history_dir=Path(a.output)/'history'/asof
     history_dir.mkdir(parents=True,exist_ok=True)
@@ -112,6 +116,7 @@ def main():
                 saved.to_csv(history_dir/(r.code+'.csv.gz'),index_label='Date',compression='gzip')
             except Exception as e: row.update(status='unavailable',reason=str(e)[:180],watch=False)
             row['forecast_research']=assess_forecast(row,evidence.get(r.code),asof)
+            row['market_overlay']=assess_market(technical.get(r.code),market,asof)
             rows.append(row)
         print('attempted',len(rows),'of',len(u),flush=True)
         time.sleep(1)
@@ -131,6 +136,8 @@ def main():
         (out/f'part-{i//50:03d}.json').write_text(json.dumps(watch[i:i+50],ensure_ascii=False,allow_nan=False))
     result['failure_reasons']=dict(Counter(r.get('reason','unknown') for r in rows if r['status']!='ok'))
     result['provider_outage']=consecutive_empty>=3
+    result['market_overlay_error']=market_error
+    result['market_overlay_counts']=dict(Counter(r['market_overlay']['timing_research'] for r in rows))
     result['history_saved']=len(list(history_dir.glob('*.csv.gz')))
     result['history_basis']='Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time'
     result['observed_batch_last_dates']=dict(observed_dates)
