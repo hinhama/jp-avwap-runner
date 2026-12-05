@@ -2,6 +2,7 @@
 import pandas as pd
 from pathlib import Path
 from benchmark_diagnostics import closes
+from momentum_diagnostics import momentum
 def validated_frame(h,asof):
     c=closes(h,asof)
     if len(c)<225: raise ValueError('insufficient warmup')
@@ -15,15 +16,29 @@ def validated_frame(h,asof):
 def acquire(ticker,asof):
     end=pd.Timestamp(asof)+pd.Timedelta(days=1)
     errors=[]
+    partial=None
+    def consider(h,source):
+        nonlocal partial
+        h=validated_frame(h,asof)
+        try:
+            momentum(h,asof)
+            return h,source
+        except (KeyError,ValueError) as e:
+            if partial is None: partial=(h,source)
+            errors.append(source+': '+str(e)[:120])
+            return None
     cache=Path('shared_nikkei/nikkei_history.csv')
     if cache.is_file():
         try:
             h=pd.read_csv(cache,index_col='Date',parse_dates=['Date'])
-            return validated_frame(h,asof),'same_session_probe_artifact'
+            candidate=consider(h,'same_session_probe_artifact')
+            if candidate is not None: return candidate
         except Exception as e: errors.append('probe: '+str(e)[:160])
     for kwargs in [dict(period='2y'),dict(start=str((end-pd.Timedelta(days=730)).date()),end=str(end.date()))]:
         try:
             h=ticker.history(**kwargs,auto_adjust=False,timeout=25)
-            return validated_frame(h,asof),('period_2y' if 'period' in kwargs else 'explicit_range')
+            candidate=consider(h,'period_2y' if 'period' in kwargs else 'explicit_range')
+            if candidate is not None: return candidate
         except Exception as e: errors.append(str(e)[:160])
+    if partial is not None: return partial
     raise ValueError('Nikkei unavailable: '+'; '.join(errors))
