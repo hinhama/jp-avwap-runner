@@ -2,6 +2,16 @@
 import csv,io,json,os,zipfile,argparse,time,hashlib,datetime
 from pathlib import Path
 import requests
+from html.parser import HTMLParser
+from dividend_policy_candidates import extract as extract_policy
+
+class Text(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.parts=[]
+    def handle_data(self,data): self.parts.append(data)
+
+def policy_text(value):
+    p=Text(); p.feed(value or ''); return ' '.join(p.parts)
 
 TAGS={
 'net_assets':{'jppfs_cor:NetAssets'},
@@ -23,7 +33,7 @@ DEBT={'jppfs_cor:'+x for x in ['ShortTermLoansPayable','LongTermLoansPayable','C
 def extract(blob, audit=None):
     facts=[]
     audit={} if audit is None else audit
-    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={},cashflow_tag_candidates={})
+    audit.update(csv_files=0,rows=0,known_tags=0,contexts={},units={},consolidation={},cashflow_tag_candidates={},dividend_policy_candidates=[])
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for name in z.namelist():
             if not name.lower().endswith('.csv') or not name.startswith('XBRL_TO_CSV/'):continue
@@ -34,6 +44,11 @@ def extract(blob, audit=None):
                 for r in reader:
                     audit['rows']+=1
                     tag=r.get('要素ID',''); ctx=r.get('コンテキストID','')
+                    if tag.endswith('DividendPolicyTextBlock') or r.get('項目名','') in ('配当政策','配当政策、テキストブロック'):
+                        if ctx.startswith('CurrentYear'):
+                            for item in extract_policy(policy_text(r.get('値')),None):
+                                if len(audit['dividend_policy_candidates'])>=100: break
+                                audit['dividend_policy_candidates'].append({**item,'element':tag,'context':ctx,'source_file':name})
                     if ctx in ('CurrentYearDuration','Prior1YearDuration') and r.get('連結・個別')=='連結' and r.get('ユニットID')=='JPY' and any(k in r.get('項目名','') for k in ('固定資産の取得','無形資産の取得','配当金の支払','配当金の支払い','設備の取得')):
                         audit['cashflow_tag_candidates'][tag]=r.get('項目名','')
                     if tag not in DEBT and not any(tag in tags for tags in TAGS.values()):continue
@@ -47,7 +62,9 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=20);a=p.parse_args()
     reports=json.loads(Path('edinet_history/reports.json').read_text())
     reports=[r for r in reports if r.get('docTypeCode')=='120' and r.get('csvFlag')=='1' and r.get('withdrawalStatus')=='0' and r.get('disclosureStatus')=='0']
-    reports=sorted(reports,key=lambda r:(r['submitDateTime'],r['docID']))[:a.limit]
+    reports=sorted(reports,key=lambda r:(r['submitDateTime'],r['docID']))
+    eligible=len(reports)
+    if a.limit>0: reports=reports[:a.limit]
     key=os.environ['EDINET_API_KEY']; session=requests.Session();out=[]
     root=Path('edinet_history/documents');root.mkdir(exist_ok=True)
     for r in reports:
@@ -67,6 +84,9 @@ def main():
         print('EDINET audit',r['docID'],r.get('secCode'),row['status'],row.get('error'),json.dumps(row.get('audit',{}),ensure_ascii=False))
         time.sleep(1)
     Path('edinet_history/facts_pilot.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+    summary=dict(eligible=eligible,attempted=len(out),coverage='FULL_ELIGIBLE_ATTEMPT' if len(out)==eligible else 'PILOT',facts_found=sum(r['status']=='facts_found' for r in out),policy_candidate_reports=sum(bool(r.get('audit',{}).get('dividend_policy_candidates')) for r in out),errors=sum(r['status']=='error' for r in out),official_pass_count=None)
+    Path('edinet_history/extraction_summary.json').write_text(json.dumps(summary,indent=2))
+    print('EDINET extraction summary',summary)
     print('reports',len(out),'with facts',sum(r['status']=='facts_found' for r in out))
     if not any(r['status']=='facts_found' for r in out):raise SystemExit('No matching facts')
 if __name__=='__main__':main()
