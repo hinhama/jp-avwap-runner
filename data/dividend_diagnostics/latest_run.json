@@ -1,8 +1,8 @@
 {
-  "run_id": "47501805959",
-  "sha": "109ec86bfca4346709b03e4091275ba004b4b8e8",
+  "run_id": "47508726217",
+  "sha": "042bf6b32d12dd9ff28f36a7a0b891a9da75cace",
   "event": "push",
-  "recorded_at": "2026-12-05T08:59:26.788363+00:00",
+  "recorded_at": "2026-12-05T10:19:30.209889+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -37,6 +37,26 @@
       "forecast_total_dps_candidate": 15,
       "annual_candidate": 0,
       "forecast_conflict": 0
+    },
+    "readiness": {
+      "official_pass_count": null,
+      "review_required": 40,
+      "observed_counts": {
+        "price_history": 40,
+        "tdnet_document": 25,
+        "total_forecast": 20,
+        "policy_candidate": 2
+      },
+      "missing_counts": {
+        "aligned_avwap": 35,
+        "formal_rule_and_market_gate_validation": 40,
+        "same_session_regime": 40,
+        "verified_current_company_disclosure": 40,
+        "verified_dividend_safety": 40,
+        "verified_latest_ordinary_dps": 40,
+        "verified_ordinary_yield_history": 40
+      },
+      "three_source_overlap": 0
     },
     "history_saved": 40,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
