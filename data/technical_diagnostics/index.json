@@ -4,36 +4,149 @@
   "universe": 3689,
   "attempted": 3689,
   "shared_price_usable": 3552,
-  "usable": 3552,
-  "unavailable": 137,
-  "watch_count": 1857,
+  "usable": 3580,
+  "unavailable": 109,
+  "watch_count": 1870,
   "categories": {
     "breakout_watch": 24,
-    "compression_watch": 369,
-    "trend_watch": 591,
-    "swing_pattern_watch": 1258,
+    "compression_watch": 374,
+    "trend_watch": 596,
+    "swing_pattern_watch": 1268,
     "p5_research": 62
   },
   "market": {
-    "quality": "UNAVAILABLE",
+    "asof": "2026-12-04",
+    "close": 59944.73046875,
+    "ma": {
+      "5": 60522.7921875,
+      "25": 60083.44734375,
+      "75": 63964.77046875,
+      "200": 62521.716484375
+    },
+    "slope5": {
+      "5": 0.04963800109994354,
+      "25": -0.008187104164202874,
+      "75": -0.0065189371637499605,
+      "200": 0.0026358594696125337
+    },
+    "raw_grade": "C",
+    "prior20_high": 61609.8984375,
+    "prior20_low": 56436.6484375,
     "official_grade": null,
-    "reason": "\"['High', 'Low'] not in index\""
+    "quality": "PRICE_ONLY_NO_HYSTERESIS",
+    "history_request": "period_2y",
+    "momentum": {
+      "rsi14": 47.53712290725438,
+      "macd": -731.1826237291752,
+      "macd_signal": -1197.2588706515273,
+      "macd_hist": 466.0762469223521,
+      "divergence": {
+        "long": {
+          "rsi": true,
+          "macd": false
+        },
+        "short": {
+          "rsi": false,
+          "macd": false
+        }
+      },
+      "quality": "OHLC",
+      "decision": "diagnostic_only"
+    },
+    "hysteresis": {
+      "asof": "2026-12-04",
+      "quality": "PRICE_ONLY_HYSTERESIS",
+      "research_grade": "C",
+      "official_grade": null,
+      "history": [
+        {
+          "date": "2026-11-20",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-11-24",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-11-25",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-11-26",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-11-27",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-11-30",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-12-01",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-12-02",
+          "raw": "B",
+          "grade": "C",
+          "pending": "B",
+          "count": 1
+        },
+        {
+          "date": "2026-12-03",
+          "raw": "B",
+          "grade": "B",
+          "pending": null,
+          "count": 0
+        },
+        {
+          "date": "2026-12-04",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
+        }
+      ]
+    }
   },
   "tdnet_run_id": "47339477904",
   "tdnet_event_verified": 2362,
   "avwap_history_usable": 2866,
   "avwap_position_usable": 3552,
-  "relative_strength_usable": 0,
-  "two_week_usable": 3537,
+  "relative_strength_usable": 3580,
+  "two_week_usable": 3565,
   "two_week_watch": 3,
   "financial_rows": 3689,
   "financial_error": null,
   "kabuoji_usable": 2461,
   "kabuoji_fujiko_overlap": 0,
-  "fujiko_usable": 3537,
+  "fujiko_usable": 3565,
   "fujiko_fresh": 0,
   "fujiko_watch": 18,
-  "pattern_usable": 3552,
+  "pattern_usable": 3580,
   "official_pass_count": null,
   "coverage": "FULL_ATTEMPT",
   "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -79,7 +192,7 @@
   ],
   "failure_reasons": {
     "invalid OHLCV": 62,
-    "short or stale history": 75
+    "short or stale history": 47
   },
   "provider_outage": false
 }
