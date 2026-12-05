@@ -44,5 +44,7 @@ def assess(history,evidence,asof):
         out['decision']='research_only'
     from dividend_policy_gate import assess as assess_policy
     out['safety_gate']=assess_policy(e)
+    from dividend_entry_plan import assess as assess_entry
+    out['entry_plan']=assess_entry(ordinary,e.get('ordinary_yield_observations',[]),asof,ordinary_verified=e.get('special_dividend_excluded') is True,history_verified=e.get('ordinary_yield_history_verified') is True)
     out['missing'].append('formal_rule_and_market_gate_validation')
     return out
