@@ -1,8 +1,8 @@
 {
-  "run_id": "47465676996",
-  "sha": "1bc09924d6da32ffff7596b16406944494c31177",
+  "run_id": "47465705470",
+  "sha": "0c20f8c1c2d2ccfbb431a116f5534345c934415e",
   "event": "push",
-  "recorded_at": "2026-12-05T02:08:30.708850+00:00",
+  "recorded_at": "2026-12-05T02:08:58.068884+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -22,7 +22,7 @@
     "coverage": "PILOT",
     "failure_reasons": {},
     "provider_outage": false,
-    "market_overlay_error": "[Errno 2] No such file or directory: 'shared_technical/index.json'",
+    "market_overlay_error": null,
     "market_overlay_counts": {
       "HOLD_MISSING_REGIME": 40
     },
