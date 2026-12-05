@@ -14,7 +14,7 @@ from financial_shared_reader import load as load_financial
 from kabuoji_quality_diagnostics import assess as assess_quality
 from fujiko_momentum_diagnostics import inputs as fujiko_inputs, rank_universe
 from fujiko_phase_history import update as update_phases, load as load_phases
-from momentum_diagnostics import momentum
+from momentum_diagnostics import momentum, close_momentum
 from benchmark_diagnostics import benchmark, relative
 from nikkei_history import acquire as acquire_nikkei
 from pattern_evidence import avwap_evidence
@@ -56,7 +56,11 @@ def main():
         try:
             market['momentum']=momentum(candidate,asof)
         except (KeyError,ValueError) as e:
-            market['momentum']={'quality':'UNAVAILABLE','reason':str(e)}
+            try:
+                market['momentum']=close_momentum(candidate,asof)
+                market['momentum']['ohlc_unavailable_reason']=str(e)[:180]
+            except (KeyError,ValueError) as exc:
+                market['momentum']={'quality':'UNAVAILABLE','reason':str(exc)}
         try:
             market['hysteresis']=regime_history(candidate,asof)
         except ValueError as e:
