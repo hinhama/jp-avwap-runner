@@ -145,7 +145,8 @@ def main():
     result['market_overlay_counts']=dict(Counter(r['market_overlay']['timing_research'] for r in rows))
     result['candidate_source_coverage']=candidate_coverage
     result['candidate_source_errors']=candidate_errors
-    result['candidate_join_counts']={k:sum(bool(r['evidence_candidates'].get(k)) for r in rows) for k in ('tdnet_documents','annual_documents','forecast_total_dps_candidate','annual_candidate','forecast_conflict')}
+    result['candidate_join_counts']={k:sum(bool(r['evidence_candidates'].get(k)) for r in rows) for k in ('tdnet_documents','annual_documents','annual_candidate','forecast_conflict','component_candidates')}
+    result['candidate_join_counts']['forecast_total_dps_candidate']=sum(r['evidence_candidates'].get('forecast_total_dps_candidate') is not None for r in rows)
     queue,readiness_summary=summarize_readiness(rows)
     (out/'verification_queue.json').write_text(json.dumps(queue,ensure_ascii=False,allow_nan=False))
     result['readiness']=readiness_summary
