@@ -17,6 +17,8 @@ on:
       - edinet_history.py
       - edinet_history_facts.py
       - dividend_policy_candidates.py
+      - dividend_component_candidates.py
+      - test_dividend_component_candidates.py
       - dividend_cashflow_evidence.py
       - test_dividend_cashflow_evidence.py
       - edinet_dividend_index.py
@@ -36,7 +38,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
-      - run: python -m unittest -v test_dividend_cashflow_evidence test_edinet_dividend_index
+      - run: python -m unittest -v test_dividend_cashflow_evidence test_edinet_dividend_index test_dividend_component_candidates
       - name: Select filing month
         env:
           EVENT: ${{ github.event_name }}
