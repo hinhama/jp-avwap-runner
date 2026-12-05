@@ -1,8 +1,8 @@
 {
-  "run_id": "47451906148",
-  "sha": "d3d65d408260392f8f37cd0eda25a28cf2c842af",
+  "run_id": "47520783400",
+  "sha": "f6780268e4cf42f9c3b0ebea8d53a6a3068e089a",
   "event": "push",
-  "recorded_at": "2026-12-05T00:07:17.244218+00:00",
+  "recorded_at": "2026-12-05T12:39:30.371826+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -43,10 +43,24 @@
       "prior20_low": 56436.6484375,
       "official_grade": null,
       "quality": "PRICE_ONLY_NO_HYSTERESIS",
-      "history_request": "same_session_probe_artifact",
+      "history_request": "period_2y",
       "momentum": {
-        "quality": "UNAVAILABLE",
-        "reason": "\"['High', 'Low'] not in index\""
+        "rsi14": 47.53712290725438,
+        "macd": -731.1826237291752,
+        "macd_signal": -1197.2588706515273,
+        "macd_hist": 466.0762469223521,
+        "divergence": {
+          "long": {
+            "rsi": true,
+            "macd": false
+          },
+          "short": {
+            "rsi": false,
+            "macd": false
+          }
+        },
+        "quality": "OHLC",
+        "decision": "diagnostic_only"
       },
       "hysteresis": {
         "asof": "2026-12-04",
