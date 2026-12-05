@@ -75,13 +75,13 @@ jobs:
               workflow=dividend-tdnet-candidates.yml
               artifact=dividend-tdnet-index
               legacy=dividend-tdnet-candidates
-              marker='[full-tdnet-dividend]'
+              marker='Start verified TDnet all-document evidence acquisition'
               index=index.json
             else
               workflow=edinet-history-pilot.yml
               artifact=edinet-dividend-index
               legacy=EDINET-history-pilot
-              marker='[full-edinet-june]'
+              marker='Start June EDINET full eligible filing acquisition'
               index=dividend_index.json
             fi
             dest="shared_dividend_$source"
