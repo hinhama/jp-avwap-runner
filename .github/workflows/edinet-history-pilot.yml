@@ -88,7 +88,7 @@ jobs:
             python edinet_history_facts.py --limit "$LIMIT"
           fi
         env:
-          LIMIT: ${{ github.event_name == 'push' && '60' || github.event.inputs.limit || '0' }}
+          LIMIT: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full-edinet-june]') && '60' || github.event.inputs.limit || '0' }}
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
       - name: Audit dividend cash flow candidate coverage
         run: |
@@ -115,3 +115,11 @@ jobs:
           name: EDINET-history-pilot
           retention-days: 90
           path: edinet_history/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: edinet-dividend-index
+          retention-days: 90
+          path: |
+            edinet_history/dividend_index.json
+            edinet_history/dividend_by_code.json
+          if-no-files-found: error
