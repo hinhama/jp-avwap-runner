@@ -43,11 +43,18 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=40);a=p.parse_args()
     with open('data/tdnet/verification.csv',encoding='utf-8-sig') as f:
         rows=[r for r in csv.DictReader(f) if r['verification']=='E2' and re.fullmatch('[0-9a-f]{64}',r['pdf_sha256'])]
+    # Deduplicate exact documents; do not treat an older filing as the latest disclosure.
+    rows=sorted({(r['code'],r['disclosure_date'],r['pdf_sha256']):r for r in rows}.values(),key=lambda r:(r['code'],r['disclosure_date'],r['pdf_sha256']))
+    eligible=len(rows)
     if a.limit: rows=rows[:a.limit]
     with ThreadPoolExecutor(max_workers=3) as pool: result=list(pool.map(collect,rows))
     dest=Path('dividend_tdnet_results');dest.mkdir(exist_ok=True)
     (dest/'candidates.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-    summary=dict(attempted=len(rows),candidate=sum(r['status']=='candidate' for r in result),quality='CANDIDATE_ONLY',official_pass_count=None,parsed_total_dps=sum(any(p['forecast_total_dps'] is not None for p in r.get('total_dps_candidates',[])) for r in result))
+    compact={}
+    for r in result:
+        compact.setdefault(r['code'],[]).append({k:r.get(k) for k in ('code','disclosure_date','source_url','pdf_sha256','status','quality','verified','total_dps_candidates','policy_candidates')})
+    (dest/'by_code.json').write_text(json.dumps(compact,ensure_ascii=False,indent=2))
+    summary=dict(eligible_documents=eligible,coverage='FULL_ELIGIBLE_ATTEMPT' if len(rows)==eligible else 'PILOT',attempted=len(rows),candidate=sum(r['status']=='candidate' for r in result),quality='CANDIDATE_ONLY',official_pass_count=None,parsed_total_dps=sum(any(p['forecast_total_dps'] is not None for p in r.get('total_dps_candidates',[])) for r in result))
     summary['policy_candidate_coverage']={k:sum(any(p['kind']==k for p in r.get('policy_candidates',[])) for r in result) for k in ('progressive','doe','special','ordinary','policy_change')}
     (dest/'index.json').write_text(json.dumps(summary,indent=2))
     print(summary)
