@@ -68,21 +68,32 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p shared_dividend_tdnet shared_dividend_edinet
-          # Prefer full scheduled collections; use pilot only for diagnostics if none exists.
+          # Prefer completed full runs, including explicit full push requests.
+          # Compact indices avoid repeatedly downloading large document archives.
           for source in tdnet edinet; do
             if [ "$source" = tdnet ]; then
               workflow=dividend-tdnet-candidates.yml
-              artifact=dividend-tdnet-candidates
+              artifact=dividend-tdnet-index
+              legacy=dividend-tdnet-candidates
+              marker='[full-tdnet-dividend]'
+              index=index.json
             else
               workflow=edinet-history-pilot.yml
-              artifact=EDINET-history-pilot
+              artifact=edinet-dividend-index
+              legacy=EDINET-history-pilot
+              marker='[full-edinet-june]'
+              index=dividend_index.json
             fi
-            run=$(gh run list --workflow "$workflow" --event schedule --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-            if [ -z "$run" ]; then
-              run=$(gh run list --workflow "$workflow" --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-            fi
+            dest="shared_dividend_$source"
+            run=$(gh run list --workflow "$workflow" --branch main --status success --limit 30 --json databaseId,event,displayTitle | jq -r --arg marker "$marker" '[.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains($marker)))][0].databaseId // empty')
             if [ -n "$run" ]; then
-              gh run download "$run" --name "$artifact" --dir "shared_dividend_$source" || echo "$source evidence unavailable"
+              gh run download "$run" --name "$artifact" --dir "$dest" || gh run download "$run" --name "$legacy" --dir "$dest" || echo "$source full evidence unavailable"
+            fi
+            if [ ! -f "$dest/$index" ]; then
+              run=$(gh run list --workflow "$workflow" --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+              if [ -n "$run" ]; then
+                gh run download "$run" --name "$artifact" --dir "$dest" || gh run download "$run" --name "$legacy" --dir "$dest" || echo "$source pilot evidence unavailable"
+              fi
             fi
           done
       - id: collector
