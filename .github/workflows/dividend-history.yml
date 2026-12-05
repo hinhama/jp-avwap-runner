@@ -40,7 +40,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan
+        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan test_dividend_market_overlay
       - id: universe
         name: Pin AVWAP universe revision
         run: |
