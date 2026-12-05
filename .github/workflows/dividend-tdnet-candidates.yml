@@ -1,6 +1,13 @@
 name: TDnet dividend evidence pilot
 on:
   workflow_dispatch:
+    inputs:
+      limit:
+        description: '0 = all verified document candidates; positive = pilot'
+        default: '0'
+        required: true
+  schedule:
+    - cron: '30 14 * * 1-5'
   push:
     paths:
       - dividend_tdnet_candidates.py
@@ -14,7 +21,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -22,7 +29,9 @@ jobs:
           python-version: '3.11'
       - run: pip install pymupdf
       - run: python -m unittest -v test_dividend_table_parser test_dividend_policy_candidates
-      - run: python dividend_tdnet_candidates.py --limit 40
+      - run: python dividend_tdnet_candidates.py --limit "$LIMIT"
+        env:
+          LIMIT: ${{ github.event_name == 'push' && '40' || github.event.inputs.limit || '0' }}
       - name: Inspect representative dividend table layouts
         run: |
           python - <<'PY'
