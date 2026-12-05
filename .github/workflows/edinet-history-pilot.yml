@@ -1,10 +1,22 @@
 name: EDINET history pilot
 on:
   workflow_dispatch:
+    inputs:
+      month:
+        description: 'Filing month YYYY-MM (empty = preceding calendar month)'
+        required: false
+        default: ''
+      limit:
+        description: '0 = all eligible filings, positive = pilot'
+        required: true
+        default: '0'
+  schedule:
+    - cron: '0 3 3 * *'
   push:
     paths:
       - edinet_history.py
       - edinet_history_facts.py
+      - dividend_policy_candidates.py
       - dividend_cashflow_evidence.py
       - test_dividend_cashflow_evidence.py
       - edinet_ledger.py
@@ -15,7 +27,7 @@ permissions:
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -23,7 +35,24 @@ jobs:
           python-version: '3.11'
       - run: pip install requests
       - run: python -m unittest -v test_dividend_cashflow_evidence
-      - run: python edinet_history.py --start 2026-06-01 --end 2026-06-30
+      - name: Select filing month
+        env:
+          EVENT: ${{ github.event_name }}
+          MONTH: ${{ github.event.inputs.month }}
+        run: |
+          python - <<'PY'
+          from datetime import date,timedelta,datetime
+          from zoneinfo import ZoneInfo
+          import os,calendar
+          last=datetime.now(ZoneInfo('Asia/Tokyo')).date().replace(day=1)-timedelta(days=1)
+          month='2026-06' if os.environ['EVENT']=='push' else (os.environ['MONTH'] or last.strftime('%Y-%m'))
+          start=date.fromisoformat(month+'-01')
+          end=start.replace(day=calendar.monthrange(start.year,start.month)[1])
+          if end>last: raise ValueError('filing month not completed')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write(f'EDINET_START={start}\nEDINET_END={end}\n')
+          PY
+      - run: python edinet_history.py --start "$EDINET_START" --end "$EDINET_END"
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
       - name: Validate metadata
@@ -45,8 +74,9 @@ jobs:
           print(s)
           PY
       - name: Extract historical financial facts
-        run: python edinet_history_facts.py --limit 20
+        run: python edinet_history_facts.py --limit "$LIMIT"
         env:
+          LIMIT: ${{ github.event_name == 'push' && '60' || github.event.inputs.limit || '0' }}
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
       - name: Audit dividend cash flow candidate coverage
         run: |
@@ -69,4 +99,5 @@ jobs:
         if: always()
         with:
           name: EDINET-history-pilot
+          retention-days: 90
           path: edinet_history/
