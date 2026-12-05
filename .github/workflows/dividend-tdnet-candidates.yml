@@ -20,6 +20,7 @@ on:
       - .github/workflows/dividend-tdnet-candidates.yml
 permissions:
   contents: read
+  actions: read
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -31,6 +32,15 @@ jobs:
           python-version: '3.11'
       - run: pip install pymupdf
       - run: python -m unittest -v test_dividend_table_parser test_dividend_policy_candidates test_dividend_component_candidates
+      - name: Retrieve prior full candidate index for exact-hash reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p previous_tdnet_index
+          run=$(gh run list --workflow dividend-tdnet-candidates.yml --branch main --status success --limit 30 --json databaseId,event,displayTitle | jq -r '[.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Start verified TDnet all-document evidence acquisition")))][0].databaseId // empty')
+          if [ -n "$run" ]; then
+            gh run download "$run" --name dividend-tdnet-index --dir previous_tdnet_index || echo 'Prior index unavailable; fresh acquisition'
+          fi
       - run: python dividend_tdnet_candidates.py --limit "$LIMIT"
         env:
           LIMIT: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full-tdnet-dividend]') && '40' || github.event.inputs.limit || '0' }}
@@ -41,7 +51,7 @@ jobs:
           rows=json.load(open('dividend_tdnet_results/candidates.json'))
           for r in [x for x in rows if x['status']=='candidate'][:5]:
               print('CODE',r['code'],'DATE',r['disclosure_date'])
-              for p in r['pages'][:2]: print('PAGE',p['page'],p['text'][:2500])
+              for p in r.get('pages',[])[:2]: print('PAGE',p['page'],p['text'][:2500])
           PY
       - uses: actions/upload-artifact@v5
         if: always()
