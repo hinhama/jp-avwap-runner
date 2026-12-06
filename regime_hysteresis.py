@@ -13,7 +13,7 @@ def transition(previous,raw,pending=None,count=0):
     threshold=2 if target=='B' else 3
     return (target,None,0) if count>=threshold else (previous,target,count)
 
-def history(frame,asof):
+def history(frame,asof,*,full_history=False):
     c=closes(frame,asof)
     if len(c)<225: raise ValueError('insufficient regime warmup')
     ma={n:c.rolling(n).mean() for n in (25,75,200)}
@@ -28,4 +28,4 @@ def history(frame,asof):
         grade,pending,count=transition(grade,raw,pending,count)
         rows.append(dict(date=str(c.index[i].date()),raw=raw,grade=grade,pending=pending,count=count))
     return dict(asof=asof,quality='PRICE_ONLY_HYSTERESIS',research_grade=grade,
-                official_grade=None,history=rows[-10:])
+                official_grade=None,history=rows if full_history else rows[-10:])
