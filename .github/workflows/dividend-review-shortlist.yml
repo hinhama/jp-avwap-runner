@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - dividend_review_shortlist.py
+      - dividend_ordinary_review.py
       - test_dividend_review_shortlist.py
       - .github/workflows/dividend-review-shortlist.yml
 permissions:
@@ -35,6 +36,7 @@ jobs:
           test -n "$run"
           gh run download "$run" --name dividend-history-diagnostics --dir dividend_input
           python dividend_review_shortlist.py dividend_input review_results
+          python dividend_ordinary_review.py dividend_input review_results review_results
       - uses: actions/upload-artifact@v5
         with:
           name: dividend-evidence-review
