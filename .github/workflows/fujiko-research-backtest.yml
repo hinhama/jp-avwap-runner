@@ -1,0 +1,31 @@
+name: Fujiko research backtest
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - fujiko_research_backtest.py
+      - test_fujiko_research_backtest.py
+      - .github/workflows/fujiko-research-backtest.yml
+permissions:
+  contents: read
+concurrency:
+  group: fujiko-research-backtest
+  cancel-in-progress: true
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy yfinance
+      - run: python -m unittest -v test_fujiko_research_backtest test_fujiko_momentum test_research_backtest_report
+      - run: curl -fsSL --retry 3 https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv -o universe.csv
+      - run: python fujiko_research_backtest.py universe.csv fujiko_backtest.json --limit 160
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: fujiko-research-backtest
+          path: fujiko_backtest.json
