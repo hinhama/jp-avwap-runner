@@ -1,0 +1,28 @@
+name: 2W research backtest
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - two_week_research_backtest.py
+      - test_two_week_research_backtest.py
+      - .github/workflows/two-week-research-backtest.yml
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy yfinance
+      - run: python -m unittest -v test_two_week_research_backtest test_research_backtest_report test_regime_hysteresis
+      - run: curl -fsSL --retry 3 https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv -o universe.csv
+      - run: python two_week_research_backtest.py universe.csv two_week_backtest.json --limit 160
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: two-week-research-backtest
+          path: two_week_backtest.json
