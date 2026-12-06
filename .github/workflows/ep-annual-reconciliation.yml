@@ -1,0 +1,35 @@
+name: EP annual reconciliation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_annual_reconciliation.py
+      - test_ep_annual_reconciliation.py
+      - .github/workflows/ep-annual-reconciliation.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests
+      - run: python -m unittest -v test_ep_annual_reconciliation
+      - name: Reuse original filings and compare financial facts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47595525253 --name EDINET-history-pilot --dir annual_source
+          jq -e '.coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==2194 and .errors==0' annual_source/extraction_summary.json
+          python ep_annual_reconciliation.py annual_source/facts_pilot.json data/shared_financial ep_reconciliation.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-annual-reconciliation
+          path: ep_reconciliation.json
+          retention-days: 90
+          if-no-files-found: error
