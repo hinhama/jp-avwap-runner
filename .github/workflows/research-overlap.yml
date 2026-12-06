@@ -1,0 +1,36 @@
+name: Research signal overlap
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research_overlap_report.py
+      - test_research_overlap_report.py
+      - .github/workflows/research-overlap.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  overlap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_research_overlap_report
+      - name: Download reproducible research cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47619489430 --name pattern-research-backtest --dir pattern
+          gh run download 47622108843 --name two-week-research-backtest --dir two_week
+          gh run download 47627635271 --name fujiko-research-backtest --dir fujiko
+          python research_overlap_report.py pattern/research_backtest.json two_week/two_week_backtest.json fujiko/fujiko_backtest.json overlap.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: research-overlap
+          path: overlap.json
+          retention-days: 90
+          if-no-files-found: error
