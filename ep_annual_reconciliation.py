@@ -37,7 +37,7 @@ def compare(a,b):
     try:
         a,b=float(a),float(b)
         if not math.isfinite(a) or not math.isfinite(b):return None
-        return dict(candidate=a,reference=b,relative_error=abs(a-b)/max(abs(b),1),within_1pct=abs(a-b)<=max(abs(b)*.01,1))
+        return dict(candidate=a,reference=b,relative_error=abs(a-b)/max(abs(b),1),within_1pct=abs(a-b)<=max(abs(b)*.01,1),signed_difference=a-b)
     except (ValueError,TypeError):return None
 
 def assess(row,ref,asof):
@@ -69,8 +69,8 @@ def main():
     coverage={}
     for k in ('debt','cash','equity','capital','op'):
         valid=[r['checks'][k] for r in rows if r['checks'][k] is not None]
-        coverage[k]=dict(comparable=len(valid),within_1pct=sum(v['within_1pct'] for v in valid))
-    result=dict(asof=asof,quality='ANNUAL_RECONCILIATION_RESEARCH_ONLY',reference_universe=len(ref),same_period_rows=len(rows),
+        coverage[k]=dict(comparable=len(valid),within_1pct=sum(v['within_1pct'] for v in valid),candidate_lower=sum(v['signed_difference']<0 for v in valid),candidate_higher=sum(v['signed_difference']>0 for v in valid),exact_match=sum(v['signed_difference']==0 for v in valid),within_5pct=sum(v['relative_error']<=.05 for v in valid),median_relative_error=sorted(v['relative_error'] for v in valid)[len(valid)//2] if valid else None)
+    result=dict(asof=asof,quality='ANNUAL_RECONCILIATION_RESEARCH_ONLY',reference_universe=len(ref),reference_schema_version=idx.get('schema_version',1),same_period_rows=len(rows),
         coverage=coverage,all_comparable=sum(r['all_comparable'] for r in rows),all_within_1pct=sum(r['all_within_1pct'] for r in rows),
         official_pass_count=None,rows=rows,limitations=['vendor reference is not independent certification','missing debt components are not zero; candidate sums may omit debt','annual duration and taxonomy coverage not certified'])
     Path(a.output).write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2))
