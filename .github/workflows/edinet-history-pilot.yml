@@ -100,6 +100,8 @@ jobs:
           rows=json.load(open('edinet_history/facts_pilot.json'))
           facts=[f for r in rows for f in r.get('audit',{}).get('dps_fact_candidates',[])]
           print('DPS taxonomy audit',Counter((f['element'],f['context'],f['unit'],f['consolidation']) for f in facts).most_common(35))
+          print('Share basis evidence count',sum(bool(r.get('audit',{}).get('share_basis_candidates')) for r in rows))
+          print('Share basis examples',[(r['report']['secCode'],r.get('audit',{}).get('share_basis_candidates',[])[:2]) for r in rows if r.get('audit',{}).get('share_basis_candidates')][:5])
           print('DPS examples',[(r['report']['secCode'],r['report']['periodEnd'],r.get('audit',{}).get('dps_fact_candidates',[])[:6]) for r in rows if r.get('audit',{}).get('dps_fact_candidates')][:4])
           PY
       - name: Audit dividend cash flow candidate coverage
