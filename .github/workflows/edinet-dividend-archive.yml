@@ -44,7 +44,14 @@ jobs:
             gh run download "$run" --name edinet-dividend-index --dir "sources/$run" || { rm -rf "sources/$run"; continue; }
             if ! jq -e '.source_coverage=="FULL_ELIGIBLE_ATTEMPT"' "sources/$run/dividend_index.json" >/dev/null; then rm -rf "sources/$run"; fi
           done
-          python edinet_dividend_archive.py sources/* --output rolling_edinet
+          roots=()
+          for dir in sources/prior-*; do
+            [ -d "$dir" ] && roots+=("$dir")
+          done
+          while read -r run; do
+            [ -d "sources/$run" ] && roots+=("sources/$run")
+          done < <(printf '%s\n' "$runs" | sort -n)
+          python edinet_dividend_archive.py "${roots[@]}" --output rolling_edinet
       - uses: actions/upload-artifact@v5
         with:
           name: edinet-rolling-index
