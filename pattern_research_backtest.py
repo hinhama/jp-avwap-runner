@@ -12,6 +12,7 @@ from price_volume_diagnostics import features
 from signal_performance import evaluate,aggregate
 from regime_hysteresis import history as regime_history
 from benchmark_diagnostics import relative
+from research_backtest_report import report
 
 def replay(code,frame,start,end,step=1,*,benchmark=None,regimes=None):
     h=frame.copy()
@@ -83,6 +84,7 @@ def main():
         variants={'all':aggregate(rows).get('ALL',{}),'AB_only':aggregate(gated).get('ALL',{}),'AB_positive_RS20':aggregate(gated_rs).get('ALL',{})},quality='RESEARCH_ONLY',start=a.start,end=a.end,attempted=n,usable=usable,
         universe=len(u),errors=errors,signal_count=len(rows),groups=aggregate(rows),results=rows,
         limitations=['current universe survivorship bias','vendor adjusted OHLC revisions','price-only P4 proxy','price-only historical regime and RS, no historical AVWAP/TDnet or formal score filter','no portfolio capital constraints'])
+    result['validation_report']=report(rows)
     Path(a.output).write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in ('results','errors')},ensure_ascii=False))
     if not usable: raise RuntimeError('no usable backtest data')
