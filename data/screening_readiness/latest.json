@@ -1,0 +1,161 @@
+{
+  "asof": "2026-12-04",
+  "quality": "NOTIFICATION_RESEARCH_READINESS_ONLY",
+  "sources": {
+    "technical": {
+      "asof": "2026-12-04",
+      "universe": 3689,
+      "valid": true
+    },
+    "dividend": {
+      "asof": "2026-12-04",
+      "universe": 3689,
+      "valid": true
+    },
+    "financial": {
+      "asof": "2026-12-04",
+      "universe": 3689,
+      "valid": true
+    },
+    "analyst": {
+      "asof": "2026-12-04",
+      "universe": 3689,
+      "valid": true
+    }
+  },
+  "research_regime": "C",
+  "official_regime": null,
+  "methods": {
+    "Pattern-0": {
+      "data_status": "FULL_RESEARCH_INPUT",
+      "sources": [
+        "technical"
+      ],
+      "research_observations": {
+        "usable": 3580,
+        "p5_research": 62
+      },
+      "formal_status": "NOT_EVALUABLE",
+      "official_pass_count": null,
+      "blockers": [
+        "formal_geometry_and_score",
+        "verified_E_AVWAP",
+        "formal_market_gate"
+      ]
+    },
+    "2W": {
+      "data_status": "FULL_RESEARCH_INPUT",
+      "sources": [
+        "technical",
+        "financial"
+      ],
+      "research_observations": {
+        "usable": 3565,
+        "watch": 3
+      },
+      "formal_status": "NOT_EVALUABLE",
+      "official_pass_count": null,
+      "blockers": [
+        "verified_fundamental_safety",
+        "catalyst_3_to_15_sessions",
+        "support_recovery",
+        "session_VWAP"
+      ]
+    },
+    "Fujiko4": {
+      "data_status": "FULL_RESEARCH_INPUT",
+      "sources": [
+        "technical"
+      ],
+      "research_observations": {
+        "usable": 3565,
+        "watch": 18,
+        "fresh": 0
+      },
+      "formal_status": "NOT_EVALUABLE",
+      "official_pass_count": null,
+      "blockers": [
+        "formal_RSR_RSM",
+        "formal_phase_and_ignition_rules"
+      ]
+    },
+    "Kabu-oji": {
+      "data_status": "FULL_RESEARCH_INPUT",
+      "sources": [
+        "technical",
+        "financial"
+      ],
+      "research_observations": {
+        "usable": 2461,
+        "overlap": 0
+      },
+      "formal_status": "NOT_EVALUABLE",
+      "official_pass_count": null,
+      "blockers": [
+        "business_location",
+        "formal_financial_and_technical_scores",
+        "mandatory_gates"
+      ]
+    },
+    "EP": {
+      "data_status": "FULL_RESEARCH_INPUT",
+      "sources": [
+        "financial"
+      ],
+      "research_observations": {
+        "annual_proxy_ok": 2507
+      },
+      "formal_status": "NOT_EVALUABLE",
+      "official_pass_count": null,
+      "blockers": [
+        "verified_debt_and_capital",
+        "point_in_time_TTM",
+        "formal_EP_grade"
+      ]
+    },
+    "HighDividend": {
+      "data_status": "FULL_RESEARCH_INPUT",
+      "sources": [
+        "dividend",
+        "technical"
+      ],
+      "research_observations": {
+        "usable": 3569,
+        "watch": 1598,
+        "verified_evidence": 0
+      },
+      "formal_status": "NOT_EVALUABLE",
+      "official_pass_count": null,
+      "blockers": [
+        "verified_ordinary_DPS_and_history",
+        "verified_dividend_safety",
+        "formal_market_gate"
+      ]
+    },
+    "AnalystHunter": {
+      "data_status": "FULL_RESEARCH_INPUT",
+      "sources": [
+        "analyst"
+      ],
+      "research_observations": {
+        "eligible": 3651,
+        "basic_gate": 106,
+        "consensus_usable": 591,
+        "revision_1m": 0,
+        "revision_3m": 0
+      },
+      "formal_status": "NOT_EVALUABLE",
+      "official_pass_count": null,
+      "blockers": [
+        "verified_target_revision_history",
+        "verified_share_basis",
+        "formal_fundamental_and_technical_score"
+      ]
+    }
+  },
+  "official_pass_count": null,
+  "formal_buy_permission": null,
+  "research_inputs_ready": 7,
+  "formal_methods_ready": 0,
+  "notes": "Missing evidence is not zero passes. Published full indices preferred over pilot receipts. Analyst receipt must itself be full; a pilot is rejected."
+}
