@@ -39,7 +39,7 @@ jobs:
           if [ -n "$prior" ]; then
             gh run download "$prior" --name edinet-rolling-index --dir "sources/prior-$prior" || rm -rf "sources/prior-$prior"
           fi
-          runs=$(gh run list --workflow edinet-history-pilot.yml --status success --branch main --limit 100 --json databaseId,event,displayTitle | jq -r '.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Start June EDINET full eligible filing acquisition"))) | .databaseId')
+          runs=$(gh run list --workflow edinet-history-pilot.yml --status success --branch main --limit 100 --json databaseId,event,displayTitle | jq -r '.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Start June EDINET full eligible filing acquisition") or contains("Acquire full June five-period dividend histories"))) | .databaseId')
           for run in $runs; do
             gh run download "$run" --name edinet-dividend-index --dir "sources/$run" || { rm -rf "sources/$run"; continue; }
             if ! jq -e '.source_coverage=="FULL_ELIGIBLE_ATTEMPT"' "sources/$run/dividend_index.json" >/dev/null; then rm -rf "sources/$run"; fi
