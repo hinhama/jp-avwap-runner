@@ -18,6 +18,8 @@ on:
     paths:
       - pattern_research_backtest.py
       - test_pattern_research_backtest.py
+      - research_backtest_report.py
+      - test_research_backtest_report.py
       - .github/workflows/pattern-research-backtest.yml
 permissions:
   contents: read
@@ -31,7 +33,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas numpy yfinance
-      - run: python -m unittest -v test_pattern_research_backtest test_regime_hysteresis
+      - run: python -m unittest -v test_pattern_research_backtest test_regime_hysteresis test_research_backtest_report
       - name: Obtain universe
         run: |
           curl -fsSL --retry 3 https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv -o universe.csv
@@ -39,7 +41,7 @@ jobs:
         env:
           START: ${{ inputs.start || '2025-01-01' }}
           END: ${{ inputs.end || '2026-11-30' }}
-          LIMIT: ${{ inputs.limit || '40' }}
+          LIMIT: ${{ inputs.limit || '160' }}
         run: python pattern_research_backtest.py universe.csv research_backtest.json --start "$START" --end "$END" --limit "$LIMIT"
       - uses: actions/upload-artifact@v5
         if: always()
