@@ -6,6 +6,9 @@ import pandas as pd
 import yfinance as yf
 import exchange_calendars as xc
 
+def tradable(b):
+    return len(b)==4 or b[4]>0
+
 def simulate(rows,frames,sessions,initial=10_000_000,weight=.1,cost_bps=20):
     if not 0<weight<=1 or initial<=0 or cost_bps<0:raise ValueError('invalid parameters')
     fee=cost_bps/20000; cash=float(initial); orders={}; positions={}; marks={}; curve=[];counts=Counter(); trades=[]
@@ -20,7 +23,10 @@ def simulate(rows,frames,sessions,initial=10_000_000,weight=.1,cost_bps=20):
             b=frames.get(code,{}).get(day)
             if b is None:raise ValueError('missing active position bar '+code+' '+day)
             p['age']+=1
-            o,h,l,c=b
+            o,h,l,c=b[:4]
+            if not tradable(b):
+                counts['nontrading_position_days']+=1
+                continue
             price=None
             if o>=p['target']:price,reason=o,'target'
             elif l<=p['stop']:price,reason=min(o,p['stop']),'stop'
@@ -33,8 +39,9 @@ def simulate(rows,frames,sessions,initial=10_000_000,weight=.1,cost_bps=20):
         for code,p in list(orders.items()):
             p['age']+=1; b=frames.get(code,{}).get(day)
             if b is None:raise ValueError('missing pending order bar '+code+' '+day)
-            o,h,l,c=b
-            if l<=p['limit']:
+            o,h,l,c=b[:4]
+            if not tradable(b):counts['nontrading_order_days']+=1
+            if tradable(b) and l<=p['limit']:
                 price=min(o,p['limit']); units=p['budget']/(p['limit']*(1+fee))
                 cash-=units*price*(1+fee)
                 p.update(units=units,age=1)
@@ -61,7 +68,7 @@ def simulate(rows,frames,sessions,initial=10_000_000,weight=.1,cost_bps=20):
             code=r['code']
             if code in orders or code in positions:counts['skipped_duplicate']+=1;continue
             b=frames.get(code,{}).get(day)
-            if b is None or abs(b[3]/r['limit']-1)>.005:
+            if b is None or not tradable(b) or abs(b[3]/r['limit']-1)>.005:
                 counts['skipped_signal_basis']+=1;continue
             budget=min(nav*weight,cash-reserved)
             if budget<nav*weight*.999999:counts['skipped_cash']+=1;continue
@@ -82,7 +89,7 @@ def main():
     for s in data.values():
         if s.get('quality')!='RESEARCH_ONLY' or (s['start'],s['end'])!=(start,end):raise ValueError('incompatible data')
     sessions=[str(x.date()) for x in xc.get_calendar('XTKS').sessions_in_range(start,end)]
-    frames={};errors={}
+    frames={};errors={};bar_quality=Counter()
     for code in sorted({r['code'] for s in data.values() for r in s['results']}):
         try:
             h=yf.Ticker(code+'.T').history(start=start,end=str((pd.Timestamp(end)+pd.Timedelta(days=1)).date()),auto_adjust=True,timeout=25)
@@ -93,8 +100,11 @@ def main():
             b={}
             for t,r in h.iterrows():
                 o,hi,lo,c=map(float,(r.Open,r.High,r.Low,r.Close))
-                if all(math.isfinite(x) for x in (o,hi,lo,c)) and 0<lo<=min(o,c)<=max(o,c)<=hi and r.Volume>0:
-                    b[str(t.date())]=(o,hi,lo,c)
+                v=float(r.Volume)
+                if all(math.isfinite(x) for x in (o,hi,lo,c,v)) and 0<lo<=min(o,c)<=max(o,c)<=hi and v>=0:
+                    b[str(t.date())]=(o,hi,lo,c,v)
+                    bar_quality['zero_volume' if v==0 else 'tradable']+=1
+                else:bar_quality['invalid']+=1
             frames[code]=b
         except Exception as e:errors[code]=str(e)[:150]
     results={}
@@ -107,8 +117,8 @@ def main():
                 key=f'{name}:{variant}:{weight}'
                 try:results[key]=simulate(rs,frames,sessions,weight=weight)
                 except ValueError as e:results[key]=dict(error=str(e))
-    result=dict(quality='RESEARCH_CASH_PORTFOLIO_ONLY',start=start,end=end,fetch_errors=errors,results=results,
-        limitations=['adjusted synthetic fractional shares, not executable JPX lot sizing','no credit leverage or financing, taxes or dividend cash flow','daily close drawdown, not intraday','same-day orders sorted by code without future outcome ranking','re-downloaded history; missing active bars invalidate scenario','original signals use current universe and research proxies'])
+    result=dict(quality='RESEARCH_CASH_PORTFOLIO_ONLY',start=start,end=end,fetch_errors=errors,bar_quality=dict(bar_quality),results=results,
+        limitations=['adjusted synthetic fractional shares, not executable JPX lot sizing','no credit leverage or financing, taxes or dividend cash flow','daily close drawdown, not intraday','same-day orders sorted by code without future outcome ranking','re-downloaded history; missing active bars invalidate scenario; zero-volume days cannot execute orders and may carry stale close marks','original signals use current universe and research proxies'])
     Path(a.output).write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2))
     print('Portfolio research',json.dumps({**result,'results':{k:{x:y for x,y in v.items() if x!='curve'} for k,v in results.items()}},ensure_ascii=False))
     if not any('final_nav' in v for v in results.values()):raise ValueError('no valid portfolio scenario')
