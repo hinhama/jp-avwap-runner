@@ -14,3 +14,10 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(meta['indexed'],0)
         self.assertEqual(meta['conflicting_document_ids'],['D1'])
         self.assertEqual(merge([(meta,data),({}, {'1301':[a]})])[0]['indexed'],0)
+
+    def test_additive_schema(self):
+        a=dict(doc_id='D1',sha256='same',period_end='2026-03-31',submitted_jst='2026-06-15T09:00:00')
+        b=dict(a,reported_dps_history=[100,110])
+        meta,data=merge([({}, {'1301':[a]}),({}, {'1301':[b]})])
+        self.assertEqual(meta['indexed'],1)
+        self.assertEqual(data['1301'][0]['reported_dps_history'],[100,110])
