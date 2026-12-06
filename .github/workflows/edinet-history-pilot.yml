@@ -90,6 +90,16 @@ jobs:
         env:
           LIMIT: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full-edinet-june]') && '60' || github.event.inputs.limit || '0' }}
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+      - name: Audit annual DPS taxonomy and share basis candidates
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          rows=json.load(open('edinet_history/facts_pilot.json'))
+          facts=[f for r in rows for f in r.get('audit',{}).get('dps_fact_candidates',[])]
+          print('DPS taxonomy audit',Counter((f['element'],f['context'],f['unit'],f['consolidation']) for f in facts).most_common(35))
+          print('DPS examples',[(r['report']['secCode'],r['report']['periodEnd'],r.get('audit',{}).get('dps_fact_candidates',[])[:6]) for r in rows if r.get('audit',{}).get('dps_fact_candidates')][:4])
+          PY
       - name: Audit dividend cash flow candidate coverage
         run: |
           python - <<'PY'
