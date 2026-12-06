@@ -28,12 +28,14 @@ def build(rows):
             component_candidates=row.get('audit',{}).get('dividend_component_candidates',[]),
             dps_fact_candidates=row.get('audit',{}).get('dps_fact_candidates',[]),
             reported_dps_history=assess_dps(row.get('audit',{}).get('dps_fact_candidates',[])),
+            share_basis_candidates=row.get('audit',{}).get('share_basis_candidates',[]),
             verified=False,quality='ANNUAL_CANDIDATE_ONLY'))
     for records in result.values():
         records.sort(key=lambda r:(r['period_end'],r['submitted_jst'],r['doc_id']))
     return result,dict(attempted=len(rows),indexed=len(seen),rejected=rejected,codes=len(result),
         policy_codes=sum(any(r['policy_candidates'] for r in records) for records in result.values()),
         component_codes=sum(any(r['component_candidates'] for r in records) for records in result.values()),
+        share_basis_codes=sum(any(r['share_basis_candidates'] for r in records) for records in result.values()),
         five_year_dps_codes=sum(any(all(x['annual_status']=='unique' for x in r['reported_dps_history']) for r in records) for records in result.values()),
         dps_fact_codes=sum(any(r['dps_fact_candidates'] for r in records) for records in result.values()),
         cashflow_codes=sum(any(r['cashflow']['operating_cf'] is not None for r in records) for records in result.values()),
