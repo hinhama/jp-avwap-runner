@@ -33,3 +33,17 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(r['counts']['nontrading_position_days'],1)
         self.assertEqual(r['closed'],0)
         self.assertEqual(r['final_nav'],950)
+
+    def test_financing_calendar_days(self):
+        days=['2025-01-09','2025-01-10','2025-01-14']
+        h=dict(zip(days,[(100,101,99,100),(100,101,99,100),(120,125,119,120)]))
+        s=dict(signal('A'),signal_date=days[0])
+        r=simulate([s],{'A':h},days,initial=1000,weight=.5,cost_bps=0,annual_financing_rate=.0365)
+        self.assertAlmostEqual(r['financing_total'],.25)
+        self.assertAlmostEqual(r['final_nav'],1099.75)
+    def test_financed_exposure(self):
+        h={d:(100,101,99,100) for d in D}
+        r=simulate([signal('A'),signal('B')],{'A':h,'B':h},D,initial=1000,weight=.7,cost_bps=0,gross_cap=1.5)
+        self.assertEqual(r['counts']['filled'],2)
+        self.assertAlmostEqual(r['peak_gross_ratio'],1.4)
+        self.assertAlmostEqual(r['curve'][1]['cash'],-400)
