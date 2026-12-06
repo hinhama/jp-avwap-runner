@@ -58,8 +58,8 @@ jobs:
           dest=root/'data/shared_financial'
           if (dest/'index.json').exists():
               old=json.loads((dest/'index.json').read_text())
-              if old['asof']>=idx['asof']:
-                  print('Existing snapshot is same date or newer; no replacement')
+              if old['asof']>idx['asof'] or (old['asof']==idx['asof'] and old.get('schema_version',1)>=idx.get('schema_version',1)):
+                  print('Existing snapshot is newer or already same schema; no replacement')
                   raise SystemExit(0)
           shutil.copytree(src,dest,dirs_exist_ok=True)
           receipt={'run_id':os.environ['GITHUB_RUN_ID'],'source_run_id':os.environ['SOURCE_RUN'],'asof':idx['asof'],'universe':idx['universe'],'quality':idx['quality'],'tests':'success','validation':'success','official_pass_count':None}
