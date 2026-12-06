@@ -1,0 +1,33 @@
+import unittest,json,tempfile
+from pathlib import Path
+from datetime import datetime
+from screening_readiness_manifest import build,expected_session
+class ManifestTests(unittest.TestCase):
+    def test_session(self):
+        self.assertEqual(expected_session(datetime.fromisoformat('2026-12-07T08:00:00+09:00')),'2026-12-04')
+        self.assertEqual(expected_session(datetime.fromisoformat('2026-12-07T19:00:00+09:00')),'2026-12-07')
+    def test_full_and_pilot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def save(p,v):
+                path=root/p;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(v))
+            day='2026-12-04'
+            basic=dict(asof=day,universe=2,quality='DIAGNOSTIC_ONLY',official_pass_count=None)
+            full=dict(basic,coverage='FULL_ATTEMPT',attempted=2,usable=1,unavailable=1,provider_outage=False,market={'hysteresis':{'asof':day,'research_grade':'C'}})
+            save('technical_diagnostics/index.json',full)
+            save('technical_diagnostics/latest_run.json',{'summary':dict(full,coverage='PILOT')})
+            save('dividend_diagnostics/index.json',dict(full,asof='2026-12-03'))
+            save('shared_financial/index.json',dict(basic,quality='ANNUAL_PROXY_ONLY',statuses={'ok':2}))
+            save('analyst/latest_run.json',dict(collector='success',summary=dict(basic,coverage='PILOT',eligible=2,attempted=1)))
+            r=build(root,day)
+            self.assertEqual(r['research_inputs_ready'],5)
+            self.assertEqual(r['formal_methods_ready'],0)
+            self.assertIsNone(r['official_pass_count'])
+            self.assertEqual(r['research_regime'],'C')
+            self.assertFalse(r['sources']['dividend']['valid'])
+            self.assertFalse(r['sources']['analyst']['valid'])
+    def test_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r=build(tmp,'2026-12-04')
+            self.assertEqual(r['research_inputs_ready'],0)
+            self.assertIsNone(r['official_pass_count'])
