@@ -3,7 +3,7 @@ import argparse,json,hashlib,math
 from pathlib import Path
 import pandas as pd
 
-FIELDS=['code','status','financial_date','price_date','sector','nopat','capital','interest_debt','cash','ep','ep_previous','ep_two_years_ago','ep_growth','ev','ep_ev','spread','ep_wacc8','cf_complete','shares_source','turnover20','close']
+FIELDS=['code','status','financial_date','price_date','sector','nopat','capital','interest_debt','cash','ep','ep_previous','ep_two_years_ago','ep_growth','ev','ep_ev','spread','ep_wacc8','cf_complete','shares_source','turnover20','close','equity','operating_income','gross_profit','assets','market_cap']
 def build(source,summary,out):
     s=json.loads(Path(summary).read_text())
     a=pd.read_csv(source,dtype={'code':str})
@@ -22,7 +22,7 @@ def build(source,summary,out):
         raw=b.to_csv(index=False).encode('utf-8')
         (dest/name).write_bytes(raw)
         parts.append(dict(path=name,count=len(b),sha256=hashlib.sha256(raw).hexdigest()))
-    report=dict(asof=s['asof'][0],quality='ANNUAL_PROXY_ONLY',universe=len(a),source_universe=source_universe,excluded_codes=excluded,parts=parts,
+    report=dict(schema_version=2,asof=s['asof'][0],quality='ANNUAL_PROXY_ONLY',universe=len(a),source_universe=source_universe,excluded_codes=excluded,parts=parts,
         statuses=a.status.value_counts().to_dict(),official_pass_count=None)
     (dest/'index.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     return report
