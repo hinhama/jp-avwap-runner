@@ -1,0 +1,51 @@
+name: Screening notification readiness
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 21 * * 0-4'
+    - cron: '15 14 * * 1-5'
+  push:
+    paths:
+      - screening_readiness_manifest.py
+      - test_screening_readiness_manifest.py
+      - .github/workflows/screening-readiness.yml
+permissions:
+  contents: write
+concurrency:
+  group: screening-readiness
+  cancel-in-progress: false
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_screening_readiness_manifest
+      - run: python screening_readiness_manifest.py --output readiness/latest.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: screening-notification-readiness
+          path: readiness/latest.json
+          retention-days: 90
+      - name: Publish only readiness, never official passes
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          mkdir -p data/screening_readiness
+          cp readiness/latest.json data/screening_readiness/latest.json
+          git add data/screening_readiness/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish screening notification readiness [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
