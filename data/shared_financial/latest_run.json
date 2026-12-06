@@ -1,0 +1,10 @@
+{
+  "run_id": "47713810864",
+  "source_run_id": "47347003413",
+  "asof": "2026-12-04",
+  "universe": 3689,
+  "quality": "ANNUAL_PROXY_ONLY",
+  "tests": "success",
+  "validation": "success",
+  "official_pass_count": null
+}
