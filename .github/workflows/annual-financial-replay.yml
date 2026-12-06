@@ -1,0 +1,35 @@
+name: Annual financial cohort replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - annual_financial_replay.py
+      - test_annual_financial_replay.py
+      - .github/workflows/annual-financial-replay.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests yfinance exchange-calendars
+      - run: python -m unittest -v test_annual_financial_replay
+      - name: Reuse annual filings already acquired
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47595525253 --name EDINET-history-pilot --dir annual_source
+          jq -e '.coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==2194 and .errors==0' annual_source/extraction_summary.json
+          python annual_financial_replay.py annual_source/facts_pilot.json annual_replay.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: annual-financial-cohort-replay
+          path: annual_replay.json
+          retention-days: 90
+          if-no-files-found: error
