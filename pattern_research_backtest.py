@@ -10,8 +10,10 @@ from pattern_swing_diagnostics import detect
 from pattern_scorecard import levels
 from price_volume_diagnostics import features
 from signal_performance import evaluate,aggregate
+from regime_hysteresis import history as regime_history
+from benchmark_diagnostics import relative
 
-def replay(code,frame,start,end,step=1):
+def replay(code,frame,start,end,step=1,*,benchmark=None,regimes=None):
     h=frame.copy()
     ix=pd.DatetimeIndex(h.index)
     if ix.tz is not None: ix=ix.tz_convert('Asia/Tokyo').tz_localize(None)
@@ -31,8 +33,13 @@ def replay(code,frame,start,end,step=1):
             key=(pat['pattern'],pat.get('anchor'))
             if key in seen: continue
             seen.add(key)
+            grade=(regimes or {}).get(day,'unknown')
+            rs=None
+            if benchmark is not None:
+                try:rs=relative(past,benchmark,day)
+                except (KeyError,ValueError):pass
             signal=dict(id=f'{code}:{day}:{key[0]}:{key[1]}',code=code,signal_date=day,
-                methods=['Pattern-0-price-only-research'],regime='unknown',pattern=key[0],
+                methods=['Pattern-0-price-only-research'],regime=grade,relative_strength=rs,pattern=key[0],
                 limit=lev['entry_proxy'],stop=lev['sl_proxy'],target=lev['tp1_proxy'],
                 entry_sessions=5,hold_sessions=20)
             bars=[dict(date=str(d.date()),open=float(b.Open),high=float(b.High),
@@ -53,16 +60,29 @@ def main():
     start=pd.Timestamp(a.start)-pd.Timedelta(days=440)
     end=pd.Timestamp(a.end)+pd.Timedelta(days=1)
     rows=[];errors={};usable=0
+    benchmark=None;regimes={};benchmark_error=None
+    try:
+        candidate=yf.Ticker('^N225').history(start=str(start.date()),end=str(end.date()),auto_adjust=False,timeout=25)
+        if candidate.empty:raise ValueError('missing index history')
+        last=str(candidate.Close.dropna().index[-1].date())
+        if last<a.end:raise ValueError('stale index history')
+        hist=regime_history(candidate,last,full_history=True)
+        regimes={r['date']:r['grade'] for r in hist['history']}
+        benchmark=candidate
+    except Exception as e:benchmark_error=str(e)[:180]
     for code in selected.code:
         try:
             h=yf.Ticker(code+'.T').history(start=str(start.date()),end=str(end.date()),auto_adjust=True,timeout=20)
             if len(h)<205: raise ValueError('insufficient history')
-            rows.extend(replay(code,h,a.start,a.end))
+            rows.extend(replay(code,h,a.start,a.end,benchmark=benchmark,regimes=regimes))
             usable+=1
         except Exception as e: errors[code]=str(e)[:180]
-    result=dict(quality='RESEARCH_ONLY',start=a.start,end=a.end,attempted=n,usable=usable,
+    gated=[r for r in rows if r['regime'] in ('A','B')]
+    gated_rs=[r for r in gated if r['relative_strength'] is not None and r['relative_strength']['20']>0]
+    result=dict(regime_coverage=sum(r['regime']!='unknown' for r in rows),rs_coverage=sum(r['relative_strength'] is not None for r in rows),benchmark_error=benchmark_error,
+        variants={'all':aggregate(rows).get('ALL',{}),'AB_only':aggregate(gated).get('ALL',{}),'AB_positive_RS20':aggregate(gated_rs).get('ALL',{})},quality='RESEARCH_ONLY',start=a.start,end=a.end,attempted=n,usable=usable,
         universe=len(u),errors=errors,signal_count=len(rows),groups=aggregate(rows),results=rows,
-        limitations=['current universe survivorship bias','vendor adjusted OHLC revisions','price-only P4 proxy','no historical AVWAP/TDnet/regime or formal score filter','no portfolio capital constraints'])
+        limitations=['current universe survivorship bias','vendor adjusted OHLC revisions','price-only P4 proxy','price-only historical regime and RS, no historical AVWAP/TDnet or formal score filter','no portfolio capital constraints'])
     Path(a.output).write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in ('results','errors')},ensure_ascii=False))
     if not usable: raise RuntimeError('no usable backtest data')
