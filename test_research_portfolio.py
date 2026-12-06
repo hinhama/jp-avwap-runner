@@ -20,3 +20,16 @@ class PortfolioTests(unittest.TestCase):
     def test_missing_active(self):
         h={D[0]:(100,101,99,100),D[1]:(100,101,99,100)}
         with self.assertRaises(ValueError):simulate([signal('A')],{'A':h},D)
+
+    def test_zero_volume_no_execution(self):
+        h={D[0]:(100,101,99,100,1000),D[1]:(100,125,75,100,0),D[2]:(100,101,99,100,1000)}
+        r=simulate([signal('A')],{'A':h},D,initial=1000,weight=.5,cost_bps=0)
+        self.assertEqual(r['counts']['nontrading_order_days'],1)
+        self.assertEqual(r['curve'][1]['positions'],0)
+        self.assertEqual(r['curve'][2]['positions'],1)
+    def test_zero_volume_position_mark(self):
+        h={D[0]:(100,101,99,100,1000),D[1]:(100,101,99,100,1000),D[2]:(100,130,75,90,0)}
+        r=simulate([signal('A')],{'A':h},D,initial=1000,weight=.5,cost_bps=0)
+        self.assertEqual(r['counts']['nontrading_position_days'],1)
+        self.assertEqual(r['closed'],0)
+        self.assertEqual(r['final_nav'],950)
