@@ -28,7 +28,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_edinet_dividend_archive
+      - run: pip install requests
+      - run: python -m unittest -v test_edinet_dividend_archive test_edinet_annual_dps test_edinet_share_basis test_edinet_dividend_index test_dividend_cashflow_evidence
       - name: Retrieve prior archive and full monthly indices
         env:
           GH_TOKEN: ${{ github.token }}
@@ -51,6 +52,15 @@ jobs:
           while read -r run; do
             [ -d "sources/$run" ] && roots+=("sources/$run")
           done < <(printf '%s\n' "$runs" | sort -n)
+          # Re-index saved original facts with current extraction logic; no new EDINET API calls.
+          latest=$(printf '%s\n' "$runs" | sort -n | tail -1)
+          if [ -n "$latest" ] && [ -d "sources/$latest" ]; then
+            mkdir -p reindex_source
+            gh run download "$latest" --name EDINET-history-pilot --dir reindex_source
+            python edinet_dividend_index.py --root reindex_source
+            jq -e '.source_coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==.indexed and .rejected==0' reindex_source/dividend_index.json >/dev/null
+            roots+=("reindex_source")
+          fi
           python edinet_dividend_archive.py "${roots[@]}" --output rolling_edinet
       - uses: actions/upload-artifact@v5
         with:
