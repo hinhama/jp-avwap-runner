@@ -25,8 +25,15 @@ def merge(sources):
         for code,records in data.items():
             for r in records:
                 doc=r['doc_id']; months.add(r['submitted_jst'][:7])
-                if doc in seen and seen[doc]!=(code,r): conflicts.add(doc)
-                else: seen[doc]=(code,r)
+                if doc not in seen:
+                    seen[doc]=(code,r)
+                    continue
+                old_code,old=seen[doc]
+                # Same immutable document may be re-extracted with extra fields.
+                # Merge additive fields only; never overwrite conflicting evidence.
+                if old_code!=code or old.get('sha256')!=r.get('sha256') or any(old[k]!=r[k] for k in old.keys() & r.keys()):
+                    conflicts.add(doc)
+                else: seen[doc]=(code,{**old,**r})
         months.update(meta.get('filing_months',[]))
     out={}
     for doc,(code,r) in sorted(seen.items()):
