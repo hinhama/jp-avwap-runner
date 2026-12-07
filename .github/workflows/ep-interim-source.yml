@@ -1,0 +1,37 @@
+name: EP interim source evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_interim_source.py
+      - test_ep_interim_source.py
+      - .github/workflows/ep-interim-source.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  interim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python -m unittest -v test_ep_interim_source
+      - name: Retrieve matched annual universe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47713900228 --name ep-annual-reconciliation --dir annual
+      - name: Collect half-year evidence
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_interim_source.py annual/ep_reconciliation.json interim.json --limit 40
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-interim-source
+          path: interim.json
+          retention-days: 90
+          if-no-files-found: error
