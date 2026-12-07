@@ -14,16 +14,28 @@ def select(records,codes,cutoff):
     """Reject unresolved amendments and ambiguous originals, do not ignore known corrections."""
     t=datetime.fromisoformat(cutoff)
     if t.tzinfo is not None:raise ValueError('cutoff must be naive JST')
-    eligible={}; blocked=set(); seen=set()
+    eligible={}; blocked=set(); seen={}; conflicting=set()
     for r in records:
         code=(r.get('secCode') or '')[:4]
         if code not in codes or r.get('docTypeCode') not in TYPES:continue
         pub=datetime.fromisoformat(r['submitDateTime'])
         if pub>t:continue
-        if r['docID'] in seen:raise ValueError('duplicate document')
-        seen.add(r['docID'])
-        key=(code,r.get('periodEnd'))
+        doc=r['docID']; key=(code,r.get('periodEnd'))
+        if doc in seen:
+            old=seen[doc]
+            if old!=r:
+                conflicting.add(doc)
+                blocked.add(key)
+                blocked.add(((old.get('secCode') or '')[:4],old.get('periodEnd')))
+            continue
+        seen[doc]=r
+    for doc,r in seen.items():
+        code=(r.get('secCode') or '')[:4];key=(code,r.get('periodEnd'))
+        pub=datetime.fromisoformat(r['submitDateTime'])
+        if doc in conflicting:continue
         if r.get('docTypeCode')=='170':
+            parent=seen.get(r.get('parentDocID'))
+            if parent is not None:blocked.add(((parent.get('secCode') or '')[:4],parent.get('periodEnd')))
             blocked.add(key)
             if not key[1]:blocked.add((code,None))
             continue
@@ -73,6 +85,7 @@ def main():
         day+=timedelta(days=1);time.sleep(.5)
     if errors:raise ValueError('metadata incomplete: '+str(errors))
     eligible,blocked=select(records,codes,a.end+'T23:59:59')
+    duplicate_metadata_rows=len(records)-len({r['docID'] for r in records})
     n=min(a.limit,len(eligible));chosen=[eligible[i*len(eligible)//n] for i in range(n)]
     rows=[];errors={}
     for r in chosen:
@@ -86,7 +99,7 @@ def main():
         time.sleep(1)
     contexts=Counter(f['context'] for r in rows for f in r['facts'])
     op_contexts=Counter(f['context'] for r in rows for f in r['facts'] if f['element'] in TAGS['op'])
-    result=dict(quality='INTERIM_SOURCE_DISCOVERY_ONLY',start=a.start,end=a.end,eligible=len(eligible),amendment_or_duplicate_blocks=blocked,attempted=n,usable=len(rows),errors=errors,
+    result=dict(quality='INTERIM_SOURCE_DISCOVERY_ONLY',start=a.start,end=a.end,eligible=len(eligible),amendment_or_duplicate_blocks=blocked,duplicate_metadata_rows=duplicate_metadata_rows,attempted=n,usable=len(rows),errors=errors,
         contexts=dict(contexts),operating_income_contexts=dict(op_contexts),official_ttm_count=None,official_pass_count=None,metadata=records,rows=rows,
         limitations=['limited filing date window; later amendments outside cutoff not included','half-year context duration not yet certified','debt completeness and annual/half-year accounting continuity unverified'])
     Path(a.output).write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
