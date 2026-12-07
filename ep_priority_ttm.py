@@ -14,6 +14,21 @@ def target_rows(priority):
     if priority['quality']!='EP_PRIORITY_EVIDENCE_ONLY' or priority['errors']:raise ValueError('invalid priority source')
     return [r for r in priority['rows'] if r['history_complete_candidate'] and r['increasing_positive_ep'] is True and r['operating_cf_all_positive'] is True]
 
+def normalize_march_interim(rows,year):
+    # EDINET type 160 metadata sometimes gives the full fiscal year end, not the interim end.
+    # Only April-start March-year-end documents are eligible for this normalization.
+    # Actual half-year dates must still match XBRL contexts in retrieve().
+    start=f'{year}-04-01';end=f'{year}-09-30';annual_end=f'{year+1}-03-31'
+    out=[]
+    for r in rows:
+        q=dict(r)
+        if q.get('periodStart')==start and q.get('periodEnd') in (end,annual_end):
+            q['periodEnd']=end
+            # Ignore only metadata-edit status when comparing otherwise identical normalized records.
+            q.pop('docInfoEditStatus',None)
+        out.append(q)
+    return out
+
 def metadata(session,key,codes,year,cutoff):
     day=date(year,10,1);end=min(date(year,12,31),cutoff.date());rows=[]
     while day<=end:
@@ -22,7 +37,7 @@ def metadata(session,key,codes,year,cutoff):
         if str(obj.get('metadata',{}).get('status'))!='200' or not isinstance(obj.get('results'),list):raise ValueError('invalid metadata')
         rows.extend({k:r.get(k) for k in FIELDS} for r in obj['results'] if r.get('docTypeCode') in ('160','170') and (r.get('secCode') or '')[:4] in codes)
         day+=timedelta(days=1);time.sleep(.25)
-    eligible,blocked=select(rows,codes,cutoff.isoformat())
+    eligible,blocked=select(normalize_march_interim(rows,year),codes,cutoff.isoformat())
     chosen=[r for r in eligible if r['periodEnd']==f'{year}-09-30' and r['periodStart']==f'{year}-04-01']
     details=[{k:r.get(k) for k in FIELDS} for r in rows]
     print('Priority interim metadata',year,json.dumps(details,ensure_ascii=False),flush=True)
@@ -34,6 +49,8 @@ def retrieve(s,key,r):
         resp=s.get('https://api.edinet-fsa.go.jp/api/v2/documents/'+r['docID'],params={'type':typ,'Subscription-Key':key},timeout=60)
         resp.raise_for_status();blobs.append(resp.content)
     facts,_,_,_=recover(*blobs,r)
+    # A normalized metadata period is not sufficient evidence by itself.
+    if not any(f.get('period_verified') is True and f.get('context')=='CurrentInterimDuration' and f.get('period_start')==r['periodStart'] and f.get('period_end')==r['periodEnd'] for f in facts):raise ValueError('interim_xbrl_period_not_confirmed')
     time.sleep(1)
     return dict(report=r,sha256=hashlib.sha256(blobs[0]).hexdigest(),xbrl_sha256=hashlib.sha256(blobs[1]).hexdigest(),facts=facts)
 
