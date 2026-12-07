@@ -1,0 +1,41 @@
+name: EP priority TTM evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_priority_ttm.py
+      - test_ep_priority_ttm.py
+      - .github/workflows/ep-priority-ttm.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  priority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance lxml
+      - run: python -m unittest -v test_ep_priority_ttm test_ep_prior_interim_capital test_ep_ttm_capital_bridge
+      - name: Retrieve successful evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47942686892 --name ep-priority-evidence --dir priority
+          gh run download 47812639295 --name ep-primary-annual-full --dir primary
+          gh run download 47595525253 --name EDINET-history-pilot --dir annual
+          jq -e '.coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==2194 and .errors==0' annual/extraction_summary.json
+      - name: Target interim and TTM calculation
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_priority_ttm.py priority/ep_priority.json primary/primary_full.json annual/facts_pilot.json priority_ttm.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-priority-ttm
+          path: priority_ttm.json
+          retention-days: 90
+          if-no-files-found: error
