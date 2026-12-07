@@ -1,0 +1,59 @@
+name: EP TTM operating bridge
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['EP interim source evidence']
+    types: [completed]
+    branches: [main]
+  push:
+    paths:
+      - ep_ttm_operating_bridge.py
+      - test_ep_ttm_operating_bridge.py
+      - .github/workflows/ep-ttm-operating-bridge.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bridge:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python -m unittest -v test_ep_ttm_operating_bridge test_ep_interim_source
+      - name: Find successful source evidence
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          run="$TRIGGER_RUN"
+          if [ -z "$run" ]; then
+            run=$(gh run list --workflow ep-interim-source.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          if [ -z "$run" ]; then echo 'No successful interim source yet; arithmetic tests only.'; fi
+      - name: Calculate TTM operating profit candidates
+        if: steps.source.outputs.run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ steps.source.outputs.run }}
+        run: |
+          gh run download 47595525253 --name EDINET-history-pilot --dir annual
+          jq -e '.coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==2194 and .errors==0' annual/extraction_summary.json
+          gh run download "$SOURCE_RUN" --name ep-interim-source --dir interim
+          python ep_ttm_operating_bridge.py annual/facts_pilot.json interim/interim.json ttm_bridge.json
+      - uses: actions/upload-artifact@v5
+        if: steps.source.outputs.run != ''
+        with:
+          name: ep-ttm-operating-bridge
+          path: ttm_bridge.json
+          retention-days: 90
+          if-no-files-found: error
