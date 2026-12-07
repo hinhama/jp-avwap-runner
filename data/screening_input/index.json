@@ -1,15 +1,15 @@
 {
-  "asof": "2026-12-04",
+  "asof": "2026-12-07",
   "quality": "INPUT_ONLY",
   "counts": {
     "total": 3689,
-    "current": 3651,
-    "unusable": 38,
-    "above_y_s": 1038,
-    "above_all_provisional": 817
+    "current": 3649,
+    "unusable": 40,
+    "above_y_s": 1042,
+    "above_all_provisional": 823
   },
   "official_pass_count": null,
-  "candidate_count": 1038,
+  "candidate_count": 1042,
   "parts": [
     "part-000.json",
     "part-001.json",
@@ -34,27 +34,27 @@
     "part-020.json"
   ],
   "part_sha256": {
-    "part-000.json": "1ae26d72f4c608e408af46bbe33b431fd2f08177b9d9170d7431dac583eef61b",
-    "part-001.json": "061403a51d2cbbac0092b4ffd118882263efe58afe4ab81ff12c55d78a34832c",
-    "part-002.json": "c7edfea7b362d3c7890240dcc9399d5a273cebf6cfee99aac1623b6eb4f5b9f0",
-    "part-003.json": "16bac0e8663de7f9698d28d9a903a20e9f773edbb4d6b7063fe82695914b4d1e",
-    "part-004.json": "639a0c394bcbffbbe34797a21240de8a17b84f65c0115b1396783954a163200a",
-    "part-005.json": "b0141f0e1eb18e293df8126fee1b6d4a80184b501c5c21bbea57efc978c22180",
-    "part-006.json": "d73d091bfed95bfaf58ecf4e98ae001c13836ee7d97d50209222a3805261a726",
-    "part-007.json": "e5514b84a4a7a3d835b5c2a988a11bbf65a888da25a3794b63b3032ef2194e3d",
-    "part-008.json": "b163ed19ef450b6c1622149261c4042cc01460f7cfe605d47ed51a016c6b2362",
-    "part-009.json": "0fdbed922af32b2f202d4100f33cf59b587dd0d83ac3aa58f1408e42888ec6f8",
-    "part-010.json": "6e4968f90fa2a07dac5343dc05076129dec2bb4e3eb2496b69cef9cb1ec86ade",
-    "part-011.json": "a852d7c715260a6171737c126ed7be4d586497ad8d5fc36da4f56e948dbf6594",
-    "part-012.json": "b6fa4efe911ac34724187b552cf495c9802a104e500d6bd7871a8f734b79924e",
-    "part-013.json": "2031f75b9d1488764bdbccdfe075d6385029bd4d76b0cfe66748f6a8368a52db",
-    "part-014.json": "004e33280ec07f6ee97b79a6d72fe078b5c30aa1a4267737479441f4c1ec6766",
-    "part-015.json": "0e5d4f33f2d6335b4c4a26ff24b7cb98306cc2acf5a639134e64b4395fa83407",
-    "part-016.json": "61458d1924006da4fad47d31f8b02cbfa7da4ee42efca6b35ec218cd1de64ba8",
-    "part-017.json": "ab1ae0a2f0f87ea0634b85ab0333bff117e45589572229a0bedf07962defa1ef",
-    "part-018.json": "a1a6a0f30b5652a277176b94d0e5bf6605557ae92ffd3e44b26769c581c1f9f9",
-    "part-019.json": "093a15cea2a14291a3231e22b3f90df3503e6110f67d97305c3683c47f275c6d",
-    "part-020.json": "269a6642ef954ae2705c4450875d73317ea8469e449aa61a7c12f7722898d495"
+    "part-000.json": "1d61103bc4908184bd15c4a4031d0db2fb6ace208cdbee566fa15d41e8ad7752",
+    "part-001.json": "c3ab71add9303c2726c255cec95a6b1b73bc51a513c6e889e735fadadf1aa24e",
+    "part-002.json": "f1dd49a976eaadf925c0d5e0b3db0d772c944740daff6dcdb350d38af893b06f",
+    "part-003.json": "019c8349395d1432d1de8b5de4fd908b48e967b2d8d206929f1153fce41a1682",
+    "part-004.json": "b2f88fea04705b229767750578a4f3f3698f3cd8b69457bed6f832ff885c6c76",
+    "part-005.json": "db19bb57b18fa9d23ff285cd49033d8b7ebbc60f1f4c4546cf63106deb646a29",
+    "part-006.json": "2fd8af47c41e4d0b1d09fc4568d53734fcfc604e0456a0238cda3973f3239102",
+    "part-007.json": "9c130e9329330e4218387bd2c46f05b1448eed62891637b6a72a4d13b00e46e2",
+    "part-008.json": "3a4a5a70db5670ba2d354509af819b4c8c008d0d7bfcac9ff38daaabff32008c",
+    "part-009.json": "b9d444be7ff9fcaf347884d431a5fbdd56e9a916c06f20749b09acf9c7d7e22a",
+    "part-010.json": "4183578969d1baf5b257044cadfc9c5c1e459d2007770bf35484704cc5c14028",
+    "part-011.json": "e2b33353106e43ade235673ad8525e18942178441e8879afb8d4f34d16441482",
+    "part-012.json": "ab23308d1bd0cdb0b810011f40bee1bdd2bbb4dbb2179aed3b929dd07542b597",
+    "part-013.json": "6c7b04f847d3737d0fcb6a9c0993cc061301c4e1d743a26d4bd20b9593a9ad2d",
+    "part-014.json": "06c6b03c06bf6fa2d60ba3c67f98eda6319218b86488ccc1e272117d80764f8e",
+    "part-015.json": "006c3c5f600b2f38b47b552938f50497717d6baa3dc1cd928a147438d1a534cf",
+    "part-016.json": "881c33312be864d83419dbb1bc0ac254f9ca919a69cf14d5c10ff2379208e029",
+    "part-017.json": "48ee0f5e3c1c00099677ab23f52b776e8a495393738a365e416763e5e2a3aead",
+    "part-018.json": "058bafe28dc82e419fe8a20d107d3115520f108fce6471f9d7fafc238ac34737",
+    "part-019.json": "e84964fb195e2a05f1b09bd0fe78043e0ba4c83ebfd058d3d108a9062180a231",
+    "part-020.json": "bb2f2998924c7bdd45f50c743d8b83c9e6908c63511607c28995fde556e14e8a"
   },
   "part_counts": {
     "part-000.json": 50,
@@ -77,6 +77,6 @@
     "part-017.json": 50,
     "part-018.json": 50,
     "part-019.json": 50,
-    "part-020.json": 38
+    "part-020.json": 42
   }
 }
