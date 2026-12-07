@@ -1,0 +1,39 @@
+name: EP cash debt source audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_cash_debt_source_audit.py
+      - test_ep_cash_debt_source_audit.py
+      - .github/workflows/ep-cash-debt-source-audit.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep-cash-debt-source-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance
+      - run: python -m unittest -v test_ep_cash_debt_source_audit
+      - name: Download pinned reconciliation result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47713900228 --name ep-annual-reconciliation --dir reconciliation
+      - name: Compare original source fields
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_cash_debt_source_audit.py reconciliation/ep_reconciliation.json ep_source_audit.json --limit 40
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-cash-debt-source-audit
+          path: ep_source_audit.json
+          retention-days: 90
+          if-no-files-found: error
