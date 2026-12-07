@@ -1,45 +1,45 @@
 {
-  "asof": "2026-12-04",
+  "asof": "2026-12-07",
   "quality": "DIAGNOSTIC_ONLY",
   "universe": 3689,
   "attempted": 3689,
-  "shared_price_usable": 3552,
-  "usable": 3580,
-  "unavailable": 109,
-  "watch_count": 1870,
+  "shared_price_usable": 3555,
+  "usable": 3555,
+  "unavailable": 134,
+  "watch_count": 1919,
   "categories": {
-    "breakout_watch": 24,
-    "compression_watch": 374,
-    "trend_watch": 596,
-    "swing_pattern_watch": 1268,
-    "p5_research": 62
+    "breakout_watch": 30,
+    "compression_watch": 399,
+    "trend_watch": 602,
+    "swing_pattern_watch": 1303,
+    "p5_research": 64
   },
   "market": {
-    "asof": "2026-12-04",
-    "close": 59944.73046875,
+    "asof": "2026-12-07",
+    "close": 59623.359375,
     "ma": {
-      "5": 60522.7921875,
-      "25": 60083.44734375,
-      "75": 63964.77046875,
-      "200": 62521.716484375
+      "5": 60433.3140625,
+      "25": 59882.00296875,
+      "75": 63843.56463541667,
+      "200": 62538.01357421875
     },
     "slope5": {
-      "5": 0.04963800109994354,
-      "25": -0.008187104164202874,
-      "75": -0.0065189371637499605,
-      "200": 0.0026358594696125337
+      "5": 0.035039379513532865,
+      "25": -0.009657186204455104,
+      "75": -0.007247602711226153,
+      "200": 0.0023012383500831124
     },
     "raw_grade": "C",
     "prior20_high": 61609.8984375,
     "prior20_low": 56436.6484375,
     "official_grade": null,
     "quality": "PRICE_ONLY_NO_HYSTERESIS",
-    "history_request": "period_2y",
+    "history_request": "same_session_probe_artifact",
     "momentum": {
-      "rsi14": 47.53712290725438,
-      "macd": -731.1826237291752,
-      "macd_signal": -1197.2588706515273,
-      "macd_hist": 466.0762469223521,
+      "rsi14": 46.46803006369974,
+      "macd": -693.64265124542,
+      "macd_signal": -1096.535626770306,
+      "macd_hist": 402.89297552488597,
       "divergence": {
         "long": {
           "rsi": true,
@@ -54,18 +54,11 @@
       "decision": "diagnostic_only"
     },
     "hysteresis": {
-      "asof": "2026-12-04",
+      "asof": "2026-12-07",
       "quality": "PRICE_ONLY_HYSTERESIS",
       "research_grade": "C",
       "official_grade": null,
       "history": [
-        {
-          "date": "2026-11-20",
-          "raw": "C",
-          "grade": "C",
-          "pending": null,
-          "count": 0
-        },
         {
           "date": "2026-11-24",
           "raw": "C",
@@ -128,25 +121,32 @@
           "grade": "C",
           "pending": null,
           "count": 0
+        },
+        {
+          "date": "2026-12-07",
+          "raw": "C",
+          "grade": "C",
+          "pending": null,
+          "count": 0
         }
       ]
     }
   },
-  "tdnet_run_id": "47339477904",
-  "tdnet_event_verified": 2362,
-  "avwap_history_usable": 2866,
-  "avwap_position_usable": 3552,
-  "relative_strength_usable": 3580,
-  "two_week_usable": 3565,
-  "two_week_watch": 3,
-  "financial_rows": 3689,
-  "financial_error": null,
-  "kabuoji_usable": 2461,
+  "tdnet_run_id": "47824949729",
+  "tdnet_event_verified": 2155,
+  "avwap_history_usable": 2900,
+  "avwap_position_usable": 3555,
+  "relative_strength_usable": 3555,
+  "two_week_usable": 3541,
+  "two_week_watch": 0,
+  "financial_rows": 0,
+  "financial_error": "stale or unsupported financial data",
+  "kabuoji_usable": 0,
   "kabuoji_fujiko_overlap": 0,
-  "fujiko_usable": 3565,
-  "fujiko_fresh": 0,
-  "fujiko_watch": 18,
-  "pattern_usable": 3580,
+  "fujiko_usable": 3541,
+  "fujiko_fresh": 22,
+  "fujiko_watch": 27,
+  "pattern_usable": 3555,
   "official_pass_count": null,
   "coverage": "FULL_ATTEMPT",
   "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -188,11 +188,12 @@
     "part-034.json",
     "part-035.json",
     "part-036.json",
-    "part-037.json"
+    "part-037.json",
+    "part-038.json"
   ],
   "failure_reasons": {
-    "invalid OHLCV": 62,
-    "short or stale history": 47
+    "invalid OHLCV": 58,
+    "short or stale history": 76
   },
   "provider_outage": false
 }
