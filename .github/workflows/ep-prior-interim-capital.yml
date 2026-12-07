@@ -1,0 +1,47 @@
+name: EP prior interim capital
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_prior_interim_capital.py
+      - test_ep_prior_interim_capital.py
+      - .github/workflows/ep-prior-interim-capital.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance lxml
+      - run: python -m unittest -v test_ep_prior_interim_capital test_ep_ttm_capital_bridge
+      - name: Download prior validated evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47812639295 --name ep-primary-annual-full --dir primary
+          gh run download 47814849119 --name ep-interim-recovered --dir interim
+          gh run download 47814849119 --name ep-ttm-recovered-bridge --dir bridge
+      - name: Attach previous half-year balance sheets
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_prior_interim_capital.py interim/recovered.json enriched.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-prior-interim-evidence
+          path: enriched.json
+          retention-days: 90
+      - name: Recalculate TTM capital
+        run: python ep_ttm_capital_bridge.py primary/primary_full.json enriched.json bridge/ttm_bridge.json ttm_capital.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-ttm-prior-capital-bridge
+          path: ttm_capital.json
+          retention-days: 90
