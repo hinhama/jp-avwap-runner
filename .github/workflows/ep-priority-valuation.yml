@@ -1,0 +1,36 @@
+name: EP priority valuation evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_priority_valuation.py
+      - test_ep_priority_valuation.py
+      - .github/workflows/ep-priority-valuation.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests pymupdf
+      - run: python -m unittest -v test_ep_priority_valuation test_dividend_cashflow_evidence
+      - name: Retrieve five-year priority evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47942686892 --name ep-priority-evidence --dir priority
+      - name: Gather primary source valuation and forecast evidence
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_priority_valuation.py priority/ep_priority.json data/shared_financial data/tdnet/verification.csv valuation.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-priority-valuation
+          path: valuation.json
+          retention-days: 90
+          if-no-files-found: error
