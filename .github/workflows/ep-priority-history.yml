@@ -1,0 +1,40 @@
+name: EP priority five-year evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_priority_history.py
+      - test_ep_priority_history.py
+      - .github/workflows/ep-priority-history.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep-priority-history
+  cancel-in-progress: false
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance
+      - run: python -m unittest -v test_ep_priority_history test_ep_primary_annual
+      - name: Retrieve validated primary annual cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47812639295 --name ep-primary-annual-full --dir primary
+      - name: Collect five-year evidence for priority candidates
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_priority_history.py primary/primary_full.json data/shared_financial ep_priority.json --limit 40
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-priority-evidence
+          path: ep_priority.json
+          retention-days: 90
+          if-no-files-found: error
