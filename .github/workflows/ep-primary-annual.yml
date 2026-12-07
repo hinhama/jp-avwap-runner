@@ -1,0 +1,47 @@
+name: EP primary annual research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_primary_annual.py
+      - test_ep_primary_annual.py
+      - .github/workflows/ep-primary-annual.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep-primary-annual
+  cancel-in-progress: true
+jobs:
+  primary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance
+      - run: python -m unittest -v test_ep_primary_annual test_ep_annual_reconciliation test_ep_cash_debt_source_audit
+      - name: Retrieve pinned annual reconciliation and source audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47713900228 --name ep-annual-reconciliation --dir reconciliation
+          gh run download 47786353802 --name ep-cash-debt-source-audit --dir pilot
+      - name: Recalculate cached 40-company pilot
+        run: python ep_primary_annual.py reconciliation/ep_reconciliation.json pilot/ep_source_audit.json primary_pilot.json --limit 40
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-primary-annual-pilot
+          path: primary_pilot.json
+      - name: Expand to matched annual cohort
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_primary_annual.py reconciliation/ep_reconciliation.json pilot/ep_source_audit.json primary_full.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-primary-annual-full
+          path: primary_full.json
+          retention-days: 90
