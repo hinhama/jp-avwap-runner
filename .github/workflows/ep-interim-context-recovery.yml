@@ -1,0 +1,47 @@
+name: EP interim context recovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_interim_context_recovery.py
+      - test_ep_interim_context_recovery.py
+      - .github/workflows/ep-interim-context-recovery.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests lxml
+      - run: python -m unittest -v test_ep_interim_context_recovery test_ep_ttm_operating_bridge
+      - name: Retrieve successful source and annual originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47813402960 --name ep-interim-source --dir interim
+          gh run download 47595525253 --name EDINET-history-pilot --dir annual
+          jq -e '.coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==2194 and .errors==0' annual/extraction_summary.json
+      - name: Recover actual period dates
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_interim_context_recovery.py interim/interim.json recovered.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-interim-recovered
+          path: recovered.json
+          retention-days: 90
+      - name: Retry TTM operating profit
+        run: python ep_ttm_operating_bridge.py annual/facts_pilot.json recovered.json ttm_bridge.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-ttm-recovered-bridge
+          path: ttm_bridge.json
+          retention-days: 90
