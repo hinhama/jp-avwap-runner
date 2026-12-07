@@ -17,3 +17,15 @@ class InterimTests(unittest.TestCase):
         b=io.BytesIO()
         with zipfile.ZipFile(b,'w') as z:z.writestr('XBRL_TO_CSV/example.csv',f.getvalue().encode('utf-16'))
         self.assertEqual(len(extract(b.getvalue())),2)
+
+    def test_identical_metadata(self):
+        self.assertEqual(len(select([row(),row()],{'1301'},'2026-12-04T23:59:59')[0]),1)
+    def test_conflicting_metadata(self):
+        x=row();y=dict(x,withdrawalStatus='1')
+        z=dict(row('b'),secCode='13020')
+        selected,blocked=select([x,y,z],{'1301','1302'},'2026-12-04T23:59:59')
+        self.assertEqual([r['docID'] for r in selected],['b'])
+        self.assertEqual(blocked,1)
+    def test_correction_parent(self):
+        c=dict(row('b',kind='170'),parentDocID='a',periodEnd='2026-09-29')
+        self.assertEqual(select([row(),c],{'1301'},'2026-12-04T23:59:59')[0],[])
