@@ -22,9 +22,11 @@ def metadata(session,key,codes,year,cutoff):
         if str(obj.get('metadata',{}).get('status'))!='200' or not isinstance(obj.get('results'),list):raise ValueError('invalid metadata')
         rows.extend({k:r.get(k) for k in FIELDS} for r in obj['results'] if r.get('docTypeCode') in ('160','170') and (r.get('secCode') or '')[:4] in codes)
         day+=timedelta(days=1);time.sleep(.25)
-    chosen,blocked=select(rows,codes,cutoff.isoformat())
-    chosen=[r for r in chosen if r['periodEnd']==f'{year}-09-30' and r['periodStart']==f'{year}-04-01']
-    return {r['secCode'][:4]:r for r in chosen},dict(rows=len(rows),selected=len(chosen),blocked=blocked)
+    eligible,blocked=select(rows,codes,cutoff.isoformat())
+    chosen=[r for r in eligible if r['periodEnd']==f'{year}-09-30' and r['periodStart']==f'{year}-04-01']
+    details=[{k:r.get(k) for k in FIELDS} for r in rows]
+    print('Priority interim metadata',year,json.dumps(details,ensure_ascii=False),flush=True)
+    return {r['secCode'][:4]:r for r in chosen},dict(rows=len(rows),selected=len(chosen),eligible_before_period_filter=len(eligible),blocked=blocked,metadata=details)
 
 def retrieve(s,key,r):
     blobs=[]
@@ -50,6 +52,7 @@ def main():
     for t in targets:
         code=t['code'];r=dict(code=code,annual_ep_ev=t['ep_ev'],five_year_ep=[h['ep_candidate'] for h in t['history']],five_year_cf=[h['operating_cf'] for h in t['history']],official_grade=None,official_pass=None)
         try:
+            if code not in curr:raise ValueError('missing_unambiguous_current_interim')
             a1=aa[code];h=retrieve(s,key,curr[code]);b=bridge(annual_docs[a1['doc_id']],h,cutoff)
             r['ttm_operating_bridge']=b
             if code not in prev:raise ValueError('missing_prior_interim')
