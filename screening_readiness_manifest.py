@@ -50,6 +50,14 @@ def build(root,asof):
     put('Fujiko4',['technical'],{'usable':t.get('fujiko_usable'),'watch':t.get('fujiko_watch'),'fresh':t.get('fujiko_fresh')},['formal_RSR_RSM','formal_phase_and_ignition_rules'])
     put('Kabu-oji',['technical','financial'],{'usable':t.get('kabuoji_usable'),'overlap':t.get('kabuoji_fujiko_overlap')},['business_location','formal_financial_and_technical_scores','mandatory_gates'])
     put('EP',['financial'],{'annual_proxy_ok':f.get('statuses',{}).get('ok')},['verified_debt_and_capital','point_in_time_TTM','formal_EP_grade'])
+    ep=load(root,'ep_formal/latest.json')
+    if ep.get('rule_version')=='EP_HUNTER_V1' and ep.get('asof')==asof and ep.get('quality')=='FORMAL_RULE_PARTIAL_COVERAGE' and ep.get('coverage')=='PRIORITY_COHORT_ONLY' and ep.get('official_pass_count','missing') is None:
+        rows=ep.get('rows',[])
+        if isinstance(rows,list) and len(rows)==ep.get('selected') and len({r.get('code') for r in rows})==len(rows) and all(r.get('formal_status') in ('PASS','FAIL','NOT_EVALUABLE') for r in rows):
+            counts={k:sum(r['formal_status']==k for r in rows) for k in ('PASS','FAIL','NOT_EVALUABLE')}
+            if counts['PASS']==ep.get('cohort_pass_count') and counts['NOT_EVALUABLE']==ep.get('cohort_not_evaluable') and counts['PASS']+counts['FAIL']==ep.get('evaluated'):
+                methods['EP'].update(rule_version=ep['rule_version'],formal_status='PARTIAL_COVERAGE',formal_cohort=dict(selected=len(rows),evaluated=ep['evaluated'],passed=counts['PASS'],not_evaluable=counts['NOT_EVALUABLE'],passed_codes=[r['code'] for r in rows if r['formal_status']=='PASS'],market_regime=ep.get('market_regime')),
+                    blockers=['whole_market_formal_coverage']+sorted({x for r in rows for x in r.get('missing',[])}))
     put('HighDividend',['dividend','technical'],{'usable':d.get('usable'),'watch':d.get('watch_count'),'verified_evidence':d.get('verified_evidence_rows')},['verified_ordinary_DPS_and_history','verified_dividend_safety','formal_market_gate'])
     put('AnalystHunter',['analyst'],{'eligible':a.get('eligible'),'basic_gate':a.get('basic_gate'),'consensus_usable':a.get('consensus_usable'),'revision_1m':a.get('field_coverage',{}).get('target_revision_1m'),'revision_3m':a.get('field_coverage',{}).get('target_revision_3m')},['verified_target_revision_history','verified_share_basis','formal_fundamental_and_technical_score'])
     return dict(asof=asof,quality='NOTIFICATION_RESEARCH_READINESS_ONLY',sources={k:dict(asof=s.get('asof'),universe=s.get('universe'),valid=valid[k]) for k,s in sources.items()},
