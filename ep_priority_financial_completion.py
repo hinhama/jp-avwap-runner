@@ -26,10 +26,52 @@ def forecast_row(line):
     if any(not math.isfinite(v) or v!=int(v) for v in amounts):return None
     return dict(sales=amounts[0]*1e6,operating_profit=amounts[1]*1e6,ordinary_profit=amounts[2]*1e6,net_income=amounts[3]*1e6,eps=num(m.group(9)),source_row=s)
 
+def forecast_candidates(page):
+    """Find forecast table region before searching rows; never select actual-result rows."""
+    text=unicodedata.normalize('NFKC',page.get_text(sort=True))
+    import pymupdf
+    headers=page.search_for('連結業績予想')
+    if not headers: headers=page.search_for('連結業績予想（')
+    hits=[]
+    for head in headers:
+        # Forecast table on the first page; limit the vertical window to its immediate vicinity.
+        clip=pymupdf.Rect(0,head.y0,min(page.rect.width,page.rect.x1),min(page.rect.y1,head.y1+115))
+        local=unicodedata.normalize('NFKC',page.get_text(sort=True,clip=clip))
+        compact=re.sub(r'\s+','',local)
+        if not all(k in compact for k in ('営業利益','経常利益','百万円','親会社株主に帰属する当期純利益')):continue
+        # Some PDFs place each number on its own line. Use physical coordinates and a narrow row band.
+        words=page.get_text('words',clip=clip)
+        for w in words:
+            if unicodedata.normalize('NFKC',w[4]).strip().replace(' ','')!='通期':continue
+            mid=(w[1]+w[3])/2
+            for tol in (2,3,4,5,6):
+                same=sorted([x for x in words if abs((x[1]+x[3])/2-mid)<=tol],key=lambda x:x[0])
+                line=' '.join(x[4] for x in same)
+                r=forecast_row(line)
+                if r:hits.append(r)
+        # The source order may already be a complete row even when geometry is inconsistent.
+        for line in local.splitlines():
+            r=forecast_row(line)
+            if r:hits.append(r)
+        # Table detector: restrict to forecast region and the exact nine numeric columns.
+        try:
+            for table in page.find_tables(clip=clip).tables:
+                for cells in table.extract():
+                    if cells and re.sub(r'\s+','',unicodedata.normalize('NFKC',str(cells[0] or '')))=='通期':
+                        r=forecast_row(' '.join(str(x or '').replace('\n',' ') for x in cells))
+                        if r:hits.append(r)
+        except Exception:pass
+    # Different extraction routes must agree on all numeric columns.
+    unique={tuple(r[k] for k in ('sales','operating_profit','ordinary_profit','net_income','eps')):r for r in hits}
+    return list(unique.values())
+
 def parse_forecast(page):
+    candidates=forecast_candidates(page)
+    if len(candidates)==1:return candidates[0]
+    if len(candidates)>1:return None
     # Geometry-based rows avoid mixing values from adjacent rows; require a recognizable table.
     text=unicodedata.normalize('NFKC',page.get_text(sort=True))
-    if not all(k in text for k in ('連結業績予想','営業利益','経常利益','百万円')) or not re.search(r'親会社株主に帰属する\s*当期純利益',text):return None
+    if not all(k in re.sub(r'\s+','',text) for k in ('連結業績予想','営業利益','経常利益','百万円','親会社株主に帰属する当期純利益')):return None
     words=page.get_text('words');hits=[]
     for w in words:
         if unicodedata.normalize('NFKC',w[4]).strip()!='通期':continue
@@ -53,6 +95,10 @@ def forecast(s,e,cutoff):
         row=parse_forecast(p)
         # Preserve a compact diagnostic snippet, not a guessed numeric value.
         evidence=e.get('pages',[])[:1]
+        if row is None:
+            for head in p.search_for('連結業績予想'):
+                clip=pymupdf.Rect(0,head.y0,p.rect.x1,min(p.rect.y1,head.y1+100))
+                print('Forecast parser evidence',e.get('code'),json.dumps(p.get_text(sort=True,clip=clip)[:1000],ensure_ascii=False),flush=True)
     return dict(row=row,source_url=e['source_url'],pdf_sha256=e['pdf_sha256'],disclosure_date=e['disclosure_date'],forecast_period=f'{cutoff.year+1}-03-31',latest_revision_verified=False,source_excerpt=evidence)
 
 def prior_ttm(s,key,t,interim,older,cutoff):
