@@ -5,6 +5,15 @@
   "rule_version": "EP_HUNTER_V1",
   "quality": "DAILY_ANNUAL_SCREEN_AND_FORMAL_STATUS",
   "coverage": "FULL_UNIVERSE_ATTEMPT",
+  "operational_rule_version": "EP_HUNTER_V2_ANNUAL",
+  "operational_counts": {
+    "STALE": 3689
+  },
+  "operational_grade_counts": {},
+  "operational_confirmed_pass_count": null,
+  "operational_not_evaluable": null,
+  "operational_evaluated": null,
+  "operational_excluded": null,
   "universe": 3689,
   "attempted": 3689,
   "market_regime": null,
@@ -26,8 +35,8 @@
   "formal_evidence_asof": "2026-12-07",
   "formal_evidence_rows": 0,
   "limitations": [
-    "annual S/A is not strict V1 S/A",
-    "strict V1 source evidence must be refreshed separately; never reuse an earlier session as current",
+    "V2 operational S/A uses annual provider inputs, not strict V1 certification",
+    "strict V1 source evidence remains independent; never reuse an earlier session as current",
     "no automatic buy permission"
   ]
 }
