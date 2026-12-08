@@ -44,14 +44,15 @@ def collect(root, asof):
         try:
             idx = read(root, "technical_diagnostics/index.json")
             parts = idx["parts"]
-            if not parts or len(parts) != len(set(parts)):
+            if not isinstance(parts, list) or len(parts) != len(set(parts)):
                 raise ValueError("invalid technical parts")
             rows = [r for p in parts for r in read(root, "technical_diagnostics/" + p)]
             tech = keyed(rows)
-            if len(tech) != idx["universe"] or sum(r.get("status") == "ok" for r in rows) != idx["usable"]:
-                raise ValueError("technical coverage mismatch")
+            if len(tech) != idx["watch_count"] or len(tech) > idx["usable"] or any(r.get("status") != "ok" for r in rows):
+                raise ValueError("technical watch coverage mismatch")
             universe = idx["universe"]
-            status("technical", "READY", asof=asof, rows=len(tech))
+            status("technical", "READY", asof=asof, rows=len(tech), scope="PUBLISHED_WATCH_ROWS", universe=universe,
+                   note="Non-watch technical rows are not stored; missing prices and overlays remain unknown.")
         except (OSError, ValueError, KeyError, TypeError) as e:
             tech = {}
             status("technical", "UNAVAILABLE", reason=str(e))
@@ -105,7 +106,7 @@ def collect(root, asof):
     # evidence for that method only, and never double-counted with operational EP.
     strict = readiness["methods"]["EP"].get("formal_cohort", {})
     formal_ep = set(strict.get("passed_codes", []))
-    if not tech:
+    if statuses["technical"]["state"] != "READY":
         formal_ep = set()
     rows = []
     for code in sorted(set(tech) | set(ep) | set(analyst) | set(dividend)):
@@ -168,7 +169,7 @@ def collect(root, asof):
     # Evidence hierarchy before count; no return forecast or optimization claim.
     rows.sort(key=lambda r: (-r["formal_count"], -r["operational_count"], -r["overlap_count"],
                              -(r["relative_strength20"] if finite(r["relative_strength20"]) else -1e9), r["code"]))
-    regime = readiness["research_regime"] if tech else None
+    regime = readiness["research_regime"] if statuses["technical"]["state"] == "READY" else None
     return dict(version=VERSION, asof=asof, quality="MIXED_EVIDENCE_NOT_BUY_SIGNAL",
                 sources=statuses, universe=universe, regime=regime,
                 timing="DEFER" if regime not in ("A", "B") else "REVIEW_ONLY",
