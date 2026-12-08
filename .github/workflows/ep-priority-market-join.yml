@@ -1,0 +1,41 @@
+name: EP priority market evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_priority_market_join.py
+      - test_ep_priority_market_join.py
+      - .github/workflows/ep-priority-market-join.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance
+      - run: python -m unittest -v test_ep_priority_market_join
+      - name: Retrieve aligned evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47984922709 --name ep-priority-financial-completion --dir financial
+          gh run download 47843289134 --name technical-market-diagnostics --dir technical
+          gh run download 47807021638 --pattern 'market-result-*' --dir prices
+          find technical -maxdepth 3 -name all.json
+      - name: Join market evidence
+        run: |
+          f=$(find technical -name all.json -print -quit)
+          test -n "$f"
+          python ep_priority_market_join.py financial/financial_completion.json "$(dirname "$f")" prices market_join.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-priority-market-evidence
+          path: market_join.json
+          retention-days: 90
+          if-no-files-found: error
