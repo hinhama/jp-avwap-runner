@@ -12,6 +12,43 @@ from dividend_market_overlay import load as load_market, assess as assess_market
 from dividend_evidence_join import load as load_candidates, assess as assess_candidates
 from dividend_readiness import assess as assess_readiness, summarize as summarize_readiness
 
+def normalize_raw(h, asof):
+    h=h.copy()
+    if not {'Close','Dividends'}.issubset(h.columns):
+        raise ValueError('missing price/distribution fields')
+    h=h[['Close','Dividends']]
+    ix=pd.DatetimeIndex(h.index)
+    if ix.tz is not None: ix=ix.tz_convert('Asia/Tokyo').tz_localize(None)
+    h.index=ix.normalize()
+    h=h.sort_index().loc[:pd.Timestamp(asof)].dropna(subset=['Close'])
+    if h.index.has_duplicates: raise ValueError('duplicate dates')
+    if h.empty: raise ValueError('empty raw history')
+    for col in h:
+        h[col]=pd.to_numeric(h[col],errors='coerce')
+        if not h[col].map(math.isfinite).all(): raise ValueError('invalid raw data')
+    if (h.Close<=0).any() or (h.Dividends<0).any(): raise ValueError('invalid raw data')
+    return h
+
+def merge_recent(long, recent, asof):
+    """Extend raw history only with overlapping, consistent raw observations."""
+    a,b=normalize_raw(long,asof),normalize_raw(recent,asof)
+    if b.index[-1]!=pd.Timestamp(asof): raise ValueError('stale close')
+    overlap=a.index.intersection(b.index)
+    if len(overlap)<3 or a.index[-1] not in overlap:
+        raise ValueError('insufficient recent overlap')
+    for col in ('Close','Dividends'):
+        if not ((a.loc[overlap,col]-b.loc[overlap,col]).abs()<=1e-6*(1+a.loc[overlap,col].abs())).all():
+            raise ValueError('raw overlap conflict')
+    import exchange_calendars as xc
+    cal=xc.get_calendar('XTKS')
+    expected=pd.DatetimeIndex(cal.sessions_in_range(a.index[-1],pd.Timestamp(asof)))
+    if expected.tz is not None: expected=expected.tz_localize(None)
+    if not expected.isin(b.index).all(): raise ValueError('missing recent session')
+    return pd.concat([a,b.loc[b.index>a.index[-1]]])
+
+def ticker_frame(h, code, single=False):
+    return h[code+'.T'] if isinstance(h.columns,pd.MultiIndex) and code+'.T' in h.columns.get_level_values(0) else (h if single and not isinstance(h.columns,pd.MultiIndex) else pd.DataFrame())
+
 def metrics(h, asof):
     end=pd.Timestamp(asof)
     h=h.copy()
@@ -86,7 +123,7 @@ def main():
         batch=u.iloc[i:i+40]
         tickers=[c+'.T' for c in batch.code]
         try:
-            h=yf.download(tickers,start=start.strftime('%Y-%m-%d'),end=end.strftime('%Y-%m-%d'),
+            h=yf.download(tickers,start=start.strftime('%Y-%m-%d'),end=(end+pd.Timedelta(days=2)).strftime('%Y-%m-%d'),
                           auto_adjust=False,actions=True,group_by='ticker',threads=4,progress=False,timeout=20)
         except Exception:
             h=pd.DataFrame()
@@ -94,10 +131,24 @@ def main():
         if consecutive_empty>=3:
             print('DATA_PROVIDER_OUTAGE: three empty batches; stopping rather than publishing misleading results',flush=True)
             break
+        # A separate short-range request can be fresher than a cached six-year response.
+        # Never synthesize a raw close or assume a missing dividend is zero.
+        needs=[]
+        for code in batch.code:
+            try:
+                raw=normalize_raw(ticker_frame(h,code,len(batch)==1),asof)
+                if raw.index[-1]!=pd.Timestamp(asof): needs.append(code)
+            except (ValueError,KeyError,TypeError): pass
+        recent=pd.DataFrame()
+        if needs:
+            try:
+                recent=yf.download([code+'.T' for code in needs],period='1mo',interval='1d',
+                                   auto_adjust=False,actions=True,group_by='ticker',threads=4,progress=False,timeout=20)
+            except Exception: pass
         for _,r in batch.iterrows():
             row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
             try:
-                frame=h[r.code+'.T'] if isinstance(h.columns,pd.MultiIndex) else (h if len(batch)==1 else pd.DataFrame())
+                frame=ticker_frame(h,r.code,len(batch)==1)
                 if 'Close' in frame and frame.Close.notna().any():
                     observed_dates[str(frame.Close.dropna().index[-1].date())]+=1
                 try:
@@ -105,12 +156,9 @@ def main():
                     row['history_source']='batch_explicit_range'
                 except ValueError as exc:
                     if str(exc)!='stale close': raise
-                    fallback=yf.Ticker(r.code+'.T').history(period='max',auto_adjust=False,actions=True,timeout=20)
-                    if not fallback.empty:
-                        fallback=fallback.loc[pd.Timestamp(start).strftime('%Y-%m-%d'):]
-                    row.update(metrics(fallback,asof))
-                    row['history_source']='individual_period_fallback'
-                    frame=fallback
+                    frame=merge_recent(frame,ticker_frame(recent,r.code,len(needs)==1),asof)
+                    row.update(metrics(frame,asof))
+                    row['history_source']='raw_recent_overlap_recovery'
                 saved=frame[['Close','Dividends']].copy()
                 ix=pd.DatetimeIndex(saved.index)
                 if ix.tz is not None: ix=ix.tz_convert('Asia/Tokyo').tz_localize(None)
