@@ -1,24 +1,24 @@
 {
   "grade": "C",
-  "asof": "2026-12-07",
+  "asof": "2026-12-08",
   "attempts": [
     {
       "method": "history",
-      "rows": 484,
-      "last": "2026-12-07"
+      "rows": 485,
+      "last": "2026-12-08"
     }
   ],
-  "raw_grade": "C",
-  "close": 59623.359375,
+  "raw_grade": "B",
+  "close": 60012.328125,
   "ma": {
-    "5": 60433.3140625,
-    "25": 59882.00296875,
-    "75": 63843.56463541667,
-    "200": 62538.01357421875
+    "5": 60364.609375,
+    "25": 59750.89171875,
+    "75": 63720.79234375,
+    "200": 62549.82251953125
   },
   "ma25_rising": false,
   "reason": "daily MA gate with 2/3 session confirmation",
   "source": "Yahoo Finance ^N225",
-  "expected_asof": "2026-12-07",
+  "expected_asof": "2026-12-08",
   "fresh": true
 }
