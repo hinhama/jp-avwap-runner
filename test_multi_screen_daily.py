@@ -1,0 +1,75 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from multi_screen_daily import collect, keyed
+
+DAY = "2026-12-08"
+class MultiScreenTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.sources = {k: dict(valid=k != "dividend", asof=DAY if k != "dividend" else "2026-12-04", universe=2)
+                        for k in ("technical", "financial", "dividend", "analyst")}
+        self.manifest = dict(sources=self.sources, research_regime="C", methods={
+            "EP": {}, "2W": {"data_status":"FULL_RESEARCH_INPUT"},
+            "Kabu-oji": {"data_status":"FULL_RESEARCH_INPUT"}})
+        self.put("technical_diagnostics/index.json", dict(parts=["part-000.json"], universe=2, usable=2))
+        p = dict(side="long", pattern="double_bottom", assessment=dict(research_stage="P4_RESEARCH",levels=dict(rr_at_least_2=True,rr_proxy=3)))
+        self.put("technical_diagnostics/part-000.json", [
+            dict(code="1234",name="test",status="ok",close=1000,
+                 fujiko_inputs=dict(research_watch=True), patterns=[p,p],
+                 kabuoji_research=dict(research_overlap=True),
+                 avwap=dict(grade_diagnostics=dict(research_grade="A+"))),
+            dict(code="5678",status="ok",completed_patterns=[p],
+                 patterns=[dict(p,side="short")])])
+        self.put("ep_formal/daily_index.json",dict(asof=DAY,expected_asof=DAY,fresh=True,
+                 operational_rule_version="EP_HUNTER_V2_ANNUAL",coverage="FULL_UNIVERSE_ATTEMPT",
+                 universe=2,attempted=2,operational_confirmed_pass_count=1))
+        self.put("ep_formal/operational_candidates.json",[dict(code="1234",operational_pass=True,operational_grade="S")])
+        self.put("analyst/history.json",{"1234":{DAY:dict(quote_aligned=True,analyst_count=5,consensus_5_bullish=4.3,close=1000,target_mean=1300)},
+                                        "5678":{"2026-12-07":dict(quote_aligned=True,analyst_count=5,consensus_5_bullish=5)}})
+    def put(self,path,obj):
+        p=self.root/path
+        p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(json.dumps(obj))
+    def run_collect(self):
+        with patch("multi_screen_daily.build",return_value=self.manifest):
+            return collect(self.root,DAY)
+    def test_tiers_and_duplicates(self):
+        r=self.run_collect()
+        self.assertEqual(r["overlap_count"],1)
+        row=r["top10"][0]
+        self.assertEqual((row["formal_count"],row["operational_count"],row["research_count"],row["overlap_count"]),(0,1,3,4))
+        self.assertFalse(row["evidence"]["Kabu-oji"]["counted"])
+        self.assertEqual(row["avwap_research_grade"],"A+")
+        self.assertNotIn("HighDividend",row["evidence"])
+        self.assertIsNone(r["official_multi_pass_count"])
+        self.assertFalse(r["buy_permission"])
+        self.assertEqual(r["timing"],"DEFER")
+    def test_stale_analyst(self):
+        self.sources["analyst"]["valid"]=False
+        row=self.run_collect()["rows"][0]
+        self.assertNotIn("AnalystHunter",row["evidence"])
+        self.assertEqual(row["overlap_count"],3)
+    def test_ep_count_mismatch(self):
+        self.put("ep_formal/operational_candidates.json",[])
+        r=self.run_collect()
+        self.assertEqual(r["sources"]["EP"]["state"],"UNAVAILABLE")
+        self.assertEqual(r["rows"][0]["operational_count"],0)
+    def test_formal_ep_not_double_counted(self):
+        self.manifest["methods"]["EP"]["formal_cohort"]={"passed_codes":["1234"]}
+        row=self.run_collect()["rows"][0]
+        self.assertEqual((row["formal_count"],row["operational_count"],row["overlap_count"]),(1,0,4))
+    def test_duplicate_input_rejected(self):
+        with self.assertRaises(ValueError):
+            keyed([{"code":"1234"},{"code":"1234"}])
+    def test_missing_part(self):
+        (self.root/"technical_diagnostics/part-000.json").unlink()
+        r=self.run_collect()
+        self.assertEqual(r["sources"]["technical"]["state"],"UNAVAILABLE")
+        self.assertFalse(r["buy_permission"])
+if __name__ == "__main__":
+    unittest.main()
