@@ -1,0 +1,51 @@
+name: Multi-screen daily evidence
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 15 * * 1-5'
+    - cron: '15 22 * * 0-4'
+  push:
+    paths:
+      - multi_screen_daily.py
+      - test_multi_screen_daily.py
+      - .github/workflows/multi-screen-daily.yml
+permissions:
+  contents: write
+concurrency:
+  group: multi-screen-daily
+  cancel-in-progress: false
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_multi_screen_daily test_screening_readiness_manifest
+      - run: python multi_screen_daily.py --output overlap/latest.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: multi-screen-daily
+          path: overlap/latest.json
+          retention-days: 90
+      - name: Publish evidence, never trading permission
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          mkdir -p data/multi_screen
+          cp overlap/latest.json data/multi_screen/latest.json
+          git add data/multi_screen/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish multi-screen evidence [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
