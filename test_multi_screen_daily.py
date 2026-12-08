@@ -11,12 +11,12 @@ class MultiScreenTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.sources = {k: dict(valid=k != "dividend", asof=DAY if k != "dividend" else "2026-12-04", universe=2)
+        self.sources = {k: dict(valid=k != "dividend", asof=DAY if k != "dividend" else "2026-12-04", universe=3)
                         for k in ("technical", "financial", "dividend", "analyst")}
         self.manifest = dict(sources=self.sources, research_regime="C", methods={
             "EP": {}, "2W": {"data_status":"FULL_RESEARCH_INPUT"},
             "Kabu-oji": {"data_status":"FULL_RESEARCH_INPUT"}})
-        self.put("technical_diagnostics/index.json", dict(parts=["part-000.json"], universe=2, usable=2))
+        self.put("technical_diagnostics/index.json", dict(parts=["part-000.json"], universe=3, usable=3, watch_count=2))
         p = dict(side="long", pattern="double_bottom", assessment=dict(research_stage="P4_RESEARCH",levels=dict(rr_at_least_2=True,rr_proxy=3)))
         self.put("technical_diagnostics/part-000.json", [
             dict(code="1234",name="test",status="ok",close=1000,
@@ -27,7 +27,7 @@ class MultiScreenTest(unittest.TestCase):
                  patterns=[dict(p,side="short")])])
         self.put("ep_formal/daily_index.json",dict(asof=DAY,expected_asof=DAY,fresh=True,
                  operational_rule_version="EP_HUNTER_V2_ANNUAL",coverage="FULL_UNIVERSE_ATTEMPT",
-                 universe=2,attempted=2,operational_confirmed_pass_count=1))
+                 universe=3,attempted=3,operational_confirmed_pass_count=1))
         self.put("ep_formal/operational_candidates.json",[dict(code="1234",operational_pass=True,operational_grade="S")])
         self.put("analyst/history.json",{"1234":{DAY:dict(quote_aligned=True,analyst_count=5,consensus_5_bullish=4.3,close=1000,target_mean=1300)},
                                         "5678":{"2026-12-07":dict(quote_aligned=True,analyst_count=5,consensus_5_bullish=5)}})
