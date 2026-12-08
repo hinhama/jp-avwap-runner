@@ -37,7 +37,7 @@
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
-        "cashflow_verified": null,
+        "cashflow_verified": true,
         "annual_source_continuity": true
       },
       "missing": [
@@ -46,8 +46,7 @@
         "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
-        "forecast_revision_verified",
-        "cashflow_verified"
+        "forecast_revision_verified"
       ],
       "failed_numeric": [],
       "value_dividend_status": "FAIL",
@@ -90,7 +89,7 @@
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
-        "cashflow_verified": null,
+        "cashflow_verified": true,
         "annual_source_continuity": true
       },
       "missing": [
@@ -98,8 +97,7 @@
         "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
-        "forecast_revision_verified",
-        "cashflow_verified"
+        "forecast_revision_verified"
       ],
       "failed_numeric": [
         "ttm_ep_growth"
@@ -144,7 +142,7 @@
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
-        "cashflow_verified": null,
+        "cashflow_verified": true,
         "annual_source_continuity": true
       },
       "missing": [
@@ -152,8 +150,7 @@
         "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
-        "forecast_revision_verified",
-        "cashflow_verified"
+        "forecast_revision_verified"
       ],
       "failed_numeric": [],
       "value_dividend_status": "FAIL",
@@ -196,7 +193,7 @@
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
-        "cashflow_verified": null,
+        "cashflow_verified": true,
         "annual_source_continuity": true
       },
       "missing": [
@@ -204,8 +201,7 @@
         "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
-        "forecast_revision_verified",
-        "cashflow_verified"
+        "forecast_revision_verified"
       ],
       "failed_numeric": [
         "annual_ep_growth",
@@ -307,7 +303,7 @@
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
-        "cashflow_verified": null,
+        "cashflow_verified": true,
         "annual_source_continuity": true
       },
       "missing": [
@@ -315,8 +311,7 @@
         "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
-        "forecast_revision_verified",
-        "cashflow_verified"
+        "forecast_revision_verified"
       ],
       "failed_numeric": [
         "ttm_ep_growth"
@@ -361,7 +356,7 @@
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
-        "cashflow_verified": null,
+        "cashflow_verified": true,
         "annual_source_continuity": true
       },
       "missing": [
@@ -369,8 +364,7 @@
         "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
-        "forecast_revision_verified",
-        "cashflow_verified"
+        "forecast_revision_verified"
       ],
       "failed_numeric": [
         "ttm_ep_growth"
