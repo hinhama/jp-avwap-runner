@@ -1,0 +1,121 @@
+name: EP Hunter full universe evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_hunter_full_history.py
+      - ep_hunter_universe.py
+      - test_ep_hunter_universe.py
+      - .github/workflows/ep-hunter-universe.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ep-hunter-universe
+  cancel-in-progress: false
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance lxml pymupdf
+      - run: python -m unittest -v test_ep_hunter_universe test_ep_hunter_formal test_ep_forecast_final
+      - name: Retrieve aligned validated sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47812639295 --name ep-primary-annual-full --dir primary
+          gh run download 47595525253 --name EDINET-history-pilot --dir annual
+          gh run download 47942686892 --name ep-priority-evidence --dir history_cache
+          gh run download 47950262507 --name ep-value-priority-evidence --dir value_cache
+          gh run download 47843289134 --name technical-market-diagnostics --dir technical
+          gh run download 47807021638 --pattern 'market-result-*' --dir prices
+          jq -e '.asof=="2026-12-07"' data/shared_financial/index.json
+          jq -e '.coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==2194 and .errors==0' annual/extraction_summary.json
+      - name: Uncapped annual primary candidate histories
+        run: python ep_hunter_full_history.py primary/primary_full.json data/shared_financial ep_hunter_rules_v1.json history.json --cache history_cache/ep_priority.json value_cache/ep_value_priority.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-full-history
+          path: history.json
+          retention-days: 90
+      - name: TTM and valuation
+        run: |
+          python ep_priority_ttm.py history.json primary/primary_full.json annual/facts_pilot.json ttm.json
+          python ep_priority_valuation.py history.json data/shared_financial data/tdnet/verification.csv valuation.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-full-ttm-valuation
+          path: |
+            ttm.json
+            valuation.json
+          retention-days: 90
+      - name: Financial completion and primary source certification
+        run: |
+          python ep_priority_financial_completion.py history.json ttm.json valuation.json financial.json
+          python ep_forecast_final.py history.json ttm.json valuation.json financial.json forecast.json
+          python ep_priority_debt_cf_verification.py history.json ttm.json valuation.json forecast.json verification.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def load(p): return json.loads(Path(p).read_text())
+          d,f,v=map(load,('verification.json','forecast.json','valuation.json'))
+          assert len({d['asof'],f['asof'],v['asof']})==1
+          ix={r['code']:r for r in d['rows']}
+          assert set(ix)=={r['code'] for r in f['rows']}=={r['code'] for r in v['rows']}
+          for r in f['rows']:
+              q=ix[r['code']]
+              r['annual_debt_complete_verified']=q['annual_debt_complete_verified']
+              r['ttm_debt_complete_verified']=q['ttm_debt_complete_verified']
+          for r in v['rows']:
+              if 'cashflow' in r:r['cashflow']['cashflow_verified']=ix[r['code']]['cashflow_verified']
+          Path('financial_verified.json').write_text(json.dumps(f,ensure_ascii=False,allow_nan=False))
+          Path('valuation_verified.json').write_text(json.dumps(v,ensure_ascii=False,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-full-financial
+          path: |
+            financial_verified.json
+            valuation_verified.json
+            verification.json
+          retention-days: 90
+      - name: Market timing and formal grade
+        run: |
+          f=$(find technical -name all.json -print -quit)
+          test -n "$f"
+          python ep_priority_market_join.py financial_verified.json "$(dirname "$f")" prices market.json
+          python ep_hunter_formal.py history.json ttm.json valuation_verified.json financial_verified.json market.json ep_hunter_rules_v1.json formal.json --asof 2026-12-07
+          python ep_hunter_universe.py data/shared_financial primary/primary_full.json history.json formal.json ep_hunter_rules_v1.json universe.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-full-universe-result
+          path: |
+            universe.json
+            formal.json
+            market.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Publish status counts and detailed cohort
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          mkdir -p data/ep_formal
+          jq 'del(.rows)' universe.json > data/ep_formal/universe_index.json
+          cp formal.json data/ep_formal/latest.json
+          git add data/ep_formal/universe_index.json data/ep_formal/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish EP all-universe status [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
