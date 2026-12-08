@@ -32,8 +32,8 @@
         "ttm_ep_growth": null,
         "ttm_ep_ev": true,
         "ttm_wacc8": true,
-        "forecast_ep_positive": null,
-        "forecast_ep_growth": null,
+        "forecast_ep_positive": true,
+        "forecast_ep_growth": true,
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
@@ -42,8 +42,6 @@
       },
       "missing": [
         "ttm_ep_growth",
-        "forecast_ep_positive",
-        "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
         "forecast_revision_verified"
@@ -64,7 +62,7 @@
       "annual_ep_ev": 0.07697823174024708,
       "ttm_ep_ev": 0.063965516826916,
       "ttm_ep_yoy": null,
-      "forecast_ep": null
+      "forecast_ep": 12988679999.999998
     },
     {
       "code": "3107",
@@ -84,8 +82,8 @@
         "ttm_ep_growth": false,
         "ttm_ep_ev": true,
         "ttm_wacc8": true,
-        "forecast_ep_positive": null,
-        "forecast_ep_growth": null,
+        "forecast_ep_positive": true,
+        "forecast_ep_growth": false,
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
@@ -93,14 +91,13 @@
         "annual_source_continuity": true
       },
       "missing": [
-        "forecast_ep_positive",
-        "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
         "forecast_revision_verified"
       ],
       "failed_numeric": [
-        "ttm_ep_growth"
+        "ttm_ep_growth",
+        "forecast_ep_growth"
       ],
       "value_dividend_status": "FAIL",
       "value_dividend_checks": {
@@ -117,14 +114,14 @@
       "annual_ep_ev": 0.07883280916358842,
       "ttm_ep_ev": 0.053960749560439905,
       "ttm_ep_yoy": -0.15443143830158412,
-      "forecast_ep": null
+      "forecast_ep": 16412079999.999996
     },
     {
       "code": "3153",
       "formal_status": "NOT_EVALUABLE",
       "official_grade": null,
       "official_pass": null,
-      "numerical_screening": "NOT_EVALUABLE",
+      "numerical_screening": "PASS",
       "checks": {
         "five_positive_increasing_annual_ep": true,
         "annual_ep_growth": true,
@@ -137,8 +134,8 @@
         "ttm_ep_growth": true,
         "ttm_ep_ev": true,
         "ttm_wacc8": true,
-        "forecast_ep_positive": null,
-        "forecast_ep_growth": null,
+        "forecast_ep_positive": true,
+        "forecast_ep_growth": true,
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
@@ -146,8 +143,6 @@
         "annual_source_continuity": true
       },
       "missing": [
-        "forecast_ep_positive",
-        "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
         "forecast_revision_verified"
@@ -168,7 +163,7 @@
       "annual_ep_ev": 0.09427607015140965,
       "ttm_ep_ev": 0.10816917956153965,
       "ttm_ep_yoy": 0.2997473918794993,
-      "forecast_ep": null
+      "forecast_ep": 5000720000.0
     },
     {
       "code": "3817",
@@ -188,8 +183,8 @@
         "ttm_ep_growth": false,
         "ttm_ep_ev": true,
         "ttm_wacc8": true,
-        "forecast_ep_positive": null,
-        "forecast_ep_growth": null,
+        "forecast_ep_positive": true,
+        "forecast_ep_growth": false,
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
@@ -197,15 +192,14 @@
         "annual_source_continuity": true
       },
       "missing": [
-        "forecast_ep_positive",
-        "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
         "forecast_revision_verified"
       ],
       "failed_numeric": [
         "annual_ep_growth",
-        "ttm_ep_growth"
+        "ttm_ep_growth",
+        "forecast_ep_growth"
       ],
       "value_dividend_status": "FAIL",
       "value_dividend_checks": {
@@ -222,7 +216,7 @@
       "annual_ep_ev": 0.11876816164465798,
       "ttm_ep_ev": 0.11035750072421509,
       "ttm_ep_yoy": -0.01228007062797598,
-      "forecast_ep": null
+      "forecast_ep": 4997720000.0
     },
     {
       "code": "5273",
@@ -298,8 +292,8 @@
         "ttm_ep_growth": false,
         "ttm_ep_ev": true,
         "ttm_wacc8": true,
-        "forecast_ep_positive": null,
-        "forecast_ep_growth": null,
+        "forecast_ep_positive": true,
+        "forecast_ep_growth": false,
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
@@ -307,14 +301,13 @@
         "annual_source_continuity": true
       },
       "missing": [
-        "forecast_ep_positive",
-        "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
         "forecast_revision_verified"
       ],
       "failed_numeric": [
-        "ttm_ep_growth"
+        "ttm_ep_growth",
+        "forecast_ep_growth"
       ],
       "value_dividend_status": "FAIL",
       "value_dividend_checks": {
@@ -331,7 +324,7 @@
       "annual_ep_ev": 0.12041974546221584,
       "ttm_ep_ev": 0.0926861143563766,
       "ttm_ep_yoy": 0.012568987169062185,
-      "forecast_ep": null
+      "forecast_ep": 4818720000.0
     },
     {
       "code": "8850",
@@ -351,8 +344,8 @@
         "ttm_ep_growth": false,
         "ttm_ep_ev": true,
         "ttm_wacc8": true,
-        "forecast_ep_positive": null,
-        "forecast_ep_growth": null,
+        "forecast_ep_positive": true,
+        "forecast_ep_growth": true,
         "annual_debt_verified": null,
         "ttm_debt_verified": null,
         "forecast_revision_verified": null,
@@ -360,8 +353,6 @@
         "annual_source_continuity": true
       },
       "missing": [
-        "forecast_ep_positive",
-        "forecast_ep_growth",
         "annual_debt_verified",
         "ttm_debt_verified",
         "forecast_revision_verified"
@@ -384,7 +375,7 @@
       "annual_ep_ev": 0.07684662949866762,
       "ttm_ep_ev": 0.07540487112796136,
       "ttm_ep_yoy": 0.062250376524864315,
-      "forecast_ep": null
+      "forecast_ep": 16686100000.0
     }
   ],
   "limitations": [
