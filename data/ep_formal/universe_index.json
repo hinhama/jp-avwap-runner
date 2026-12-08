@@ -1,0 +1,37 @@
+{
+  "asof": "2026-12-07",
+  "rule_version": "EP_HUNTER_V1",
+  "quality": "FULL_UNIVERSE_STATUS_LEDGER",
+  "coverage": "FULL_UNIVERSE_ATTEMPT",
+  "universe": 3689,
+  "attempted": 3689,
+  "matched_primary": 1283,
+  "annual_candidate_count": 354,
+  "detailed_count": 33,
+  "evaluated": 0,
+  "not_evaluable": 3689,
+  "official_pass_count": null,
+  "confirmed_pass_count": 0,
+  "formal_counts": {
+    "NOT_EVALUABLE": 3689
+  },
+  "numerical_counts": {
+    "FAIL": 1019,
+    "NOT_EVALUABLE": 2668,
+    "PASS": 2
+  },
+  "numerical_grade_candidates": [
+    {
+      "code": "3153",
+      "grade": "S_EQUIVALENT"
+    },
+    {
+      "code": "4220",
+      "grade": "S_EQUIVALENT"
+    }
+  ],
+  "confirmed_pass_codes": [],
+  "market_regime": "C",
+  "official_buy_permission": false,
+  "note": "All universe rows assigned status; missing evidence is not a formal rejection. Numerical grades are estimates, not certified grades."
+}
