@@ -6,6 +6,7 @@ on:
     types: [completed]
   push:
     paths:
+      - ep_hunter_rules_v2.json
       - ep_hunter_daily.py
       - test_ep_hunter_daily.py
       - .github/workflows/ep-hunter-daily.yml
@@ -37,10 +38,16 @@ jobs:
           gh run download "$id" --name EP-v12-daily-results --dir daily_source
           test "$(jq -r '.asof[0]' daily_source/summary.json)" = "$(jq -r '.asof' data/ep/ep_index.json)"
           python ep_hunter_daily.py daily_source/ep_latest.csv daily_source/summary.json daily_source/market_gate.json data/ep_formal/latest.json data/ep_formal/universe_index.json daily
+      - name: Validate historical source on its own date (never publish as current)
+        run: |
+          asof=$(jq -er '.asof[0]' daily_source/summary.json)
+          python ep_hunter_daily.py daily_source/ep_latest.csv daily_source/summary.json daily_source/market_gate.json data/ep_formal/latest.json data/ep_formal/universe_index.json historical_validation --expected "$asof"
       - uses: actions/upload-artifact@v5
         with:
           name: ep-hunter-daily-status
-          path: daily/
+          path: |
+            daily/
+            historical_validation/
           retention-days: 90
       - name: Publish current-date status and annual-only candidates
         run: |
@@ -48,8 +55,8 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
           mkdir -p data/ep_formal
-          cp daily/daily_index.json daily/daily_candidates.json data/ep_formal/
-          git add data/ep_formal/daily_index.json data/ep_formal/daily_candidates.json
+          cp daily/daily_index.json daily/daily_candidates.json daily/operational_candidates.json data/ep_formal/
+          git add data/ep_formal/daily_index.json data/ep_formal/daily_candidates.json data/ep_formal/operational_candidates.json
           git diff --cached --quiet && exit 0
           git commit -m "Publish EP daily status and separate annual grades [skip ci]"
           for i in 1 2 3; do
