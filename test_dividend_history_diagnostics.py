@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from dividend_history_diagnostics import metrics
+from dividend_history_diagnostics import metrics, merge_recent
 
 class TestDividendDiagnostics(unittest.TestCase):
     def frame(self):
@@ -26,6 +26,25 @@ class TestDividendDiagnostics(unittest.TestCase):
         h=self.frame(); h['Dividends']=0.0
         m=metrics(h,'2026-12-01')
         self.assertFalse(m['watch']); self.assertIsNone(m['proxy_start_price'])
+    def test_recent_merge(self):
+        h=self.frame()
+        recent=h.iloc[-10:].copy()
+        result=merge_recent(h.iloc[:-1],recent,'2026-12-01')
+        self.assertEqual(metrics(result,'2026-12-01'),metrics(h,'2026-12-01'))
+    def test_recent_merge_rejects_conflict(self):
+        h=self.frame()
+        recent=h.iloc[-10:].copy()
+        recent.iloc[0,0]*=2
+        with self.assertRaises(ValueError):
+            merge_recent(h.iloc[:-1],recent,'2026-12-01')
+    def test_recent_merge_rejects_missing_actions(self):
+        h=self.frame()
+        with self.assertRaises(ValueError):
+            merge_recent(h.iloc[:-1],h.iloc[-10:].drop(columns=['Dividends']),'2026-12-01')
+    def test_recent_merge_rejects_gap(self):
+        h=self.frame()
+        with self.assertRaises(ValueError):
+            merge_recent(h.iloc[:-2],h.iloc[-1:],'2026-12-01')
     def test_missing(self):
         with self.assertRaises(ValueError): metrics(self.frame().drop(columns=['Dividends']),'2026-12-01')
 
