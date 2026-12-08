@@ -1,0 +1,63 @@
+name: EP forecast final extraction
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_forecast_final.py
+      - test_ep_forecast_final.py
+      - .github/workflows/ep-forecast-final.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ep-forecast-final
+  cancel-in-progress: false
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance lxml pymupdf
+      - run: python -m unittest -v test_ep_forecast_final test_ep_hunter_formal
+      - name: Reuse exact prior evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47942686892 --name ep-priority-evidence --dir history
+          gh run download 47948279726 --name ep-priority-ttm --dir ttm
+          gh run download 48004246510 --name ep-hunter-source-verified --dir verified
+          gh run download 48001512347 --name ep-priority-market-evidence --dir market
+      - name: Extract forecasts and grade
+        run: |
+          python ep_forecast_final.py history/ep_priority.json ttm/priority_ttm.json verified/valuation_verified.json verified/financial_verified.json financial_final.json
+          python ep_hunter_formal.py history/ep_priority.json ttm/priority_ttm.json verified/valuation_verified.json financial_final.json market/market_join.json ep_hunter_rules_v1.json formal.json --asof 2026-12-07
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-forecast-final
+          path: |
+            financial_final.json
+            formal.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Publish
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          mkdir -p data/ep_formal
+          cp formal.json data/ep_formal/latest.json
+          git add data/ep_formal/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish EP forecast evidence [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
