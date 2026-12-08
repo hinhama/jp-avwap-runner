@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-07",
+  "asof": "2026-12-08",
   "quality": "NOTIFICATION_RESEARCH_READINESS_ONLY",
   "sources": {
     "technical": {
-      "asof": "2026-12-07",
+      "asof": "2026-12-08",
       "universe": 3689,
       "valid": true
     },
@@ -13,14 +13,14 @@
       "valid": false
     },
     "financial": {
-      "asof": "2026-12-07",
+      "asof": "2026-12-08",
       "universe": 3689,
       "valid": true
     },
     "analyst": {
       "asof": "2026-12-07",
       "universe": 3689,
-      "valid": true
+      "valid": false
     }
   },
   "research_regime": "C",
@@ -32,8 +32,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3555,
-        "p5_research": 64
+        "usable": 3553,
+        "p5_research": 57
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -50,8 +50,8 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 3541,
-        "watch": 0
+        "usable": 3539,
+        "watch": 1
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -68,8 +68,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3541,
-        "watch": 27,
+        "usable": 3539,
+        "watch": 20,
         "fresh": 0
       },
       "formal_status": "NOT_EVALUABLE",
@@ -86,7 +86,7 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 2471,
+        "usable": 2461,
         "overlap": 0
       },
       "formal_status": "NOT_EVALUABLE",
@@ -103,32 +103,15 @@
         "financial"
       ],
       "research_observations": {
-        "annual_proxy_ok": 2510
+        "annual_proxy_ok": 2501
       },
-      "formal_status": "PARTIAL_COVERAGE",
+      "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
       "blockers": [
-        "whole_market_formal_coverage",
-        "annual_debt_verified",
-        "cashflow_verified",
-        "fcf_positive",
-        "forecast_ep_growth",
-        "forecast_ep_positive",
-        "forecast_revision_verified",
-        "ttm_debt_verified",
-        "ttm_ep_ev",
-        "ttm_ep_growth",
-        "ttm_wacc8"
-      ],
-      "rule_version": "EP_HUNTER_V1",
-      "formal_cohort": {
-        "selected": 7,
-        "evaluated": 0,
-        "passed": 0,
-        "not_evaluable": 7,
-        "passed_codes": [],
-        "market_regime": "C"
-      }
+        "verified_debt_and_capital",
+        "point_in_time_TTM",
+        "formal_EP_grade"
+      ]
     },
     "HighDividend": {
       "data_status": "INPUT_NOT_READY",
@@ -147,29 +130,24 @@
       ]
     },
     "AnalystHunter": {
-      "data_status": "FULL_RESEARCH_INPUT",
+      "data_status": "INPUT_NOT_READY",
       "sources": [
         "analyst"
       ],
-      "research_observations": {
-        "eligible": 3649,
-        "basic_gate": 108,
-        "consensus_usable": 593,
-        "revision_1m": 0,
-        "revision_3m": 0
-      },
+      "research_observations": null,
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
       "blockers": [
         "verified_target_revision_history",
         "verified_share_basis",
-        "formal_fundamental_and_technical_score"
+        "formal_fundamental_and_technical_score",
+        "missing_stale_or_partial_source"
       ]
     }
   },
   "official_pass_count": null,
   "formal_buy_permission": null,
-  "research_inputs_ready": 6,
+  "research_inputs_ready": 5,
   "formal_methods_ready": 0,
   "notes": "Missing evidence is not zero passes. Published full indices preferred over pilot receipts. Analyst receipt must itself be full; a pilot is rejected."
 }
