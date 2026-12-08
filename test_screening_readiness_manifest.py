@@ -31,3 +31,15 @@ class ManifestTests(unittest.TestCase):
             r=build(tmp,'2026-12-04')
             self.assertEqual(r['research_inputs_ready'],0)
             self.assertIsNone(r['official_pass_count'])
+
+    def test_ep_partial_coverage_and_stale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);p=root/'ep_formal/latest.json';p.parent.mkdir()
+            day='2026-12-07'
+            row=dict(code='1301',formal_status='NOT_EVALUABLE',missing=['annual_debt_verified'])
+            p.write_text(json.dumps(dict(asof=day,rule_version='EP_HUNTER_V1',quality='FORMAL_RULE_PARTIAL_COVERAGE',coverage='PRIORITY_COHORT_ONLY',official_pass_count=None,selected=1,evaluated=0,cohort_pass_count=0,cohort_not_evaluable=1,rows=[row])))
+            r=build(root,day)
+            self.assertEqual(r['methods']['EP']['formal_status'],'PARTIAL_COVERAGE')
+            self.assertEqual(r['methods']['EP']['formal_cohort']['not_evaluable'],1)
+            self.assertIsNone(r['methods']['EP']['official_pass_count'])
+            self.assertEqual(build(root,'2026-12-08')['methods']['EP']['formal_status'],'NOT_EVALUABLE')
