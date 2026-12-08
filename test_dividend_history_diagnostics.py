@@ -31,6 +31,12 @@ class TestDividendDiagnostics(unittest.TestCase):
         recent=h.iloc[-10:].copy()
         result=merge_recent(h.iloc[:-1],recent,'2026-12-01')
         self.assertEqual(metrics(result,'2026-12-01'),metrics(h,'2026-12-01'))
+    def test_recent_merge_preserves_new_distribution(self):
+        h=self.frame()
+        h.loc[h.index[-1],'Dividends']=10.0
+        recent=h.iloc[-10:].copy()
+        result=merge_recent(h.iloc[:-1],recent,'2026-12-01')
+        self.assertAlmostEqual(metrics(result,'2026-12-01')['trailing_yield'],.05)
     def test_recent_merge_rejects_conflict(self):
         h=self.frame()
         recent=h.iloc[-10:].copy()
