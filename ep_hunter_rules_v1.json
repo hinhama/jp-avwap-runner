@@ -1,0 +1,54 @@
+{
+  "version": "EP_HUNTER_V1",
+  "effective": "2026-12-08",
+  "basis": "User-authorized reconstruction; conservative operational thresholds, not statistically optimized",
+  "tax_rate": 0.3,
+  "wacc": 0.06,
+  "stress_wacc": 0.08,
+  "annual": {
+    "positive_years": 5,
+    "strictly_increasing": true,
+    "latest_growth_min": 0.1,
+    "roic_min": 0.08,
+    "spread_min": 0.03,
+    "ep_ev_min": 0.03,
+    "stress_ep_positive": true,
+    "positive_operating_cf_years": 5,
+    "fcf_positive": true
+  },
+  "ttm": {
+    "growth_min": 0.1,
+    "ep_ev_min": 0.03,
+    "stress_ep_positive": true,
+    "capital_method": "three dated half-year snapshots, day-weighted, not quarter-average"
+  },
+  "forecast": {
+    "ep_positive": true,
+    "ep_growth_vs_annual_min": 0,
+    "capital_method": "constant latest observed capital; company forecast scenario"
+  },
+  "s": {
+    "ep_ev_min": 0.05,
+    "roic_min": 0.12,
+    "ttm_growth_min": 0.2
+  },
+  "value_dividend_overlay": {
+    "annual_per_max": 12,
+    "pbr_max": 1.2,
+    "forecast_ordinary_yield_min": 0.04,
+    "topix_relative_60_max": 0,
+    "exclude_ai_semiconductor_dependent": true
+  },
+  "timing": {
+    "market_c": "DEFER",
+    "market_b": "WATCH",
+    "market_a": "ELIGIBLE_IF_VERIFIED",
+    "min_above_avwap": 2,
+    "min_rising_avwap": 2,
+    "verified_earnings_anchor": true,
+    "topix_proxy": "1306.T, labeled proxy only"
+  },
+  "missing": "NOT_EVALUABLE unless a confirmed necessary condition fails; never impute missing financial facts as zero",
+  "coverage": "No whole-market pass count until whole-market coverage verified; report evaluated cohort separately.",
+  "verification": "Require audited original sources and complete debt evidence; vendor agreement alone is not proof. Forecast revision and exact data dates must be verified."
+}
