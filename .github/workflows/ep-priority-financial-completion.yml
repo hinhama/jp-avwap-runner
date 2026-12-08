@@ -1,0 +1,40 @@
+name: EP priority financial completion
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ep_priority_financial_completion.py
+      - test_ep_priority_financial_completion.py
+      - .github/workflows/ep-priority-financial-completion.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  financial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance lxml pymupdf
+      - run: python -m unittest -v test_ep_priority_financial_completion test_ep_priority_ttm test_ep_ttm_capital_bridge
+      - name: Retrieve verified prior runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47942686892 --name ep-priority-evidence --dir history
+          gh run download 47948279726 --name ep-priority-ttm --dir ttm
+          gh run download 47947710246 --name ep-priority-valuation --dir valuation
+      - name: Calculate prior TTM and company forecast EP sensitivity
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python ep_priority_financial_completion.py history/ep_priority.json ttm/priority_ttm.json valuation/valuation.json financial_completion.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ep-priority-financial-completion
+          path: financial_completion.json
+          retention-days: 90
+          if-no-files-found: error
