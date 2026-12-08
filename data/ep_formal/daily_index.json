@@ -1,0 +1,33 @@
+{
+  "asof": "2026-12-07",
+  "expected_asof": "2026-12-08",
+  "fresh": false,
+  "rule_version": "EP_HUNTER_V1",
+  "quality": "DAILY_ANNUAL_SCREEN_AND_FORMAL_STATUS",
+  "coverage": "FULL_UNIVERSE_ATTEMPT",
+  "universe": 3689,
+  "attempted": 3689,
+  "market_regime": null,
+  "annual_counts": {
+    "FAIL": 2385,
+    "NOT_EVALUABLE": 1009,
+    "PASS": 125,
+    "EXCLUDED_FINANCIAL": 170
+  },
+  "annual_model": "3 annual EP periods; fixed tax30%, WACC6%/8%; CF3 positive via original base_pass; annual-only numerical grade",
+  "annual_candidates": 125,
+  "strict_counts": {
+    "NOT_EVALUABLE": 3689
+  },
+  "confirmed_pass_count": 0,
+  "not_evaluable": 3689,
+  "official_pass_count": null,
+  "official_buy_permission": false,
+  "formal_evidence_asof": "2026-12-07",
+  "formal_evidence_rows": 0,
+  "limitations": [
+    "annual S/A is not strict V1 S/A",
+    "strict V1 source evidence must be refreshed separately; never reuse an earlier session as current",
+    "no automatic buy permission"
+  ]
+}
