@@ -8,6 +8,7 @@ from ep_interim_context_recovery import context_index
 from ep_annual_reconciliation import unique
 from dividend_cashflow_evidence import assess
 from edinet_history_facts import TAGS
+from ep_priority_ttm import metadata
 
 def scan(blob,xbrl,periods):
     idx=context_index(xbrl);out=[]
@@ -58,6 +59,8 @@ def main():
     if len({x['asof'] for x in (h,t,v,f)})!=1:raise ValueError('source date mismatch')
     hist={r['code']:r for r in h['rows']};ttm={r['code']:r for r in t['rows']};val={r['code']:r for r in v['rows']}
     s=requests.Session();key=os.environ['EDINET_API_KEY'];out=[]
+    cutoff=datetime.fromisoformat(h['asof']+'T23:59:59');codes={r['code'] for r in f['rows'] if r.get('prior_ttm') and ttm[r['code']].get('ttm_capital_bridge')}
+    older,_=metadata(s,key,codes,cutoff.year-2,cutoff) if codes else ({},{})
     for row in f['rows']:
         c=row['code'];r=dict(code=c,annual=[],interim=[],errors=[])
         history=hist[c]['history']
@@ -74,13 +77,24 @@ def main():
         # All annual snapshots must be independently certified for five-year trend.
         r['annual_debt_complete_verified']=len(r['annual'])==5 and all(all(x['verified'] for x in y['checks'].values()) for y in r['annual'])
         r['cashflow_verified']=bool(r['annual'] and r['annual'][-1]['period']==history[-1]['report']['periodEnd'] and r['annual'][-1]['fcf_matches_valuation'] is True)
-        # Review all original half-year snapshots used by both TTM periods. The historical
-        # bridges retain document IDs but not all original source hashes; do not promote
-        # TTM completeness without an explicit total for each of those source dates.
-        r['ttm_debt_complete_verified']=False
+        latest=ttm[c].get('ttm_capital_bridge');previous=row.get('prior_ttm')
+        # Check all three half-year endpoints against explicit consolidated totals.
+        if latest and previous and c in older:
+            docs=[(latest['interim_doc'],latest['ttm_end'],latest['capital_snapshots']['CurrentInterim']['debt_candidate'],ttm[c]['ttm_operating_bridge']['interim_sha256']),
+                  (previous['interim_doc'],previous['ttm_end'],previous['capital_snapshots']['CurrentInterim']['debt_candidate'],None),
+                  (older[c]['docID'],older[c]['periodEnd'],previous['capital_snapshots']['Prior1Interim']['debt_candidate'],None)]
+            for doc,period,candidate,expected in docs:
+                try:
+                    blobs,sha,xsha=retrieve(s,key,doc,expected)
+                    facts=scan(*blobs,{(None,None,period):'InterimInstant'})
+                    r['interim'].append(dict(doc_id=doc,period=period,sha256=sha,xbrl_sha256=xsha,check=verify_debt(facts,'InterimInstant',candidate)))
+                except Exception as e:r['errors'].append(dict(doc=doc,reason=type(e).__name__))
+                time.sleep(.5)
+        # Both TTM midpoints are annual endpoints; check them via annual evidence.
+        r['ttm_debt_complete_verified']=bool(r['annual_debt_complete_verified'] and len(r['interim'])==3 and all(x['check']['verified'] for x in r['interim']) and latest and previous and latest['capital_snapshots']['Prior1Interim']['debt_candidate']==previous['capital_snapshots']['CurrentInterim']['debt_candidate'])
         out.append(r)
         print('EP original debt CF',json.dumps(dict(code=c,annual_verified=r['annual_debt_complete_verified'],cf_verified=r['cashflow_verified'],annual_reports=len(r['annual']),explicit_debt_totals=sum(x['explicit_total'] is not None for y in r['annual'] for x in y['checks'].values()),errors=r['errors']),ensure_ascii=False),flush=True)
-    result=dict(asof=h['asof'],quality='EP_ORIGINAL_DEBT_CF_VERIFICATION',rows=out,annual_debt_verified=sum(r['annual_debt_complete_verified'] for r in out),cashflow_verified=sum(r['cashflow_verified'] for r in out),ttm_debt_verified=0,official_pass_count=None)
+    result=dict(asof=h['asof'],quality='EP_ORIGINAL_DEBT_CF_VERIFICATION',rows=out,annual_debt_verified=sum(r['annual_debt_complete_verified'] for r in out),cashflow_verified=sum(r['cashflow_verified'] for r in out),ttm_debt_verified=sum(r['ttm_debt_complete_verified'] for r in out),official_pass_count=None)
     Path(a.output).write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
     print('EP original verification',json.dumps({k:v for k,v in result.items() if k!='rows'}))
 if __name__=='__main__':main()
