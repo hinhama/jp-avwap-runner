@@ -1,26 +1,26 @@
 {
-  "run_id": "47869541446",
+  "run_id": "48109559025",
   "attempt": "1",
-  "sha": "db5ae81a8b300acbc2a0a958e55ce55163b01fa0",
+  "sha": "f5a41af54644196e6736e8898c74d09deee806a5",
   "event": "schedule",
-  "recorded_at": "2026-12-07T17:56:50.065611+00:00",
+  "recorded_at": "2026-12-08T17:39:55.772757+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
   "summary": {
-    "asof": "2026-12-07",
+    "asof": "2026-12-08",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
-    "eligible": 3649,
-    "attempted": 3649,
+    "eligible": 3644,
+    "attempted": 3644,
     "history_codes": 978,
-    "history_observations": 2485,
-    "usable": 3649,
-    "basic_gate": 108,
+    "history_observations": 3463,
+    "usable": 3644,
+    "basic_gate": 109,
     "official_pass_count": null,
     "field_coverage": {
       "analyst_count": 979,
-      "consensus_5_bullish": 604,
+      "consensus_5_bullish": 616,
       "target_mean": 978,
       "target_revision_1m": 0,
       "target_revision_3m": 0,
@@ -29,7 +29,7 @@
       "downgrades": 3
     },
     "split_evidence_usable": 977,
-    "consensus_usable": 593,
+    "consensus_usable": 605,
     "coverage": "ELIGIBLE_ATTEMPT"
   }
 }
