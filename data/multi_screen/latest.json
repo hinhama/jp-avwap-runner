@@ -1,0 +1,1867 @@
+{
+  "version": "MULTI_SCREEN_V1",
+  "asof": "2026-12-08",
+  "quality": "MIXED_EVIDENCE_NOT_BUY_SIGNAL",
+  "sources": {
+    "technical": {
+      "state": "READY",
+      "asof": "2026-12-08",
+      "rows": 1902,
+      "scope": "PUBLISHED_WATCH_ROWS",
+      "universe": 3689,
+      "note": "Non-watch technical rows are not stored; missing prices and overlays remain unknown."
+    },
+    "EP": {
+      "state": "READY",
+      "asof": "2026-12-08",
+      "rows": 124
+    },
+    "dividend": {
+      "state": "STALE_OR_INCOMPLETE",
+      "asof": "2026-12-04"
+    },
+    "analyst": {
+      "state": "PARTIAL_HISTORY",
+      "asof": "2026-12-08",
+      "rows": 978,
+      "note": "Stored same-session aligned target observations only; absence is unknown."
+    }
+  },
+  "universe": 3689,
+  "regime": "C",
+  "timing": "DEFER",
+  "official_multi_pass_count": null,
+  "confirmed_formal_overlap_count": 0,
+  "overlap_count": 49,
+  "method_counts": {
+    "EP": 25,
+    "Fujiko4": 26,
+    "Pattern-0": 25,
+    "AnalystHunter": 24
+  },
+  "top10": [
+    {
+      "code": "9201",
+      "name": "日本航空",
+      "close": 3522.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.055667458525964914,
+          "roic": 0.1274643555144174
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 92.68154846001696,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.1824563749414954
+            },
+            {
+              "pattern": "bull_flag",
+              "stage": "P3_RESEARCH",
+              "rr": 3.1824563749414954
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 2,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.014234961305912952,
+      "turnover20": 8630315205.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9960",
+      "name": "東テク",
+      "close": 4485.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.046090891057741654,
+          "roic": 0.19577075001437125
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P3_RESEARCH",
+              "rr": 6.4993726474278395
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.13797048962077918,
+      "turnover20": 517243375.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8060",
+      "name": "キヤノンマーケティングジャパン",
+      "close": 4341.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03352804856953052,
+          "roic": 0.15266373319940332
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.4,
+          "upside": 0.00898410504492042,
+          "eps_revision_1m": 0.005359738372093137
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.11559534706130448,
+      "turnover20": 1419443420.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4768",
+      "name": "大塚商会",
+      "close": 4227.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.0397596439097063,
+          "roic": 0.42120300902775215
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 94.97033060186494,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.11317111006754943,
+      "turnover20": 6765613420.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8057",
+      "name": "内田洋行",
+      "close": 2735.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.08016765726147461,
+          "roic": 0.24175787764659104
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 94.48996891777338,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.11054429228583285,
+      "turnover20": 317218530.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6845",
+      "name": "アズビル",
+      "close": 1592.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.0332612594631302,
+          "roic": 0.20587736069013754
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.2,
+          "upside": 0.09296482412060292,
+          "eps_revision_1m": 0.026602526886785105
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.1097434651969107,
+      "turnover20": 2661969125.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1934",
+      "name": "ユアテック",
+      "close": 2594.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03682915288242164,
+          "roic": 0.1036726248634979
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P4_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P4_RESEARCH",
+              "rr": 2.7033727241035126
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.09270485247547033,
+      "turnover20": 289818405.0,
+      "buy_permission": false
+    },
+    {
+      "code": "212A",
+      "name": "フィットイージー",
+      "close": 2863.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.033039206085143505,
+          "roic": 0.7432113093406498
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 86.60638598474145,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.07186345885259415,
+      "turnover20": 339040770.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3626",
+      "name": "ＴＩＳＩ",
+      "close": 4630.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.039038762495706376,
+          "roic": 0.1852357264108697
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 94.20740322124894,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.06922369786708904,
+      "turnover20": 3106389520.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
+      "close": 25250.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.045500667779176746,
+          "roic": 0.7987763316451817
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 18.0,
+          "consensus": 4.55556,
+          "upside": 0.20902087128712865,
+          "eps_revision_1m": 0.01312368845185885
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.06662102314440199,
+      "turnover20": 22749664875.0,
+      "buy_permission": false
+    }
+  ],
+  "rows": [
+    {
+      "code": "9201",
+      "name": "日本航空",
+      "close": 3522.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.055667458525964914,
+          "roic": 0.1274643555144174
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 92.68154846001696,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.1824563749414954
+            },
+            {
+              "pattern": "bull_flag",
+              "stage": "P3_RESEARCH",
+              "rr": 3.1824563749414954
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 2,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.014234961305912952,
+      "turnover20": 8630315205.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9960",
+      "name": "東テク",
+      "close": 4485.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.046090891057741654,
+          "roic": 0.19577075001437125
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P3_RESEARCH",
+              "rr": 6.4993726474278395
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.13797048962077918,
+      "turnover20": 517243375.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8060",
+      "name": "キヤノンマーケティングジャパン",
+      "close": 4341.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03352804856953052,
+          "roic": 0.15266373319940332
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.4,
+          "upside": 0.00898410504492042,
+          "eps_revision_1m": 0.005359738372093137
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.11559534706130448,
+      "turnover20": 1419443420.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4768",
+      "name": "大塚商会",
+      "close": 4227.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.0397596439097063,
+          "roic": 0.42120300902775215
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 94.97033060186494,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.11317111006754943,
+      "turnover20": 6765613420.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8057",
+      "name": "内田洋行",
+      "close": 2735.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.08016765726147461,
+          "roic": 0.24175787764659104
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 94.48996891777338,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.11054429228583285,
+      "turnover20": 317218530.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6845",
+      "name": "アズビル",
+      "close": 1592.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.0332612594631302,
+          "roic": 0.20587736069013754
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.2,
+          "upside": 0.09296482412060292,
+          "eps_revision_1m": 0.026602526886785105
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.1097434651969107,
+      "turnover20": 2661969125.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1934",
+      "name": "ユアテック",
+      "close": 2594.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03682915288242164,
+          "roic": 0.1036726248634979
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P4_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P4_RESEARCH",
+              "rr": 2.7033727241035126
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.09270485247547033,
+      "turnover20": 289818405.0,
+      "buy_permission": false
+    },
+    {
+      "code": "212A",
+      "name": "フィットイージー",
+      "close": 2863.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.033039206085143505,
+          "roic": 0.7432113093406498
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 86.60638598474145,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.07186345885259415,
+      "turnover20": 339040770.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3626",
+      "name": "ＴＩＳＩ",
+      "close": 4630.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.039038762495706376,
+          "roic": 0.1852357264108697
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 94.20740322124894,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.06922369786708904,
+      "turnover20": 3106389520.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
+      "close": 25250.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.045500667779176746,
+          "roic": 0.7987763316451817
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 18.0,
+          "consensus": 4.55556,
+          "upside": 0.20902087128712865,
+          "eps_revision_1m": 0.01312368845185885
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.06662102314440199,
+      "turnover20": 22749664875.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9759",
+      "name": "ＮＳＤ",
+      "close": 3318.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.04941963778591693,
+          "roic": 0.31511562057574327
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 89.94066120372986,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.05609927044637941,
+      "turnover20": 748424060.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1959",
+      "name": "クラフティア",
+      "close": 7590.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.04006317414985934,
+          "roic": 0.13035709413369714
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 6.0,
+          "consensus": 4.5,
+          "upside": 0.5327184453227931,
+          "eps_revision_1m": 0.06961156342632302
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.04418786107163486,
+      "turnover20": 1227288415.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7239",
+      "name": "タチエス",
+      "close": 2335.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.1011328658121037,
+          "roic": 0.12240771432876298
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 76.63181689742865,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.02734800538092408,
+      "turnover20": 363600780.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1835",
+      "name": "東鉄工業",
+      "close": 3965.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03598201789032558,
+          "roic": 0.09976455888898594
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.2170087976539574
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.00810138824621498,
+      "turnover20": 327764800.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3393",
+      "name": "スターティアホールディングス",
+      "close": 3130.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.08273459069702212,
+          "roic": 0.5853193292468384
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 81.94405199208816,
+          "freshness": "INACTIVE"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.00953406983966787,
+      "turnover20": 134956200.0,
+      "buy_permission": false
+    },
+    {
+      "code": "2767",
+      "name": "円谷フィールズホールディングス",
+      "close": 2441.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.07751699216769159,
+          "roic": 0.3449810873369841
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.440374080017704
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.014147609968229946,
+      "turnover20": 739212505.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "close": 3445.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.1248213229115215,
+          "roic": 0.18705450437729454
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.4022878932316507
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.020609567461269074,
+      "turnover20": 300067400.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9722",
+      "name": "藤田観光",
+      "close": 2780.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03643385867280093,
+          "roic": 0.19153510511701705
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.682439186937684
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.034501630334158984,
+      "turnover20": 610482990.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7513",
+      "name": "コジマ",
+      "close": 1397.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03628583382923242,
+          "roic": 0.11900945395755085
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.3879661203387954
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": "A",
+      "relative_strength20": -0.03647293362210757,
+      "turnover20": 152364720.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4751",
+      "name": "サイバーエージェント",
+      "close": 1302.5,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.09097664197142609,
+          "roic": 0.9813837535561705
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 16.0,
+          "consensus": 4.375,
+          "upside": 0.3440499040307101,
+          "eps_revision_1m": -0.051851144167370244
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.03724072574966264,
+      "turnover20": 5025721867.5,
+      "buy_permission": false
+    },
+    {
+      "code": "7085",
+      "name": "カーブスホールディングス",
+      "close": 1054.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.049800670323375484,
+          "roic": 0.3188827209445766
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 4.660534384581685
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.039741845678304744,
+      "turnover20": 233082630.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8136",
+      "name": "サンリオ",
+      "close": 1000.5,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.046967938979194816,
+          "roic": 1.3175296108291032
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 14.0,
+          "consensus": 4.35714,
+          "upside": 0.5076818590704648,
+          "eps_revision_1m": -0.009461354976146863
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.16213755643009808,
+      "turnover20": 13684927270.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1942",
+      "name": null,
+      "close": null,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.041373116999319455,
+          "roic": 0.17626035022684183
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 7.0,
+          "consensus": 4.28571,
+          "upside": 0.4649809351796106,
+          "eps_revision_1m": 0.0023442733124803272
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
+      "buy_permission": false
+    },
+    {
+      "code": "5805",
+      "name": null,
+      "close": null,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.036721993784645926,
+          "roic": 0.15582739615539723
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 6.0,
+          "consensus": 4.83333,
+          "upside": 0.8297331639135959,
+          "eps_revision_1m": 0.0053926024958237395
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
+      "buy_permission": false
+    },
+    {
+      "code": "6674",
+      "name": null,
+      "close": null,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03273190805945864,
+          "roic": 0.09812182676079469
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 9.0,
+          "consensus": 4.44444,
+          "upside": 0.5248145216792843,
+          "eps_revision_1m": 0.054068384599926134
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
+      "buy_permission": false
+    },
+    {
+      "code": "9434",
+      "name": "ソフトバンク",
+      "close": 241.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "ACE_PROXY",
+          "rsr_proxy": 80.5029669398135,
+          "freshness": "UNKNOWN"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.3810944723199428
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 15.0,
+          "consensus": 4.42857,
+          "upside": 0.1410788381742738,
+          "eps_revision_1m": 0.02610131567735774
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 3,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.009928270617649337,
+      "turnover20": 19076425660.70526,
+      "buy_permission": false
+    },
+    {
+      "code": "4680",
+      "name": "ラウンドワン",
+      "close": 1505.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 97.1178298954507,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.6,
+          "upside": 0.03654485049833878,
+          "eps_revision_1m": 0.03162023480106391
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": "A+",
+      "relative_strength20": 0.15335101797401407,
+      "turnover20": 3352941100.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4373",
+      "name": "シンプレクス・ホールディングス",
+      "close": 1305.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 91.57954224357164,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 6.0,
+          "consensus": 4.83333,
+          "upside": 0.13409961685823757,
+          "eps_revision_1m": 0.007105020790771022
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.11820167494579503,
+      "turnover20": 954525570.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7747",
+      "name": "朝日インテック",
+      "close": 4187.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 90.81661486295563,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 14.0,
+          "consensus": 4.21429,
+          "upside": 0.11433350847862433,
+          "eps_revision_1m": 0.03478210057356734
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.0765838122971032,
+      "turnover20": 6250054020.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4578",
+      "name": "大塚ホールディングス",
+      "close": 13100.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 90.05368748233964,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 13.0,
+          "consensus": 4.23077,
+          "upside": 0.1315325954198472,
+          "eps_revision_1m": 0.01296587075218203
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.07229541715481624,
+      "turnover20": 14622004100.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6306",
+      "name": "日工",
+      "close": 1000.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 86.35207685786945,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P4_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "inverse_head_shoulders",
+              "stage": "P4_RESEARCH",
+              "rr": 2.3911187019641376
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.04972179264601384,
+      "turnover20": 84631080.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6533",
+      "name": "Ｏｒｃｈｅｓｔｒａ　Ｈｏｌｄｉｎｇｓ",
+      "close": 2213.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 99.491381746256,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.071265678449258
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.04856846986367258,
+      "turnover20": 144118605.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4452",
+      "name": "花王",
+      "close": 4186.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 93.98135066402938,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 15.0,
+          "consensus": 4.35714,
+          "upside": 0.0546264930721454,
+          "eps_revision_1m": 0.0048936779579584755
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.043453385239788256,
+      "turnover20": 12960010330.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "close": 1562.5,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 81.2658943204295,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 6.0,
+          "consensus": 4.5,
+          "upside": 0.1584000000000001,
+          "eps_revision_1m": -0.06541607104755642
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.028771462750767807,
+      "turnover20": 1646425827.5,
+      "buy_permission": false
+    },
+    {
+      "code": "7947",
+      "name": "エフピコ",
+      "close": 3290.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 92.87934444758406,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.2,
+          "upside": 0.03039513677811545,
+          "eps_revision_1m": 0.05689324572687937
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.014864416709425177,
+      "turnover20": 632312550.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6155",
+      "name": "高松機械工業",
+      "close": 562.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 85.25007064142413,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.1138211382113803
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": "A+",
+      "relative_strength20": 0.004411355997749666,
+      "turnover20": 7402510.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6578",
+      "name": "コレックホールディングス",
+      "close": 482.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 81.63322972591128,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.2285714285714286
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.004079771131501375,
+      "turnover20": 1037400.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6267",
+      "name": "ゼネラルパッカー",
+      "close": 4155.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 80.41819723085617,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.5135135135135136
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.006259524493668622,
+      "turnover20": 2212000.0,
+      "buy_permission": false
+    },
+    {
+      "code": "2503",
+      "name": "キリンホールディングス",
+      "close": 3160.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 87.84967504944899,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P3_RESEARCH",
+              "rr": 2.0709458479566103
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.008371109637170915,
+      "turnover20": 10167465895.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9042",
+      "name": "阪急阪神ホールディングス",
+      "close": 4898.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 82.45267024583217,
+          "freshness": "INACTIVE"
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.2,
+          "upside": 0.10657411188240107,
+          "eps_revision_1m": 0.07372529313232845
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": "A+",
+      "relative_strength20": -0.011935254670503936,
+      "turnover20": 16312470395.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3191",
+      "name": "ジョイフル本田",
+      "close": 2309.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 77.59254026561176,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.482341069626642
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.01592144963797648,
+      "turnover20": 322698340.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4681",
+      "name": "リゾートトラスト",
+      "close": 1786.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.617933723196881
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 5.0,
+          "consensus": 4.4,
+          "upside": 0.24300111982082861,
+          "eps_revision_1m": 0.002465175134575004
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.02143143355850441,
+      "turnover20": 974661365.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3934",
+      "name": "ベネフィットジャパン",
+      "close": 2291.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 74.03221248940378,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "inverse_head_shoulders",
+              "stage": "P3_RESEARCH",
+              "rr": 2.029919447640971
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.024441964805985816,
+      "turnover20": 4935735.0,
+      "buy_permission": false
+    },
+    {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "close": 2006.5,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.093866238786375
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 6.0,
+          "consensus": 4.33333,
+          "upside": 0.22269289808123593,
+          "eps_revision_1m": 0.15970776629853933
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.027154998569819955,
+      "turnover20": 2314867087.5,
+      "buy_permission": false
+    },
+    {
+      "code": "8802",
+      "name": "三菱地所",
+      "close": 3984.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P3_RESEARCH",
+              "rr": 5.8546904238874085
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 12.0,
+          "consensus": 4.5,
+          "upside": 0.2702895331325301,
+          "eps_revision_1m": 0.01756444527357859
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.027929376374114634,
+      "turnover20": 19738074745.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9041",
+      "name": "近鉄グループホールディングス",
+      "close": 3526.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "WATCH",
+          "rsr_proxy": 74.11698219836111,
+          "freshness": "INACTIVE"
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 4.165451698255844
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.03619015765236788,
+      "turnover20": 2611938830.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "close": 17360.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.8198340011448213
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 16.0,
+          "consensus": 4.5,
+          "upside": 0.2007848502304148,
+          "eps_revision_1m": 0.031855691981420575
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.037519506998450636,
+      "turnover20": 78339200900.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4543",
+      "name": "テルモ",
+      "close": 2502.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.1562156215621555
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 13.0,
+          "consensus": 4.35714,
+          "upside": 0.19043221422861722,
+          "eps_revision_1m": -0.27583760296148396
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.038290870403490995,
+      "turnover20": 16585233677.5,
+      "buy_permission": false
+    },
+    {
+      "code": "6465",
+      "name": "ホシザキ",
+      "close": 5400.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P4_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "inverse_head_shoulders",
+              "stage": "P4_RESEARCH",
+              "rr": 2.012503275558716
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 8.0,
+          "consensus": 4.25,
+          "upside": 0.23564814814814805,
+          "eps_revision_1m": -0.030287808366165514
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.03998759562367993,
+      "turnover20": 2538724590.0,
+      "buy_permission": false
+    }
+  ],
+  "buy_permission": false,
+  "notes": [
+    "Research hits are not formal passes. Missing/stale evidence is not a fail.",
+    "AVWAP is an overlay, not counted. Kabu-oji dependent overlap is not counted.",
+    "Rank is descriptive evidence priority, not a validated trading strategy."
+  ]
+}
