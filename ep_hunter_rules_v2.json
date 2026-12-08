@@ -1,0 +1,30 @@
+{
+  "version": "EP_HUNTER_V2_ANNUAL",
+  "effective": "2026-12-08",
+  "basis": "Operational reconstruction authorized by user; conservative thresholds, not optimized by backtest. Not identical to strict V1 or audited primary data.",
+  "universe": "JPX domestic four-character ordinary equity screening universe; financial sectors excluded",
+  "tax_rate": 0.3,
+  "wacc": 0.06,
+  "stress_wacc": 0.08,
+  "annual": {
+    "positive_increasing_ep_years": 3,
+    "positive_operating_cf_years": 3,
+    "latest_ep_growth_min": 0.1,
+    "ep_ev_min": 0.03,
+    "roic_minus_wacc_min": 0.03,
+    "stress_ep_positive": true,
+    "close_min": 300,
+    "turnover20_min": 100000000,
+    "dated_shares_required": true
+  },
+  "s": {
+    "ep_ev_min": 0.05,
+    "roic_min": 0.12,
+    "latest_ep_growth_min": 0.2
+  },
+  "grade": "A if all annual criteria pass; S if A and all S criteria pass. Actual annual accounting inputs from validated daily feed; debt and share definitions follow provider, not independently certified.",
+  "enhanced_due_diligence": "V1 five-year annual, TTM, forecast, FCF and primary verification separate. Known negative evidence must be reported; missing evidence never described as verified.",
+  "timing": "Independent market regime and AVWAP; C defer; no automatic order permission.",
+  "missing": "NOT_EVALUABLE for incomplete inputs; never impute missing data. EXCLUDED_FINANCIAL outside strategy. STALE if expected date differs; do not report historical candidates as current.",
+  "counts": "Report known passes and unavailable count separately. Never imply all issuers evaluable."
+}
