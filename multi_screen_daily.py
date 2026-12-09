@@ -8,6 +8,7 @@ from pathlib import Path
 
 from screening_readiness_manifest import build, expected_session, JST
 from analyst_hunter_diagnostics import assess
+from analyst_operational import operational as analyst_operational, VERSION as ANALYST_VERSION
 
 METHODS = ("EP", "Fujiko4", "Pattern-0", "2W", "Kabu-oji", "HighDividend", "AnalystHunter")
 VERSION = "MULTI_SCREEN_V1"
@@ -108,6 +109,8 @@ def collect(root, asof):
     formal_ep = set(strict.get("passed_codes", []))
     if statuses["technical"]["state"] != "READY":
         formal_ep = set()
+    analyst_results={code:analyst_operational(a,tech.get(code),asof,readiness['research_regime']) for code,a in analyst.items()}
+    analyst_passes=[dict(code=code,**x) for code,x in sorted(analyst_results.items()) if x['status']=='PASS']
     rows = []
     for code in sorted(set(tech) | set(ep) | set(analyst) | set(dividend)):
         t = tech.get(code, {})
@@ -164,7 +167,11 @@ def collect(root, asof):
             add("HighDividend", "RESEARCH", "TRAILING_YIELD_WATCH", trailing_yield=d.get("trailing_yield"))
         if code in analyst:
             a = analyst[code]
-            if a.get("quote_aligned") is True and assess(a)["basic_gate"]:
+            aop=analyst_results[code]
+            if aop["status"]=="PASS":
+                add("AnalystHunter","OPERATIONAL",aop["grade"],score=aop["score"],score_max=60,timing=aop["timing"],
+                    analysts=a.get("analyst_count"),consensus=a.get("consensus_5_bullish"),upside=aop["upside"],eps_revision_1m=aop["eps_revision_1m"])
+            elif a.get("quote_aligned") is True and assess(a)["basic_gate"]:
                 add("AnalystHunter", "RESEARCH", "BASIC_GATE",
                     analysts=a.get("analyst_count"), consensus=a.get("consensus_5_bullish"),
                     upside=assess(a)["upside"], eps_revision_1m=a.get("eps_revision_1m"))
@@ -187,6 +194,10 @@ def collect(root, asof):
                 sources=statuses, universe=universe, regime=regime,
                 timing="DEFER" if regime not in ("A", "B") else "REVIEW_ONLY",
                 official_multi_pass_count=None, confirmed_formal_overlap_count=sum(r["formal_count"]>=2 for r in rows),
+                analyst_operational=dict(rule_version=ANALYST_VERSION,scope="SAME_SESSION_STORED_TARGET_OBSERVATIONS",
+                    observed=len(analyst_results),counts=dict(Counter(x["status"] for x in analyst_results.values())),
+                    grades=dict(Counter(x["grade"] for x in analyst_passes)),
+                    timing=dict(Counter(x["timing"] for x in analyst_passes)),candidates=analyst_passes),
                 overlap_count=len(rows), method_counts=dict(Counter(m for r in rows for m in r["evidence"])),
                 top10=rows[:10], rows=rows, buy_permission=False,
                 notes=["Research hits are not formal passes. Missing/stale evidence is not a fail.",

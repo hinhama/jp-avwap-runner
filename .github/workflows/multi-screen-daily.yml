@@ -11,6 +11,7 @@ on:
   push:
     paths:
       - multi_screen_daily.py
+      - analyst_operational.py
       - test_multi_screen_daily.py
       - .github/workflows/multi-screen-daily.yml
 permissions:

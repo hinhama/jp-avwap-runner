@@ -83,8 +83,8 @@ jobs:
             sleep 5
           done
           exit 1
-      - name: Publish execution receipt
-        if: always() && github.ref == 'refs/heads/main'
+      - name: Publish full execution receipt (pilot cannot overwrite)
+        if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.limit == '0'))
         env:
           TEST_OUTCOME: ${{ steps.tests.outcome }}
           UNIVERSE_OUTCOME: ${{ steps.universe.outcome }}

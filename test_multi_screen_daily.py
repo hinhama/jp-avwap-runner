@@ -81,6 +81,27 @@ class MultiScreenTest(unittest.TestCase):
         row=self.run_collect()["rows"][0]
         self.assertEqual(row["evidence"]["2W"]["tier"],"OPERATIONAL")
         self.assertEqual((row["operational_count"],row["overlap_count"]),(2,5))
+    def test_analyst_operational(self):
+        path="analyst/history.json"
+        h=json.loads((self.root/path).read_text())
+        a=h["1234"][DAY]
+        a.update(currency="JPY",observed_at="2026-12-08T17:00:00+00:00",
+                 corporate_actions_checked=True,split_evidence_quality="VENDOR_RESEARCH_ONLY",
+                 split_events=[],split_window_start="2026-08-12",split_window_end=DAY,
+                 eps_revision_1m=.03,analyst_count=8)
+        self.put(path,h)
+        r=self.run_collect()
+        row=r["rows"][0]
+        self.assertEqual(row["evidence"]["AnalystHunter"]["tier"],"OPERATIONAL")
+        self.assertEqual((row["operational_count"],row["overlap_count"]),(2,4))
+        self.assertEqual(r["analyst_operational"]["counts"],{"PASS":1})
+        self.assertEqual(r["analyst_operational"]["candidates"][0]["timing"],"DEFER_MARKET")
+        for change in ({"eps_revision_1m":None},{"eps_revision_1m":-.02},{"split_events":[{"date":DAY}]},{"observed_at":"2026-12-11T00:00:00+00:00"}):
+            old=dict(a)
+            a.update(change);self.put(path,h)
+            rr=self.run_collect()
+            self.assertEqual(rr["rows"][0]["evidence"]["AnalystHunter"]["tier"],"RESEARCH")
+            a.clear();a.update(old)
     def test_stale_analyst(self):
         self.sources["analyst"]["valid"]=False
         row=self.run_collect()["rows"][0]
