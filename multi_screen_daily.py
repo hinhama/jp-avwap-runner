@@ -103,6 +103,24 @@ def collect(root, asof):
             status("analyst", "UNAVAILABLE", reason=str(e))
     else:
         status("analyst", "STALE_OR_INCOMPLETE", asof=sources["analyst"]["asof"])
+    divop={}
+    if statuses.get("dividend",{}).get("state")=="READY":
+        try:
+            dx=read(root,"dividend_operational/latest.json")
+            if not (dx.get("asof")==asof and dx.get("rule_version")=="HIGH_DIVIDEND_PROXY_V1"
+                    and dx.get("quality")=="FULL_UNIVERSE_CANDIDATE_PROXY" and dx.get("universe")==universe==dx.get("attempted")
+                    and dx.get("official_pass_count") is None and sum(dx["counts"].values())==universe):
+                raise ValueError("dividend operational snapshot mismatch")
+            divop=keyed(dx["candidates"])
+            if len(divop)!=dx["operational_pass_count"] or len(divop)!=dx["counts"].get("PASS",0) or any(
+                    r.get("status")!="PASS" or r.get("grade") not in ("START_PROXY","STRONG_PROXY") for r in divop.values()):
+                raise ValueError("dividend operational count mismatch")
+            status("dividend_operational","READY",asof=asof,rows=len(divop))
+        except (OSError,ValueError,KeyError,TypeError) as e:
+            divop={}
+            status("dividend_operational","UNAVAILABLE",reason=str(e))
+    else:
+        status("dividend_operational","STALE_OR_INCOMPLETE")
     # No formal promotion from diagnostic flags. A strict EP cohort pass is
     # evidence for that method only, and never double-counted with operational EP.
     strict = readiness["methods"]["EP"].get("formal_cohort", {})
@@ -112,7 +130,7 @@ def collect(root, asof):
     analyst_results={code:analyst_operational(a,tech.get(code),asof,readiness['research_regime']) for code,a in analyst.items()}
     analyst_passes=[dict(code=code,**x) for code,x in sorted(analyst_results.items()) if x['status']=='PASS']
     rows = []
-    for code in sorted(set(tech) | set(ep) | set(analyst) | set(dividend)):
+    for code in sorted(set(tech) | set(ep) | set(analyst) | set(dividend) | set(divop)):
         t = tech.get(code, {})
         if t.get("status") != "ok":
             t = {}
@@ -162,7 +180,12 @@ def collect(root, asof):
             add("Kabu-oji","OPERATIONAL",kop.get("grade"),score=kop.get("score"),score_max=60,timing=kop.get("timing"),counted=False)
         elif readiness["methods"]["Kabu-oji"]["data_status"] == "FULL_RESEARCH_INPUT" and (t.get("kabuoji_research") or {}).get("research_overlap") is True:
             add("Kabu-oji", "RESEARCH", "DEPENDENT_OVERLAP", counted=False)
-        if code in dividend:
+        if code in divop:
+            d=divop[code]
+            add("HighDividend","OPERATIONAL",d["grade"],forecast_total_yield=d.get("forecast_total_yield"),
+                entry_start=d.get("entry_start"),entry_strong=d.get("entry_strong"),timing=d.get("timing"),
+                nopat_payout_proxy=d.get("nopat_payout_proxy"),fcf_coverage_proxy=d.get("fcf_coverage_proxy"))
+        elif code in dividend:
             d = dividend[code]
             add("HighDividend", "RESEARCH", "TRAILING_YIELD_WATCH", trailing_yield=d.get("trailing_yield"))
         if code in analyst:
@@ -180,7 +203,7 @@ def collect(root, asof):
         if total < 2:
             continue
         av = (t.get("avwap") or {}).get("grade_diagnostics") or {}
-        rows.append(dict(code=code, name=t.get("name"), close=t.get("close"),
+        rows.append(dict(code=code, name=t.get("name") or divop.get(code,{}).get("name") or dividend.get(code,{}).get("name"), close=t.get("close") if t else divop.get(code,{}).get("close",dividend.get(code,{}).get("close")),
                          evidence=evidence, formal_count=count["FORMAL"],
                          operational_count=count["OPERATIONAL"], research_count=count["RESEARCH"],
                          overlap_count=total, avwap_research_grade=av.get("research_grade"),

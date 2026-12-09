@@ -102,6 +102,17 @@ class MultiScreenTest(unittest.TestCase):
             rr=self.run_collect()
             self.assertEqual(rr["rows"][0]["evidence"]["AnalystHunter"]["tier"],"RESEARCH")
             a.clear();a.update(old)
+    def test_dividend_operational_not_double_counted(self):
+        self.sources["dividend"]["valid"]=True
+        self.put("dividend_diagnostics/index.json",dict(watch_count=1))
+        self.put("dividend_diagnostics/part-000.json",[dict(code="1234",watch=True,status="ok",trailing_yield=.04)])
+        self.put("dividend_operational/latest.json",dict(asof=DAY,rule_version="HIGH_DIVIDEND_PROXY_V1",
+            quality="FULL_UNIVERSE_CANDIDATE_PROXY",universe=3,attempted=3,official_pass_count=None,
+            counts={"PASS":1,"FAIL":2},operational_pass_count=1,candidates=[dict(code="1234",status="PASS",grade="START_PROXY")]))
+        x=self.run_collect()
+        row=x["rows"][0]
+        self.assertEqual(row["evidence"]["HighDividend"]["tier"],"OPERATIONAL")
+        self.assertEqual((row["operational_count"],row["overlap_count"]),(2,5))
     def test_stale_analyst(self):
         self.sources["analyst"]["valid"]=False
         row=self.run_collect()["rows"][0]

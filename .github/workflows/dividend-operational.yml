@@ -1,0 +1,70 @@
+name: High dividend operational proxy
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Dividend history diagnostics']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '30 21 * * 0-4'
+  push:
+    paths:
+      - dividend_operational.py
+      - test_dividend_operational.py
+      - .github/workflows/dividend-operational.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: high-dividend-operational
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas exchange-calendars
+      - run: python -m unittest -v test_dividend_operational
+      - name: Retrieve published full dividend artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(python - <<'PY'
+          import json
+          x=json.load(open('data/dividend_diagnostics/latest_run.json'))
+          assert x['collector']=='success' and x['publish']=='success'
+          assert x['summary']==json.load(open('data/dividend_diagnostics/index.json'))
+          print(x['run_id'])
+          PY
+          )
+          gh run download "$run" --name dividend-history-diagnostics --dir dividend_full
+      - run: python dividend_operational.py --full dividend_full --output dividend_proxy/latest.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: high-dividend-operational
+          path: dividend_proxy/latest.json
+          retention-days: 90
+      - name: Publish operational proxy only
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          mkdir -p data/dividend_operational
+          cp dividend_proxy/latest.json data/dividend_operational/latest.json
+          git add data/dividend_operational/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish high dividend operational proxy [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1

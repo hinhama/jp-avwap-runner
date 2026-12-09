@@ -2,7 +2,7 @@ name: Multi-screen daily evidence
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['Technical market diagnostics', 'Dividend history diagnostics', 'Analyst market diagnostics']
+    workflows: ['Technical market diagnostics', 'Dividend history diagnostics', 'Analyst market diagnostics', 'High dividend operational proxy']
     types: [completed]
     branches: [main]
   schedule:
