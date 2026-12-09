@@ -1,0 +1,51 @@
+name: Research parameter search
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research_parameter_search.py
+      - test_research_parameter_search.py
+      - .github/workflows/research-parameter-search.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: research-parameter-search
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance exchange-calendars
+      - run: python -m unittest -v test_research_parameter_search test_signal_performance
+      - name: Retrieve immutable archived research signals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47619489430 --name pattern-research-backtest --dir pattern
+          gh run download 47622108843 --name two-week-research-backtest --dir two_week
+          gh run download 47627635271 --name fujiko-research-backtest --dir fujiko
+      - run: python research_parameter_search.py pattern/research_backtest.json two_week/two_week_backtest.json fujiko/fujiko_backtest.json data/parameter_research/latest.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: parameter-research
+          path: data/parameter_research/latest.json
+      - name: Publish research only
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/parameter_research/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish exploratory parameter comparison, no live rule changes"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
