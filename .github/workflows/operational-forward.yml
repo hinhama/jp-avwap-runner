@@ -1,0 +1,53 @@
+name: Operational forward validation
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Multi-screen daily evidence']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '35 22 * * 0-4'
+  push:
+    paths:
+      - operational_forward.py
+      - test_operational_forward.py
+      - .github/workflows/operational-forward.yml
+permissions:
+  contents: write
+concurrency:
+  group: operational-forward
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance exchange-calendars
+      - run: python -m unittest -v test_operational_forward test_signal_performance
+      - run: python operational_forward.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: operational-forward
+          path: data/forward/
+          retention-days: 90
+      - name: Persist immutable cohorts and outcomes
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/forward
+          git diff --cached --quiet && exit 0
+          git commit -m "Record prospective operational validation"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
