@@ -56,6 +56,13 @@ class MultiScreenTest(unittest.TestCase):
         self.put(path,rows)
         row=self.run_collect()["rows"][0]
         self.assertEqual((row["operational_count"],row["research_count"],row["overlap_count"]),(2,2,4))
+    def test_pattern_operational_not_double_counted(self):
+        path="technical_diagnostics/part-000.json"
+        rows=json.loads((self.root/path).read_text())
+        rows[0]["pattern_operational"]=dict(rule_version="PATTERN_0_APPROX_V1",status="PASS",stage="P4")
+        self.put(path,rows)
+        row=self.run_collect()["rows"][0]
+        self.assertEqual((row["operational_count"],row["research_count"],row["overlap_count"]),(2,2,4))
     def test_stale_analyst(self):
         self.sources["analyst"]["valid"]=False
         row=self.run_collect()["rows"][0]

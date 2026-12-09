@@ -8,7 +8,7 @@ import yfinance as yf
 from price_volume_diagnostics import features
 from pattern_swing_diagnostics import detect
 from pattern_completion import completed, previous_session
-from pattern_scorecard import assess
+from pattern_scorecard import assess, operational as pattern_operational, OPERATIONAL_VERSION as PATTERN_VERSION
 from two_week_diagnostics import assess as assess_two_week
 from financial_shared_reader import load as load_financial
 from kabuoji_quality_diagnostics import assess as assess_quality
@@ -128,6 +128,9 @@ def main():
                     row['patterns']=[{**pat,'assessment':assess(pat,f)} for pat in detect(frame,asof)]
                     prior=previous_session(frame.dropna(subset=['Close','Volume']),asof)
                     row['completed_patterns']=completed(detect(frame,prior),frame,asof)
+                    # Use the already known recent structural support; no future bar.
+                    for pat in row['completed_patterns']:
+                        pat['recent_support']=f['prior10_low']
                     row['pattern_status']='ok'
                 except (ValueError,KeyError,TypeError) as e:
                     row['patterns']=[]
@@ -142,6 +145,20 @@ def main():
     fujiko_usable=rank_universe(ok)
     phase_state=update_phases(ok,asof,load_phases('data/technical_diagnostics/phase_state.json'),len(rows)==idx['total_rows'])
     fujiko_op_usable=fujiko_operational(ok,len(rows)==idx['total_rows'] and not consecutive_empty>=3,market.get('hysteresis',{}).get('research_grade'))
+    full_run=len(rows)==idx['total_rows'] and consecutive_empty<3
+    for row in ok:
+        if row.get('pattern_status')!='ok': continue
+        for pat in row.get('patterns',[]):
+            pat['operational']=pattern_operational(pat,{**row,'market':market},full_run)
+        for pat in row.get('completed_patterns',[]):
+            pat['operational']=pattern_operational(pat,{**row,'market':market},full_run,True)
+        candidates=[p['operational'] for p in row.get('patterns',[])+row.get('completed_patterns',[])
+                    if p.get('operational',{}).get('status')=='PASS']
+        if candidates:
+            row['pattern_operational']=max(candidates,key=lambda p:(p['score'],p['stage'],p['levels']['rr_proxy']))
+        else:
+            row['pattern_operational']=dict(rule_version=PATTERN_VERSION,status='NO_PASS' if full_run else 'NOT_EVALUABLE',
+                                            buy_permission=False)
     financial={}; financial_error=None
     try:
         financial=load_financial('data/shared_financial',asof)
@@ -170,6 +187,10 @@ def main():
                 fujiko_operational_grades=dict(Counter(r['fujiko_operational']['grade'] for r in ok if r.get('fujiko_operational',{}).get('status')=='PASS')),
                 fujiko_operational_timing=dict(Counter(r['fujiko_operational']['timing'] for r in ok if r.get('fujiko_operational',{}).get('status')=='PASS')),
                 fujiko_usable=fujiko_usable,fujiko_fresh=sum(r.get('fujiko_inputs',{}).get('freshness')=='FRESH' for r in ok),fujiko_watch=sum(bool(r.get('fujiko_inputs',{}).get('research_phase')) for r in ok),
+                pattern_operational_version=PATTERN_VERSION,
+                pattern_operational_counts=dict(Counter(r.get('pattern_operational',{}).get('status','NOT_EVALUABLE') for r in rows)),
+                pattern_operational_stages=dict(Counter(r['pattern_operational']['stage'] for r in ok if r.get('pattern_operational',{}).get('status')=='PASS')),
+                pattern_operational_timing=dict(Counter(r['pattern_operational']['timing'] for r in ok if r.get('pattern_operational',{}).get('status')=='PASS')),
                 pattern_usable=sum(r.get('pattern_status')=='ok' for r in ok),official_pass_count=None,
                 coverage='FULL_ATTEMPT' if len(rows)==idx['total_rows'] else 'PILOT',
                 basis='OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions',parts=[])

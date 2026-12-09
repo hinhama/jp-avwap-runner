@@ -22,7 +22,8 @@ def completed(previous,frame,asof):
         if sign*(before-trigger)<=0<sign*(close-trigger):
             avg=float(h.Volume.iloc[-21:-1].mean())
             out.append(dict(pattern=pat['pattern'],side=pat['side'],anchor=pat.get('anchor'),
-                trigger=trigger,confirmation_date=asof,close=close,
+                trigger=trigger,invalidation=invalid,geometry_research=pat.get('geometry_research'),
+                confirmation_date=asof,close=close,
                 relative_volume=float(h.Volume.iloc[-1]/avg) if avg>0 else None,
                 research_stage='P5_RESEARCH',official_pass=False,decision='diagnostic_only'))
     return out

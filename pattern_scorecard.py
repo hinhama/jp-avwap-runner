@@ -68,3 +68,79 @@ def assess(pattern,f):
     return dict(scorecard=scorecard(points),research_scorecard=scorecard(research),levels=lev,stage=None,
                 research_stage=stage_proxy(pattern,lev),volume_supply_partial=partial,
                 official_pass=False,decision='diagnostic_only')
+
+OPERATIONAL_VERSION='PATTERN_0_APPROX_V1'
+
+def completed_levels(pattern, close, atr):
+    """Risk from confirmed retest support; target retains the measured-move proxy."""
+    try:
+        trigger=float(pattern['trigger']); invalid=float(pattern['invalidation'])
+        support=float(pattern['recent_support'])
+    except (KeyError,ValueError,TypeError): return None
+    if not all(math.isfinite(x) and x>0 for x in (trigger,invalid,support,close,atr)):
+        return None
+    if pattern.get('side')!='long' or not invalid<trigger<close or close/trigger-1>.03:
+        return None
+    # No stop inside a half-ATR noise band, nor above the prior breakout boundary.
+    stop=min(trigger-.5*atr,support-.1*atr)
+    if stop<invalid-.1*atr or stop<=0: return None
+    target=trigger+(trigger-invalid)
+    if target<=close: return None
+    return dict(entry_proxy=close,confirmation=trigger,structural_invalid=invalid,
+        sl_proxy=stop,tp1_proxy=target,tp2_proxy=trigger+1.5*(trigger-invalid),
+        rr_proxy=(target-close)/(close-stop),
+        rr_at_least_2=(target-close)/(close-stop)>=2,decision='operational_proxy')
+
+def operational(pattern,f,full=True,completed_cross=False):
+    """Explicit lower-bound scoring; research geometry is not proprietary certification."""
+    result=dict(rule_version=OPERATIONAL_VERSION,status='NOT_EVALUABLE',stage=None,
+                score=None,grade=None,timing='NOT_ELIGIBLE',official_pass=None,buy_permission=False)
+    if pattern.get('side')!='long':
+        return dict(result,status='EXCLUDED',reason='long_only')
+    if not full: return dict(result,reason='partial_universe')
+    c=f.get('close'); atr=f.get('atr14'); turnover=f.get('turnover20')
+    if not all(isinstance(v,(int,float)) and math.isfinite(v) and v>0 for v in (c,atr,turnover)):
+        return dict(result,reason='missing_price_liquidity')
+    if c<300 or turnover<100_000_000:
+        return dict(result,status='FAIL',reason='liquidity')
+    lev=completed_levels(pattern,c,atr) if completed_cross else levels(pattern,c,atr)
+    gap=pattern.get('gap')
+    stage='P5' if completed_cross else ('P4' if gap is not None and 0<gap<=.02 else
+                                        'P3' if gap is not None and 0<=gap<=.06 else None)
+    if stage is None: return dict(result,status='FAIL',reason='no_price_stage')
+    a=assess(pattern,f)
+    points=dict(a['research_scorecard']['points'])
+    points['rr']=None if lev is None else (5 if lev['rr_at_least_2'] else 0)
+    av=f.get('avwap',{}); values=av.get('values',{})
+    av_grade=av.get('grade_diagnostics',{}).get('research_grade')
+    volume=f.get('relative_volume')
+    aligned=av.get('quality')=='POSITION_ONLY' and all(k in values for k in ('y','s'))
+    if aligned and volume is not None:
+        pos=sum(values[k].get('gap',0)>0 for k in ('y','s'))
+        volume_points=(5 if volume>=1.5 else 0) if completed_cross else (5 if volume<=.8 else 2 if volume<=1 else 0)
+        # Missing slope evidence contributes no bonus, not a fabricated observation.
+        points['volume_supply']=5*pos+volume_points+(5 if av_grade in ('A','A+') else 0)
+    card=scorecard(points)
+    score=card['observed']
+    result.update(stage=stage,score=score,grade='A' if score>=85 else 'B+' if score>=75 else 'B' if score>=65 else 'below_B',
+                  missing=card['missing'],levels=lev,scorecard=card,
+                  score_basis='observed_lower_bound',avwap_grade=av_grade)
+    required=('geometry','contraction','ma','relative_strength','regime','volume_supply')
+    if any(k in card['missing'] for k in required):
+        return dict(result,reason='missing_core_evidence')
+    if stage=='P3':
+        return dict(result,status='WATCH',timing='WATCH_FORMATION')
+    if lev is None or not lev['rr_at_least_2'] or score<75:
+        return dict(result,status='FAIL',reason='score_or_rr')
+    if completed_cross and (volume is None or volume<1.5):
+        return dict(result,status='WATCH',timing='WATCH_BREAKOUT_VOLUME')
+    if not completed_cross and (volume is None or volume>1):
+        return dict(result,status='WATCH',timing='WATCH_VOLUME_CONTRACTION')
+    result['status']='PASS'
+    regime=f.get('market',{}).get('hysteresis',{}).get('research_grade')
+    e_verified=values.get('e',{}).get('verified') is True
+    if regime not in ('A','B'): result['timing']='DEFER_MARKET'
+    elif not e_verified or av_grade not in ('A','A+'): result['timing']='WATCH_AVWAP_CONFIRMATION'
+    elif score<85: result['timing']='WATCH_SCORE'
+    else: result['timing']='REVIEW_SMALL_ENTRY' if stage=='P4' else 'REVIEW_BREAKOUT_ADD'
+    return result

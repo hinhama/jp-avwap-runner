@@ -140,7 +140,10 @@ def collect(root, asof):
             stage = a.get("research_stage")
             if p.get("side") == "long" and stage in ("P3_RESEARCH", "P4_RESEARCH", "P5_RESEARCH") and lev.get("rr_at_least_2") is True:
                 ps.append(dict(pattern=p.get("pattern"), stage=stage, rr=lev.get("rr_proxy")))
-        if ps:
+        pop = t.get("pattern_operational") or {}
+        if pop.get("rule_version") == "PATTERN_0_APPROX_V1" and pop.get("status") == "PASS" and pop.get("stage") in ("P4", "P5"):
+            add("Pattern-0", "OPERATIONAL", pop["stage"], score=pop.get("score"), grade=pop.get("grade"), timing=pop.get("timing"), levels=pop.get("levels"))
+        elif ps:
             ps.sort(key=lambda p: (p["stage"], p["rr"] if finite(p["rr"]) else 0), reverse=True)
             add("Pattern-0", "RESEARCH", ps[0]["stage"], patterns=ps)
         if readiness["methods"]["2W"]["data_status"] == "FULL_RESEARCH_INPUT" and (t.get("two_week_research") or {}).get("research_watch") is True:
