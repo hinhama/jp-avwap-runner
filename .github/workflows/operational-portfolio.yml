@@ -1,0 +1,52 @@
+name: Operational portfolio validation
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Operational forward validation']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '50 22 * * 0-4'
+  push:
+    paths:
+      - operational_portfolio.py
+      - test_operational_portfolio.py
+      - .github/workflows/operational-portfolio.yml
+permissions:
+  contents: write
+concurrency:
+  group: operational-portfolio
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance exchange-calendars
+      - run: python -m unittest -v test_operational_portfolio
+      - run: python operational_portfolio.py --output data/forward_portfolio/latest.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: operational-portfolio
+          path: data/forward_portfolio/latest.json
+      - name: Publish prospective portfolio evidence
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/forward_portfolio/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Record operational portfolio validation"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
