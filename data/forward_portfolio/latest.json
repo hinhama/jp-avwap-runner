@@ -1,9 +1,9 @@
 {
   "version": "OPERATIONAL_PORTFOLIO_V1",
-  "asof": "2026-12-09",
-  "price_cutoff": "2026-12-08",
-  "cohorts": 1,
-  "sessions": 0,
+  "asof": "2026-12-10",
+  "price_cutoff": "2026-12-09",
+  "cohorts": 2,
+  "sessions": 1,
   "codes_requested": 0,
   "errors": {},
   "policy": {
@@ -33,9 +33,17 @@
       "gross_cap": 1.0,
       "annual_financing_rate": 0.0,
       "counts": {},
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "single:all_regimes:credit_proxy": {
@@ -51,9 +59,17 @@
       "gross_cap": 1.5,
       "annual_financing_rate": 0.03,
       "counts": {},
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "single:AB:cash": {
@@ -71,7 +87,15 @@
       "counts": {},
       "pending_signals": 0,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "single:AB:credit_proxy": {
@@ -89,7 +113,15 @@
       "counts": {},
       "pending_signals": 0,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "multi:all_regimes:cash": {
@@ -105,9 +137,17 @@
       "gross_cap": 1.0,
       "annual_financing_rate": 0.0,
       "counts": {},
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "multi:all_regimes:credit_proxy": {
@@ -123,9 +163,17 @@
       "gross_cap": 1.5,
       "annual_financing_rate": 0.03,
       "counts": {},
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "multi:AB:cash": {
@@ -143,7 +191,15 @@
       "counts": {},
       "pending_signals": 0,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "multi:AB:credit_proxy": {
@@ -161,7 +217,15 @@
       "counts": {},
       "pending_signals": 0,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "all:all_regimes:cash": {
@@ -177,9 +241,17 @@
       "gross_cap": 1.0,
       "annual_financing_rate": 0.0,
       "counts": {},
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "all:all_regimes:credit_proxy": {
@@ -195,9 +267,17 @@
       "gross_cap": 1.5,
       "annual_financing_rate": 0.03,
       "counts": {},
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "all:AB:cash": {
@@ -215,7 +295,15 @@
       "counts": {},
       "pending_signals": 0,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     },
     "all:AB:credit_proxy": {
@@ -233,7 +321,15 @@
       "counts": {},
       "pending_signals": 0,
       "open_positions": 0,
-      "curve": [],
+      "curve": [
+        {
+          "date": "2026-12-09",
+          "nav": 10000000.0,
+          "cash": 10000000.0,
+          "gross": 0,
+          "positions": 0
+        }
+      ],
       "trades": []
     }
   },
