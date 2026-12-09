@@ -5,8 +5,8 @@
   "input_count": 42,
   "watch_count": 38,
   "exclusions": {
-    "overheat": 2,
-    "missing_chart": 2
+    "missing_chart": 2,
+    "overheat": 2
   },
   "review_ready_count": 0,
   "top5": [
@@ -1463,6 +1463,32 @@
   ],
   "excluded": [
     {
+      "code": "1942",
+      "name": "関電工",
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "operational_count": 2,
+      "status": "EXCLUDED",
+      "score": null,
+      "buy_permission": false,
+      "reason": "missing_chart"
+    },
+    {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "operational_count": 2,
+      "status": "EXCLUDED",
+      "score": null,
+      "buy_permission": false,
+      "reason": "missing_chart"
+    },
+    {
       "code": "6727",
       "name": "ワコム",
       "methods": [
@@ -1487,32 +1513,6 @@
       "score": null,
       "buy_permission": false,
       "reason": "overheat"
-    },
-    {
-      "code": "1942",
-      "name": null,
-      "methods": [
-        "AnalystHunter",
-        "EP"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_chart"
-    },
-    {
-      "code": "7741",
-      "name": null,
-      "methods": [
-        "AnalystHunter",
-        "EP"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_chart"
     }
   ],
   "buy_permission": false,
