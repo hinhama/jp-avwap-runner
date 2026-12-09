@@ -139,20 +139,27 @@ jobs:
           assert x['official_pass_count'] is None
           PY
           tmp=$(mktemp -d)
-          git fetch origin main
-          git worktree add --detach "$tmp/repo" origin/main
-          dest="$tmp/repo/data/technical_diagnostics"
-          mkdir -p "$dest"
-          rm -f "$dest"/part-*.json
-          cp technical_results/index.json technical_results/phase_state.json "$dest/"
-          find technical_results -name 'part-*.json' -exec cp {} "$dest/" \;
-          cd "$tmp/repo"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/technical_diagnostics
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Publish technical market diagnostics'
-          git push origin HEAD:main
+          for retry in 1 2 3 4 5; do
+            git fetch origin main
+            git worktree add --detach "$tmp/repo" origin/main
+            dest="$tmp/repo/data/technical_diagnostics"
+            mkdir -p "$dest"
+            rm -f "$dest"/part-*.json
+            cp technical_results/index.json technical_results/phase_state.json "$dest/"
+            find technical_results -name 'part-*.json' -exec cp {} "$dest/" \;
+            (
+              set -e
+              cd "$tmp/repo"
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git add data/technical_diagnostics
+              git diff --cached --quiet || git commit -m 'Publish technical market diagnostics'
+              git push origin HEAD:main
+            ) && { git worktree remove --force "$tmp/repo"; exit 0; }
+            git worktree remove --force "$tmp/repo"
+            sleep 5
+          done
+          exit 1
       - name: Record execution receipt
         if: always() && github.ref == 'refs/heads/main'
         env:
