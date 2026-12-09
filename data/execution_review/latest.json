@@ -1,17 +1,17 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-09",
-  "observed_at": "2026-12-10T02:15:27.709749+09:00",
+  "observed_at": "2026-12-10T03:28:55.613820+09:00",
   "regime": "C",
-  "attempted": 30,
+  "attempted": 38,
   "raw_usable": 0,
   "raw_plan_count": 0,
   "earnings_counts": {
-    "UNKNOWN": 19,
-    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 11
+    "UNKNOWN": 20,
+    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 18
   },
   "timing_counts": {
-    "DEFER_MARKET": 30
+    "DEFER_MARKET": 38
   },
   "top5": [
     {
@@ -80,19 +80,21 @@
       "raw_error": "missing_raw_sessions"
     },
     {
-      "code": "7239",
-      "name": "タチエス",
-      "rank_score": 58,
+      "code": "8253",
+      "name": "クレディセゾン",
+      "rank_score": 59,
       "raw_price_status": "UNAVAILABLE",
       "raw_close": null,
       "raw_features": null,
       "raw_levels": null,
       "plan_blocker": "raw_price_unavailable",
       "earnings": {
-        "status": "UNKNOWN",
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
         "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [],
-        "sessions_to_earliest": null
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 43
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -101,9 +103,9 @@
       "raw_error": "missing_raw_sessions"
     },
     {
-      "code": "1961",
-      "name": "三機工業",
-      "rank_score": 54,
+      "code": "7239",
+      "name": "タチエス",
+      "rank_score": 58,
       "raw_price_status": "UNAVAILABLE",
       "raw_close": null,
       "raw_features": null,
@@ -182,6 +184,29 @@
         "source": "Yahoo Finance calendar; not primary IR",
         "dates": [],
         "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "8253",
+      "name": "クレディセゾン",
+      "rank_score": 59,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 43
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -293,6 +318,52 @@
           "2027-02-02"
         ],
         "sessions_to_earliest": 36
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-09"
+        ],
+        "sessions_to_earliest": 41
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-04"
+        ],
+        "sessions_to_earliest": 38
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -477,6 +548,27 @@
       "raw_error": "missing_raw_sessions"
     },
     {
+      "code": "141A",
+      "name": "トライアルホールディングス",
+      "rank_score": 50,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
       "code": "8848",
       "name": "レオパレス２１",
       "rank_score": 49,
@@ -542,6 +634,52 @@
       "raw_error": "missing_raw_sessions"
     },
     {
+      "code": "9962",
+      "name": "ミスミグループ本社",
+      "rank_score": 45,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-05"
+        ],
+        "sessions_to_earliest": 39
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "1959",
+      "name": "クラフティア",
+      "rank_score": 44,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-29"
+        ],
+        "sessions_to_earliest": 34
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
       "code": "2433",
       "name": "博報堂ＤＹホールディングス",
       "rank_score": 44,
@@ -578,6 +716,29 @@
         "source": "Yahoo Finance calendar; not primary IR",
         "dates": [],
         "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "rank_score": 44,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-29"
+        ],
+        "sessions_to_earliest": 34
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -746,6 +907,29 @@
         "source": "Yahoo Finance calendar; not primary IR",
         "dates": [],
         "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "3563",
+      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
+      "rank_score": 35,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-05"
+        ],
+        "sessions_to_earliest": 39
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
