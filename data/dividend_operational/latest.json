@@ -1,0 +1,1562 @@
+{
+  "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+  "asof": "2026-12-08",
+  "quality": "FULL_UNIVERSE_CANDIDATE_PROXY",
+  "universe": 3689,
+  "attempted": 3689,
+  "counts": {
+    "FAIL": 526,
+    "NOT_EVALUABLE": 2690,
+    "EXCLUDED": 122,
+    "WATCH": 324,
+    "PASS": 27
+  },
+  "reasons": {
+    "annual_safety_or_liquidity": 281,
+    "same_session_financial_missing": 782,
+    "cashflow_or_nopat_payout_proxy": 105,
+    "invalid_input:'fiscal_end_candidate'": 374,
+    "invalid_input:fromisoformat: argument must be str": 409,
+    "annual_financial_incomplete": 291,
+    "capex_fact_ambiguity": 160,
+    "invalid_input:'period_end'": 337,
+    "cashflow_fact_ambiguity": 202,
+    "yield_gate": 73,
+    "special_sector": 122,
+    "special_dividend_review": 201,
+    "no_dividend_or_forecast_cut": 67,
+    "policy_change_review": 43,
+    "pass": 27,
+    "distribution_or_share_basis_anomaly": 80,
+    "dated_evidence_mismatch": 6,
+    "missing_or_conflicting_source": 8,
+    "price_history_missing": 117,
+    "distinct_yield_band_missing": 3,
+    "missing_numeric_input": 1
+  },
+  "grades": {
+    "STRONG_PROXY": 10,
+    "START_PROXY": 17
+  },
+  "timing": {
+    "DEFER_MARKET": 27
+  },
+  "regime": "C",
+  "operational_pass_count": 27,
+  "official_pass_count": null,
+  "buy_permission": false,
+  "candidates": [
+    {
+      "code": "7932",
+      "name": "ニッピ",
+      "close": 10950.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 701.0,
+      "prior_total_dps": 696.0,
+      "forecast_total_yield": 0.06401826484018265,
+      "historical_distribution_mean_max": 0.05528978820715037,
+      "historical_distribution_p90": 0.06041729607250756,
+      "projected_cash_dividend_proxy": 1737392241.3793104,
+      "nopat_payout_proxy": 0.5974937208127487,
+      "fcf_coverage_proxy": 1.4216709049184395,
+      "ocf_coverage_proxy": 1.7353594244247348,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-10",
+      "entry_start": 12678.65229241994,
+      "entry_strong": 11602.637747288807,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 12678.65229241994,
+          "allocation": 0.1
+        },
+        {
+          "price": 12409.648656137157,
+          "allocation": 0.15
+        },
+        {
+          "price": 12140.645019854373,
+          "allocation": 0.2
+        },
+        {
+          "price": 11871.64138357159,
+          "allocation": 0.25
+        },
+        {
+          "price": 11602.637747288807,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "5949",
+      "name": "ユニプレス",
+      "close": 1214.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 70.0,
+      "prior_total_dps": 60.0,
+      "forecast_total_yield": 0.057660626029654036,
+      "historical_distribution_mean_max": 0.049966389019583314,
+      "historical_distribution_p90": 0.05219794051111306,
+      "projected_cash_dividend_proxy": 3112666666.6666665,
+      "nopat_payout_proxy": 0.32686464765265116,
+      "fcf_coverage_proxy": 4.3817733990147785,
+      "ocf_coverage_proxy": 7.430606125508675,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-12",
+      "entry_start": 1400.9417405081026,
+      "entry_strong": 1341.0490780780297,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1400.9417405081026,
+          "allocation": 0.1
+        },
+        {
+          "price": 1385.9685749005844,
+          "allocation": 0.15
+        },
+        {
+          "price": 1370.9954092930661,
+          "allocation": 0.2
+        },
+        {
+          "price": 1356.022243685548,
+          "allocation": 0.25
+        },
+        {
+          "price": 1341.0490780780297,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "7994",
+      "name": "オカムラ",
+      "close": 2249.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 105.0,
+      "prior_total_dps": 104.0,
+      "forecast_total_yield": 0.04668741662961316,
+      "historical_distribution_mean_max": 0.04398250397134505,
+      "historical_distribution_p90": 0.04579865697930428,
+      "projected_cash_dividend_proxy": 9658990384.615385,
+      "nopat_payout_proxy": 0.5714161707929308,
+      "fcf_coverage_proxy": 1.7024553649200873,
+      "ocf_coverage_proxy": 2.8178928558985,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-06",
+      "entry_start": 2387.3129203468798,
+      "entry_strong": 2292.643647770019,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 2387.3129203468798,
+          "allocation": 0.1
+        },
+        {
+          "price": 2363.6456022026646,
+          "allocation": 0.15
+        },
+        {
+          "price": 2339.9782840584494,
+          "allocation": 0.2
+        },
+        {
+          "price": 2316.310965914234,
+          "allocation": 0.25
+        },
+        {
+          "price": 2292.643647770019,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "2733",
+      "name": "あらた",
+      "close": 2569.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 112.0,
+      "prior_total_dps": 112.0,
+      "forecast_total_yield": 0.043596730245231606,
+      "historical_distribution_mean_max": 0.04033560222525902,
+      "historical_distribution_p90": 0.04155844155844156,
+      "projected_cash_dividend_proxy": 3688000000.0,
+      "nopat_payout_proxy": 0.3989226492444483,
+      "fcf_coverage_proxy": 2.767353579175705,
+      "ocf_coverage_proxy": 5.068872017353579,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-10",
+      "entry_start": 2776.703304800621,
+      "entry_strong": 2695.0,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 2776.703304800621,
+          "allocation": 0.1
+        },
+        {
+          "price": 2756.2774786004657,
+          "allocation": 0.15
+        },
+        {
+          "price": 2735.8516524003107,
+          "allocation": 0.2
+        },
+        {
+          "price": 2715.4258262001554,
+          "allocation": 0.25
+        },
+        {
+          "price": 2695.0,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "3844",
+      "name": "コムチュア",
+      "close": 1273.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 52.0,
+      "prior_total_dps": 50.0,
+      "forecast_total_yield": 0.0408483896307934,
+      "historical_distribution_mean_max": 0.03598822005190731,
+      "historical_distribution_p90": 0.03684870104320871,
+      "projected_cash_dividend_proxy": 1638000000.0,
+      "nopat_payout_proxy": 0.502038189229779,
+      "fcf_coverage_proxy": 1.4926739926739927,
+      "ocf_coverage_proxy": 2.0842490842490844,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-04",
+      "entry_start": 1444.9172513949907,
+      "entry_strong": 1411.1759309785414,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1444.9172513949907,
+          "allocation": 0.1
+        },
+        {
+          "price": 1436.4819212908783,
+          "allocation": 0.15
+        },
+        {
+          "price": 1428.046591186766,
+          "allocation": 0.2
+        },
+        {
+          "price": 1419.6112610826538,
+          "allocation": 0.25
+        },
+        {
+          "price": 1411.1759309785414,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "9025",
+      "name": "鴻池運輸",
+      "close": 2810.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 110.0,
+      "prior_total_dps": 110.0,
+      "forecast_total_yield": 0.03914590747330961,
+      "historical_distribution_mean_max": 0.037795005990416075,
+      "historical_distribution_p90": 0.03819577110107677,
+      "projected_cash_dividend_proxy": 6157000000.0,
+      "nopat_payout_proxy": 0.38601396847688435,
+      "fcf_coverage_proxy": 1.8187428942666883,
+      "ocf_coverage_proxy": 4.038005522169888,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-12",
+      "entry_start": 2910.4374273123126,
+      "entry_strong": 2879.899968740231,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 2910.4374273123126,
+          "allocation": 0.1
+        },
+        {
+          "price": 2902.803062669292,
+          "allocation": 0.15
+        },
+        {
+          "price": 2895.168698026272,
+          "allocation": 0.2
+        },
+        {
+          "price": 2887.5343333832516,
+          "allocation": 0.25
+        },
+        {
+          "price": 2879.899968740231,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "2053",
+      "name": "中部飼料",
+      "close": 2003.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 76.0,
+      "prior_total_dps": 65.0,
+      "forecast_total_yield": 0.03794308537194209,
+      "historical_distribution_mean_max": 0.0343343345743072,
+      "historical_distribution_p90": 0.036753831182750926,
+      "projected_cash_dividend_proxy": 1951446153.8461537,
+      "nopat_payout_proxy": 0.4234174088366069,
+      "fcf_coverage_proxy": 1.459942922014443,
+      "ocf_coverage_proxy": 3.6859843587398697,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-10-30",
+      "entry_start": 2213.5276813220003,
+      "entry_strong": 2067.8116417879132,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 2213.5276813220003,
+          "allocation": 0.1
+        },
+        {
+          "price": 2177.0986714384785,
+          "allocation": 0.15
+        },
+        {
+          "price": 2140.6696615549567,
+          "allocation": 0.2
+        },
+        {
+          "price": 2104.240651671435,
+          "allocation": 0.25
+        },
+        {
+          "price": 2067.8116417879132,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "9247",
+      "name": "ＴＲＥホールディングス",
+      "close": 1365.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 50.0,
+      "prior_total_dps": 50.0,
+      "forecast_total_yield": 0.03663003663003663,
+      "historical_distribution_mean_max": 0.029383738656615106,
+      "historical_distribution_p90": 0.03453042369329278,
+      "projected_cash_dividend_proxy": 2226000000.0,
+      "nopat_payout_proxy": 0.142364686394771,
+      "fcf_coverage_proxy": 5.371069182389937,
+      "ocf_coverage_proxy": 12.821203953279426,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-13",
+      "entry_start": 1701.6214507047964,
+      "entry_strong": 1447.9984504132233,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1701.6214507047964,
+          "allocation": 0.1
+        },
+        {
+          "price": 1638.215700631903,
+          "allocation": 0.15
+        },
+        {
+          "price": 1574.8099505590098,
+          "allocation": 0.2
+        },
+        {
+          "price": 1511.4042004861167,
+          "allocation": 0.25
+        },
+        {
+          "price": 1447.9984504132233,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "4997",
+      "name": "日本農薬",
+      "close": 1059.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 38.0,
+      "prior_total_dps": 36.0,
+      "forecast_total_yield": 0.03588290840415486,
+      "historical_distribution_mean_max": 0.031235983450889623,
+      "historical_distribution_p90": 0.03439225522985114,
+      "projected_cash_dividend_proxy": 1995000000.0,
+      "nopat_payout_proxy": 0.2619966905681192,
+      "fcf_coverage_proxy": 1.4290726817042607,
+      "ocf_coverage_proxy": 2.268671679197995,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-10",
+      "entry_start": 1216.54565670215,
+      "entry_strong": 1104.8999184856443,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1216.54565670215,
+          "allocation": 0.1
+        },
+        {
+          "price": 1188.6342221480236,
+          "allocation": 0.15
+        },
+        {
+          "price": 1160.722787593897,
+          "allocation": 0.2
+        },
+        {
+          "price": 1132.8113530397707,
+          "allocation": 0.25
+        },
+        {
+          "price": 1104.8999184856443,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "3150",
+      "name": "グリムス",
+      "close": 2603.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "STRONG_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 93.0,
+      "prior_total_dps": 85.0,
+      "forecast_total_yield": 0.03572800614675375,
+      "historical_distribution_mean_max": 0.033547959141742204,
+      "historical_distribution_p90": 0.034768045298133085,
+      "projected_cash_dividend_proxy": 2122322364.7058823,
+      "nopat_payout_proxy": 0.4238903812422448,
+      "fcf_coverage_proxy": 1.4755383310649803,
+      "ocf_coverage_proxy": 2.40260296211252,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-04",
+      "entry_start": 2772.1507471458767,
+      "entry_strong": 2674.869961843778,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 2772.1507471458767,
+          "allocation": 0.1
+        },
+        {
+          "price": 2747.830550820352,
+          "allocation": 0.15
+        },
+        {
+          "price": 2723.5103544948274,
+          "allocation": 0.2
+        },
+        {
+          "price": 2699.190158169303,
+          "allocation": 0.25
+        },
+        {
+          "price": 2674.869961843778,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "4246",
+      "name": "ダイキョーニシカワ",
+      "close": 1003.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 58.0,
+      "prior_total_dps": 52.0,
+      "forecast_total_yield": 0.05782652043868395,
+      "historical_distribution_mean_max": 0.052812925233621896,
+      "historical_distribution_p90": 0.05928898824144474,
+      "projected_cash_dividend_proxy": 2953538461.5384617,
+      "nopat_payout_proxy": 0.41144228760025936,
+      "fcf_coverage_proxy": 2.772945098447755,
+      "ocf_coverage_proxy": 5.9680956349619745,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-12",
+      "entry_start": 1098.2160094982942,
+      "entry_strong": 978.2592302605073,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1098.2160094982942,
+          "allocation": 0.1
+        },
+        {
+          "price": 1068.2268146888475,
+          "allocation": 0.15
+        },
+        {
+          "price": 1038.2376198794007,
+          "allocation": 0.2
+        },
+        {
+          "price": 1008.248425069954,
+          "allocation": 0.25
+        },
+        {
+          "price": 978.2592302605073,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "7414",
+      "name": "小野建",
+      "close": 1204.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 69.0,
+      "prior_total_dps": 69.0,
+      "forecast_total_yield": 0.057308970099667775,
+      "historical_distribution_mean_max": 0.05346996132117484,
+      "historical_distribution_p90": 0.07087225784593616,
+      "projected_cash_dividend_proxy": 1721000000.0,
+      "nopat_payout_proxy": 0.5186859553948161,
+      "fcf_coverage_proxy": 1.4601975595583963,
+      "ocf_coverage_proxy": 6.0726321905868685,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-11",
+      "entry_start": 1290.4441726737336,
+      "entry_strong": 973.5826414616828,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1290.4441726737336,
+          "allocation": 0.1
+        },
+        {
+          "price": 1211.228789870721,
+          "allocation": 0.15
+        },
+        {
+          "price": 1132.0134070677082,
+          "allocation": 0.2
+        },
+        {
+          "price": 1052.7980242646954,
+          "allocation": 0.25
+        },
+        {
+          "price": 973.5826414616828,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "4028",
+      "name": "石原産業",
+      "close": 2725.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 130.0,
+      "prior_total_dps": 120.0,
+      "forecast_total_yield": 0.047706422018348627,
+      "historical_distribution_mean_max": 0.042922391320012084,
+      "historical_distribution_p90": 0.048376386349370366,
+      "projected_cash_dividend_proxy": 4779666666.666667,
+      "nopat_payout_proxy": 0.35790414289208716,
+      "fcf_coverage_proxy": 1.1486156635748657,
+      "ocf_coverage_proxy": 3.6109212636864494,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-06",
+      "entry_start": 3028.7222123942793,
+      "entry_strong": 2687.261488717873,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 3028.7222123942793,
+          "allocation": 0.1
+        },
+        {
+          "price": 2943.357031475178,
+          "allocation": 0.15
+        },
+        {
+          "price": 2857.9918505560763,
+          "allocation": 0.2
+        },
+        {
+          "price": 2772.6266696369744,
+          "allocation": 0.25
+        },
+        {
+          "price": 2687.261488717873,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "7231",
+      "name": "トピー工業",
+      "close": 3000.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 135.0,
+      "prior_total_dps": 130.0,
+      "forecast_total_yield": 0.045,
+      "historical_distribution_mean_max": 0.043756728570756645,
+      "historical_distribution_p90": 0.05132450331125828,
+      "projected_cash_dividend_proxy": 2573307692.3076925,
+      "nopat_payout_proxy": 0.47227053522017554,
+      "fcf_coverage_proxy": 1.155710997518907,
+      "ocf_coverage_proxy": 5.101993842106836,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-06",
+      "entry_start": 3085.239788475018,
+      "entry_strong": 2630.3225806451615,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 3085.239788475018,
+          "allocation": 0.1
+        },
+        {
+          "price": 2971.510486517554,
+          "allocation": 0.15
+        },
+        {
+          "price": 2857.78118456009,
+          "allocation": 0.2
+        },
+        {
+          "price": 2744.0518826026255,
+          "allocation": 0.25
+        },
+        {
+          "price": 2630.3225806451615,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "3817",
+      "name": "ＳＲＡホールディングス",
+      "close": 5000.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 220.0,
+      "prior_total_dps": 200.0,
+      "forecast_total_yield": 0.044,
+      "historical_distribution_mean_max": 0.04158260301631461,
+      "historical_distribution_p90": 0.04649665635292943,
+      "projected_cash_dividend_proxy": 2640000000.0,
+      "nopat_payout_proxy": 0.4574200814346357,
+      "fcf_coverage_proxy": 1.6738636363636363,
+      "ocf_coverage_proxy": 1.7799242424242425,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-11",
+      "entry_start": 5290.674081025777,
+      "entry_strong": 4731.523022432113,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 5290.674081025777,
+          "allocation": 0.1
+        },
+        {
+          "price": 5150.886316377361,
+          "allocation": 0.15
+        },
+        {
+          "price": 5011.098551728945,
+          "allocation": 0.2
+        },
+        {
+          "price": 4871.310787080529,
+          "allocation": 0.25
+        },
+        {
+          "price": 4731.523022432113,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "5013",
+      "name": "ユシロ",
+      "close": 3085.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 130.0,
+      "prior_total_dps": 112.0,
+      "forecast_total_yield": 0.04213938411669368,
+      "historical_distribution_mean_max": 0.040048088278409784,
+      "historical_distribution_p90": 0.05015898697767441,
+      "projected_cash_dividend_proxy": 1527500000.0,
+      "nopat_payout_proxy": 0.4860006363347121,
+      "fcf_coverage_proxy": 1.5973813420621932,
+      "ocf_coverage_proxy": 3.1155482815057285,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-11",
+      "entry_start": 3246.0975189690625,
+      "entry_strong": 2591.75888177053,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 3246.0975189690625,
+          "allocation": 0.1
+        },
+        {
+          "price": 3082.5128596694294,
+          "allocation": 0.15
+        },
+        {
+          "price": 2918.9282003697963,
+          "allocation": 0.2
+        },
+        {
+          "price": 2755.343541070163,
+          "allocation": 0.25
+        },
+        {
+          "price": 2591.75888177053,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "close": 3445.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 145.0,
+      "prior_total_dps": 140.0,
+      "forecast_total_yield": 0.0420899854862119,
+      "historical_distribution_mean_max": 0.03486882085200095,
+      "historical_distribution_p90": 0.04643549073876944,
+      "projected_cash_dividend_proxy": 4116964285.714286,
+      "nopat_payout_proxy": 0.3551770971085457,
+      "fcf_coverage_proxy": 3.961171112556929,
+      "ocf_coverage_proxy": 5.042550422901757,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-10-30",
+      "entry_start": 4158.442885563742,
+      "entry_strong": 3122.611556228006,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 4158.442885563742,
+          "allocation": 0.1
+        },
+        {
+          "price": 3899.485053229808,
+          "allocation": 0.15
+        },
+        {
+          "price": 3640.527220895874,
+          "allocation": 0.2
+        },
+        {
+          "price": 3381.56938856194,
+          "allocation": 0.25
+        },
+        {
+          "price": 3122.611556228006,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "1860",
+      "name": "戸田建設",
+      "close": 1444.5,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 60.0,
+      "prior_total_dps": 58.0,
+      "forecast_total_yield": 0.04153686396677051,
+      "historical_distribution_mean_max": 0.03635350827868601,
+      "historical_distribution_p90": 0.04154949085092271,
+      "projected_cash_dividend_proxy": 11137241379.310345,
+      "nopat_payout_proxy": 0.41632679578151055,
+      "fcf_coverage_proxy": 3.0676357669205525,
+      "ocf_coverage_proxy": 5.608211034738993,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-13",
+      "entry_start": 1650.4596898885238,
+      "entry_strong": 1444.061016662676,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1650.4596898885238,
+          "allocation": 0.1
+        },
+        {
+          "price": 1598.8600215820618,
+          "allocation": 0.15
+        },
+        {
+          "price": 1547.2603532755998,
+          "allocation": 0.2
+        },
+        {
+          "price": 1495.660684969138,
+          "allocation": 0.25
+        },
+        {
+          "price": 1444.061016662676,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "6088",
+      "name": "シグマクシス・ホールディングス",
+      "close": 641.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 26.0,
+      "prior_total_dps": 26.0,
+      "forecast_total_yield": 0.0405616224648986,
+      "historical_distribution_mean_max": 0.03930823029062258,
+      "historical_distribution_p90": 0.04148724082934612,
+      "projected_cash_dividend_proxy": 1788967000.0,
+      "nopat_payout_proxy": 0.42138548402692255,
+      "fcf_coverage_proxy": 1.5816345410507853,
+      "ocf_coverage_proxy": 1.8468904121764125,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-06",
+      "entry_start": 661.4390881444132,
+      "entry_strong": 626.698702546852,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 661.4390881444132,
+          "allocation": 0.1
+        },
+        {
+          "price": 652.7539917450229,
+          "allocation": 0.15
+        },
+        {
+          "price": 644.0688953456327,
+          "allocation": 0.2
+        },
+        {
+          "price": 635.3837989462423,
+          "allocation": 0.25
+        },
+        {
+          "price": 626.698702546852,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "6357",
+      "name": "三精テクノロジーズ",
+      "close": 2379.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 95.0,
+      "prior_total_dps": 90.0,
+      "forecast_total_yield": 0.039932744850777635,
+      "historical_distribution_mean_max": 0.036362307327341414,
+      "historical_distribution_p90": 0.04673521915138189,
+      "projected_cash_dividend_proxy": 1166621111.1111112,
+      "nopat_payout_proxy": 0.2536559212759656,
+      "fcf_coverage_proxy": 4.916633125674431,
+      "ocf_coverage_proxy": 8.099988856707737,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-12",
+      "entry_start": 2612.5954864412015,
+      "entry_strong": 2032.7282448870467,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 2612.5954864412015,
+          "allocation": 0.1
+        },
+        {
+          "price": 2467.6286760526627,
+          "allocation": 0.15
+        },
+        {
+          "price": 2322.661865664124,
+          "allocation": 0.2
+        },
+        {
+          "price": 2177.695055275585,
+          "allocation": 0.25
+        },
+        {
+          "price": 2032.7282448870467,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "5930",
+      "name": "文化シヤッター",
+      "close": 1870.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 74.0,
+      "prior_total_dps": 74.0,
+      "forecast_total_yield": 0.039572192513368985,
+      "historical_distribution_mean_max": 0.039242486156862655,
+      "historical_distribution_p90": 0.04124517202277137,
+      "projected_cash_dividend_proxy": 5602000000.0,
+      "nopat_payout_proxy": 0.5140251231843499,
+      "fcf_coverage_proxy": 1.1692252766868976,
+      "ocf_coverage_proxy": 1.7870403427347377,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-05",
+      "entry_start": 1885.71131054751,
+      "entry_strong": 1794.1493845423838,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1885.71131054751,
+          "allocation": 0.1
+        },
+        {
+          "price": 1862.8208290462285,
+          "allocation": 0.15
+        },
+        {
+          "price": 1839.930347544947,
+          "allocation": 0.2
+        },
+        {
+          "price": 1817.0398660436654,
+          "allocation": 0.25
+        },
+        {
+          "price": 1794.1493845423838,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "8059",
+      "name": "第一実業",
+      "close": 3170.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 125.0,
+      "prior_total_dps": 125.0,
+      "forecast_total_yield": 0.03943217665615142,
+      "historical_distribution_mean_max": 0.03660765568193095,
+      "historical_distribution_p90": 0.04176313119381836,
+      "projected_cash_dividend_proxy": 3250000000.0,
+      "nopat_payout_proxy": 0.3388204876929974,
+      "fcf_coverage_proxy": 4.684923076923077,
+      "ocf_coverage_proxy": 4.9649230769230766,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-06",
+      "entry_start": 3414.586311838,
+      "entry_strong": 2993.0705966439145,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 3414.586311838,
+          "allocation": 0.1
+        },
+        {
+          "price": 3309.2073830394784,
+          "allocation": 0.15
+        },
+        {
+          "price": 3203.8284542409574,
+          "allocation": 0.2
+        },
+        {
+          "price": 3098.449525442436,
+          "allocation": 0.25
+        },
+        {
+          "price": 2993.0705966439145,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "6118",
+      "name": "アイダエンジニアリング",
+      "close": 990.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 39.0,
+      "prior_total_dps": 39.0,
+      "forecast_total_yield": 0.03939393939393939,
+      "historical_distribution_mean_max": 0.0359778754556019,
+      "historical_distribution_p90": 0.0397422126745435,
+      "projected_cash_dividend_proxy": 2282000000.0,
+      "nopat_payout_proxy": 0.5728342997715692,
+      "fcf_coverage_proxy": 2.819894829097283,
+      "ocf_coverage_proxy": 3.593777388255916,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-13",
+      "entry_start": 1083.9995276576994,
+      "entry_strong": 981.3243243243243,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1083.9995276576994,
+          "allocation": 0.1
+        },
+        {
+          "price": 1058.3307268243557,
+          "allocation": 0.15
+        },
+        {
+          "price": 1032.661925991012,
+          "allocation": 0.2
+        },
+        {
+          "price": 1006.993125157668,
+          "allocation": 0.25
+        },
+        {
+          "price": 981.3243243243243,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "6844",
+      "name": "新電元工業",
+      "close": 2596.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 100.0,
+      "prior_total_dps": 100.0,
+      "forecast_total_yield": 0.03852080123266564,
+      "historical_distribution_mean_max": 0.03629766372317327,
+      "historical_distribution_p90": 0.051326597954803786,
+      "projected_cash_dividend_proxy": 670000000.0,
+      "nopat_payout_proxy": 0.24873774873774873,
+      "fcf_coverage_proxy": 1.0432835820895523,
+      "ocf_coverage_proxy": 9.429850746268658,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-09",
+      "entry_start": 2754.998248996331,
+      "entry_strong": 1948.3075829038216,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 2754.998248996331,
+          "allocation": 0.1
+        },
+        {
+          "price": 2553.3255824732037,
+          "allocation": 0.15
+        },
+        {
+          "price": 2351.652915950076,
+          "allocation": 0.2
+        },
+        {
+          "price": 2149.980249426949,
+          "allocation": 0.25
+        },
+        {
+          "price": 1948.3075829038216,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "1952",
+      "name": "新日本空調",
+      "close": 3125.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 120.0,
+      "prior_total_dps": 110.0,
+      "forecast_total_yield": 0.0384,
+      "historical_distribution_mean_max": 0.03459744124192775,
+      "historical_distribution_p90": 0.04147541902858774,
+      "projected_cash_dividend_proxy": 4454181818.181818,
+      "nopat_payout_proxy": 0.42050732772382254,
+      "fcf_coverage_proxy": 2.4071760960078374,
+      "ocf_coverage_proxy": 2.609008898685607,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-12",
+      "entry_start": 3468.4645942710667,
+      "entry_strong": 2893.2799911506054,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 3468.4645942710667,
+          "allocation": 0.1
+        },
+        {
+          "price": 3324.668443490951,
+          "allocation": 0.15
+        },
+        {
+          "price": 3180.872292710836,
+          "allocation": 0.2
+        },
+        {
+          "price": 3037.076141930721,
+          "allocation": 0.25
+        },
+        {
+          "price": 2893.2799911506054,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "7245",
+      "name": "大同メタル工業",
+      "close": 938.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 36.0,
+      "prior_total_dps": 31.0,
+      "forecast_total_yield": 0.03837953091684435,
+      "historical_distribution_mean_max": 0.030616699627179746,
+      "historical_distribution_p90": 0.04873294346978557,
+      "projected_cash_dividend_proxy": 1265806451.612903,
+      "nopat_payout_proxy": 0.21586426296712138,
+      "fcf_coverage_proxy": 2.9593781855249746,
+      "ocf_coverage_proxy": 10.840519877675842,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-11-13",
+      "entry_start": 1175.8288920220934,
+      "entry_strong": 738.72,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 1175.8288920220934,
+          "allocation": 0.1
+        },
+        {
+          "price": 1066.55166901657,
+          "allocation": 0.15
+        },
+        {
+          "price": 957.2744460110467,
+          "allocation": 0.2
+        },
+        {
+          "price": 847.9972230055234,
+          "allocation": 0.25
+        },
+        {
+          "price": 738.72,
+          "allocation": 0.3
+        }
+      ]
+    },
+    {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "close": 3170.0,
+      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
+      "status": "PASS",
+      "grade": "START_PROXY",
+      "timing": "DEFER_MARKET",
+      "official_pass": null,
+      "buy_permission": false,
+      "original_missing": [
+        "verified_latest_ordinary_dps",
+        "verified_ordinary_yield_history",
+        "verified_earnings_payout_ratio",
+        "verified_cashflow",
+        "verified_current_policy",
+        "debt_growth_and_structural_earnings_review",
+        "share_basis_verification"
+      ],
+      "forecast_total_dps": 120.0,
+      "prior_total_dps": 110.0,
+      "forecast_total_yield": 0.03785488958990536,
+      "historical_distribution_mean_max": 0.03491257762939119,
+      "historical_distribution_p90": 0.0393726637748745,
+      "projected_cash_dividend_proxy": 3654545454.5454545,
+      "nopat_payout_proxy": 0.43750768631351894,
+      "fcf_coverage_proxy": 2.970547263681592,
+      "ocf_coverage_proxy": 3.006940298507463,
+      "annual_period": "2026-03-31",
+      "tdnet_date": "2026-10-30",
+      "entry_start": 3437.156696759562,
+      "entry_strong": 3047.799881819972,
+      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
+      "stages": [
+        {
+          "price": 3437.156696759562,
+          "allocation": 0.1
+        },
+        {
+          "price": 3339.817493024664,
+          "allocation": 0.15
+        },
+        {
+          "price": 3242.478289289767,
+          "allocation": 0.2
+        },
+        {
+          "price": 3145.13908555487,
+          "allocation": 0.25
+        },
+        {
+          "price": 3047.799881819972,
+          "allocation": 0.3
+        }
+      ]
+    }
+  ]
+}
