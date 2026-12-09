@@ -1,0 +1,268 @@
+{
+  "version": "RESEARCH_PARAMETER_SEARCH_V1",
+  "quality": "EXPLORATORY_CHRONOLOGICAL_RESEARCH",
+  "start": "2025-01-01",
+  "end": "2026-11-30",
+  "train_end": "2025-12-31",
+  "test_start": "2026-01-01",
+  "attempted_codes": 131,
+  "usable_codes": 131,
+  "fetch_errors": {},
+  "results": {
+    "Pattern-0": {
+      "baseline": {
+        "params": [
+          1.0,
+          2.0,
+          20,
+          "all"
+        ],
+        "train": {
+          "signals": 177,
+          "closed": 167,
+          "distinct_codes": 80,
+          "expired": 10,
+          "unresolved": 0,
+          "mean_per_signal": -0.0002683276383774094,
+          "expectancy": -0.0002843951616335417,
+          "win_rate": 0.2994011976047904,
+          "profit_factor": 0.9755799151848137
+        },
+        "test": {
+          "signals": 103,
+          "closed": 96,
+          "distinct_codes": 56,
+          "expired": 7,
+          "unresolved": 0,
+          "mean_per_signal": 0.0036515175142782914,
+          "expectancy": 0.003917773999694417,
+          "win_rate": 0.3541666666666667,
+          "profit_factor": 1.3752561454014578
+        },
+        "test_cost50": {
+          "signals": 103,
+          "closed": 96,
+          "distinct_codes": 56,
+          "expired": 7,
+          "unresolved": 0,
+          "mean_per_signal": 0.0008554010094239222,
+          "expectancy": 0.0009177739996944165,
+          "win_rate": 0.3541666666666667,
+          "profit_factor": 1.0741469821805911
+        }
+      },
+      "train_signals": 177,
+      "test_signals": 103,
+      "eligible_grid": 54,
+      "grid_size": 54,
+      "status": "EXPLORATORY_IMPROVEMENT_NEEDS_NEW_OOS",
+      "selected": {
+        "params": [
+          1.0,
+          3.0,
+          20,
+          "AB"
+        ],
+        "train": {
+          "signals": 150,
+          "closed": 141,
+          "distinct_codes": 75,
+          "expired": 9,
+          "unresolved": 0,
+          "mean_per_signal": 0.0035529013127353435,
+          "expectancy": 0.003779682247590791,
+          "win_rate": 0.2907801418439716,
+          "profit_factor": 1.3490718785142874
+        },
+        "test": {
+          "signals": 90,
+          "closed": 84,
+          "distinct_codes": 53,
+          "expired": 6,
+          "unresolved": 0,
+          "mean_per_signal": 0.004964551809607988,
+          "expectancy": 0.0053191626531514154,
+          "win_rate": 0.2857142857142857,
+          "profit_factor": 1.4567834049101505
+        },
+        "test_cost50": {
+          "signals": 90,
+          "closed": 84,
+          "distinct_codes": 53,
+          "expired": 6,
+          "unresolved": 0,
+          "mean_per_signal": 0.0021645518096079864,
+          "expectancy": 0.002319162653151414,
+          "win_rate": 0.2857142857142857,
+          "profit_factor": 1.16820540885807
+        }
+      },
+      "deploy": false,
+      "excluded": {
+        "purged_boundary_or_tail": 28,
+        "invalid_or_revised_price_basis": 23
+      },
+      "archived_signals": 331
+    },
+    "2W": {
+      "baseline": {
+        "params": [
+          1.0,
+          2.0,
+          10,
+          "all"
+        ],
+        "train": {
+          "signals": 17,
+          "closed": 17,
+          "distinct_codes": 14,
+          "expired": 0,
+          "unresolved": 0,
+          "mean_per_signal": -0.0017920359136023888,
+          "expectancy": -0.0017920359136023888,
+          "win_rate": 0.29411764705882354,
+          "profit_factor": 0.8793018952049209
+        },
+        "test": {
+          "signals": 23,
+          "closed": 21,
+          "distinct_codes": 20,
+          "expired": 2,
+          "unresolved": 0,
+          "mean_per_signal": -0.0014364325541631425,
+          "expectancy": -0.0015732356545596323,
+          "win_rate": 0.38095238095238093,
+          "profit_factor": 0.9057616107815879
+        },
+        "test_cost50": {
+          "signals": 23,
+          "closed": 21,
+          "distinct_codes": 20,
+          "expired": 2,
+          "unresolved": 0,
+          "mean_per_signal": -0.00417556298894575,
+          "expectancy": -0.004573235654559631,
+          "win_rate": 0.3333333333333333,
+          "profit_factor": 0.754113538544209
+        }
+      },
+      "train_signals": 17,
+      "test_signals": 23,
+      "eligible_grid": 0,
+      "grid_size": 54,
+      "status": "INSUFFICIENT_TRAIN_SAMPLE",
+      "selected": null,
+      "deploy": false,
+      "excluded": {
+        "purged_boundary_or_tail": 2,
+        "invalid_or_revised_price_basis": 3
+      },
+      "archived_signals": 45
+    },
+    "Fujiko4": {
+      "baseline": {
+        "params": [
+          1.0,
+          2.0,
+          20,
+          "all"
+        ],
+        "train": {
+          "signals": 169,
+          "closed": 158,
+          "distinct_codes": 62,
+          "expired": 11,
+          "unresolved": 0,
+          "mean_per_signal": 0.002121637239305378,
+          "expectancy": 0.0022693461610291702,
+          "win_rate": 0.3291139240506329,
+          "profit_factor": 1.093601474360454
+        },
+        "test": {
+          "signals": 156,
+          "closed": 140,
+          "distinct_codes": 54,
+          "expired": 16,
+          "unresolved": 0,
+          "mean_per_signal": 0.0027538797321280902,
+          "expectancy": 0.0030686088443713003,
+          "win_rate": 0.37142857142857144,
+          "profit_factor": 1.131982219550234
+        },
+        "test_cost50": {
+          "signals": 156,
+          "closed": 140,
+          "distinct_codes": 54,
+          "expired": 16,
+          "unresolved": 0,
+          "mean_per_signal": 6.157203982040893e-05,
+          "expectancy": 6.860884437131281e-05,
+          "win_rate": 0.36428571428571427,
+          "profit_factor": 1.002729416503521
+        }
+      },
+      "train_signals": 169,
+      "test_signals": 156,
+      "eligible_grid": 54,
+      "grid_size": 54,
+      "status": "TEST_OR_COST_STRESS_FAILED",
+      "selected": {
+        "params": [
+          1.25,
+          2.0,
+          20,
+          "AB_RS"
+        ],
+        "train": {
+          "signals": 65,
+          "closed": 59,
+          "distinct_codes": 36,
+          "expired": 6,
+          "unresolved": 0,
+          "mean_per_signal": 0.027210164711736182,
+          "expectancy": 0.02997730010615003,
+          "win_rate": 0.4915254237288136,
+          "profit_factor": 2.554725852350036
+        },
+        "test": {
+          "signals": 53,
+          "closed": 48,
+          "distinct_codes": 30,
+          "expired": 5,
+          "unresolved": 0,
+          "mean_per_signal": -0.002317493070166431,
+          "expectancy": -0.0025588985983087675,
+          "win_rate": 0.3958333333333333,
+          "profit_factor": 0.9102862193384186
+        },
+        "test_cost50": {
+          "signals": 53,
+          "closed": 48,
+          "distinct_codes": 30,
+          "expired": 5,
+          "unresolved": 0,
+          "mean_per_signal": -0.005034474202241904,
+          "expectancy": -0.005558898598308769,
+          "win_rate": 0.3958333333333333,
+          "profit_factor": 0.8167521861991324
+        }
+      },
+      "deploy": false,
+      "excluded": {
+        "invalid_or_revised_price_basis": 14,
+        "purged_boundary_or_tail": 49
+      },
+      "archived_signals": 388
+    }
+  },
+  "live_rule_changes": false,
+  "limitations": [
+    "Previously examined 2025/2026 cohorts, not pristine holdout.",
+    "Current-universe survivorship and vendor adjusted price revisions; no financial or full operational replay.",
+    "Original entry limits and expiry retained; stop distance scaled and target recalculated in R.",
+    "Pattern baseline uses fixed 2R, not original measured-move target.",
+    "Purged common maturity horizon; missing, zero volume or mismatched signal basis excluded.",
+    "Filters change opportunity frequency; return per eligible signal is not portfolio return.",
+    "No deploy regardless of result; validate on newly observed cohorts."
+  ]
+}
