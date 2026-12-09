@@ -1,8 +1,8 @@
 {
-  "run_id": "48081895127",
-  "sha": "b9979591b9f22ed5aacbdd23528ff18b269a0ba0",
-  "event": "workflow_run",
-  "recorded_at": "2026-12-08T14:37:16.691797+00:00",
+  "run_id": "48218188843",
+  "sha": "f89d29d5b71937ac194028141542456a9d49574b",
+  "event": "push",
+  "recorded_at": "2026-12-09T03:11:15.097042+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -13,14 +13,14 @@
     "universe": 3689,
     "attempted": 3689,
     "shared_price_usable": 3553,
-    "usable": 3553,
-    "unavailable": 136,
-    "watch_count": 1902,
+    "usable": 3586,
+    "unavailable": 103,
+    "watch_count": 1952,
     "categories": {
       "breakout_watch": 13,
-      "compression_watch": 442,
-      "trend_watch": 608,
-      "swing_pattern_watch": 1277,
+      "compression_watch": 451,
+      "trend_watch": 613,
+      "swing_pattern_watch": 1291,
       "p5_research": 57
     },
     "market": {
@@ -145,17 +145,31 @@
     "tdnet_event_verified": 1898,
     "avwap_history_usable": 2849,
     "avwap_position_usable": 3553,
-    "relative_strength_usable": 3553,
-    "two_week_usable": 3539,
+    "relative_strength_usable": 3586,
+    "two_week_usable": 3572,
     "two_week_watch": 1,
     "financial_rows": 3689,
     "financial_error": null,
     "kabuoji_usable": 2461,
     "kabuoji_fujiko_overlap": 0,
-    "fujiko_usable": 3539,
+    "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
+    "fujiko_operational_usable": 3572,
+    "fujiko_operational_counts": {
+      "FAIL": 3185,
+      "NOT_EVALUABLE": 117,
+      "PASS": 387
+    },
+    "fujiko_operational_grades": {
+      "A": 138,
+      "ACE": 249
+    },
+    "fujiko_operational_timing": {
+      "DEFER_MARKET": 387
+    },
+    "fujiko_usable": 3572,
     "fujiko_fresh": 0,
     "fujiko_watch": 20,
-    "pattern_usable": 3553,
+    "pattern_usable": 3586,
     "official_pass_count": null,
     "coverage": "FULL_ATTEMPT",
     "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -198,11 +212,12 @@
       "part-035.json",
       "part-036.json",
       "part-037.json",
-      "part-038.json"
+      "part-038.json",
+      "part-039.json"
     ],
     "failure_reasons": {
       "invalid OHLCV": 56,
-      "short or stale history": 80
+      "short or stale history": 47
     },
     "provider_outage": false
   }
