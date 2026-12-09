@@ -6,6 +6,9 @@ on:
     paths:
       - ep_source_fixture_audit.py
       - test_ep_source_fixture_audit.py
+      - ep_debt_schedule_audit.py
+      - test_ep_debt_schedule_audit.py
+      - data/ep_formal/evidence_reviews/2026-12-07-debt-*.json
       - .github/workflows/ep-source-spot-check.yml
 permissions:
   contents: read
@@ -22,12 +25,16 @@ jobs:
           python-version: '3.11'
       - name: Ensure PDF extraction is available
         run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y poppler-utils)
-      - run: python -m unittest -v test_ep_source_fixture_audit
+      - run: python -m unittest -v test_ep_source_fixture_audit test_ep_debt_schedule_audit
       - name: Cross-check issuer PDF originals without promoting candidates
         run: python ep_source_fixture_audit.py --output report/ep_source_spot_check.json
+      - name: Reproduce annual and interim debt evidence from the 16 original filings
+        run: |
+          python ep_debt_schedule_audit.py --sources data/ep_formal/evidence_reviews/2026-12-07-debt-sources.json --output report/ep_debt_schedules.json
+          diff -u data/ep_formal/evidence_reviews/2026-12-07-debt-schedules.json report/ep_debt_schedules.json
       - uses: actions/upload-artifact@v5
         with:
           name: ep-source-spot-check
-          path: report/ep_source_spot_check.json
+          path: report/*.json
           if-no-files-found: error
           retention-days: 90

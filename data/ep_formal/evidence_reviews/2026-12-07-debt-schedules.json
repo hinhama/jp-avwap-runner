@@ -1,0 +1,724 @@
+{
+  "version": "EP_DEBT_SCHEDULE_RESEARCH_V1",
+  "asof": "2026-12-07",
+  "official_pass_count": null,
+  "notes": [
+    "Annual totals are the issuer's disclosed borrowing-schedule totals at published precision.",
+    "Interim component sums are not proof of total debt. Missing categories are not inferred zero.",
+    "Sighted issuer schedule differences are not automatically reconciled into EP calculation inputs."
+  ],
+  "rows": {
+    "4220": {
+      "annual": [
+        {
+          "code": "4220",
+          "title": "有価証券報告書－第93期(令和3年4月1日－令和4年3月31日)",
+          "published": "2022/06/17 15:14:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/368083df/dba6/4710/b0e3/4ea069a394d5/S100O902.pdf",
+          "sha256": "e24691d3d096538e69dd6b15c3bdff69e10e9804a4a9b0a0b0f04bb4a463e29b",
+          "doc_id": "S100O902",
+          "page": 91,
+          "unit_yen": 1000,
+          "reported_schedule_total_yen": [
+            10291712000,
+            9859201000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              6976725000,
+              6769296000
+            ],
+            "current_long_borrowing": [
+              448983000,
+              488174000
+            ],
+            "current_lease": [
+              20560000,
+              14444000
+            ],
+            "long_borrowing": [
+              2819082000,
+              2566512000
+            ],
+            "long_lease": [
+              26361000,
+              20774000
+            ],
+            "other_interest_bearing_debt": [
+              0,
+              0
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            1000,
+            1000
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            1000,
+            1000
+          ],
+          "periods": [
+            "2021-03-31",
+            "2022-03-31"
+          ]
+        },
+        {
+          "code": "4220",
+          "title": "有価証券報告書－第94期(2022/04/01－2023/03/31)",
+          "published": "2023/06/16 15:04:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/38defc19/5f3f/4240/b81d/8b5db89a3711/S100QY6D.pdf",
+          "sha256": "67793a045041a41bae58fb5328684cc6383144c6309cd3957ec143b042af62a3",
+          "doc_id": "S100QY6D",
+          "page": 102,
+          "unit_yen": 1000,
+          "reported_schedule_total_yen": [
+            9859201000,
+            10577890000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              6769296000,
+              7718267000
+            ],
+            "current_long_borrowing": [
+              488174000,
+              552457000
+            ],
+            "current_lease": [
+              14444000,
+              16456000
+            ],
+            "long_borrowing": [
+              2566512000,
+              2260070000
+            ],
+            "long_lease": [
+              20774000,
+              30639000
+            ],
+            "other_interest_bearing_debt": [
+              0,
+              0
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            1000,
+            1000
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            1000,
+            1000
+          ],
+          "periods": [
+            "2022-03-31",
+            "2023-03-31"
+          ]
+        },
+        {
+          "code": "4220",
+          "title": "有価証券報告書－第95期(2023/04/01－2024/03/31)",
+          "published": "2024/06/21 15:10:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/5b46743b/b712/43df/b176/575d1da99706/S100TOEN.pdf",
+          "sha256": "21fed0fa31047afbfdbe07f51e90de9993c83dc970643a198a30df826735c25a",
+          "doc_id": "S100TOEN",
+          "page": 102,
+          "unit_yen": 1000,
+          "reported_schedule_total_yen": [
+            10577890000,
+            10152123000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              7718267000,
+              7749221000
+            ],
+            "current_long_borrowing": [
+              552457000,
+              577563000
+            ],
+            "current_lease": [
+              16456000,
+              23633000
+            ],
+            "long_borrowing": [
+              2260070000,
+              1768768000
+            ],
+            "long_lease": [
+              30639000,
+              32936000
+            ],
+            "other_interest_bearing_debt": [
+              0,
+              0
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            1000,
+            2000
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            1000,
+            2000
+          ],
+          "periods": [
+            "2023-03-31",
+            "2024-03-31"
+          ]
+        },
+        {
+          "code": "4220",
+          "title": "有価証券報告書－第96期(2024/04/01－2025/03/31)",
+          "published": "2025/06/18 14:00:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/fa02ce8c/6ee2/4dd4/9c76/0242807fed76/S100VZ92.pdf",
+          "sha256": "87a2b46e2e038b0056018bcebc8a610e2b188cc6fadfc70e870e9a3e51812166",
+          "doc_id": "S100VZ92",
+          "page": 105,
+          "unit_yen": 1000,
+          "reported_schedule_total_yen": [
+            10152123000,
+            11799169000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              7749221000,
+              9102182000
+            ],
+            "current_long_borrowing": [
+              577563000,
+              396012000
+            ],
+            "current_lease": [
+              23633000,
+              47468000
+            ],
+            "long_borrowing": [
+              1768768000,
+              2198657000
+            ],
+            "long_lease": [
+              32936000,
+              54848000
+            ],
+            "other_interest_bearing_debt": [
+              0,
+              0
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            2000,
+            2000
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            2000,
+            2000
+          ],
+          "periods": [
+            "2024-03-31",
+            "2025-03-31"
+          ]
+        },
+        {
+          "code": "4220",
+          "title": "有価証券報告書－第97期(2025/04/01－2026/03/31)",
+          "published": "2026/06/10 14:00:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/b8f814ea/d7a1/4f49/9026/fd49613172c4/S100Y9PN.pdf",
+          "sha256": "1923c0548eece124b15b9c2e7d145a84c5076aaf810079964ebcba684411678f",
+          "doc_id": "S100Y9PN",
+          "page": 105,
+          "unit_yen": 1000,
+          "reported_schedule_total_yen": [
+            11799169000,
+            11516942000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              9102182000,
+              7599247000
+            ],
+            "current_long_borrowing": [
+              396012000,
+              662498000
+            ],
+            "current_lease": [
+              47468000,
+              36299000
+            ],
+            "long_borrowing": [
+              2198657000,
+              3154562000
+            ],
+            "long_lease": [
+              54848000,
+              64335000
+            ],
+            "other_interest_bearing_debt": [
+              0,
+              0
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            2000,
+            1000
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            2000,
+            1000
+          ],
+          "periods": [
+            "2025-03-31",
+            "2026-03-31"
+          ]
+        }
+      ],
+      "interim": [
+        {
+          "code": "4220",
+          "title": "半期報告書－第96期(2024/04/01－2025/03/31)",
+          "published": "2024/11/08 14:00:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/c3b55d4e/67bd/4d73/92d9/ca23502a4c15/S100UNHS.pdf",
+          "sha256": "9e04abf0a4ba59a4623dd0249d84d27df2a4a21b2782c27017781d57a4c412d3",
+          "doc_id": "S100UNHS",
+          "page": 11,
+          "unit_yen": 1000,
+          "components_yen": {
+            "short_borrowing": [
+              7749221000,
+              8027814000
+            ],
+            "current_long_borrowing": [
+              577563000,
+              541409000
+            ],
+            "current_lease": [
+              23633000,
+              41731000
+            ],
+            "long_borrowing": [
+              1768768000,
+              1984062000
+            ],
+            "long_lease": [
+              32936000,
+              50318000
+            ]
+          },
+          "visible_components_sum_yen": [
+            10152121000,
+            10645334000
+          ],
+          "full_debt_total_verified": false,
+          "periods": [
+            "2024-03-31",
+            "2024-09-30"
+          ],
+          "march_schedule_total_minus_visible_components_yen": 2000
+        },
+        {
+          "code": "4220",
+          "title": "半期報告書－第97期(2025/04/01－2026/03/31)",
+          "published": "2025/11/07 14:00:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/b7c022a4/4c27/4826/ac39/17521be24f64/S100WZIY.pdf",
+          "sha256": "410bc3190398993c9221b1aeeefc1cd1960ffedd9754acd993b3e78f6dcbb866",
+          "doc_id": "S100WZIY",
+          "page": 11,
+          "unit_yen": 1000,
+          "components_yen": {
+            "short_borrowing": [
+              9102182000,
+              7492312000
+            ],
+            "current_long_borrowing": [
+              396012000,
+              332308000
+            ],
+            "current_lease": [
+              47468000,
+              33790000
+            ],
+            "long_borrowing": [
+              2198657000,
+              3586882000
+            ],
+            "long_lease": [
+              54848000,
+              57156000
+            ]
+          },
+          "visible_components_sum_yen": [
+            11799167000,
+            11502448000
+          ],
+          "full_debt_total_verified": false,
+          "periods": [
+            "2025-03-31",
+            "2025-09-30"
+          ],
+          "march_schedule_total_minus_visible_components_yen": 2000
+        },
+        {
+          "code": "4220",
+          "title": "半期報告書－第98期(2026/04/01－2027/03/31)",
+          "published": "2026/11/06 14:00:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08920/2ce063ee/3f92/4bf9/bd10/b74036fc8842/S100ZBXK.pdf",
+          "sha256": "97572b126d30b8673b773219a070166b0853e1d61d8bcc1c60c42dcd69e9d245",
+          "doc_id": "S100ZBXK",
+          "page": 11,
+          "unit_yen": 1000,
+          "components_yen": {
+            "short_borrowing": [
+              7599247000,
+              7807361000
+            ],
+            "current_long_borrowing": [
+              662498000,
+              687510000
+            ],
+            "current_lease": [
+              36299000,
+              30274000
+            ],
+            "long_borrowing": [
+              3154562000,
+              3639261000
+            ],
+            "long_lease": [
+              64335000,
+              62232000
+            ]
+          },
+          "visible_components_sum_yen": [
+            11516941000,
+            12226638000
+          ],
+          "full_debt_total_verified": false,
+          "periods": [
+            "2026-03-31",
+            "2026-09-30"
+          ],
+          "march_schedule_total_minus_visible_components_yen": 1000
+        }
+      ],
+      "annual_reported_carry_matches": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "3153": {
+      "annual": [
+        {
+          "code": "3153",
+          "title": "有価証券報告書－第78期(令和3年4月1日－令和4年3月31日)",
+          "published": "2022/06/23 15:45:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/d1c579a7/e0f4/4291/b6f2/ff2ece5c9ac4/S100OD93.pdf",
+          "sha256": "72385ab21c35a728ddd5cae29dda67dfa03f92b85af22fafae5ec908eea8c47a",
+          "doc_id": "S100OD93",
+          "page": 72,
+          "unit_yen": 1000000,
+          "reported_schedule_total_yen": [
+            1123000000,
+            1251000000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              795000000,
+              990000000
+            ],
+            "current_long_borrowing": [
+              60000000,
+              60000000
+            ],
+            "long_borrowing": [
+              230000000,
+              170000000
+            ],
+            "interest_bearing_deposits": [
+              38000000,
+              31000000
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            0,
+            0
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            38000000,
+            31000000
+          ],
+          "periods": [
+            "2021-03-31",
+            "2022-03-31"
+          ]
+        },
+        {
+          "code": "3153",
+          "title": "有価証券報告書－第79期(2022/04/01－2023/03/31)",
+          "published": "2023/06/27 13:32:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/bbcb1e0a/4e56/4e95/86f7/c47cf307a69a/S100R4QK.pdf",
+          "sha256": "82e319fc23d7253d61028909ab0e784adc4e1d9ec0693469527491dacc4cc257",
+          "doc_id": "S100R4QK",
+          "page": 76,
+          "unit_yen": 1000000,
+          "reported_schedule_total_yen": [
+            1251000000,
+            1241000000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              990000000,
+              1040000000
+            ],
+            "current_long_borrowing": [
+              60000000,
+              60000000
+            ],
+            "long_borrowing": [
+              170000000,
+              110000000
+            ],
+            "interest_bearing_deposits": [
+              31000000,
+              31000000
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            0,
+            0
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            31000000,
+            31000000
+          ],
+          "periods": [
+            "2022-03-31",
+            "2023-03-31"
+          ]
+        },
+        {
+          "code": "3153",
+          "title": "有価証券報告書－第80期(2023/04/01－2024/03/31)",
+          "published": "2024/06/25 13:11:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/57c422f0/1593/4c4f/ba99/7e91d95cfaef/S100TRJX.pdf",
+          "sha256": "06c29c9bcd181dac256b709a82fdb1ac94c278a31bcbafa1cdcf16a8d7b5c2d5",
+          "doc_id": "S100TRJX",
+          "page": 76,
+          "unit_yen": 1000000,
+          "reported_schedule_total_yen": [
+            1241000000,
+            931000000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              1040000000,
+              790000000
+            ],
+            "current_long_borrowing": [
+              60000000,
+              60000000
+            ],
+            "long_borrowing": [
+              110000000,
+              50000000
+            ],
+            "interest_bearing_deposits": [
+              31000000,
+              31000000
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            0,
+            0
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            31000000,
+            31000000
+          ],
+          "periods": [
+            "2023-03-31",
+            "2024-03-31"
+          ]
+        },
+        {
+          "code": "3153",
+          "title": "有価証券報告書－第81期(2024/04/01－2025/03/31)",
+          "published": "2025/06/25 14:03:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/09298a73/fd75/4d73/829f/cc18484e8aeb/S100W4RT.pdf",
+          "sha256": "9006d10e817dbf7194ee491a0475923ed7982b8ea8a78a37f3857a86ff6e9ce9",
+          "doc_id": "S100W4RT",
+          "page": 79,
+          "unit_yen": 1000000,
+          "reported_schedule_total_yen": [
+            931000000,
+            772000000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              790000000,
+              690000000
+            ],
+            "current_long_borrowing": [
+              60000000,
+              50000000
+            ],
+            "long_borrowing": [
+              50000000,
+              0
+            ],
+            "interest_bearing_deposits": [
+              31000000,
+              32000000
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            0,
+            0
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            31000000,
+            32000000
+          ],
+          "periods": [
+            "2024-03-31",
+            "2025-03-31"
+          ]
+        },
+        {
+          "code": "3153",
+          "title": "有価証券報告書－第82期(2025/04/01－2026/03/31)",
+          "published": "2026/06/19 13:07:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/1da39735/6f0d/4f13/a4c5/561260fd7aba/S100YE8H.pdf",
+          "sha256": "b6cc0c8c12334b671eefba931303e8be224a8b7a68f2f43b89cd9a5634ceb657",
+          "doc_id": "S100YE8H",
+          "page": 85,
+          "unit_yen": 1000000,
+          "reported_schedule_total_yen": [
+            772000000,
+            728000000
+          ],
+          "components_yen": {
+            "short_borrowing": [
+              690000000,
+              700000000
+            ],
+            "current_long_borrowing": [
+              50000000,
+              0
+            ],
+            "interest_bearing_deposits": [
+              32000000,
+              28000000
+            ]
+          },
+          "difference_schedule_minus_items_yen": [
+            0,
+            0
+          ],
+          "difference_schedule_minus_tracked_categories_yen": [
+            32000000,
+            28000000
+          ],
+          "periods": [
+            "2025-03-31",
+            "2026-03-31"
+          ]
+        }
+      ],
+      "interim": [
+        {
+          "code": "3153",
+          "title": "半期報告書－第81期(2024/04/01－2025/03/31)",
+          "published": "2024/10/31 15:31:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/3a253e6a/855b/4ac4/b368/6cc67ecb31da/S100ULVU.pdf",
+          "sha256": "880dacb45cb20e946b040f97a94e7debf6dcd6fa832db5093d7bb8fd094b0574",
+          "doc_id": "S100ULVU",
+          "page": 10,
+          "unit_yen": 1000000,
+          "components_yen": {
+            "short_borrowing": [
+              790000000,
+              700000000
+            ],
+            "long_borrowing": [
+              110000000,
+              80000000
+            ]
+          },
+          "visible_components_sum_yen": [
+            900000000,
+            780000000
+          ],
+          "full_debt_total_verified": false,
+          "periods": [
+            "2024-03-31",
+            "2024-09-30"
+          ],
+          "march_schedule_total_minus_visible_components_yen": 31000000
+        },
+        {
+          "code": "3153",
+          "title": "半期報告書－第82期(2025/04/01－2026/03/31)",
+          "published": "2025/10/31 13:17:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/0719a4e1/7eb8/44a2/b77a/1fb8fef45b4e/S100WXUF.pdf",
+          "sha256": "f9d8ae6b229ed8bdc6434e83f5313642eb9c826944d13dd11d26663254d9e8cf",
+          "doc_id": "S100WXUF",
+          "page": 10,
+          "unit_yen": 1000000,
+          "components_yen": {
+            "short_borrowing": [
+              690000000,
+              700000000
+            ],
+            "long_borrowing": [
+              50000000,
+              20000000
+            ]
+          },
+          "visible_components_sum_yen": [
+            740000000,
+            720000000
+          ],
+          "full_debt_total_verified": false,
+          "periods": [
+            "2025-03-31",
+            "2025-09-30"
+          ],
+          "march_schedule_total_minus_visible_components_yen": 32000000
+        },
+        {
+          "code": "3153",
+          "title": "半期報告書－第83期(2026/04/01－2027/03/31)",
+          "published": "2026/10/30 13:10:00",
+          "url": "https://contents.xj-storage.jp/xcontents/AS08422/e7657e7f/6cdb/41ff/9e3c/b3774dcea7c2/S100ZAV7.pdf",
+          "sha256": "0a16aeb75c51f022c0256aaf1169043d0b751ee259c5a66aa20237b446f40bbf",
+          "doc_id": "S100ZAV7",
+          "page": 11,
+          "unit_yen": 1000000,
+          "components_yen": {
+            "short_borrowing": [
+              700000000,
+              700000000
+            ]
+          },
+          "visible_components_sum_yen": [
+            700000000,
+            700000000
+          ],
+          "full_debt_total_verified": false,
+          "periods": [
+            "2026-03-31",
+            "2026-09-30"
+          ],
+          "march_schedule_total_minus_visible_components_yen": 28000000
+        }
+      ],
+      "annual_reported_carry_matches": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}
