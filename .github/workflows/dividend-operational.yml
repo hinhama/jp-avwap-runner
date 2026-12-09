@@ -39,9 +39,19 @@ jobs:
           set -euo pipefail
           run=$(python - <<'PY'
           import json
-          x=json.load(open('data/dividend_diagnostics/latest_run.json'))
-          assert x['collector']=='success' and x['publish']=='success'
-          assert x['summary']==json.load(open('data/dividend_diagnostics/index.json'))
+          from datetime import datetime
+          from pathlib import Path
+          from screening_readiness_manifest import expected_session, JST
+          root=Path('data/dividend_diagnostics')
+          successful=root/'published_run.json'
+          if not successful.exists():
+              successful=root/'latest_run.json'
+          x=json.loads(successful.read_text())
+          current=json.loads((root/'index.json').read_text())
+          if x.get('collector')!='success' or x.get('publish')!='success' or x.get('summary')!=current:
+              raise SystemExit('No matching successful full dividend publication')
+          if current.get('asof')!=expected_session(datetime.now(JST)):
+              raise SystemExit('Dividend publication is not from the expected XTKS session')
           print(x['run_id'])
           PY
           )

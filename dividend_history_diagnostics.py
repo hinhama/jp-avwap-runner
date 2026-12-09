@@ -46,6 +46,43 @@ def merge_recent(long, recent, asof):
     if not expected.isin(b.index).all(): raise ValueError('missing recent session')
     return pd.concat([a,b.loc[b.index>a.index[-1]]])
 
+def download_raw(codes, **window):
+    return yf.download([code+'.T' for code in codes], interval='1d',
+                       auto_adjust=False, actions=True, group_by='ticker',
+                       threads=4, progress=False, timeout=20, **window)
+
+def recover_recent(long_batch, codes, asof, long_single=False):
+    # Try the same explicitly bounded chart window used by the price pipeline.
+    # A relative range is a separate vendor request and can have different cache freshness.
+    end=pd.Timestamp(asof)+pd.Timedelta(days=1)
+    windows=(
+        ('raw_recent_exact_session', dict(start=str((end-pd.Timedelta(days=45)).date()), end=str(end.date()))),
+        ('raw_recent_relative_range', dict(period='1mo')),
+    )
+    pending=list(codes)
+    recovered, reasons, observations = {}, {}, Counter()
+    for source,window in windows:
+        if not pending: break
+        requested=pending
+        pending=[]
+        try:
+            recent=download_raw(requested, **window)
+        except Exception as exc:
+            for code in requested: reasons[code]='recent request failed: '+type(exc).__name__
+            pending=requested
+            continue
+        for code in requested:
+            try:
+                frame=ticker_frame(recent,code,len(requested)==1)
+                raw=normalize_raw(frame,asof)
+                observations[(source,str(raw.index[-1].date()))]+=1
+                recovered[code]=(merge_recent(ticker_frame(long_batch,code,long_single),raw,asof),source)
+                reasons.pop(code,None)
+            except (KeyError,TypeError,ValueError) as exc:
+                reasons[code]=str(exc)
+                pending.append(code)
+    return recovered, reasons, observations
+
 def ticker_frame(h, code, single=False):
     return h[code+'.T'] if isinstance(h.columns,pd.MultiIndex) and code+'.T' in h.columns.get_level_values(0) else (h if single and not isinstance(h.columns,pd.MultiIndex) else pd.DataFrame())
 
@@ -116,15 +153,14 @@ def main():
     history_dir=Path(a.output)/'history'/asof
     history_dir.mkdir(parents=True,exist_ok=True)
     observed_dates=Counter()
+    recent_observed=Counter()
     consecutive_empty=0
     end=pd.Timestamp(asof)+pd.Timedelta(days=1)
     start=end-pd.DateOffset(years=6,days=14)
     for i in range(0,len(u),40):
         batch=u.iloc[i:i+40]
-        tickers=[c+'.T' for c in batch.code]
         try:
-            h=yf.download(tickers,start=start.strftime('%Y-%m-%d'),end=(end+pd.Timedelta(days=2)).strftime('%Y-%m-%d'),
-                          auto_adjust=False,actions=True,group_by='ticker',threads=4,progress=False,timeout=20)
+            h=download_raw(batch.code,start=str(start.date()),end=str(end.date()))
         except Exception:
             h=pd.DataFrame()
         consecutive_empty=consecutive_empty+1 if h.empty or h.dropna(how='all').empty else 0
@@ -139,12 +175,8 @@ def main():
                 raw=normalize_raw(ticker_frame(h,code,len(batch)==1),asof)
                 if raw.index[-1]!=pd.Timestamp(asof): needs.append(code)
             except (ValueError,KeyError,TypeError): pass
-        recent=pd.DataFrame()
-        if needs:
-            try:
-                recent=yf.download([code+'.T' for code in needs],period='1mo',interval='1d',
-                                   auto_adjust=False,actions=True,group_by='ticker',threads=4,progress=False,timeout=20)
-            except Exception: pass
+        recovered,recovery_errors,recent_dates=recover_recent(h,needs,asof,len(batch)==1)
+        recent_observed.update(recent_dates)
         for _,r in batch.iterrows():
             row=dict(code=r.code,name=str(r.get('name','')),decision='diagnostic_only')
             try:
@@ -156,9 +188,11 @@ def main():
                     row['history_source']='batch_explicit_range'
                 except ValueError as exc:
                     if str(exc)!='stale close': raise
-                    frame=merge_recent(frame,ticker_frame(recent,r.code,len(needs)==1),asof)
+                    if r.code not in recovered:
+                        raise ValueError(recovery_errors.get(r.code,'stale close')) from exc
+                    frame,source=recovered[r.code]
                     row.update(metrics(frame,asof))
-                    row['history_source']='raw_recent_overlap_recovery'
+                    row['history_source']=source
                 saved=frame[['Close','Dividends']].copy()
                 ix=pd.DatetimeIndex(saved.index)
                 if ix.tz is not None: ix=ix.tz_convert('Asia/Tokyo').tz_localize(None)
@@ -201,6 +235,7 @@ def main():
     result['history_saved']=len(list(history_dir.glob('*.csv.gz')))
     result['history_basis']='Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time'
     result['observed_batch_last_dates']=dict(observed_dates)
+    result['recent_windows_observed_dates']={source+' '+day:n for (source,day),n in recent_observed.items()}
     result['history_sources']=dict(Counter(r.get('history_source','unavailable') for r in rows))
     (out/'index.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))

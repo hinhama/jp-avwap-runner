@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 import pandas as pd
-from dividend_history_diagnostics import metrics, merge_recent
+from dividend_history_diagnostics import metrics, merge_recent, recover_recent
 
 class TestDividendDiagnostics(unittest.TestCase):
     def frame(self):
@@ -51,6 +52,34 @@ class TestDividendDiagnostics(unittest.TestCase):
         h=self.frame()
         with self.assertRaises(ValueError):
             merge_recent(h.iloc[:-2],h.iloc[-1:],'2026-12-01')
+    def test_exact_recent_fetch_keeps_raw_distribution(self):
+        h=self.frame()
+        h.loc[h.index[-1],'Dividends']=10.0
+        with patch('dividend_history_diagnostics.download_raw',return_value=h.iloc[-10:]) as fetch:
+            result,errors,dates=recover_recent(h.iloc[:-1],['1234'],'2026-12-01',long_single=True)
+        self.assertEqual(fetch.call_args.kwargs['end'],'2026-12-02')
+        self.assertEqual(fetch.call_count,1)
+        self.assertFalse(errors)
+        self.assertEqual(result['1234'][1],'raw_recent_exact_session')
+        self.assertAlmostEqual(metrics(result['1234'][0],'2026-12-01')['trailing_yield'],.05)
+        self.assertEqual(dates[('raw_recent_exact_session','2026-12-01')],1)
+
+    def test_recent_uses_second_window_after_stale_response(self):
+        h=self.frame()
+        with patch('dividend_history_diagnostics.download_raw',side_effect=[h.iloc[-10:-1],h.iloc[-10:]]) as fetch:
+            result,errors,dates=recover_recent(h.iloc[:-1],['1234'],'2026-12-01',long_single=True)
+        self.assertFalse(errors)
+        self.assertEqual(fetch.call_args.kwargs,{'period':'1mo'})
+        self.assertEqual(result['1234'][1],'raw_recent_relative_range')
+        self.assertEqual(dates[('raw_recent_exact_session','2026-11-30')],1)
+
+    def test_both_windows_stale_never_fills_with_previous_close(self):
+        h=self.frame()
+        with patch('dividend_history_diagnostics.download_raw',return_value=h.iloc[-10:-1]):
+            result,errors,_=recover_recent(h.iloc[:-1],['1234'],'2026-12-01',long_single=True)
+        self.assertFalse(result)
+        self.assertEqual(errors,{'1234':'stale close'})
+
     def test_missing(self):
         with self.assertRaises(ValueError): metrics(self.frame().drop(columns=['Dividends']),'2026-12-01')
 
