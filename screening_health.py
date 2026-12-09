@@ -1,7 +1,7 @@
 """Read-only health check for the published screening pipeline."""
 import argparse
 import json
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -42,13 +42,16 @@ def valid_date(value):
         return False
 
 
-def audit(root, expected, decision):
+def audit(root, expected, decision, expected_cutoff=None):
+    # Forward reports deliberately use the previous calendar day, not the previous exchange session.
+    expected_cutoff = expected_cutoff or expected
     checks = []
 
     def add(name, state, severity="ok", observed=None):
         checks.append(dict(name=name, state=state, severity=severity, observed=observed))
 
-    def inspect(name, path, field, severity, marker=None):
+    def inspect(name, path, field, severity, marker=None, reference=None):
+        reference = reference or expected
         obj, error = load(root, path)
         value = obj.get(field)
         value = value if valid_date(value) else None
@@ -58,8 +61,8 @@ def audit(root, expected, decision):
             add(name, "UNEXPECTED_SCHEMA", severity, value)
         elif not value:
             add(name, "INVALID_SESSION", severity)
-        elif value != expected:
-            add(name, "STALE" if value < expected else "FUTURE", severity, value)
+        elif value != reference:
+            add(name, "STALE" if value < reference else "FUTURE", severity, value)
         else:
             add(name, "CURRENT", observed=value)
             return obj
@@ -88,7 +91,7 @@ def audit(root, expected, decision):
         ("Forward portfolio", "forward_portfolio/latest.json"),
         ("Pattern RR", "pattern_rr/latest.json"),
     ):
-        inspect(name, path, "price_cutoff", "warning")
+        inspect(name, path, "price_cutoff", "warning", reference=expected_cutoff)
 
     ep = inspect("Formal EP", "ep_formal/latest.json", "asof", "warning")
     if ep is not None and (ep.get("official_pass_count") is None or ep.get("evaluated") == 0):
@@ -97,7 +100,7 @@ def audit(root, expected, decision):
     state = ("ERROR" if any(c["severity"] == "error" for c in checks) else
              "WARNING" if any(c["severity"] == "warning" for c in checks) else "OK")
     return dict(version="SCREENING_HEALTH_V1", state=state, expected_session=expected,
-                decision_session=decision, checks=checks)
+                decision_session=decision, expected_forward_cutoff=expected_cutoff, checks=checks)
 
 
 def render(report):
@@ -124,7 +127,8 @@ def main():
         parser.error("--now must include a timezone offset")
     expected = expected_session(now)
     decision = xc.get_calendar("XTKS").next_session(expected).date().isoformat()
-    report = audit(args.root, expected, decision)
+    cutoff = (now.astimezone(ZoneInfo('Asia/Tokyo')).date() - timedelta(days=1)).isoformat()
+    report = audit(args.root, expected, decision, cutoff)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     summary = render(report)

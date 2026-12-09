@@ -71,6 +71,13 @@ class ScreeningHealthTest(unittest.TestCase):
                                                "decision_session": "2026-12-10"})
         self.assertEqual(self.report()["state"], "ERROR")
 
+    def test_weekend_forward_cutoff_distinct_from_price_session(self):
+        for path in ("forward_portfolio/latest.json", "pattern_rr/latest.json"):
+            self.write(path, {"price_cutoff": "2026-12-06"})
+        report = audit(self.root, EXPECTED, DECISION, "2026-12-06")
+        self.assertEqual(report["state"], "OK")
+        self.assertEqual(report["expected_forward_cutoff"], "2026-12-06")
+
     def test_monday_morning_uses_friday_prices(self):
         self.assertEqual(expected_session(datetime.fromisoformat("2026-12-07T10:25:00+09:00")),
                          "2026-12-04")
