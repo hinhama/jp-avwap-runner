@@ -2,10 +2,11 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-09",
   "regime": "C",
-  "input_count": 32,
-  "watch_count": 30,
+  "input_count": 42,
+  "watch_count": 38,
   "exclusions": {
-    "overheat": 2
+    "overheat": 2,
+    "missing_chart": 2
   },
   "review_ready_count": 0,
   "top5": [
@@ -130,6 +131,38 @@
       "price_verified": false
     },
     {
+      "code": "8253",
+      "name": "クレディセゾン",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 59,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 10,
+        "relative_strength": 15,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 4785.0,
+      "turnover20": 5755830115.0,
+      "relative_strength20": 0.17333854765189782,
+      "rsi14": 59.460936545525506,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "7239",
       "name": "タチエス",
       "methods": [
@@ -169,38 +202,6 @@
         "basis": "ATR_and_structural_support_proxy"
       },
       "plan_blocker": null,
-      "timing": "DEFER_MARKET",
-      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
-      "price_verified": false
-    },
-    {
-      "code": "1961",
-      "name": "三機工業",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 54,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 5,
-        "relative_strength": 15,
-        "liquidity": 10,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 2551.0,
-      "turnover20": 1371358525.0,
-      "relative_strength20": 0.11331355233383422,
-      "rsi14": 51.77013206920837,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": true,
-      "levels": null,
-      "plan_blocker": "risk_width",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -323,6 +324,38 @@
         "basis": "ATR_and_structural_support_proxy"
       },
       "plan_blocker": null,
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "8253",
+      "name": "クレディセゾン",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 59,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 10,
+        "relative_strength": 15,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 4785.0,
+      "turnover20": 5755830115.0,
+      "relative_strength20": 0.17333854765189782,
+      "rsi14": 59.460936545525506,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -495,6 +528,70 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 54,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 10,
+        "relative_strength": 10,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 17685.0,
+      "turnover20": 77556702475.0,
+      "relative_strength20": 0.00301313568105277,
+      "rsi14": 52.18742357005634,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 54,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 10,
+        "relative_strength": 10,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 4200.0,
+      "turnover20": 76814996210.0,
+      "relative_strength20": 0.009714784256083409,
+      "rsi14": 47.62474492390352,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -756,6 +853,38 @@
       "price_verified": false
     },
     {
+      "code": "141A",
+      "name": "トライアルホールディングス",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 50,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 0,
+        "liquidity": 10,
+        "avwap": 15,
+        "plan": 0
+      },
+      "close": 4030.0,
+      "turnover20": 3215744875.0,
+      "relative_strength20": -0.02955133345722749,
+      "rsi14": 52.067999804258406,
+      "avwap_grade": "A+",
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "8848",
       "name": "レオパレス２１",
       "methods": [
@@ -852,6 +981,70 @@
       "price_verified": false
     },
     {
+      "code": "9962",
+      "name": "ミスミグループ本社",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 45,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 0,
+        "liquidity": 10,
+        "avwap": 15,
+        "plan": 0
+      },
+      "close": 3837.0,
+      "turnover20": 5630957265.0,
+      "relative_strength20": -0.0683179617227685,
+      "rsi14": 52.591515688342106,
+      "avwap_grade": "A+",
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "1959",
+      "name": "クラフティア",
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 44,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 10,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 7585.0,
+      "turnover20": 1241883275.0,
+      "relative_strength20": 0.03790381795737052,
+      "rsi14": 48.836165267693225,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "2433",
       "name": "博報堂ＤＹホールディングス",
       "methods": [
@@ -911,6 +1104,38 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 44,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 10,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 2009.0,
+      "turnover20": 2319100742.5,
+      "relative_strength20": 0.011060904344778022,
+      "rsi14": 49.24589512830158,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -1172,6 +1397,38 @@
       "price_verified": false
     },
     {
+      "code": "3563",
+      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 35,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 0,
+        "liquidity": 10,
+        "avwap": 0,
+        "plan": 0
+      },
+      "close": 5530.0,
+      "turnover20": 17565574440.0,
+      "relative_strength20": -0.013845816612543582,
+      "rsi14": 43.24261945790024,
+      "avwap_grade": null,
+      "avwap_above_count": 1,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "9722",
       "name": "藤田観光",
       "methods": [
@@ -1230,6 +1487,32 @@
       "score": null,
       "buy_permission": false,
       "reason": "overheat"
+    },
+    {
+      "code": "1942",
+      "name": null,
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "operational_count": 2,
+      "status": "EXCLUDED",
+      "score": null,
+      "buy_permission": false,
+      "reason": "missing_chart"
+    },
+    {
+      "code": "7741",
+      "name": null,
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "operational_count": 2,
+      "status": "EXCLUDED",
+      "score": null,
+      "buy_permission": false,
+      "reason": "missing_chart"
     }
   ],
   "buy_permission": false,
