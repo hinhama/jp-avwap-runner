@@ -1,11 +1,11 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-09",
-  "observed_at": "2026-12-10T08:20:31.336915+09:00",
+  "observed_at": "2026-12-10T08:43:11.852080+09:00",
   "regime": "C",
   "attempted": 41,
-  "raw_usable": 41,
-  "raw_plan_count": 3,
+  "raw_usable": 40,
+  "raw_plan_count": 2,
   "earnings_counts": {
     "UNKNOWN": 22,
     "VENDOR_DATE_OUTSIDE_10_SESSIONS": 19
@@ -94,34 +94,11 @@
       "code": "3569",
       "name": "セーレン",
       "rank_score": 61,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 3495.0,
-      "raw_features": {
-        "close": 3495.0,
-        "atr14": 79.28571428571429,
-        "prior10_low": 3395.0,
-        "prior20_high": 3710.0,
-        "ma": {
-          "25": 3449.0
-        },
-        "turnover20": 614176575.0,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": {
-        "limit": 3455.3571428571427,
-        "stop": 3336.428571428571,
-        "target1": 3693.214285714286,
-        "target2": 3812.1428571428573,
-        "rr": 2,
-        "risk_pct": 0.03441860465116283,
-        "entry_sessions": 3,
-        "hold_sessions": 10,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "execution_price_verified": false,
-        "basis": "ATR_and_structural_support_proxy"
-      },
-      "plan_blocker": null,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
       "earnings": {
         "status": "UNKNOWN",
         "source": "Yahoo Finance calendar; not primary IR",
@@ -131,7 +108,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
     },
     {
       "code": "8253",
@@ -236,49 +214,6 @@
         "target2": 1140.4464285714284,
         "rr": 2,
         "risk_pct": 0.018545761086960055,
-        "entry_sessions": 3,
-        "hold_sessions": 10,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "execution_price_verified": false,
-        "basis": "ATR_and_structural_support_proxy"
-      },
-      "plan_blocker": null,
-      "earnings": {
-        "status": "UNKNOWN",
-        "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [],
-        "sessions_to_earliest": null
-      },
-      "timing": "DEFER_MARKET",
-      "buy_permission": false,
-      "broker_price_verified": false,
-      "official_earnings_verified": false
-    },
-    {
-      "code": "3569",
-      "name": "セーレン",
-      "rank_score": 61,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 3495.0,
-      "raw_features": {
-        "close": 3495.0,
-        "atr14": 79.28571428571429,
-        "prior10_low": 3395.0,
-        "prior20_high": 3710.0,
-        "ma": {
-          "25": 3449.0
-        },
-        "turnover20": 614176575.0,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": {
-        "limit": 3455.3571428571427,
-        "stop": 3336.428571428571,
-        "target1": 3693.214285714286,
-        "target2": 3812.1428571428573,
-        "rr": 2,
-        "risk_pct": 0.03441860465116283,
         "entry_sessions": 3,
         "hold_sessions": 10,
         "price_basis": "VENDOR_RAW_OHLC",
@@ -422,34 +357,11 @@
       "code": "3569",
       "name": "セーレン",
       "rank_score": 61,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 3495.0,
-      "raw_features": {
-        "close": 3495.0,
-        "atr14": 79.28571428571429,
-        "prior10_low": 3395.0,
-        "prior20_high": 3710.0,
-        "ma": {
-          "25": 3449.0
-        },
-        "turnover20": 614176575.0,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": {
-        "limit": 3455.3571428571427,
-        "stop": 3336.428571428571,
-        "target1": 3693.214285714286,
-        "target2": 3812.1428571428573,
-        "rr": 2,
-        "risk_pct": 0.03441860465116283,
-        "entry_sessions": 3,
-        "hold_sessions": 10,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "execution_price_verified": false,
-        "basis": "ATR_and_structural_support_proxy"
-      },
-      "plan_blocker": null,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
       "earnings": {
         "status": "UNKNOWN",
         "source": "Yahoo Finance calendar; not primary IR",
@@ -459,7 +371,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
     },
     {
       "code": "8253",
