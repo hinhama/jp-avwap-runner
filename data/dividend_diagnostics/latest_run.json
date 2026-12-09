@@ -1,8 +1,8 @@
 {
-  "run_id": "48354466843",
-  "sha": "19cfae644c20e8228e7482a8ab20d43037b05554",
+  "run_id": "48403331081",
+  "sha": "1424b0f4a7790d786cf9fe513208e950d114111b",
   "event": "schedule",
-  "recorded_at": "2026-12-09T17:02:16.554689+00:00",
+  "recorded_at": "2026-12-09T21:05:52.440058+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "failure",
@@ -21,7 +21,8 @@
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
     "coverage": "FULL_ATTEMPT",
     "failure_reasons": {
-      "stale close": 3687,
+      "stale close": 3686,
+      "missing price/distribution fields": 1,
       "short price history": 2
     },
     "provider_outage": false,
@@ -67,7 +68,7 @@
     "history_saved": 0,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-08": 3686,
+      "2026-12-08": 3685,
       "2026-12-09": 2,
       "2026-11-30": 1
     },
