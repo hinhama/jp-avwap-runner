@@ -146,7 +146,10 @@ def collect(root, asof):
         elif ps:
             ps.sort(key=lambda p: (p["stage"], p["rr"] if finite(p["rr"]) else 0), reverse=True)
             add("Pattern-0", "RESEARCH", ps[0]["stage"], patterns=ps)
-        if readiness["methods"]["2W"]["data_status"] == "FULL_RESEARCH_INPUT" and (t.get("two_week_research") or {}).get("research_watch") is True:
+        twop=t.get("two_week_operational") or {}
+        if readiness["methods"]["2W"]["data_status"] == "FULL_RESEARCH_INPUT" and twop.get("rule_version")=="TWO_WEEK_DAILY_PROXY_V1" and twop.get("status")=="PASS":
+            add("2W","OPERATIONAL",twop.get("grade"),score=twop.get("score"),timing=twop.get("timing"),levels=twop.get("levels"))
+        elif readiness["methods"]["2W"]["data_status"] == "FULL_RESEARCH_INPUT" and (t.get("two_week_research") or {}).get("research_watch") is True:
             add("2W", "RESEARCH", "WATCH")
         # Kabu-oji research_overlap already embeds Fujiko; show it but exclude
         # from independent method count to avoid mechanical double counting.

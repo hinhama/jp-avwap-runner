@@ -9,7 +9,7 @@ from price_volume_diagnostics import features
 from pattern_swing_diagnostics import detect
 from pattern_completion import completed, previous_session
 from pattern_scorecard import assess, operational as pattern_operational, OPERATIONAL_VERSION as PATTERN_VERSION
-from two_week_diagnostics import assess as assess_two_week
+from two_week_diagnostics import assess as assess_two_week, operational as two_week_operational, OPERATIONAL_VERSION as TWO_WEEK_VERSION
 from financial_shared_reader import load as load_financial
 from kabuoji_quality_diagnostics import assess as assess_quality, long_term as kabuoji_weekly, operational as kabuoji_operational, OPERATIONAL_VERSION as KABUOJI_VERSION
 from fujiko_momentum_diagnostics import inputs as fujiko_inputs, rank_universe, operational as fujiko_operational, OPERATIONAL_VERSION
@@ -171,8 +171,9 @@ def main():
     for row in ok:
         row['kabuoji_research']=assess_quality(financial.get(row['code']),row,asof)
         row['kabuoji_operational']=kabuoji_operational(financial.get(row['code']),row,asof,full_run,market.get('hysteresis',{}).get('research_grade'))
+        row['two_week_operational']=two_week_operational(financial.get(row['code']),row,asof,full_run,market.get('hysteresis',{}).get('research_grade'))
     keys=['breakout_watch','compression_watch','trend_watch']
-    watch=[r for r in ok if any(r[k] for k in keys) or r.get('patterns') or r.get('completed_patterns') or r.get('fujiko_inputs',{}).get('research_watch') or r.get('fujiko_operational',{}).get('status')=='PASS' or r.get('kabuoji_research',{}).get('research_overlap') or r.get('kabuoji_operational',{}).get('status')=='PASS' or r.get('two_week_research',{}).get('research_watch')]
+    watch=[r for r in ok if any(r[k] for k in keys) or r.get('patterns') or r.get('completed_patterns') or r.get('fujiko_inputs',{}).get('research_watch') or r.get('fujiko_operational',{}).get('status')=='PASS' or r.get('kabuoji_research',{}).get('research_overlap') or r.get('kabuoji_operational',{}).get('status')=='PASS' or r.get('two_week_research',{}).get('research_watch') or r.get('two_week_operational',{}).get('status')=='PASS']
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     (out/'phase_state.json').write_text(json.dumps(phase_state,ensure_ascii=False,allow_nan=False),encoding='utf-8')
     result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],attempted=len(rows),
@@ -182,6 +183,10 @@ def main():
                             'swing_pattern_watch':sum(bool(r.get('patterns')) for r in ok),
                             'p5_research':sum(bool(r.get('completed_patterns')) for r in ok)},
                 market=market,tdnet_run_id=tdnet_run,tdnet_event_verified=sum(r.get('avwap',{}).get('tdnet_event',{}).get('event_verified',False) for r in ok),avwap_history_usable=sum(any(v.get('quality')=='ENDPOINT_MATCH_RESEARCH' for v in r.get('avwap',{}).get('values',{}).values()) for r in ok),avwap_position_usable=sum(r.get('avwap',{}).get('quality')=='POSITION_ONLY' for r in ok),relative_strength_usable=sum('relative_strength' in r for r in ok),
+                two_week_operational_version=TWO_WEEK_VERSION,
+                two_week_operational_counts=dict(Counter(r.get('two_week_operational',{}).get('status','NOT_EVALUABLE') for r in rows)),
+                two_week_operational_grades=dict(Counter(r['two_week_operational']['grade'] for r in ok if r.get('two_week_operational',{}).get('status')=='PASS')),
+                two_week_operational_timing=dict(Counter(r['two_week_operational']['timing'] for r in ok if r.get('two_week_operational',{}).get('status')=='PASS')),
                 two_week_usable=sum('two_week_research' in r for r in ok),
                 two_week_watch=sum(bool(r.get('two_week_research',{}).get('research_watch')) for r in ok),
                 financial_rows=len(financial),financial_error=financial_error,

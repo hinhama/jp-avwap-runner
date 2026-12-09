@@ -72,6 +72,15 @@ class MultiScreenTest(unittest.TestCase):
         self.assertEqual(row["evidence"]["Kabu-oji"]["tier"],"OPERATIONAL")
         self.assertFalse(row["evidence"]["Kabu-oji"]["counted"])
         self.assertEqual(row["overlap_count"],4)
+    def test_two_week_operational_not_double_counted(self):
+        path="technical_diagnostics/part-000.json"
+        rows=json.loads((self.root/path).read_text())
+        rows[0]["two_week_research"]=dict(research_watch=True)
+        rows[0]["two_week_operational"]=dict(rule_version="TWO_WEEK_DAILY_PROXY_V1",status="PASS",grade="A+")
+        self.put(path,rows)
+        row=self.run_collect()["rows"][0]
+        self.assertEqual(row["evidence"]["2W"]["tier"],"OPERATIONAL")
+        self.assertEqual((row["operational_count"],row["overlap_count"]),(2,5))
     def test_stale_analyst(self):
         self.sources["analyst"]["valid"]=False
         row=self.run_collect()["rows"][0]
