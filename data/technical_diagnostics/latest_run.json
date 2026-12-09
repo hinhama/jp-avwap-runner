@@ -1,12 +1,12 @@
 {
-  "run_id": "48221540902",
-  "sha": "feb580180f3c5c4407f0d565617f987012067000",
+  "run_id": "48222309004",
+  "sha": "19d6c5575c3defdc0782742a5336cbe8d5d5ebb8",
   "event": "push",
-  "recorded_at": "2026-12-09T03:37:38.536103+00:00",
+  "recorded_at": "2026-12-09T03:42:18.915484+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "failure",
+  "publish": "success",
   "summary": {
     "asof": "2026-12-08",
     "quality": "DIAGNOSTIC_ONLY",
@@ -146,6 +146,14 @@
     "avwap_history_usable": 2849,
     "avwap_position_usable": 3553,
     "relative_strength_usable": 3586,
+    "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
+    "two_week_operational_counts": {
+      "FAIL": 2307,
+      "NOT_EVALUABLE": 1263,
+      "WATCH": 119
+    },
+    "two_week_operational_grades": {},
+    "two_week_operational_timing": {},
     "two_week_usable": 3572,
     "two_week_watch": 1,
     "financial_rows": 3689,
