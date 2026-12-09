@@ -160,6 +160,13 @@
   "fujiko_usable": 3572,
   "fujiko_fresh": 0,
   "fujiko_watch": 20,
+  "pattern_operational_version": "PATTERN_0_APPROX_V1",
+  "pattern_operational_counts": {
+    "NO_PASS": 3586,
+    "NOT_EVALUABLE": 103
+  },
+  "pattern_operational_stages": {},
+  "pattern_operational_timing": {},
   "pattern_usable": 3586,
   "official_pass_count": null,
   "coverage": "FULL_ATTEMPT",
