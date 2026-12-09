@@ -1,0 +1,39 @@
+name: Screening pipeline health
+on:
+  workflow_dispatch:
+  schedule:
+    # 10:25 JST on weekdays, after the morning screening chain.
+    - cron: '25 1 * * 1-5'
+  push:
+    branches: [main]
+    paths:
+      - screening_health.py
+      - test_screening_health.py
+      - .github/workflows/screening-health.yml
+permissions:
+  contents: read
+concurrency:
+  group: screening-pipeline-health
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_screening_health
+      - name: Audit the published reports
+        run: python screening_health.py --output report/health.json --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: screening-pipeline-health
+          path: report/health.json
+          retention-days: 30
