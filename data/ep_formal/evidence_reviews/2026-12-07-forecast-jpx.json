@@ -1,0 +1,72 @@
+{
+  "version": "EP_FORECAST_JPX_REVIEW_V1",
+  "asof": "2026-12-07",
+  "reviewed_at_jst": "2026-12-10",
+  "fiscal_year_end": "2027-03-31",
+  "scope": "JPX issuer-specific listed-company disclosure pages. Review from the 2026-10-30 revision through the formal receipt cutoff. Does not certify debt completeness or a formal pass.",
+  "official_pass_count": null,
+  "columns": [
+    "sales_million_yen",
+    "operating_million_yen",
+    "ordinary_million_yen",
+    "parent_net_million_yen",
+    "eps_yen"
+  ],
+  "rows": [
+    {
+      "code": "3153",
+      "listed_company": "https://www2.jpx.co.jp/tseHpFront/StockSearch.do?method=topsearch&topSearchStr=3153",
+      "revision_date": "2026-10-30",
+      "revision_pdf": "https://www2.jpx.co.jp/disc/31530/140120261028558402.pdf",
+      "revision_sha256": "98e5d1cb0aa878d6d61ef0d4b8a2ea7882bea7e68cfe5c42d48a89b402efe2b9",
+      "consolidated_revised": [
+        82000,
+        8900,
+        9000,
+        6100,
+        "288.60"
+      ],
+      "reconciles_with_interim_results": true,
+      "later_revised_values_found_in_review": false,
+      "later_financial_material_reviewed": [],
+      "other_disclosures_reviewed": 1,
+      "formal_debt_evidence": "UNVERIFIED"
+    },
+    {
+      "code": "4220",
+      "listed_company": "https://www2.jpx.co.jp/tseHpFront/StockSearch.do?method=topsearch&topSearchStr=4220",
+      "revision_date": "2026-10-30",
+      "revision_pdf": "https://www2.jpx.co.jp/disc/42200/140120261030560647.pdf",
+      "revision_sha256": "008116d3ede1d43f14a4ece9e83b59bde89e2524769f8e7f9c5c20824bc13a2d",
+      "consolidated_revised": [
+        145500,
+        15500,
+        15400,
+        10000,
+        "221.04"
+      ],
+      "reconciles_with_interim_results": true,
+      "later_revised_values_found_in_review": false,
+      "later_financial_material_reviewed": [
+        {
+          "date": "2026-11-20",
+          "url": "https://www2.jpx.co.jp/disc/42200/140120261112575130.pdf",
+          "sha256": "1e160833df0cd948e0444af8be1dfc8dc76dbc3e21b6a3cbc912bf18b7581081",
+          "result": "All five revised values restated unchanged."
+        },
+        {
+          "date": "2026-11-20",
+          "url": "https://www2.jpx.co.jp/disc/42200/140120261112575183.pdf",
+          "sha256": "a634e5b55f43b1a4b8615bde136ec27d88bf4d13f3914013dc7dd0c0185b8177",
+          "result": "Sales and operating forecast restated unchanged."
+        }
+      ],
+      "other_disclosures_reviewed": 7,
+      "formal_debt_evidence": "UNVERIFIED"
+    }
+  ],
+  "limitations": [
+    "Window review is a dated evidence record, not a full automated TDnet archive or an update to ep_formal/latest.json.",
+    "Forecast revisions and original PDF hashes can be used in the next formal verification run; separately validate coverage and same-date artifact alignment."
+  ]
+}
