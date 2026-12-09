@@ -11,7 +11,7 @@ from pattern_completion import completed, previous_session
 from pattern_scorecard import assess, operational as pattern_operational, OPERATIONAL_VERSION as PATTERN_VERSION
 from two_week_diagnostics import assess as assess_two_week
 from financial_shared_reader import load as load_financial
-from kabuoji_quality_diagnostics import assess as assess_quality
+from kabuoji_quality_diagnostics import assess as assess_quality, long_term as kabuoji_weekly, operational as kabuoji_operational, OPERATIONAL_VERSION as KABUOJI_VERSION
 from fujiko_momentum_diagnostics import inputs as fujiko_inputs, rank_universe, operational as fujiko_operational, OPERATIONAL_VERSION
 from fujiko_phase_history import update as update_phases, load as load_phases
 from momentum_diagnostics import momentum, close_momentum
@@ -101,6 +101,10 @@ def main():
                 row.update(status='ok',**f)
                 row.update(classify(f))
                 try:
+                    row['kabuoji_weekly']=kabuoji_weekly(frame,asof)
+                except (ValueError,KeyError,TypeError) as e:
+                    row['kabuoji_weekly_error']=str(e)[:180]
+                try:
                     row['two_week_research']=assess_two_week(frame,asof,f)
                 except (ValueError,KeyError,TypeError) as e:
                     row['two_week_error']=str(e)[:180]
@@ -166,8 +170,9 @@ def main():
         financial_error=str(e)[:180]
     for row in ok:
         row['kabuoji_research']=assess_quality(financial.get(row['code']),row,asof)
+        row['kabuoji_operational']=kabuoji_operational(financial.get(row['code']),row,asof,full_run,market.get('hysteresis',{}).get('research_grade'))
     keys=['breakout_watch','compression_watch','trend_watch']
-    watch=[r for r in ok if any(r[k] for k in keys) or r.get('patterns') or r.get('completed_patterns') or r.get('fujiko_inputs',{}).get('research_watch') or r.get('fujiko_operational',{}).get('status')=='PASS' or r.get('kabuoji_research',{}).get('research_overlap') or r.get('two_week_research',{}).get('research_watch')]
+    watch=[r for r in ok if any(r[k] for k in keys) or r.get('patterns') or r.get('completed_patterns') or r.get('fujiko_inputs',{}).get('research_watch') or r.get('fujiko_operational',{}).get('status')=='PASS' or r.get('kabuoji_research',{}).get('research_overlap') or r.get('kabuoji_operational',{}).get('status')=='PASS' or r.get('two_week_research',{}).get('research_watch')]
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     (out/'phase_state.json').write_text(json.dumps(phase_state,ensure_ascii=False,allow_nan=False),encoding='utf-8')
     result=dict(asof=asof,quality='DIAGNOSTIC_ONLY',universe=idx['total_rows'],attempted=len(rows),
@@ -180,6 +185,10 @@ def main():
                 two_week_usable=sum('two_week_research' in r for r in ok),
                 two_week_watch=sum(bool(r.get('two_week_research',{}).get('research_watch')) for r in ok),
                 financial_rows=len(financial),financial_error=financial_error,
+                kabuoji_operational_version=KABUOJI_VERSION,
+                kabuoji_operational_counts=dict(Counter(r.get('kabuoji_operational',{}).get('status','NOT_EVALUABLE') for r in rows)),
+                kabuoji_operational_grades=dict(Counter(r['kabuoji_operational']['grade'] for r in ok if r.get('kabuoji_operational',{}).get('status')=='PASS')),
+                kabuoji_operational_timing=dict(Counter(r['kabuoji_operational']['timing'] for r in ok if r.get('kabuoji_operational',{}).get('status')=='PASS')),
                 kabuoji_usable=sum(r['kabuoji_research']['financial_research'] is not None for r in ok),
                 kabuoji_fujiko_overlap=sum(bool(r['kabuoji_research'].get('research_overlap')) for r in ok),
                 fujiko_operational_version=OPERATIONAL_VERSION,fujiko_operational_usable=fujiko_op_usable,

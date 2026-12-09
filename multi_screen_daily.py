@@ -150,7 +150,11 @@ def collect(root, asof):
             add("2W", "RESEARCH", "WATCH")
         # Kabu-oji research_overlap already embeds Fujiko; show it but exclude
         # from independent method count to avoid mechanical double counting.
-        if readiness["methods"]["Kabu-oji"]["data_status"] == "FULL_RESEARCH_INPUT" and (t.get("kabuoji_research") or {}).get("research_overlap") is True:
+        kop=t.get("kabuoji_operational") or {}
+        if readiness["methods"]["Kabu-oji"]["data_status"] == "FULL_RESEARCH_INPUT" and kop.get("rule_version")=="KABUOJI_PROXY_V1" and kop.get("status")=="PASS":
+            # Shares annual EP and trend inputs with EP/Fujiko; not an independent vote.
+            add("Kabu-oji","OPERATIONAL",kop.get("grade"),score=kop.get("score"),score_max=60,timing=kop.get("timing"),counted=False)
+        elif readiness["methods"]["Kabu-oji"]["data_status"] == "FULL_RESEARCH_INPUT" and (t.get("kabuoji_research") or {}).get("research_overlap") is True:
             add("Kabu-oji", "RESEARCH", "DEPENDENT_OVERLAP", counted=False)
         if code in dividend:
             d = dividend[code]

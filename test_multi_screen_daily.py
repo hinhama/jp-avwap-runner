@@ -63,6 +63,15 @@ class MultiScreenTest(unittest.TestCase):
         self.put(path,rows)
         row=self.run_collect()["rows"][0]
         self.assertEqual((row["operational_count"],row["research_count"],row["overlap_count"]),(2,2,4))
+    def test_kabuoji_operational_dependent(self):
+        path="technical_diagnostics/part-000.json"
+        rows=json.loads((self.root/path).read_text())
+        rows[0]["kabuoji_operational"]=dict(rule_version="KABUOJI_PROXY_V1",status="PASS",grade="S_PROXY",score=55)
+        self.put(path,rows)
+        row=self.run_collect()["rows"][0]
+        self.assertEqual(row["evidence"]["Kabu-oji"]["tier"],"OPERATIONAL")
+        self.assertFalse(row["evidence"]["Kabu-oji"]["counted"])
+        self.assertEqual(row["overlap_count"],4)
     def test_stale_analyst(self):
         self.sources["analyst"]["valid"]=False
         row=self.run_collect()["rows"][0]
