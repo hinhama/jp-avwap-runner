@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-09",
   "regime": "C",
-  "input_count": 42,
-  "watch_count": 38,
+  "input_count": 45,
+  "watch_count": 41,
   "exclusions": {
     "missing_chart": 2,
     "overheat": 2
@@ -949,6 +949,38 @@
       "price_verified": false
     },
     {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 48,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3195.0,
+      "turnover20": 238540045.0,
+      "relative_strength20": 0.08626789077128372,
+      "rsi14": 61.444353225670774,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "8157",
       "name": "都築電気",
       "methods": [
@@ -1360,6 +1392,70 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 43,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 10,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3540.0,
+      "turnover20": 301779800.0,
+      "relative_strength20": 0.04822064332511844,
+      "rsi14": 58.3326420663421,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "5013",
+      "name": "ユシロ",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 38,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 10,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3070.0,
+      "turnover20": 122049765.0,
+      "relative_strength20": 0.023611248580904798,
+      "rsi14": 51.23642380740815,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
