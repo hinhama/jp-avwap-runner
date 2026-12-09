@@ -1,0 +1,33 @@
+name: Formal EP original-source spot check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ep_source_fixture_audit.py
+      - test_ep_source_fixture_audit.py
+      - .github/workflows/ep-source-spot-check.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Ensure PDF extraction is available
+        run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y poppler-utils)
+      - run: python -m unittest -v test_ep_source_fixture_audit
+      - name: Cross-check issuer PDF originals without promoting candidates
+        run: python ep_source_fixture_audit.py --output report/ep_source_spot_check.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-source-spot-check
+          path: report/ep_source_spot_check.json
+          if-no-files-found: error
+          retention-days: 90
