@@ -1,8 +1,8 @@
 {
-  "run_id": "48330870697",
-  "sha": "7d7f7e5d8c3123f95bb05491fe16f6c92e9329ec",
-  "event": "workflow_run",
-  "recorded_at": "2026-12-09T15:05:25.695153+00:00",
+  "run_id": "48331306790",
+  "sha": "2a93a7fe98ea14da1bb653a832d1741bf4f1eeb2",
+  "event": "schedule",
+  "recorded_at": "2026-12-09T15:10:20.509201+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
