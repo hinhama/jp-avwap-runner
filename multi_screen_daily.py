@@ -125,7 +125,10 @@ def collect(root, asof):
             add("EP", "FORMAL", "V1_COHORT_PASS", operational_grade=old.get("label"),
                 ep_ev=old.get("ep_ev"), roic=old.get("roic"))
         f = t.get("fujiko_inputs") or {}
-        if f.get("research_watch") is True:
+        op = t.get("fujiko_operational") or {}
+        if op.get("rule_version") == "FUJIKO_4_APPROX_V1" and op.get("status") == "PASS" and op.get("grade") in ("ACE", "A"):
+            add("Fujiko4", "OPERATIONAL", op["grade"], sepa_count=op.get("sepa_count"), timing=op.get("timing"), rsr_proxy=op.get("rsr_proxy"))
+        elif f.get("research_watch") is True:
             add("Fujiko4", "RESEARCH", f.get("research_phase") or "WATCH",
                 rsr_proxy=f.get("rsr_proxy"), freshness=f.get("freshness"))
         # Count only actionable-direction research stages, not completed shapes

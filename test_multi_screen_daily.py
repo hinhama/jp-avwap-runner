@@ -49,6 +49,13 @@ class MultiScreenTest(unittest.TestCase):
         self.assertIsNone(r["official_multi_pass_count"])
         self.assertFalse(r["buy_permission"])
         self.assertEqual(r["timing"],"DEFER")
+    def test_fujiko_operational_not_double_counted(self):
+        path="technical_diagnostics/part-000.json"
+        rows=json.loads((self.root/path).read_text())
+        rows[0]["fujiko_operational"]=dict(rule_version="FUJIKO_4_APPROX_V1",status="PASS",grade="ACE")
+        self.put(path,rows)
+        row=self.run_collect()["rows"][0]
+        self.assertEqual((row["operational_count"],row["research_count"],row["overlap_count"]),(2,2,4))
     def test_stale_analyst(self):
         self.sources["analyst"]["valid"]=False
         row=self.run_collect()["rows"][0]
