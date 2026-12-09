@@ -1,17 +1,17 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-09",
-  "observed_at": "2026-12-10T08:13:16.520829+09:00",
+  "observed_at": "2026-12-10T08:20:31.336915+09:00",
   "regime": "C",
-  "attempted": 38,
-  "raw_usable": 38,
+  "attempted": 41,
+  "raw_usable": 41,
   "raw_plan_count": 3,
   "earnings_counts": {
-    "UNKNOWN": 20,
-    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 18
+    "UNKNOWN": 22,
+    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 19
   },
   "timing_counts": {
-    "DEFER_MARKET": 38
+    "DEFER_MARKET": 41
   },
   "top5": [
     {
@@ -1085,6 +1085,37 @@
       "official_earnings_verified": false
     },
     {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "rank_score": 48,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3195.0,
+      "raw_features": {
+        "close": 3195.0,
+        "atr14": 62.142857142857146,
+        "prior10_low": 3005.0,
+        "prior20_high": 3230.0,
+        "ma": {
+          "25": 3063.52
+        },
+        "turnover20": 238540045.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
       "code": "8157",
       "name": "都築電気",
       "rank_score": 48,
@@ -1484,6 +1515,70 @@
       },
       "raw_levels": null,
       "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "rank_score": 43,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3540.0,
+      "raw_features": {
+        "close": 3540.0,
+        "atr14": 75.35714285714286,
+        "prior10_low": 3270.0,
+        "prior20_high": 3580.0,
+        "ma": {
+          "25": 3430.2
+        },
+        "turnover20": 301779800.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-29"
+        ],
+        "sessions_to_earliest": 34
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "5013",
+      "name": "ユシロ",
+      "rank_score": 38,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3070.0,
+      "raw_features": {
+        "close": 3070.0,
+        "atr14": 78.64285714285714,
+        "prior10_low": 2899.0,
+        "prior20_high": 3255.0,
+        "ma": {
+          "25": 3030.92
+        },
+        "turnover20": 122049765.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
       "earnings": {
         "status": "UNKNOWN",
         "source": "Yahoo Finance calendar; not primary IR",
