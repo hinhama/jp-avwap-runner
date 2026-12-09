@@ -1,0 +1,53 @@
+name: Credit and account risk review
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Execution price and earnings review']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '10 23 * * 0-4'
+  push:
+    paths:
+      - credit_risk_daily.py
+      - test_credit_risk_daily.py
+      - data/credit_gate/latest.json
+      - .github/workflows/credit-risk-daily.yml
+permissions:
+  contents: write
+concurrency:
+  group: credit-risk-daily
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_credit_risk_daily
+      - run: python credit_risk_daily.py --output data/credit_risk/latest.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: credit-risk
+          path: data/credit_risk/latest.json
+      - name: Publish risk review
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/credit_risk/latest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish credit risk review"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
