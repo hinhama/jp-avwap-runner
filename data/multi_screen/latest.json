@@ -33,6 +33,781 @@
   "timing": "DEFER",
   "official_multi_pass_count": null,
   "confirmed_formal_overlap_count": 0,
+  "analyst_operational": {
+    "rule_version": "ANALYST_HUNTER_PROXY_V1",
+    "scope": "SAME_SESSION_STORED_TARGET_OBSERVATIONS",
+    "observed": 978,
+    "counts": {
+      "FAIL": 535,
+      "NOT_EVALUABLE": 415,
+      "PASS": 28
+    },
+    "grades": {
+      "S_PROXY": 17,
+      "A_PROXY": 11
+    },
+    "timing": {
+      "DEFER_MARKET": 28
+    },
+    "candidates": [
+      {
+        "code": "141A",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.25153374233128845,
+        "eps_revision_1m": 0.28086571654994086
+      },
+      {
+        "code": "1801",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.3901040244969378,
+        "eps_revision_1m": 0.03032906522787382
+      },
+      {
+        "code": "1942",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.4649809351796106,
+        "eps_revision_1m": 0.0023442733124803272
+      },
+      {
+        "code": "1944",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.45833338709677407,
+        "eps_revision_1m": 0.016106670790916988
+      },
+      {
+        "code": "2264",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.16666666666666674,
+        "eps_revision_1m": 0.02153445783711816
+      },
+      {
+        "code": "2802",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.3966204749827069,
+        "eps_revision_1m": 0.029962791666877653
+      },
+      {
+        "code": "3407",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.22844035902197457,
+        "eps_revision_1m": 0.009021958092704008
+      },
+      {
+        "code": "3563",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.2928722935779817,
+        "eps_revision_1m": 0.02891846964575051
+      },
+      {
+        "code": "4063",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.2925817049974062,
+        "eps_revision_1m": 0.024457793629935498
+      },
+      {
+        "code": "4186",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.3343664772727273,
+        "eps_revision_1m": 0.05085901195988285
+      },
+      {
+        "code": "4385",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.47985345238095234,
+        "eps_revision_1m": 0.02488535009859416
+      },
+      {
+        "code": "4568",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.31247931148626273,
+        "eps_revision_1m": 0.01831934372116839
+      },
+      {
+        "code": "4681",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.24300111982082861,
+        "eps_revision_1m": 0.002465175134575004
+      },
+      {
+        "code": "5020",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.3650410318419992,
+        "eps_revision_1m": 0.22160666521822425
+      },
+      {
+        "code": "5344",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.4735472679965307,
+        "eps_revision_1m": 0.028329930130155168
+      },
+      {
+        "code": "5393",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.27518995705318794,
+        "eps_revision_1m": 0.020466126472308055
+      },
+      {
+        "code": "6098",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.2007848502304148,
+        "eps_revision_1m": 0.031855691981420575
+      },
+      {
+        "code": "642A",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.22269289808123593,
+        "eps_revision_1m": 0.15970776629853933
+      },
+      {
+        "code": "6460",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.1707163142947301,
+        "eps_revision_1m": 0.015016911421880108
+      },
+      {
+        "code": "6473",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.30725344743276284,
+        "eps_revision_1m": 0.00019604174946352693
+      },
+      {
+        "code": "6506",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.46815956096270805,
+        "eps_revision_1m": 0.005936643010213016
+      },
+      {
+        "code": "6758",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.21530649784997613,
+        "eps_revision_1m": 0.07882694488101505
+      },
+      {
+        "code": "7741",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.20902087128712865,
+        "eps_revision_1m": 0.01312368845185885
+      },
+      {
+        "code": "8253",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.1624841838886546,
+        "eps_revision_1m": 0.09339959147498345
+      },
+      {
+        "code": "8306",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.1928154743629107,
+        "eps_revision_1m": 0.003997114322782602
+      },
+      {
+        "code": "8473",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.4127371782829232,
+        "eps_revision_1m": 0.09721030812352627
+      },
+      {
+        "code": "8802",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 60,
+        "score_max": 60,
+        "grade": "S_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 10,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.2702895331325301,
+        "eps_revision_1m": 0.01756444527357859
+      },
+      {
+        "code": "9962",
+        "rule_version": "ANALYST_HUNTER_PROXY_V1",
+        "status": "PASS",
+        "score": 57,
+        "score_max": 60,
+        "grade": "A_PROXY",
+        "timing": "DEFER_MARKET",
+        "official_pass": null,
+        "buy_permission": false,
+        "original_missing": [
+          "verified_estimate_freshness",
+          "verified_common_share_basis",
+          "target_revision_1m_3m",
+          "rating_revision",
+          "fundamental",
+          "technical"
+        ],
+        "points": {
+          "consensus": 20,
+          "coverage": 7,
+          "upside": 15,
+          "eps_revision": 15
+        },
+        "upside": 0.2872340425531914,
+        "eps_revision_1m": 0.08551053119548602
+      }
+    ]
+  },
   "overlap_count": 394,
   "method_counts": {
     "EP": 93,
@@ -311,6 +1086,43 @@
       "buy_permission": false
     },
     {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
+      "close": 25250.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.045500667779176746,
+          "roic": 0.7987763316451817
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.013069306930693069
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 18.0,
+          "consensus": 4.55556,
+          "upside": 0.20902087128712865,
+          "eps_revision_1m": 0.01312368845185885
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 1,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.06662102314440199,
+      "turnover20": 22749664875.0,
+      "buy_permission": false
+    },
+    {
       "code": "9201",
       "name": "日本航空",
       "close": 3522.0,
@@ -385,34 +1197,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.00953406983966787,
       "turnover20": 134956200.0,
-      "buy_permission": false
-    },
-    {
-      "code": "6727",
-      "name": "ワコム",
-      "close": 1017.0,
-      "evidence": {
-        "EP": {
-          "tier": "OPERATIONAL",
-          "label": "S",
-          "ep_ev": 0.06725928482191676,
-          "roic": 0.4505615545561675
-        },
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 90.90145576707727
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 2,
-      "research_count": 0,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.46046931069191976,
-      "turnover20": 1847496645.0,
       "buy_permission": false
     }
   ],
@@ -685,6 +1469,43 @@
       "buy_permission": false
     },
     {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
+      "close": 25250.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.045500667779176746,
+          "roic": 0.7987763316451817
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.013069306930693069
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 18.0,
+          "consensus": 4.55556,
+          "upside": 0.20902087128712865,
+          "eps_revision_1m": 0.01312368845185885
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 1,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.06662102314440199,
+      "turnover20": 22749664875.0,
+      "buy_permission": false
+    },
+    {
       "code": "9201",
       "name": "日本航空",
       "close": 3522.0,
@@ -759,6 +1580,163 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.00953406983966787,
       "turnover20": 134956200.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "close": 17360.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 98.90817469204927
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.8198340011448213
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 16.0,
+          "consensus": 4.5,
+          "upside": 0.2007848502304148,
+          "eps_revision_1m": 0.031855691981420575
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 1,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.037519506998450636,
+      "turnover20": 78339200900.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "close": 4186.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 77.54759238521837
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.00716674629718108
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 22.0,
+          "consensus": 4.54545,
+          "upside": 0.21530649784997613,
+          "eps_revision_1m": 0.07882694488101505
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 1,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.045909157410489176,
+      "turnover20": 77390347035.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9962",
+      "name": "ミスミグループ本社",
+      "close": 3760.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 90.39753639417694
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.018236702127659574
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 57,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 5.0,
+          "consensus": 4.2,
+          "upside": 0.2872340425531914,
+          "eps_revision_1m": 0.08551053119548602
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 1,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.05866359244743646,
+      "turnover20": 5918867840.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1942",
+      "name": null,
+      "close": null,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.041373116999319455,
+          "roic": 0.17626035022684183
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.028898254063816978
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 57,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 7.0,
+          "consensus": 4.28571,
+          "upside": 0.4649809351796106,
+          "eps_revision_1m": 0.0023442733124803272
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 1,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
       "buy_permission": false
     },
     {
@@ -846,6 +1824,39 @@
       "buy_permission": false
     },
     {
+      "code": "8253",
+      "name": "クレディセゾン",
+      "close": 4742.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 81.97088465845465
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 8.0,
+          "consensus": 4.25,
+          "upside": 0.1624841838886546,
+          "eps_revision_1m": 0.09339959147498345
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.13802240409180633,
+      "turnover20": 5703619315.0,
+      "buy_permission": false
+    },
+    {
       "code": "6809",
       "name": "ＴＯＡ",
       "close": 1948.0,
@@ -927,6 +1938,39 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.12303436264441148,
       "turnover20": 754220210.0,
+      "buy_permission": false
+    },
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "close": 1248.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 82.95072788353863
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 57,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 5.0,
+          "consensus": 4.2,
+          "upside": 0.16666666666666674,
+          "eps_revision_1m": 0.02153445783711816
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.12238683177992327,
+      "turnover20": 3157052835.0,
       "buy_permission": false
     },
     {
@@ -1282,6 +2326,39 @@
       "buy_permission": false
     },
     {
+      "code": "141A",
+      "name": "トライアルホールディングス",
+      "close": 4075.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 92.13325867861141
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 9.0,
+          "consensus": 4.33333,
+          "upside": 0.25153374233128845,
+          "eps_revision_1m": 0.28086571654994086
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": "A+",
+      "relative_strength20": -0.02894987528094195,
+      "turnover20": 3246181725.0,
+      "buy_permission": false
+    },
+    {
       "code": "4432",
       "name": "ウイングアーク１ｓｔ",
       "close": 3450.0,
@@ -1307,6 +2384,72 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.033219744704256926,
       "turnover20": 314263800.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3563",
+      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
+      "close": 5450.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 81.91489361702128
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 13.0,
+          "consensus": 4.46154,
+          "upside": 0.2928722935779817,
+          "eps_revision_1m": 0.02891846964575051
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.05040422392170729,
+      "turnover20": 17577677090.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6460",
+      "name": "セガサミーホールディングス",
+      "close": 3169.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 86.78611422172452
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 14.0,
+          "consensus": 4.21429,
+          "upside": 0.1707163142947301,
+          "eps_revision_1m": 0.015016911421880108
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.08849096014236757,
+      "turnover20": 3714928815.0,
       "buy_permission": false
     },
     {
@@ -1409,40 +2552,6 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.1025351249570059,
       "turnover20": 325355790.0,
-      "buy_permission": false
-    },
-    {
-      "code": "7741",
-      "name": "ＨＯＹＡ",
-      "close": 25250.0,
-      "evidence": {
-        "EP": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "ep_ev": 0.045500667779176746,
-          "roic": 0.7987763316451817
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.013069306930693069
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 18.0,
-          "consensus": 4.55556,
-          "upside": 0.20902087128712865,
-          "eps_revision_1m": 0.01312368845185885
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 2,
-      "overlap_count": 3,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.06662102314440199,
-      "turnover20": 22749664875.0,
       "buy_permission": false
     },
     {
@@ -1710,6 +2819,48 @@
       "buy_permission": false
     },
     {
+      "code": "4681",
+      "name": "リゾートトラスト",
+      "close": 1786.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.617933723196881
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.01959686450167973
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 57,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 5.0,
+          "consensus": 4.4,
+          "upside": 0.24300111982082861,
+          "eps_revision_1m": 0.002465175134575004
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 2,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.02143143355850441,
+      "turnover20": 974661365.0,
+      "buy_permission": false
+    },
+    {
       "code": "7282",
       "name": "豊田合成",
       "close": 1053.0,
@@ -1862,47 +3013,6 @@
       "buy_permission": false
     },
     {
-      "code": "6098",
-      "name": "リクルートホールディングス",
-      "close": 17360.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "sepa_count": 7,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 98.90817469204927
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 2.8198340011448213
-            }
-          ]
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 16.0,
-          "consensus": 4.5,
-          "upside": 0.2007848502304148,
-          "eps_revision_1m": 0.031855691981420575
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 2,
-      "overlap_count": 3,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.037519506998450636,
-      "turnover20": 78339200900.0,
-      "buy_permission": false
-    },
-    {
       "code": "4543",
       "name": "テルモ",
       "close": 2502.0,
@@ -1941,41 +3051,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.038290870403490995,
       "turnover20": 16585233677.5,
-      "buy_permission": false
-    },
-    {
-      "code": "6758",
-      "name": "ソニーグループ",
-      "close": 4186.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 77.54759238521837
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.00716674629718108
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 22.0,
-          "consensus": 4.54545,
-          "upside": 0.21530649784997613,
-          "eps_revision_1m": 0.07882694488101505
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 2,
-      "overlap_count": 3,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.045909157410489176,
-      "turnover20": 77390347035.0,
       "buy_permission": false
     },
     {
@@ -2022,41 +3097,6 @@
       "buy_permission": false
     },
     {
-      "code": "9962",
-      "name": "ミスミグループ本社",
-      "close": 3760.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "sepa_count": 7,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 90.39753639417694
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.018236702127659574
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 5.0,
-          "consensus": 4.2,
-          "upside": 0.2872340425531914,
-          "eps_revision_1m": 0.08551053119548602
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 2,
-      "overlap_count": 3,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.05866359244743646,
-      "turnover20": 5918867840.0,
-      "buy_permission": false
-    },
-    {
       "code": "8136",
       "name": "サンリオ",
       "close": 1000.5,
@@ -2088,40 +3128,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.16213755643009808,
       "turnover20": 13684927270.0,
-      "buy_permission": false
-    },
-    {
-      "code": "1942",
-      "name": null,
-      "close": null,
-      "evidence": {
-        "EP": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "ep_ev": 0.041373116999319455,
-          "roic": 0.17626035022684183
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.028898254063816978
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 7.0,
-          "consensus": 4.28571,
-          "upside": 0.4649809351796106,
-          "eps_revision_1m": 0.0023442733124803272
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 2,
-      "overlap_count": 3,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": null,
       "buy_permission": false
     },
     {
@@ -2447,36 +3453,6 @@
       "buy_permission": false
     },
     {
-      "code": "8253",
-      "name": "クレディセゾン",
-      "close": 4742.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 81.97088465845465
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 8.0,
-          "consensus": 4.25,
-          "upside": 0.1624841838886546,
-          "eps_revision_1m": 0.09339959147498345
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.13802240409180633,
-      "turnover20": 5703619315.0,
-      "buy_permission": false
-    },
-    {
       "code": "1938",
       "name": "日本リーテック",
       "close": 2800.0,
@@ -2534,36 +3510,6 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.12271586169074045,
       "turnover20": 259615830.0,
-      "buy_permission": false
-    },
-    {
-      "code": "2264",
-      "name": "森永乳業",
-      "close": 1248.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "sepa_count": 7,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 82.95072788353863
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 5.0,
-          "consensus": 4.2,
-          "upside": 0.16666666666666674,
-          "eps_revision_1m": 0.02153445783711816
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.12238683177992327,
-      "turnover20": 3157052835.0,
       "buy_permission": false
     },
     {
@@ -3626,6 +4572,37 @@
       "buy_permission": false
     },
     {
+      "code": "4568",
+      "name": "第一三共",
+      "close": 3021.0,
+      "evidence": {
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.029460443561734526
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 16.0,
+          "consensus": 4.4375,
+          "upside": 0.31247931148626273,
+          "eps_revision_1m": 0.01831934372116839
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.039247803547420634,
+      "turnover20": 17996458160.0,
+      "buy_permission": false
+    },
+    {
       "code": "4733",
       "name": "オービックビジネスコンサルタント",
       "close": 10900.0,
@@ -4511,6 +5488,43 @@
       "buy_permission": false
     },
     {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "close": 2006.5,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.093866238786375
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 57,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 6.0,
+          "consensus": 4.33333,
+          "upside": 0.22269289808123593,
+          "eps_revision_1m": 0.15970776629853933
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.027154998569819955,
+      "turnover20": 2314867087.5,
+      "buy_permission": false
+    },
+    {
       "code": "3193",
       "name": "エターナルホスピタリティグループ",
       "close": 1308.0,
@@ -4534,6 +5548,43 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.027302440576567832,
       "turnover20": 117351655.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8802",
+      "name": "三菱地所",
+      "close": 3984.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P3_RESEARCH",
+              "rr": 5.8546904238874085
+            }
+          ]
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 12.0,
+          "consensus": 4.5,
+          "upside": 0.2702895331325301,
+          "eps_revision_1m": 0.01756444527357859
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.027929376374114634,
+      "turnover20": 19738074745.0,
       "buy_permission": false
     },
     {
@@ -4561,36 +5612,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.028657973686548766,
       "turnover20": 147871145.0,
-      "buy_permission": false
-    },
-    {
-      "code": "141A",
-      "name": "トライアルホールディングス",
-      "close": 4075.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "sepa_count": 7,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 92.13325867861141
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 9.0,
-          "consensus": 4.33333,
-          "upside": 0.25153374233128845,
-          "eps_revision_1m": 0.28086571654994086
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": "A+",
-      "relative_strength20": -0.02894987528094195,
-      "turnover20": 3246181725.0,
       "buy_permission": false
     },
     {
@@ -4809,36 +5830,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.04934617296689647,
       "turnover20": 14437365885.0,
-      "buy_permission": false
-    },
-    {
-      "code": "3563",
-      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
-      "close": 5450.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "sepa_count": 7,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 81.91489361702128
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 13.0,
-          "consensus": 4.46154,
-          "upside": 0.2928722935779817,
-          "eps_revision_1m": 0.02891846964575051
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.05040422392170729,
-      "turnover20": 17577677090.0,
       "buy_permission": false
     },
     {
@@ -5095,36 +6086,6 @@
       "buy_permission": false
     },
     {
-      "code": "6460",
-      "name": "セガサミーホールディングス",
-      "close": 3169.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "sepa_count": 7,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 86.78611422172452
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 14.0,
-          "consensus": 4.21429,
-          "upside": 0.1707163142947301,
-          "eps_revision_1m": 0.015016911421880108
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.08849096014236757,
-      "turnover20": 3714928815.0,
-      "buy_permission": false
-    },
-    {
       "code": "7453",
       "name": "良品計画",
       "close": 4620.0,
@@ -5300,6 +6261,68 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.311155648626983,
       "turnover20": 669980525.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1801",
+      "name": null,
+      "close": null,
+      "evidence": {
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.03455818022747156
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 9.0,
+          "consensus": 4.44444,
+          "upside": 0.3901040244969378,
+          "eps_revision_1m": 0.03032906522787382
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
+      "buy_permission": false
+    },
+    {
+      "code": "1944",
+      "name": null,
+      "close": null,
+      "evidence": {
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.03064516129032258
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 57,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 6.0,
+          "consensus": 4.6,
+          "upside": 0.45833338709677407,
+          "eps_revision_1m": 0.016106670790916988
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
       "buy_permission": false
     },
     {
@@ -5771,6 +6794,37 @@
       "buy_permission": false
     },
     {
+      "code": "6506",
+      "name": null,
+      "close": null,
+      "evidence": {
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.018513620735255223
+        },
+        "AnalystHunter": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 60,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "analysts": 18.0,
+          "consensus": 4.22222,
+          "upside": 0.46815956096270805,
+          "eps_revision_1m": 0.005936643010213016
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
+      "buy_permission": false
+    },
+    {
       "code": "6674",
       "name": null,
       "close": null,
@@ -6097,45 +7151,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.009928270617649337,
       "turnover20": 19076425660.70526,
-      "buy_permission": false
-    },
-    {
-      "code": "4681",
-      "name": "リゾートトラスト",
-      "close": 1786.0,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 3.617933723196881
-            }
-          ]
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.01959686450167973
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 5.0,
-          "consensus": 4.4,
-          "upside": 0.24300111982082861,
-          "eps_revision_1m": 0.002465175134575004
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 3,
-      "overlap_count": 3,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.02143143355850441,
-      "turnover20": 974661365.0,
       "buy_permission": false
     },
     {
@@ -6554,34 +7569,6 @@
       "avwap_research_grade": "A+",
       "relative_strength20": 0.04029779774636344,
       "turnover20": 5895310.0,
-      "buy_permission": false
-    },
-    {
-      "code": "4568",
-      "name": "第一三共",
-      "close": 3021.0,
-      "evidence": {
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.029460443561734526
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 16.0,
-          "consensus": 4.4375,
-          "upside": 0.31247931148626273,
-          "eps_revision_1m": 0.01831934372116839
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.039247803547420634,
-      "turnover20": 17996458160.0,
       "buy_permission": false
     },
     {
@@ -9756,40 +10743,6 @@
       "buy_permission": false
     },
     {
-      "code": "642A",
-      "name": "キューデンホールディングス",
-      "close": 2006.5,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 3.093866238786375
-            }
-          ]
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 6.0,
-          "consensus": 4.33333,
-          "upside": 0.22269289808123593,
-          "eps_revision_1m": 0.15970776629853933
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.027154998569819955,
-      "turnover20": 2314867087.5,
-      "buy_permission": false
-    },
-    {
       "code": "7041",
       "name": "ＣＲＧホールディングス",
       "close": 284.0,
@@ -9880,40 +10833,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.027802830525112787,
       "turnover20": 1535349565.0,
-      "buy_permission": false
-    },
-    {
-      "code": "8802",
-      "name": "三菱地所",
-      "close": 3984.0,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P3_RESEARCH",
-              "rr": 5.8546904238874085
-            }
-          ]
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 12.0,
-          "consensus": 4.5,
-          "upside": 0.2702895331325301,
-          "eps_revision_1m": 0.01756444527357859
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.027929376374114634,
-      "turnover20": 19738074745.0,
       "buy_permission": false
     },
     {
@@ -11902,34 +12821,6 @@
       "buy_permission": false
     },
     {
-      "code": "1801",
-      "name": null,
-      "close": null,
-      "evidence": {
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.03455818022747156
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 9.0,
-          "consensus": 4.44444,
-          "upside": 0.3901040244969378,
-          "eps_revision_1m": 0.03032906522787382
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": null,
-      "buy_permission": false
-    },
-    {
       "code": "1812",
       "name": null,
       "close": null,
@@ -11946,34 +12837,6 @@
           "consensus": 4.55556,
           "upside": 0.4509804278074865,
           "eps_revision_1m": -0.0533989857214201
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": null,
-      "buy_permission": false
-    },
-    {
-      "code": "1944",
-      "name": null,
-      "close": null,
-      "evidence": {
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.03064516129032258
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 6.0,
-          "consensus": 4.6,
-          "upside": 0.45833338709677407,
-          "eps_revision_1m": 0.016106670790916988
         }
       },
       "formal_count": 0,
@@ -12198,34 +13061,6 @@
           "consensus": 4.2,
           "upside": 0.6311252213956784,
           "eps_revision_1m": 0.030970295484980648
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": null,
-      "buy_permission": false
-    },
-    {
-      "code": "6506",
-      "name": null,
-      "close": null,
-      "evidence": {
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.018513620735255223
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 18.0,
-          "consensus": 4.22222,
-          "upside": 0.46815956096270805,
-          "eps_revision_1m": 0.005936643010213016
         }
       },
       "formal_count": 0,
