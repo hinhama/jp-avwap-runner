@@ -1,0 +1,48 @@
+name: Expanded research replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/expanded-research-replay.yml
+permissions:
+  contents: read
+concurrency:
+  group: expanded-research-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - method: pattern
+            script: pattern_research_backtest.py
+          - method: two-week
+            script: two_week_research_backtest.py
+          - method: fujiko
+            script: fujiko_research_backtest.py
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy yfinance exchange-calendars
+      - run: python -m unittest -v test_pattern_research_backtest test_two_week_research_backtest test_fujiko_research_backtest
+      - name: Fetch and preserve exact current universe
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv -o universe.csv
+          sha256sum universe.csv
+      - name: Expanded 480-symbol replay
+        env:
+          SCRIPT: ${{ matrix.script }}
+        run: python "$SCRIPT" universe.csv expanded.json --start 2025-01-01 --end 2026-11-30 --limit 480
+      - uses: actions/upload-artifact@v5
+        with:
+          name: expanded-${{ matrix.method }}
+          path: |
+            expanded.json
+            universe.csv
+          retention-days: 90
+          if-no-files-found: error

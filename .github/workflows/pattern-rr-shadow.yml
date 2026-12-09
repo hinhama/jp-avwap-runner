@@ -1,0 +1,52 @@
+name: Pattern RR shadow comparison
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Technical market diagnostics']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '55 22 * * 0-4'
+  push:
+    paths:
+      - pattern_rr_shadow.py
+      - test_pattern_rr_shadow.py
+      - .github/workflows/pattern-rr-shadow.yml
+permissions:
+  contents: write
+concurrency:
+  group: pattern-rr-shadow
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance exchange-calendars
+      - run: python -m unittest -v test_pattern_rr_shadow test_signal_performance
+      - run: python pattern_rr_shadow.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: pattern-rr-shadow
+          path: data/pattern_rr/
+      - name: Publish shadow comparison
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/pattern_rr
+          git diff --cached --quiet && exit 0
+          git commit -m "Record prospective Pattern RR paired comparison"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 1
