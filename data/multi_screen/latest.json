@@ -6,7 +6,7 @@
     "technical": {
       "state": "READY",
       "asof": "2026-12-08",
-      "rows": 1952,
+      "rows": 1959,
       "scope": "PUBLISHED_WATCH_ROWS",
       "universe": 3689,
       "note": "Non-watch technical rows are not stored; missing prices and overlays remain unknown."
@@ -39,7 +39,8 @@
     "Fujiko4": 144,
     "HighDividend": 316,
     "AnalystHunter": 71,
-    "Pattern-0": 200
+    "Pattern-0": 200,
+    "Kabu-oji": 15
   },
   "top10": [
     {
@@ -216,6 +217,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 91.29339305711086
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 56,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -583,6 +592,14 @@
           "timing": "DEFER_MARKET",
           "rsr_proxy": 91.29339305711086
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 56,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        },
         "AnalystHunter": {
           "tier": "RESEARCH",
           "label": "BASIC_GATE",
@@ -929,6 +946,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 94.4568868980963
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 48,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -1181,6 +1206,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 97.76035834266517
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 48,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -1293,6 +1326,14 @@
           "sepa_count": 7,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 80.40313549832027
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -1570,6 +1611,14 @@
             }
           ]
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 53,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        },
         "HighDividend": {
           "tier": "RESEARCH",
           "label": "TRAILING_YIELD_WATCH",
@@ -1671,6 +1720,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 86.19820828667413
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1932,6 +1989,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 86.92609182530795
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 45,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -2583,6 +2648,14 @@
               "rr": 5.287196396116738
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 45,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -2605,6 +2678,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 81.18701007838746
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 48,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -2799,6 +2880,14 @@
           "timing": "DEFER_MARKET",
           "rsr_proxy": 91.90929451287793
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 45,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        },
         "AnalystHunter": {
           "tier": "RESEARCH",
           "label": "BASIC_GATE",
@@ -2828,6 +2917,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 91.32138857782755
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 49,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -3920,6 +4017,14 @@
           "timing": "DEFER_MARKET",
           "rsr_proxy": 82.05487122060471
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 47,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        },
         "HighDividend": {
           "tier": "RESEARCH",
           "label": "TRAILING_YIELD_WATCH",
@@ -4886,6 +4991,14 @@
           "ep_ev": 0.05186622942890178,
           "roic": 0.435454984850296
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 51,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        },
         "HighDividend": {
           "tier": "RESEARCH",
           "label": "TRAILING_YIELD_WATCH",
@@ -5023,6 +5136,14 @@
           "timing": "DEFER_MARKET",
           "rsr_proxy": 92.52519596864501
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 49,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        },
         "AnalystHunter": {
           "tier": "RESEARCH",
           "label": "BASIC_GATE",
@@ -5052,6 +5173,14 @@
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
           "rsr_proxy": 93.81298992161254
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 52,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
