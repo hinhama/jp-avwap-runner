@@ -1,6 +1,10 @@
 name: Multi-screen daily evidence
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Technical market diagnostics', 'Dividend history diagnostics', 'Analyst market diagnostics']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '45 15 * * 1-5'
     - cron: '15 22 * * 0-4'
@@ -16,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   aggregate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
