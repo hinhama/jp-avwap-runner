@@ -1,8 +1,8 @@
 {
-  "run_id": "48574593414",
-  "sha": "2b2587e3f8b8e9dc3e4466273b6bd17296e6d54e",
-  "event": "schedule",
-  "recorded_at": "2026-12-10T15:03:45.981564+00:00",
+  "run_id": "48579393856",
+  "sha": "44c535c4885721b0e40a98f949276306d925567a",
+  "event": "workflow_run",
+  "recorded_at": "2026-12-10T15:26:43.166789+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -15,7 +15,7 @@
     "shared_price_usable": 3548,
     "usable": 3548,
     "unavailable": 141,
-    "watch_count": 2057,
+    "watch_count": 2062,
     "categories": {
       "breakout_watch": 42,
       "compression_watch": 575,
@@ -148,21 +148,36 @@
     "relative_strength_usable": 3548,
     "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
     "two_week_operational_counts": {
-      "NOT_EVALUABLE": 3689
+      "FAIL": 2263,
+      "NOT_EVALUABLE": 1261,
+      "WATCH": 163,
+      "PASS": 2
     },
-    "two_week_operational_grades": {},
-    "two_week_operational_timing": {},
+    "two_week_operational_grades": {
+      "A+": 2
+    },
+    "two_week_operational_timing": {
+      "DEFER_MARKET": 2
+    },
     "two_week_usable": 3535,
     "two_week_watch": 5,
-    "financial_rows": 0,
-    "financial_error": "stale or unsupported financial data",
+    "financial_rows": 3689,
+    "financial_error": null,
     "kabuoji_operational_version": "KABUOJI_PROXY_V1",
     "kabuoji_operational_counts": {
-      "NOT_EVALUABLE": 3689
+      "FAIL": 1502,
+      "NOT_EVALUABLE": 2041,
+      "EXCLUDED": 119,
+      "PASS": 27
     },
-    "kabuoji_operational_grades": {},
-    "kabuoji_operational_timing": {},
-    "kabuoji_usable": 0,
+    "kabuoji_operational_grades": {
+      "A_PROXY": 21,
+      "S_PROXY": 6
+    },
+    "kabuoji_operational_timing": {
+      "DEFER_MARKET": 27
+    },
+    "kabuoji_usable": 2462,
     "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
     "fujiko_operational_usable": 3534,
@@ -179,7 +194,7 @@
       "DEFER_MARKET": 411
     },
     "fujiko_usable": 3535,
-    "fujiko_fresh": 38,
+    "fujiko_fresh": 0,
     "fujiko_watch": 45,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
