@@ -1,0 +1,39 @@
+name: EP annual disclosed-debt replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ep_scope_debt_replay.py
+      - test_ep_scope_debt_replay.py
+      - .github/workflows/ep-scope-debt-replay.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y poppler-utils)
+      - run: python -m unittest -v test_ep_cohort_debt_audit test_ep_annual_debt_replay test_ep_scope_debt_replay
+      - name: Retrieve frozen comparison cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48017819727 --name ep-full-history --dir archive
+          gh run download 48017819727 --name ep-full-universe-result --dir archive
+      - name: Replay annual EP from original EDINET schedules
+        run: python ep_scope_debt_replay.py archive/history.json archive/formal.json ep_hunter_rules_v1.json report/scope_debt_replay.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-scope-debt-replay
+          path: report/scope_debt_replay.json
+          if-no-files-found: error
+          retention-days: 90
