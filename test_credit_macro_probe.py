@@ -1,5 +1,6 @@
 import unittest
-from credit_macro_probe import audit,parse_csv,parse_boj,parse_boj_pdf
+from credit_macro_probe import audit,parse_csv,parse_boj,parse_boj_pdf, add_confirmed_sp_close, SPDJI
+from datetime import datetime
 
 class ProbeTest(unittest.TestCase):
     def test_consecutive_window_does_not_forward_fill(self):
@@ -27,3 +28,19 @@ class ProbeTest(unittest.TestCase):
                 "  9:00時点     160.73-76  1.08\n   At 9:00 JST\n"
                 " 17:00時点     161.21-23  1.08\n   At 17:00 JST\n")
         self.assertEqual(parse_boj_pdf(report,"2026-12-09"),161.22)
+
+    def test_sp500_only_final_observation_can_be_reconciled(self):
+        now=datetime.fromisoformat("2026-12-10T08:00:00-05:00")
+        days=["2026-12-08","2026-12-09"]
+        ev=dict(session=days[-1],source=SPDJI,instrument="S&P 500 USD Price Return",
+                review="INDEX_PROVIDER_PAGE_RECONCILED",
+                source_timestamp="2026-12-09T17:40:00-05:00",close=7258.07)
+        r,p=add_confirmed_sp_close({days[0]:7257.08},days,ev,now)
+        self.assertEqual(r[days[1]],7258.07)
+        self.assertEqual(p["status"],"FINAL_SESSION_FROM_INDEX_PROVIDER")
+        self.assertEqual(add_confirmed_sp_close({},days,ev,now)[1]["status"],"MULTIPLE_SESSIONS_MISSING")
+        self.assertEqual(add_confirmed_sp_close({},["2026-12-10"],ev,now)[0],{})
+        with self.assertRaisesRegex(ValueError,"disagreement"):
+            add_confirmed_sp_close(r|{days[1]:7200},days,ev,now)
+        with self.assertRaisesRegex(ValueError,"timestamp"):
+            add_confirmed_sp_close({days[0]:7257.08},days,ev|{"source_timestamp":"2026-12-09T13:05:00-05:00"},now)

@@ -23,6 +23,7 @@ BOJ_PDF="https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx{day}
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start}&coed={end}"
 TREASURY="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
 MAX_BYTES=9_000_000
+SPDJI="https://www.spglobal.com/spdji/en//index-family/equity/us-equity/"
 
 def fetch_bytes(url):
     with urlopen(Request(url,headers={"User-Agent":"jp-avwap-runner macro evidence diagnostic/1.0"}),timeout=12) as f:
@@ -130,7 +131,34 @@ def audit(rows,days,kind):
                        quote_basis="BOJ Tokyo market USD/JPY 17:00 JST mid")
     return out
 
-def collect(now):
+def add_confirmed_sp_close(rows,days,evidence,now):
+    """Only fill the final session with a separately checked index-provider quote."""
+    if evidence is None or evidence.get("session")!=days[-1]:
+        return rows,{"status":"NO_MATCHING_INDEX_PROVIDER_EVIDENCE"}
+    if (evidence.get("source")!=SPDJI or evidence.get("instrument")!="S&P 500 USD Price Return"
+            or evidence.get("review")!="INDEX_PROVIDER_PAGE_RECONCILED"):
+        raise ValueError("sp_close_source_or_instrument_unconfirmed")
+    stamp=datetime.fromisoformat(evidence["source_timestamp"])
+    if stamp.tzinfo is None:
+        raise ValueError("sp_close_unzoned")
+    e=stamp.astimezone(US)
+    # Require a dated post-close provider observation rather than an
+    # intraday print, futures quote, or a stale quote shown on the page.
+    if stamp>now or e.date().isoformat()!=days[-1] or (e.hour,e.minute)<(16,30):
+        raise ValueError("sp_close_timestamp_unconfirmed")
+    price=positive(evidence.get("close"))
+    if price is None:
+        raise ValueError("sp_close_invalid")
+    prev=rows.get(days[-1])
+    if prev is not None:
+        if not math.isclose(prev,price,rel_tol=0,abs_tol=.005):
+            raise ValueError("sp_close_provider_disagreement")
+        return rows,{"status":"FRED_AND_INDEX_PROVIDER_AGREE","evidence":evidence}
+    if any(rows.get(d) is None for d in days[:-1]):
+        return rows,{"status":"MULTIPLE_SESSIONS_MISSING"}
+    return rows|{days[-1]:price},{"status":"FINAL_SESSION_FROM_INDEX_PROVIDER","evidence":evidence}
+
+def collect(now,sp_close_evidence=None):
     local=now.astimezone(JP)
     eastern=now.astimezone(US)
     # Avoid today's potentially incomplete close before 16:30 local time.
@@ -173,7 +201,11 @@ def collect(now):
             else:
                 body=fetch(url)
                 rows=parse_csv(body,"10 Yr",True) if name=="us10y_treasury" else parse_csv(body,key)
-                result=audit(rows,dates,name)
+                if name=="sp500":
+                    rows,close_provenance=add_confirmed_sp_close(rows,dates,sp_close_evidence,now)
+                    result=audit(rows,dates,name)|{"latest_close_provenance":close_provenance}
+                else:
+                    result=audit(rows,dates,name)
         except Exception as ex:
             result=dict(status="SOURCE_UNAVAILABLE",reason=type(ex).__name__+":"+str(ex)[:140],
                         expected_observation_date=dates[-1])
@@ -188,8 +220,10 @@ def collect(now):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--sp500-close-evidence",type=Path)
     a=p.parse_args()
-    report=collect(datetime.now(JP))
+    evidence=json.loads(a.sp500_close_evidence.read_text()) if a.sp500_close_evidence else None
+    report=collect(datetime.now(JP),evidence)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     for k,v in report["sources"].items():

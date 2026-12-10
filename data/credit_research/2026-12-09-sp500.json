@@ -1,0 +1,9 @@
+{
+  "instrument": "S&P 500 USD Price Return",
+  "session": "2026-12-09",
+  "close": 7258.07,
+  "source": "https://www.spglobal.com/spdji/en//index-family/equity/us-equity/",
+  "source_timestamp": "2026-12-09T17:40:00-05:00",
+  "review": "INDEX_PROVIDER_PAGE_RECONCILED",
+  "note": "Dated post-close snapshot; not valid for any other session. Keep distinct from the price of any ETF, futures or total return index."
+}
