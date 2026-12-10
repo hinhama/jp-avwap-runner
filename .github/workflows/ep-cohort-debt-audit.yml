@@ -1,0 +1,40 @@
+name: Formal EP cohort debt audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ep_cohort_debt_audit.py
+      - test_ep_cohort_debt_audit.py
+      - .github/workflows/ep-cohort-debt-audit.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y poppler-utils)
+      - run: python -m unittest -v test_ep_cohort_debt_audit
+      - name: Retrieve frozen comparison cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48017819727 --name ep-full-history --dir archive
+          gh run download 48017819727 --name ep-full-universe-result --dir archive
+      - name: Compare latest annual debt schedules from EDINET
+        run: python ep_cohort_debt_audit.py archive/history.json archive/formal.json report/cohort_debt_audit.json
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: formal-ep-cohort-debt-audit
+          path: report/cohort_debt_audit.json
+          if-no-files-found: warn
+          retention-days: 90
