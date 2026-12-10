@@ -70,3 +70,17 @@ class SeparateBondTests(unittest.TestCase):
     def test_individual_schedule_is_ignored(self):
         s=self.BONDS.replace("連結附属明細表","附属明細表")
         self.assertNotIn("closing_separate_bonds_yen",extract_bond_schedule(s,{"interest_item_labels":[]}))
+
+    def test_matured_bonds_use_dated_balance_columns(self):
+        table="""【連結附属明細表】
+【社債明細表】
+                                    当期首残高             当期末残高      利率
+                                    (百万円)             (百万円)
+              合計             −               1,000          −      −     −        −
+(注)
+"""
+        verified=extract_bond_schedule(table,{"interest_item_labels":[]})
+        self.assertEqual(verified["opening_separate_bonds_yen"],1_000_000_000)
+        self.assertEqual(verified["closing_separate_bonds_yen"],0)
+        bad=table.replace("1,000          −","                1,000")
+        self.assertNotIn("closing_separate_bonds_yen",extract_bond_schedule(bad,{"interest_item_labels":[]}))

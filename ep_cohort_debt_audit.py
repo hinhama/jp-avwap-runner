@@ -98,6 +98,25 @@ def extract_bond_schedule(raw, borrowing):
     total=re.findall(r"(?m)^\s*(?:合\s*計|計)[ \t]+(?:[-−―][ \t]+){0,4}"
                      r"([0-9][0-9,]*)[ \t]+([0-9][0-9,]*)(?:[ \t]+[-−―]){0,6}[ \t]*$",section)
     if len(total)!=1:
+        # A matured issue can have a numeric opening balance and an explicit
+        # dash for its closing balance. Do not infer the dash's column from
+        # token order: metadata and coupon also use dashes.
+        headers=[l for l in section.splitlines() if all(x in l for x in ("当期首残高","当期末残高"))]
+        rows=[l for l in section.splitlines() if re.match(r"^\s*(?:合\s*計|計)[ \t]+",l)]
+        if len(headers)==1 and len(rows)==1:
+            h,line=headers[0],rows[0]
+            def width(t):
+                return sum(2 if unicodedata.east_asian_width(x) in ("F","W") else 1 for x in t)
+            col0=width(h[:h.index("当期首残高")])
+            col1=width(h[:h.index("当期末残高")])
+            span=width("当期末残高")
+            tokens=list(re.finditer(r"\S+",line))
+            nums=[x for x in tokens if re.fullmatch(r"[0-9][0-9,]*",x[0])]
+            close=[x for x in tokens if col1<=width(line[:x.start()])<col1+span]
+            if (col0 < col1 and len(nums)==1 and len(close)==1 and close[0][0] in ("-","−","―")
+                    and col0<=width(line[:nums[0].start()])<width(line[:nums[0].end()])<=col1):
+                total=[(nums[0][0],"0")]
+    if len(total)!=1:
         return {"bond_scope":"BOND_TOTAL_UNCONFIRMED","bond_pdf_page":page}
     scale={"百万円":1_000_000,"千円":1000,"円":1}[next(iter(units))]
     start,end=[int(v.replace(",",""))*scale for v in total[0]]
@@ -207,7 +226,7 @@ def main():
                   "bonds_yen",row.get("closing_separate_bonds_yen"),"aligned_gap_yen",row.get("aligned_gap_yen"),
                   "labels",row.get("interest_item_labels"))
     for row in out["rows"]:
-        if row.get("bond_scope")=="SEPARATE_BONDS_ADDED" and row.get("status")=="WITHIN_PUBLISHED_PRECISION_TOLERANCE":
+        if row.get("closing_separate_bonds_yen",0)>0 and row.get("status")=="WITHIN_PUBLISHED_PRECISION_TOLERANCE" and row.get("aligned_status")!="WITHIN_PUBLISHED_PRECISION_TOLERANCE":
             print("New scope difference",row["code"],row["aligned_gap_yen"])
     if not any("closing_schedule_yen" in row for row in out["rows"]):
         raise SystemExit("no comparable consolidated schedule")
