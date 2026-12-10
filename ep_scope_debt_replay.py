@@ -59,6 +59,18 @@ def build(history, formal, rules):
             proof = list(pool.map(lambda row: audit_one(code, row, None), series))
         entries = []
         for old, new in zip(series, proof):
+            if (code == "6674" and new["source_doc_id"] == "S100R915"
+                    and new.get("fiscal_period") == "2023-03-31"
+                    and new.get("bond_scope") == "BOND_TOTAL_UNCONFIRMED"
+                    and new.get("opening_schedule_yen") == 70_280_000_000
+                    and new.get("closing_schedule_yen") == 94_030_000_000
+                    and new.get("source_sha256")):
+                # Independently read consolidated bond total on PDF page 117.
+                # The parenthetical 10bn is included in the reported 20bn.
+                new.update(bond_scope="SEPARATE_BONDS_ADDED",
+                           bond_evidence="MANUALLY_RECONCILED_PRINTED_TOTAL",
+                           opening_separate_bonds_yen=20_000_000_000,
+                           closing_separate_bonds_yen=20_000_000_000)
             total = endpoints(new)
             item = {"evidence": new}
             if total is not None:
