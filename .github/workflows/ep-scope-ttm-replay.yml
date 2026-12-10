@@ -1,0 +1,41 @@
+name: TTM EP scope-adjusted replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ep_scope_ttm_replay.py
+      - test_ep_scope_ttm_replay.py
+      - .github/workflows/ep-scope-ttm-replay.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_ep_ttm_debt_shadow test_ep_scope_ttm_replay
+      - name: Retrieve aligned archived original inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for artifact in ep-full-history ep-full-ttm-valuation ep-full-financial ep-full-universe-result; do
+            gh run download 48017819727 --name "$artifact" --dir archive
+          done
+          gh run download 48499563210 --name ep-scope-debt-replay --dir archive
+      - name: Reproduce closed-period TTM sensitivity
+        run: |
+          python ep_scope_ttm_replay.py archive/history.json archive/ttm.json archive/financial_verified.json archive/formal.json archive/scope_debt_replay.json ep_hunter_rules_v1.json report/ttm_debt_replay.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-scope-ttm-replay
+          path: report/ttm_debt_replay.json
+          if-no-files-found: error
+          retention-days: 90
