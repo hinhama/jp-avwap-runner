@@ -7,8 +7,7 @@
   "status_counts": {
     "closed": 12,
     "pending": 1047,
-    "open": 517,
-    "data_error": 1
+    "open": 518
   },
   "groups": {
     "ALL": {
@@ -16,7 +15,7 @@
       "closed": 12,
       "expired": 0,
       "pending": 1047,
-      "open": 517,
+      "open": 518,
       "win_rate": 0.0,
       "expectancy": -0.052000000000000046,
       "profit_factor": 0.0,
@@ -28,8 +27,7 @@
       "status_counts": {
         "closed": 12,
         "pending": 1047,
-        "open": 517,
-        "data_error": 1
+        "open": 518
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -235,7 +233,7 @@
       "closed": 0,
       "expired": 0,
       "pending": 37,
-      "open": 22,
+      "open": 23,
       "win_rate": null,
       "expectancy": null,
       "profit_factor": null,
@@ -243,8 +241,7 @@
       "win_rate_wilson95": null,
       "status_counts": {
         "pending": 37,
-        "open": 22,
-        "data_error": 1
+        "open": 23
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -274,7 +271,7 @@
       "closed": 11,
       "expired": 0,
       "pending": 953,
-      "open": 466,
+      "open": 467,
       "win_rate": 0.0,
       "expectancy": -0.052000000000000046,
       "profit_factor": 0.0,
@@ -286,8 +283,7 @@
       "status_counts": {
         "closed": 11,
         "pending": 953,
-        "open": 466,
-        "data_error": 1
+        "open": 467
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -388,7 +384,7 @@
       "closed": 0,
       "expired": 0,
       "pending": 42,
-      "open": 26,
+      "open": 27,
       "win_rate": null,
       "expectancy": null,
       "profit_factor": null,
@@ -396,8 +392,7 @@
       "win_rate_wilson95": null,
       "status_counts": {
         "pending": 42,
-        "open": 26,
-        "data_error": 1
+        "open": 27
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -443,7 +438,7 @@
       "closed": 12,
       "expired": 0,
       "pending": 1047,
-      "open": 517,
+      "open": 518,
       "win_rate": 0.0,
       "expectancy": -0.052000000000000046,
       "profit_factor": 0.0,
@@ -455,8 +450,7 @@
       "status_counts": {
         "closed": 12,
         "pending": 1047,
-        "open": 517,
-        "data_error": 1
+        "open": 518
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -486,7 +480,7 @@
       "closed": 11,
       "expired": 0,
       "pending": 953,
-      "open": 466,
+      "open": 467,
       "win_rate": 0.0,
       "expectancy": -0.052000000000000046,
       "profit_factor": 0.0,
@@ -498,8 +492,7 @@
       "status_counts": {
         "closed": 11,
         "pending": 953,
-        "open": 466,
-        "data_error": 1
+        "open": 467
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -20961,8 +20954,7 @@
         "HighDividend"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-08:2060",
