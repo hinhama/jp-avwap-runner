@@ -16,6 +16,7 @@ from urllib.request import urlopen
 BASE="https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/"
 MAX=18_000_000
 MARKER=re.compile(r"【\s*借入金等明細表\s*】")
+BOND_MARKER=re.compile(r"【\s*社債明細表\s*】")
 SCOPE=re.compile(r"【\s*(連結附属明細表|附属明細表)\s*】")
 # This dated audited amendment is already reconciled in the repository.
 AMENDMENTS={("9368","2026-03-31"):("S100ZARO","130bd63d476327a2b5a3aeaef31aece0dc70a60bd8d5981ed5c459d02c034471")}
@@ -69,6 +70,41 @@ def extract_schedule(raw):
                    ("割賦未払金","預り保証金","その他有利子負債","コマーシャル・ペーパー","社債") if x in sec])
 
 
+def extract_bond_schedule(raw, borrowing):
+    """Return separate consolidated bonds only when scope/amounts are unambiguous."""
+    s=normal(raw)
+    scoped=[]
+    for m in BOND_MARKER.finditer(s):
+        enclosing=list(SCOPE.finditer(s,0,m.start()))
+        if not enclosing or enclosing[-1][1]!="連結附属明細表":
+            continue
+        section=re.split(r"【|\(注\s*\)",s[m.end():],maxsplit=1)[0]
+        scoped.append((m,section))
+    if len(scoped)!=1:
+        return {"bond_scope":"NO_UNIQUE_CONSOLIDATED_BOND_SCHEDULE"}
+    m,section=scoped[0]
+    page=s[:m.start()].count("\f")+1
+    if re.fullmatch(r"\s*該当事項はありません[。.]?\s*",section):
+        return {"bond_scope":"EXPLICIT_NO_SEPARATE_BONDS","bond_pdf_page":page,
+                "closing_separate_bonds_yen":0}
+    if "社債" in borrowing["interest_item_labels"]:
+        return {"bond_scope":"POTENTIAL_DOUBLE_COUNT","bond_pdf_page":page}
+    if not all(x in section for x in ("当期首残高","当期末残高")):
+        return {"bond_scope":"BOND_COLUMNS_UNCONFIRMED","bond_pdf_page":page}
+    head=re.split(r"(?m)^\s*(?:合\s*計|計)[ \t]+",section,maxsplit=1)[0]
+    units=set(re.findall(r"\(\s*(百万円|千円|円)\s*\)",head))
+    if len(units)!=1:
+        return {"bond_scope":"BOND_UNIT_UNCONFIRMED","bond_pdf_page":page}
+    total=re.findall(r"(?m)^\s*(?:合\s*計|計)[ \t]+(?:[-−―][ \t]+){0,4}"
+                     r"([0-9][0-9,]*)[ \t]+([0-9][0-9,]*)(?:[ \t]+[-−―]){0,6}[ \t]*$",section)
+    if len(total)!=1:
+        return {"bond_scope":"BOND_TOTAL_UNCONFIRMED","bond_pdf_page":page}
+    scale={"百万円":1_000_000,"千円":1000,"円":1}[next(iter(units))]
+    start,end=[int(v.replace(",",""))*scale for v in total[0]]
+    return {"bond_scope":"SEPARATE_BONDS_ADDED","bond_pdf_page":page,
+            "bond_unit_yen":scale,"opening_separate_bonds_yen":start,"closing_separate_bonds_yen":end}
+
+
 def compare(candidate, total, unit):
     if not isinstance(candidate,(int,float)) or isinstance(candidate,bool) or not math.isfinite(candidate) or candidate<0:
         return "ARCHIVED_DEBT_UNAVAILABLE",None
@@ -117,7 +153,13 @@ def audit_one(code,archived,local):
         covers(body,rep["edinetCode"],period)
         evidence=extract_schedule(body)
         status,gap=compare(row["archived_debt_yen"],evidence["closing_schedule_yen"],evidence["unit_yen"])
-        return row|evidence|{"gap_yen":gap,"status":status}
+        bonds=extract_bond_schedule(body,evidence)
+        adj={}
+        if "closing_separate_bonds_yen" in bonds:
+            basis=evidence["closing_schedule_yen"]+bonds["closing_separate_bonds_yen"]
+            normalized,delta=compare(row["archived_debt_yen"],basis,max(evidence["unit_yen"],bonds.get("bond_unit_yen",1)))
+            adj={"aligned_closing_schedule_yen":basis,"aligned_gap_yen":delta,"aligned_status":normalized}
+        return row|evidence|bonds|adj|{"gap_yen":gap,"status":status}
     except AuditIssue as exc:
         return row|{"status":str(exc)}
     except (OSError,ValueError,subprocess.SubprocessError,KeyError):
@@ -137,10 +179,13 @@ def build(history,formal,local):
         return audit_one(code,h[-1],local)
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows=list(pool.map(process,codes))
-    return dict(version="EP_COHORT_DEBT_AUDIT_V1",asof=formal["asof"],attempted=len(rows),counts=dict(Counter(r["status"] for r in rows)),
+    return dict(version="EP_COHORT_DEBT_AUDIT_V2",asof=formal["asof"],attempted=len(rows),counts=dict(Counter(r["status"] for r in rows)),
+                bond_scope_counts=dict(Counter(r.get("bond_scope","BORROWING_BASIS_UNAVAILABLE") for r in rows)),
+                aligned_counts=dict(Counter(r.get("aligned_status","NOT_ALIGNED") for r in rows)),
                 official_pass_count=None,rows=rows,limitations=[
                 "One annual filing per detailed candidate; not a full five-year or interim verification.",
                 "Archive document versions are used except explicitly pinned known amendments.",
+                "Bonds are added only from an unambiguous separate consolidated total, when the borrowing schedule does not mention bonds.",
                 "A gap is an audit lead, not proof of the cause or a change to any grade."])
 
 
@@ -154,9 +199,16 @@ def main():
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print("Cohort audit",json.dumps(out["counts"],sort_keys=True))
+    print("Bond scope",json.dumps(out["bond_scope_counts"],sort_keys=True))
+    print("Aligned audit",json.dumps(out["aligned_counts"],sort_keys=True))
     for row in sorted(out["rows"],key=lambda x:abs(x.get("gap_yen") or 0),reverse=True):
         if row["status"] in ("SCHEDULE_ABOVE_ARCHIVED","SCHEDULE_BELOW_ARCHIVED"):
-            print("Difference",row["code"],row["gap_yen"],row.get("interest_item_labels"))
+            print("Difference",row["code"],row["gap_yen"],"bond_scope",row.get("bond_scope"),
+                  "bonds_yen",row.get("closing_separate_bonds_yen"),"aligned_gap_yen",row.get("aligned_gap_yen"),
+                  "labels",row.get("interest_item_labels"))
+    for row in out["rows"]:
+        if row.get("bond_scope")=="SEPARATE_BONDS_ADDED" and row.get("status")=="WITHIN_PUBLISHED_PRECISION_TOLERANCE":
+            print("New scope difference",row["code"],row["aligned_gap_yen"])
     if not any("closing_schedule_yen" in row for row in out["rows"]):
         raise SystemExit("no comparable consolidated schedule")
 
