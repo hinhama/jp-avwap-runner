@@ -5,9 +5,9 @@
   "cohorts": 2,
   "signal_count": 1068,
   "status_counts": {
+    "closed": 12,
     "pending": 538,
-    "open": 518,
-    "closed": 12
+    "open": 518
   },
   "groups": {
     "ALL": {
@@ -25,9 +25,9 @@
         0.2425007574992425
       ],
       "status_counts": {
+        "closed": 12,
         "pending": 538,
-        "open": 518,
-        "closed": 12
+        "open": 518
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -46,9 +46,9 @@
         0.7934567085261071
       ],
       "status_counts": {
+        "closed": 1,
         "pending": 7,
-        "open": 7,
-        "closed": 1
+        "open": 7
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -118,9 +118,9 @@
         0.3244156195108769
       ],
       "status_counts": {
+        "closed": 8,
         "pending": 88,
-        "open": 81,
-        "closed": 8
+        "open": 81
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -173,9 +173,9 @@
         0.5615060804490177
       ],
       "status_counts": {
+        "closed": 3,
         "pending": 358,
-        "open": 345,
-        "closed": 3
+        "open": 345
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -244,9 +244,9 @@
         0.7934567085261071
       ],
       "status_counts": {
+        "closed": 1,
         "pending": 7,
-        "open": 7,
-        "closed": 1
+        "open": 7
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -265,9 +265,9 @@
         0.2588400172488141
       ],
       "status_counts": {
+        "closed": 11,
         "pending": 486,
-        "open": 467,
-        "closed": 11
+        "open": 467
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -320,9 +320,9 @@
         0.3244156195108769
       ],
       "status_counts": {
+        "closed": 8,
         "pending": 124,
-        "open": 116,
-        "closed": 8
+        "open": 116
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -341,9 +341,9 @@
         0.5615060804490177
       ],
       "status_counts": {
+        "closed": 3,
         "pending": 398,
-        "open": 384,
-        "closed": 3
+        "open": 384
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -379,9 +379,9 @@
         0.7934567085261071
       ],
       "status_counts": {
+        "closed": 1,
         "pending": 42,
-        "open": 41,
-        "closed": 1
+        "open": 41
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -416,9 +416,9 @@
         0.2425007574992425
       ],
       "status_counts": {
+        "closed": 12,
         "pending": 538,
-        "open": 518,
-        "closed": 12
+        "open": 518
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -437,9 +437,9 @@
         0.7934567085261071
       ],
       "status_counts": {
+        "closed": 1,
         "pending": 7,
-        "open": 7,
-        "closed": 1
+        "open": 7
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -458,9 +458,9 @@
         0.2588400172488141
       ],
       "status_counts": {
+        "closed": 11,
         "pending": 486,
-        "open": 467,
-        "closed": 11
+        "open": 467
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -483,6 +483,318 @@
     }
   },
   "results": [
+    {
+      "id": "2026-12-08:3687",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "3687",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 1668.0,
+      "exit": 1584.6,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:4258",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "4258",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 8000.0,
+      "exit": 7600.0,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:4418",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "4418",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 1175.0,
+      "exit": 1116.25,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:6055",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "6055",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 1730.0,
+      "exit": 1643.5,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:6327",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "6327",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 2220.0,
+      "exit": 2109.0,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:6368",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "6368",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 1833.0,
+      "exit": 1741.35,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:6490",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "6490",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 11070.0,
+      "exit": 10516.5,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:6777",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "6777",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 18020.0,
+      "exit": 17119.0,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:6941",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "6941",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 7500.0,
+      "exit": 7125.0,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:6961",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "6961",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 8810.0,
+      "exit": 8369.5,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:7729",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "7729",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 13170.0,
+      "exit": 12511.5,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
+    {
+      "id": "2026-12-08:7826",
+      "signal_date": "2026-12-09",
+      "source_session": "2026-12-08",
+      "regime": "C",
+      "code": "7826",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0,
+      "financing_cost": 0,
+      "calendar_days": 1,
+      "status": "closed",
+      "entry": 8880.0,
+      "exit": 8436.0,
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-10",
+      "reason": "stop",
+      "net_return": -0.052000000000000046
+    },
     {
       "id": "2026-12-09:1379",
       "signal_date": "2026-12-10",
@@ -13143,32 +13455,6 @@
       "status": "open"
     },
     {
-      "id": "2026-12-08:3687",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "3687",
-      "evidence": {
-        "EP": {
-          "grade": "A",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 1668.0,
-      "exit": 1584.6,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
-    },
-    {
       "id": "2026-12-08:3697",
       "signal_date": "2026-12-09",
       "source_session": "2026-12-08",
@@ -14043,32 +14329,6 @@
       "status": "open"
     },
     {
-      "id": "2026-12-08:4258",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "4258",
-      "evidence": {
-        "Fujiko4": {
-          "grade": "ACE",
-          "rule_version": "FUJIKO_4_APPROX_V1"
-        }
-      },
-      "methods": [
-        "Fujiko4"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 8000.0,
-      "exit": 7600.0,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
-    },
-    {
       "id": "2026-12-08:4286",
       "signal_date": "2026-12-09",
       "source_session": "2026-12-08",
@@ -14288,32 +14548,6 @@
       ],
       "independent_count": 1,
       "status": "open"
-    },
-    {
-      "id": "2026-12-08:4418",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "4418",
-      "evidence": {
-        "Fujiko4": {
-          "grade": "ACE",
-          "rule_version": "FUJIKO_4_APPROX_V1"
-        }
-      },
-      "methods": [
-        "Fujiko4"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 1175.0,
-      "exit": 1116.25,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
     },
     {
       "id": "2026-12-08:4432",
@@ -15819,32 +16053,6 @@
       "status": "open"
     },
     {
-      "id": "2026-12-08:6055",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "6055",
-      "evidence": {
-        "EP": {
-          "grade": "S",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 1730.0,
-      "exit": 1643.5,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
-    },
-    {
       "id": "2026-12-08:6058",
       "signal_date": "2026-12-09",
       "source_session": "2026-12-08",
@@ -16197,32 +16405,6 @@
       "status": "open"
     },
     {
-      "id": "2026-12-08:6327",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "6327",
-      "evidence": {
-        "EP": {
-          "grade": "A",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 2220.0,
-      "exit": 2109.0,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
-    },
-    {
       "id": "2026-12-08:6328",
       "signal_date": "2026-12-09",
       "source_session": "2026-12-08",
@@ -16275,32 +16457,6 @@
       ],
       "independent_count": 1,
       "status": "open"
-    },
-    {
-      "id": "2026-12-08:6368",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "6368",
-      "evidence": {
-        "EP": {
-          "grade": "A",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 1833.0,
-      "exit": 1741.35,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
     },
     {
       "id": "2026-12-08:6379",
@@ -16504,32 +16660,6 @@
       ],
       "independent_count": 1,
       "status": "open"
-    },
-    {
-      "id": "2026-12-08:6490",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "6490",
-      "evidence": {
-        "Fujiko4": {
-          "grade": "ACE",
-          "rule_version": "FUJIKO_4_APPROX_V1"
-        }
-      },
-      "methods": [
-        "Fujiko4"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 11070.0,
-      "exit": 10516.5,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
     },
     {
       "id": "2026-12-08:6505",
@@ -16853,32 +16983,6 @@
       "status": "open"
     },
     {
-      "id": "2026-12-08:6777",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "6777",
-      "evidence": {
-        "EP": {
-          "grade": "A",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 18020.0,
-      "exit": 17119.0,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
-    },
-    {
       "id": "2026-12-08:6785",
       "signal_date": "2026-12-09",
       "source_session": "2026-12-08",
@@ -17105,32 +17209,6 @@
       "status": "open"
     },
     {
-      "id": "2026-12-08:6941",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "6941",
-      "evidence": {
-        "EP": {
-          "grade": "A",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 7500.0,
-      "exit": 7125.0,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
-    },
-    {
       "id": "2026-12-08:6947",
       "signal_date": "2026-12-09",
       "source_session": "2026-12-08",
@@ -17183,32 +17261,6 @@
       ],
       "independent_count": 1,
       "status": "open"
-    },
-    {
-      "id": "2026-12-08:6961",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "6961",
-      "evidence": {
-        "EP": {
-          "grade": "A",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 8810.0,
-      "exit": 8369.5,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
     },
     {
       "id": "2026-12-08:6988",
@@ -18074,32 +18126,6 @@
       "status": "open"
     },
     {
-      "id": "2026-12-08:7729",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "7729",
-      "evidence": {
-        "EP": {
-          "grade": "A",
-          "rule_version": "EP_HUNTER_V2_ANNUAL"
-        }
-      },
-      "methods": [
-        "EP"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 13170.0,
-      "exit": 12511.5,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
-    },
-    {
       "id": "2026-12-08:7733",
       "signal_date": "2026-12-09",
       "source_session": "2026-12-08",
@@ -18270,32 +18296,6 @@
       ],
       "independent_count": 1,
       "status": "open"
-    },
-    {
-      "id": "2026-12-08:7826",
-      "signal_date": "2026-12-09",
-      "source_session": "2026-12-08",
-      "regime": "C",
-      "code": "7826",
-      "evidence": {
-        "Kabu-oji": {
-          "grade": "A_PROXY",
-          "rule_version": "KABUOJI_PROXY_V1"
-        }
-      },
-      "methods": [
-        "Kabu-oji"
-      ],
-      "independent_count": 0,
-      "financing_cost": 0,
-      "calendar_days": 1,
-      "status": "closed",
-      "entry": 8880.0,
-      "exit": 8436.0,
-      "entry_date": "2026-12-10",
-      "exit_date": "2026-12-10",
-      "reason": "stop",
-      "net_return": -0.052000000000000046
     },
     {
       "id": "2026-12-08:7832",
