@@ -21,9 +21,9 @@
   "account_data_status": "NOT_PROVIDED",
   "new_credit_capacity": null,
   "new_order_notional": 0,
-  "attempted": 20,
+  "attempted": 33,
   "timing_counts": {
-    "DEFER_MARKET_OR_CREDIT_UNKNOWN": 20
+    "DEFER_MARKET_OR_CREDIT_UNKNOWN": 33
   },
   "rows": [
     {
@@ -69,6 +69,20 @@
       "buy_permission": false
     },
     {
+      "code": "3563",
+      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
       "code": "3626",
       "name": "ＴＩＳＩ",
       "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
@@ -83,8 +97,78 @@
       "buy_permission": false
     },
     {
+      "code": "3941",
+      "name": "レンゴー",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
       "code": "8060",
       "name": "キヤノンマーケティングジャパン",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "8253",
+      "name": "クレディセゾン",
       "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
       "sizing": {
         "status": "HOLD",
@@ -113,6 +197,20 @@
     {
       "code": "1926",
       "name": "ライト工業",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "141A",
+      "name": "トライアルホールディングス",
       "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
       "sizing": {
         "status": "HOLD",
@@ -167,6 +265,20 @@
       "buy_permission": false
     },
     {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
       "code": "8157",
       "name": "都築電気",
       "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
@@ -195,8 +307,78 @@
       "buy_permission": false
     },
     {
+      "code": "9962",
+      "name": "ミスミグループ本社",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "6473",
+      "name": "ジェイテクト",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
       "code": "3547",
       "name": "ユニシアホールディングス",
+      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
+      "sizing": {
+        "status": "HOLD",
+        "shares": null,
+        "notional": null,
+        "planned_loss": null,
+        "buy_permission": false,
+        "reason": "market_gate"
+      },
+      "buy_permission": false
+    },
+    {
+      "code": "5013",
+      "name": "ユシロ",
       "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
       "sizing": {
         "status": "HOLD",
