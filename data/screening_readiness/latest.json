@@ -18,9 +18,9 @@
       "valid": true
     },
     "analyst": {
-      "asof": "2026-12-09",
+      "asof": "2026-12-10",
       "universe": 3689,
-      "valid": false
+      "valid": true
     }
   },
   "research_regime": "C",
@@ -130,24 +130,29 @@
       ]
     },
     "AnalystHunter": {
-      "data_status": "INPUT_NOT_READY",
+      "data_status": "FULL_RESEARCH_INPUT",
       "sources": [
         "analyst"
       ],
-      "research_observations": null,
+      "research_observations": {
+        "eligible": 3638,
+        "basic_gate": 114,
+        "consensus_usable": 602,
+        "revision_1m": 0,
+        "revision_3m": 0
+      },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
       "blockers": [
         "verified_target_revision_history",
         "verified_share_basis",
-        "formal_fundamental_and_technical_score",
-        "missing_stale_or_partial_source"
+        "formal_fundamental_and_technical_score"
       ]
     }
   },
   "official_pass_count": null,
   "formal_buy_permission": null,
-  "research_inputs_ready": 5,
+  "research_inputs_ready": 6,
   "formal_methods_ready": 0,
   "notes": "Missing evidence is not zero passes. Published full indices preferred over pilot receipts. Analyst receipt must itself be full; a pilot is rejected."
 }
