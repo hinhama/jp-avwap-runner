@@ -1,17 +1,17 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-10",
-  "observed_at": "2026-12-11T02:19:55.459131+09:00",
+  "observed_at": "2026-12-11T03:22:13.442734+09:00",
   "regime": "C",
-  "attempted": 20,
+  "attempted": 31,
   "raw_usable": 0,
   "raw_plan_count": 0,
   "earnings_counts": {
-    "UNKNOWN": 15,
-    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 5
+    "UNKNOWN": 16,
+    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 15
   },
   "timing_counts": {
-    "DEFER_MARKET": 20
+    "DEFER_MARKET": 31
   },
   "top5": [
     {
@@ -78,6 +78,29 @@
       "raw_error": "missing_raw_sessions"
     },
     {
+      "code": "3563",
+      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-05"
+        ],
+        "sessions_to_earliest": 38
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
       "code": "3626",
       "name": "ＴＩＳＩ",
       "rank_score": 54,
@@ -93,29 +116,6 @@
           "2027-02-03"
         ],
         "sessions_to_earliest": 36
-      },
-      "timing": "DEFER_MARKET",
-      "buy_permission": false,
-      "broker_price_verified": false,
-      "official_earnings_verified": false,
-      "raw_error": "missing_raw_sessions"
-    },
-    {
-      "code": "8060",
-      "name": "キヤノンマーケティングジャパン",
-      "rank_score": 54,
-      "raw_price_status": "UNAVAILABLE",
-      "raw_close": null,
-      "raw_features": null,
-      "raw_levels": null,
-      "plan_blocker": "raw_price_unavailable",
-      "earnings": {
-        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
-        "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [
-          "2027-01-27"
-        ],
-        "sessions_to_earliest": 31
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -190,6 +190,29 @@
       "raw_error": "missing_raw_sessions"
     },
     {
+      "code": "3563",
+      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-05"
+        ],
+        "sessions_to_earliest": 38
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
       "code": "3626",
       "name": "ＴＩＳＩ",
       "rank_score": 54,
@@ -213,6 +236,98 @@
       "raw_error": "missing_raw_sessions"
     },
     {
+      "code": "3941",
+      "name": "レンゴー",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 36
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-09"
+        ],
+        "sessions_to_earliest": 40
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-04"
+        ],
+        "sessions_to_earliest": 37
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-01"
+        ],
+        "sessions_to_earliest": 34
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
       "code": "8060",
       "name": "キヤノンマーケティングジャパン",
       "rank_score": 54,
@@ -228,6 +343,29 @@
           "2027-01-27"
         ],
         "sessions_to_earliest": 31
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "8253",
+      "name": "クレディセゾン",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 42
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -260,6 +398,27 @@
       "code": "1926",
       "name": "ライト工業",
       "rank_score": 51,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "141A",
+      "name": "トライアルホールディングス",
+      "rank_score": 50,
       "raw_price_status": "UNAVAILABLE",
       "raw_close": null,
       "raw_features": null,
@@ -377,6 +536,98 @@
         "source": "Yahoo Finance calendar; not primary IR",
         "dates": [],
         "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "9962",
+      "name": "ミスミグループ本社",
+      "rank_score": 45,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-05"
+        ],
+        "sessions_to_earliest": 38
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "rank_score": 44,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 42
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "rank_score": 44,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-29"
+        ],
+        "sessions_to_earliest": 33
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "missing_raw_sessions"
+    },
+    {
+      "code": "6473",
+      "name": "ジェイテクト",
+      "rank_score": 44,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-02"
+        ],
+        "sessions_to_earliest": 35
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
