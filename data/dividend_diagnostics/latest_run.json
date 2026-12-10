@@ -1,29 +1,28 @@
 {
-  "run_id": "48427001026",
-  "sha": "7dc20879328699ecf393b88db511202535154917",
-  "event": "push",
-  "recorded_at": "2026-12-09T23:11:52.917996+00:00",
+  "run_id": "48596659959",
+  "sha": "35f62b3328f747c325c79ea39f2504e5a3736e22",
+  "event": "schedule",
+  "recorded_at": "2026-12-10T16:58:09.397427+00:00",
   "tests": "success",
   "universe": "success",
-  "collector": "success",
-  "publish": "success",
+  "collector": "failure",
+  "publish": "skipped",
   "summary": {
-    "asof": "2026-12-09",
+    "asof": "2026-12-10",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
     "attempted": 3689,
-    "usable": 3572,
-    "unavailable": 117,
-    "watch_count": 1590,
+    "usable": 0,
+    "unavailable": 3689,
+    "watch_count": 0,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
     "coverage": "FULL_ATTEMPT",
     "failure_reasons": {
-      "no complete annual yield window": 56,
-      "short price history": 60,
-      "stale close": 1
+      "stale close": 3682,
+      "short price history": 7
     },
     "provider_outage": false,
     "market_overlay_error": null,
@@ -36,49 +35,50 @@
     },
     "candidate_source_errors": {},
     "candidate_join_counts": {
-      "tdnet_documents": 2943,
+      "tdnet_documents": 3019,
       "annual_documents": 2097,
       "annual_candidate": 2097,
       "forecast_conflict": 13,
       "component_candidates": 35,
-      "forecast_total_dps_candidate": 2250
+      "forecast_total_dps_candidate": 2300
     },
     "readiness": {
       "official_pass_count": null,
       "review_required": 3689,
       "observed_counts": {
-        "price_history": 3572,
-        "tdnet_document": 2943,
+        "tdnet_document": 3019,
         "annual_report": 2097,
-        "total_forecast": 2250,
+        "total_forecast": 2300,
         "cashflow_candidate": 1264,
-        "policy_candidate": 994
+        "policy_candidate": 999
       },
       "missing_counts": {
-        "aligned_avwap": 2934,
         "formal_rule_and_market_gate_validation": 3689,
+        "valid_price_history": 3689,
         "verified_current_company_disclosure": 3689,
         "verified_dividend_safety": 3689,
         "verified_latest_ordinary_dps": 3689,
         "verified_ordinary_yield_history": 3689,
-        "resolve_forecast_conflict": 13,
-        "valid_price_history": 117
+        "aligned_avwap": 2899,
+        "resolve_forecast_conflict": 13
       },
-      "three_source_overlap": 1988
+      "three_source_overlap": 0
     },
-    "history_saved": 3572,
+    "history_saved": 0,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-09": 3688,
+      "2026-12-09": 3681,
+      "2026-12-10": 7,
       "2026-11-30": 1
     },
     "recent_windows_observed_dates": {
+      "raw_recent_exact_session 2026-12-09": 3681,
+      "raw_recent_relative_range 2026-12-09": 3681,
       "raw_recent_exact_session 2026-11-30": 1,
       "raw_recent_relative_range 2026-11-30": 1
     },
     "history_sources": {
-      "batch_explicit_range": 3572,
-      "unavailable": 117
+      "unavailable": 3689
     }
   }
 }
