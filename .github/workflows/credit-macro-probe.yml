@@ -1,0 +1,36 @@
+name: Credit macro source probe
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 22 * * 0-4'
+  push:
+    branches: [main]
+    paths:
+      - credit_macro_probe.py
+      - test_credit_macro_probe.py
+      - .github/workflows/credit-macro-probe.yml
+permissions:
+  contents: read
+concurrency:
+  group: credit-macro-source-probe
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars pandas lxml
+      - run: python -m unittest -v test_credit_macro_probe
+      - run: python credit_macro_probe.py --output report/credit_macro_sources.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: credit-macro-sources
+          path: report/credit_macro_sources.json
+          if-no-files-found: error
+          retention-days: 14
