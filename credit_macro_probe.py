@@ -88,7 +88,7 @@ def parse_boj_pdf(text,day):
     if (not re.search(marker,text,re.I) or not re.search(r"Bank\s+of\s+Japan",text,re.I)
             or not re.search(r"US\s+dollar\s*/\s*yen",text,re.I)):
         raise ValueError("boj_pdf_identity_unconfirmed")
-    rows=re.findall(r"(?im)\bAt[ \t]+17\s*:\s*00[ \t]*JST[ \t]+([0-9]+\.[0-9]{2})[ \t]*[-–−‐][ \t]*([0-9]{2})(?=[ \t]|$)",text)
+    rows=re.findall(r"(?im)(?:\bAt[ \t]+17[ \t]*:[ \t]*00[ \t]*JST|^[ \t]*17[ \t]*:[ \t]*00[ \t]*時点)[ \t]+([0-9]+\.[0-9]{2})[ \t]*[-–−‐][ \t]*([0-9]{2})(?=[ \t]|$)",text)
     if len(rows)!=1:
         raise ValueError("boj_pdf_quote_unconfirmed")
     left,right=rows[0]
