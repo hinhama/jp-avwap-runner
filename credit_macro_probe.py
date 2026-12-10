@@ -7,6 +7,7 @@ import json
 import math
 import re
 import subprocess
+import unicodedata
 from pathlib import Path
 from statistics import fmean
 from urllib.request import Request, urlopen
@@ -82,10 +83,12 @@ def parse_boj(raw):
 
 def parse_boj_pdf(text,day):
     d=datetime.strptime(day,"%Y-%m-%d")
-    marker=f"{d.strftime('%B')} {d.day}, {d.year}"
-    if marker not in text or "Bank of Japan" not in text or "US dollar/yen" not in text:
+    text=unicodedata.normalize("NFKC",text)
+    marker=rf"{d.strftime('%B')}\s+0?{d.day}\s*,\s*{d.year}\b"
+    if (not re.search(marker,text,re.I) or not re.search(r"Bank\s+of\s+Japan",text,re.I)
+            or not re.search(r"US\s+dollar\s*/\s*yen",text,re.I)):
         raise ValueError("boj_pdf_identity_unconfirmed")
-    rows=re.findall(r"(?m)^\s*At 17:00 JST[ \t]+([0-9]+\.[0-9]{2})\s*[-–]\s*([0-9]{2})[ \t]+",text)
+    rows=re.findall(r"(?im)\bAt[ \t]+17\s*:\s*00[ \t]*JST[ \t]+([0-9]+\.[0-9]{2})[ \t]*[-–−‐][ \t]*([0-9]{2})(?=[ \t]|$)",text)
     if len(rows)!=1:
         raise ValueError("boj_pdf_quote_unconfirmed")
     left,right=rows[0]
@@ -159,7 +162,7 @@ def collect(now):
                     try:
                         return d,boj_daily(d),None
                     except (OSError,ValueError,subprocess.SubprocessError) as ex:
-                        return d,None,type(ex).__name__
+                        return d,None,type(ex).__name__+":"+str(ex)[:90]
                 with ThreadPoolExecutor(max_workers=3) as boj_pool:
                     for d,pair,error in boj_pool.map(pdf_if_available,[d for d in dates if rows.get(d) is None]):
                         if error:

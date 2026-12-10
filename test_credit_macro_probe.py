@@ -17,7 +17,7 @@ class ProbeTest(unittest.TestCase):
         self.assertEqual(parse_boj(h),{"2026-12-08":160.53})
 
     def test_boj_daily_uses_17h_bid_ask_and_same_date(self):
-        report="Bank of Japan US dollar/yen December 9, 2026\nAt 9:00 JST 160.73-76 1.08\nAt 17:00 JST 161.21-23 1.08"
+        report="Bank  of  Japan US dollar / yen December  9,  2026\nAt 9:00 JST 160.73-76 1.08\n  At 17:00 JST 161.21−23 1.08"
         self.assertEqual(parse_boj_pdf(report,"2026-12-09"),161.22)
         with self.assertRaises(ValueError):
             parse_boj_pdf(report,"2026-12-10")
