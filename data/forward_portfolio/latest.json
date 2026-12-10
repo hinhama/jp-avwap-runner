@@ -2,7 +2,7 @@
   "version": "OPERATIONAL_PORTFOLIO_V1",
   "asof": "2026-12-11",
   "price_cutoff": "2026-12-10",
-  "cohorts": 2,
+  "cohorts": 3,
   "sessions": 2,
   "codes_requested": 20,
   "errors": {},
@@ -36,7 +36,7 @@
         "entered": 3,
         "position_limit_skipped": 7
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
@@ -72,7 +72,7 @@
         "entered": 3,
         "position_limit_skipped": 7
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
@@ -174,7 +174,7 @@
         "entered": 3,
         "position_limit_skipped": 7
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
@@ -210,7 +210,7 @@
         "entered": 3,
         "position_limit_skipped": 7
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
@@ -312,7 +312,7 @@
         "entered": 3,
         "position_limit_skipped": 7
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
@@ -348,7 +348,7 @@
         "entered": 3,
         "position_limit_skipped": 7
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
