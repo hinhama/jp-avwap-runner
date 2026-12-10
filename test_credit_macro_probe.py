@@ -1,5 +1,5 @@
 import unittest
-from credit_macro_probe import audit,parse_csv,parse_boj
+from credit_macro_probe import audit,parse_csv,parse_boj,parse_boj_pdf
 
 class ProbeTest(unittest.TestCase):
     def test_consecutive_window_does_not_forward_fill(self):
@@ -15,3 +15,9 @@ class ProbeTest(unittest.TestCase):
     def test_boj_keeps_17h_column(self):
         h='<table><tr><td>code</td><td>FXERD04</td><td>FXERD05</td></tr><tr><td>2026/12/08</td><td>160.53</td><td>160.35</td></tr></table>'
         self.assertEqual(parse_boj(h),{"2026-12-08":160.53})
+
+    def test_boj_daily_uses_17h_bid_ask_and_same_date(self):
+        report="Bank of Japan US dollar/yen December 9, 2026\nAt 9:00 JST 160.73-76 1.08\nAt 17:00 JST 161.21-23 1.08"
+        self.assertEqual(parse_boj_pdf(report,"2026-12-09"),161.22)
+        with self.assertRaises(ValueError):
+            parse_boj_pdf(report,"2026-12-10")

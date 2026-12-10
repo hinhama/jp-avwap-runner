@@ -5,6 +5,8 @@ from datetime import datetime, timedelta
 from io import StringIO
 import json
 import math
+import re
+import subprocess
 from pathlib import Path
 from statistics import fmean
 from urllib.request import Request, urlopen
@@ -16,16 +18,20 @@ import pandas as pd
 US=ZoneInfo("America/New_York")
 JP=ZoneInfo("Asia/Tokyo")
 BOJ="https://www.stat-search.boj.or.jp/ssi/mtshtml/fm08_d_1_en.html"
+BOJ_PDF="https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx{day}.pdf"
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start}&coed={end}"
 TREASURY="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
 MAX_BYTES=9_000_000
 
-def fetch(url):
+def fetch_bytes(url):
     with urlopen(Request(url,headers={"User-Agent":"jp-avwap-runner macro evidence diagnostic/1.0"}),timeout=12) as f:
         raw=f.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:
         raise ValueError("source_too_large")
-    return raw.decode("utf-8-sig")
+    return raw
+
+def fetch(url):
+    return fetch_bytes(url).decode("utf-8-sig")
 
 def positive(value):
     try:
@@ -74,6 +80,31 @@ def parse_boj(raw):
         raise ValueError("boj_17h_series_unconfirmed")
     return matches[0]
 
+def parse_boj_pdf(text,day):
+    d=datetime.strptime(day,"%Y-%m-%d")
+    marker=f"{d.strftime('%B')} {d.day}, {d.year}"
+    if marker not in text or "Bank of Japan" not in text or "US dollar/yen" not in text:
+        raise ValueError("boj_pdf_identity_unconfirmed")
+    rows=re.findall(r"(?m)^\s*At 17:00 JST[ \t]+([0-9]+\.[0-9]{2})\s*[-–]\s*([0-9]{2})[ \t]+",text)
+    if len(rows)!=1:
+        raise ValueError("boj_pdf_quote_unconfirmed")
+    left,right=rows[0]
+    bid=float(left)
+    ask=float(left.split(".")[0]+"."+right)
+    if ask<bid:
+        ask+=1
+    if not 0<=ask-bid<=.20:
+        raise ValueError("boj_pdf_spread_invalid")
+    return round((bid+ask)/2,3)
+
+def boj_daily(day):
+    url=BOJ_PDF.format(day=day[2:].replace("-",""))
+    pdf=fetch_bytes(url)
+    if not pdf.startswith(b"%PDF"):
+        raise ValueError("boj_daily_not_pdf")
+    proc=subprocess.run(["pdftotext","-layout","-","-"],input=pdf,capture_output=True,timeout=10,check=True)
+    return parse_boj_pdf(proc.stdout.decode("utf-8"),day),url
+
 def sessions(calendar,day,count):
     c=xc.get_calendar(calendar)
     last=c.date_to_session(day.isoformat(),direction="previous")
@@ -116,9 +147,30 @@ def collect(now):
     def worker(item):
         name,(url,dates,key)=item
         try:
-            body=fetch(url)
-            rows=(parse_boj(body) if key=="BOJ" else parse_csv(body,"10 Yr",True) if name=="us10y_treasury" else parse_csv(body,key))
-            result=audit(rows,dates,name)
+            if key=="BOJ":
+                errors={}
+                try:
+                    rows=parse_boj(fetch(url))
+                except Exception as ex:
+                    rows={}
+                    errors["table"]=type(ex).__name__
+                used={}
+                def pdf_if_available(d):
+                    try:
+                        return d,boj_daily(d),None
+                    except (OSError,ValueError,subprocess.SubprocessError) as ex:
+                        return d,None,type(ex).__name__
+                with ThreadPoolExecutor(max_workers=3) as boj_pool:
+                    for d,pair,error in boj_pool.map(pdf_if_available,[d for d in dates if rows.get(d) is None]):
+                        if error:
+                            errors[d]=error
+                        else:
+                            rows[d],used[d]=pair
+                result=audit(rows,dates,name)|dict(daily_pdf_sources=used,unavailable_fallbacks=errors)
+            else:
+                body=fetch(url)
+                rows=parse_csv(body,"10 Yr",True) if name=="us10y_treasury" else parse_csv(body,key)
+                result=audit(rows,dates,name)
         except Exception as ex:
             result=dict(status="SOURCE_UNAVAILABLE",reason=type(ex).__name__+":"+str(ex)[:140],
                         expected_observation_date=dates[-1])
