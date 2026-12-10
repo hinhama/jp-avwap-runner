@@ -1,10 +1,10 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-10",
-  "observed_at": "2026-12-11T08:04:11.947835+09:00",
+  "observed_at": "2026-12-11T08:11:27.827814+09:00",
   "regime": "C",
   "attempted": 31,
-  "raw_usable": 30,
+  "raw_usable": 31,
   "raw_plan_count": 2,
   "earnings_counts": {
     "UNKNOWN": 16,
@@ -474,11 +474,22 @@
       "code": "3941",
       "name": "レンゴー",
       "rank_score": 54,
-      "raw_price_status": "UNAVAILABLE",
-      "raw_close": null,
-      "raw_features": null,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1564.0,
+      "raw_features": {
+        "close": 1564.0,
+        "atr14": 38.357142857142854,
+        "prior10_low": 1480.0,
+        "prior20_high": 1582.5,
+        "ma": {
+          "25": 1515.44
+        },
+        "turnover20": 1595025577.5,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
       "raw_levels": null,
-      "plan_blocker": "raw_price_unavailable",
+      "plan_blocker": "overhead_resistance",
       "earnings": {
         "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
         "source": "Yahoo Finance calendar; not primary IR",
@@ -490,8 +501,7 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false,
-      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
+      "official_earnings_verified": false
     },
     {
       "code": "6098",
