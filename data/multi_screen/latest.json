@@ -6,13 +6,15 @@
     "technical": {
       "state": "READY",
       "asof": "2026-12-10",
-      "rows": 2057,
+      "rows": 2062,
       "scope": "PUBLISHED_WATCH_ROWS",
       "universe": 3689,
       "note": "Non-watch technical rows are not stored; missing prices and overlays remain unknown."
     },
     "EP": {
-      "state": "STALE_OR_INCOMPLETE"
+      "state": "READY",
+      "asof": "2026-12-10",
+      "rows": 80
     },
     "dividend": {
       "state": "STALE_OR_INCOMPLETE",
@@ -40,40 +42,272 @@
     "timing": {},
     "candidates": []
   },
-  "overlap_count": 45,
+  "overlap_count": 71,
   "method_counts": {
-    "Fujiko4": 45,
-    "Pattern-0": 45
+    "EP": 24,
+    "Fujiko4": 68,
+    "Kabu-oji": 5,
+    "2W": 2,
+    "Pattern-0": 48
   },
   "top10": [
     {
-      "code": "4712",
-      "name": "ＫｅｙＨｏｌｄｅｒ",
-      "close": 1081.0,
+      "code": "4498",
+      "name": "サイバートラスト",
+      "close": 2260.0,
       "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.0332539668851152,
+          "roic": 0.7474802020965838
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 99.23599320882852
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": "A+",
+      "relative_strength20": 0.27504283156877696,
+      "turnover20": 9382148705.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4658",
+      "name": "日本空調サービス",
+      "close": 1662.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03687644320658235,
+          "roic": 0.14409717719275494
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 82.79569892473118
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.18762079451863545,
+      "turnover20": 279230525.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8060",
+      "name": "キヤノンマーケティングジャパン",
+      "close": 4352.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03342538310726404,
+          "roic": 0.15266373319940332
+        },
         "Fujiko4": {
           "tier": "OPERATIONAL",
           "label": "ACE",
           "sepa_count": 8,
           "timing": "DEFER_MARKET",
-          "rsr_proxy": 96.17996604414262
+          "rsr_proxy": 90.97340124504811
         },
-        "Pattern-0": {
+        "Kabu-oji": {
           "tier": "OPERATIONAL",
-          "label": "P4",
-          "score": 75.15,
-          "grade": "B+",
+          "label": "S_PROXY",
+          "score": 56,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.15659907822912156,
+      "turnover20": 1494314945.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1926",
+      "name": "ライト工業",
+      "close": 1039.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.05915945547893952,
+          "roic": 0.20018619806819504
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 80.4753820033956
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.15517792613354375,
+      "turnover20": 741049225.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3626",
+      "name": "ＴＩＳＩ",
+      "close": 4727.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.038196108349845784,
+          "roic": 0.1852357264108697
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 92.2184493491794
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.14755098761927177,
+      "turnover20": 3171874615.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3046",
+      "name": "ジンズホールディングス",
+      "close": 7670.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.04122139715893181,
+          "roic": 0.3780640839566819
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 93.2088285229202
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.14156301517869663,
+      "turnover20": 1240813300.0,
+      "buy_permission": false
+    },
+    {
+      "code": "212A",
+      "name": "フィットイージー",
+      "close": 2928.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.032261695470468484,
+          "roic": 0.7432113093406498
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 86.38936049801924
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.13827780028735548,
+      "turnover20": 375812340.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1961",
+      "name": "三機工業",
+      "close": 2672.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03748098321002647,
+          "roic": 0.220493403471265
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 89.55857385398981
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.1343631619561605,
+      "turnover20": 1396628985.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8157",
+      "name": "都築電気",
+      "close": 4245.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 82.59762308998302
+        },
+        "2W": {
+          "tier": "OPERATIONAL",
+          "label": "A+",
+          "score": 92,
           "timing": "DEFER_MARKET",
           "levels": {
-            "entry_proxy": 1081.0,
-            "confirmation": 1099.0,
-            "structural_invalid": 1078.0,
-            "sl_proxy": 1077.2428571428572,
-            "tp1_proxy": 1120.0,
-            "tp2_proxy": 1130.5,
-            "rr_proxy": 10.380228136882417,
-            "rr_at_least_2": true,
-            "decision": "diagnostic_only"
+            "limit": 4245.0,
+            "stop": 4114.285714285715,
+            "target": 4506.428571428571,
+            "rr": 2,
+            "entry_sessions": 3,
+            "hold_sessions": 10,
+            "basis": "existing_price_replay_proxy"
           }
         }
       },
@@ -81,311 +315,652 @@
       "operational_count": 2,
       "research_count": 0,
       "overlap_count": 2,
-      "avwap_research_grade": "A",
-      "relative_strength20": 0.018331350058378604,
-      "turnover20": 146242085.0,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.089426068303188,
+      "turnover20": 109635250.0,
       "buy_permission": false
     },
     {
-      "code": "6501",
-      "name": "日立製作所",
-      "close": 5593.0,
+      "code": "3547",
+      "name": "ユニシアホールディングス",
+      "close": 2030.0,
       "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03254548033448254,
+          "roic": 0.30581090535836064
+        },
         "Fujiko4": {
           "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
+          "label": "A",
+          "sepa_count": 7,
           "timing": "DEFER_MARKET",
-          "rsr_proxy": 78.57951329937748
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P3_RESEARCH",
-              "rr": 3.844022368885094
-            }
-          ]
+          "rsr_proxy": 79.2303338992643
         }
       },
       "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
+      "operational_count": 2,
+      "research_count": 0,
       "overlap_count": 2,
       "avwap_research_grade": null,
-      "relative_strength20": 0.15699793697058784,
-      "turnover20": 61215455095.0,
-      "buy_permission": false
-    },
-    {
-      "code": "4088",
-      "name": "エア・ウォーター",
-      "close": 3240.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 94.368986983588
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P4_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P4_RESEARCH",
-              "rr": 2.2301188579830966
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.14522146427389782,
-      "turnover20": 1863481145.0,
-      "buy_permission": false
-    },
-    {
-      "code": "1721",
-      "name": "コムシスホールディングス",
-      "close": 5630.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 80.3056027164686
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P3_RESEARCH",
-              "rr": 2.9455029384808395
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.11358454278231744,
-      "turnover20": 2188936420.0,
-      "buy_permission": false
-    },
-    {
-      "code": "2587",
-      "name": "サントリービバレッジ＆フード",
-      "close": 5274.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 86.10639501980758
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "bull_flag",
-              "stage": "P3_RESEARCH",
-              "rr": 2.9270924664463482
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.10756543219218173,
-      "turnover20": 5609798615.0,
-      "buy_permission": false
-    },
-    {
-      "code": "2108",
-      "name": "ニッテン",
-      "close": 1893.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 92.98245614035088
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P3_RESEARCH",
-              "rr": 7.130925865283335
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.10639314499986008,
-      "turnover20": 132301885.0,
-      "buy_permission": false
-    },
-    {
-      "code": "2175",
-      "name": "エス・エム・エス",
-      "close": 2625.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 95.98189020939445
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P3_RESEARCH",
-              "rr": 16.762936221419903
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": "A+",
-      "relative_strength20": 0.09355440257484893,
-      "turnover20": 874670575.0,
-      "buy_permission": false
-    },
-    {
-      "code": "2593",
-      "name": "伊藤園",
-      "close": 3524.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 87.54951895868705
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P4_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P4_RESEARCH",
-              "rr": 2.5958975547572205
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.09315901232447543,
-      "turnover20": 1436976415.0,
-      "buy_permission": false
-    },
-    {
-      "code": "3397",
-      "name": "トリドールホールディングス",
-      "close": 5230.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 92.19015280135824
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "bull_flag",
-              "stage": "P3_RESEARCH",
-              "rr": 4.088203177286986
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.08783948259164909,
-      "turnover20": 2911795120.0,
-      "buy_permission": false
-    },
-    {
-      "code": "1982",
-      "name": "日比谷総合設備",
-      "close": 3340.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "DEFER_MARKET",
-          "rsr_proxy": 88.59649122807018
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P3_RESEARCH",
-              "rr": 2.134396622493257
-            }
-          ]
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.0840269202211803,
-      "turnover20": 300617815.0,
+      "relative_strength20": 0.08360030916892014,
+      "turnover20": 146106187.57080078,
       "buy_permission": false
     }
   ],
   "rows": [
     {
+      "code": "4498",
+      "name": "サイバートラスト",
+      "close": 2260.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.0332539668851152,
+          "roic": 0.7474802020965838
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 99.23599320882852
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": "A+",
+      "relative_strength20": 0.27504283156877696,
+      "turnover20": 9382148705.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4658",
+      "name": "日本空調サービス",
+      "close": 1662.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03687644320658235,
+          "roic": 0.14409717719275494
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 82.79569892473118
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.18762079451863545,
+      "turnover20": 279230525.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8060",
+      "name": "キヤノンマーケティングジャパン",
+      "close": 4352.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03342538310726404,
+          "roic": 0.15266373319940332
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 90.97340124504811
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 56,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.15659907822912156,
+      "turnover20": 1494314945.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1926",
+      "name": "ライト工業",
+      "close": 1039.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.05915945547893952,
+          "roic": 0.20018619806819504
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 80.4753820033956
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.15517792613354375,
+      "turnover20": 741049225.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3626",
+      "name": "ＴＩＳＩ",
+      "close": 4727.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.038196108349845784,
+          "roic": 0.1852357264108697
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 92.2184493491794
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.14755098761927177,
+      "turnover20": 3171874615.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3046",
+      "name": "ジンズホールディングス",
+      "close": 7670.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.04122139715893181,
+          "roic": 0.3780640839566819
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 93.2088285229202
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.14156301517869663,
+      "turnover20": 1240813300.0,
+      "buy_permission": false
+    },
+    {
+      "code": "212A",
+      "name": "フィットイージー",
+      "close": 2928.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.032261695470468484,
+          "roic": 0.7432113093406498
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 86.38936049801924
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.13827780028735548,
+      "turnover20": 375812340.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1961",
+      "name": "三機工業",
+      "close": 2672.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03748098321002647,
+          "roic": 0.220493403471265
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 89.55857385398981
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.1343631619561605,
+      "turnover20": 1396628985.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8157",
+      "name": "都築電気",
+      "close": 4245.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 82.59762308998302
+        },
+        "2W": {
+          "tier": "OPERATIONAL",
+          "label": "A+",
+          "score": 92,
+          "timing": "DEFER_MARKET",
+          "levels": {
+            "limit": 4245.0,
+            "stop": 4114.285714285715,
+            "target": 4506.428571428571,
+            "rr": 2,
+            "entry_sessions": 3,
+            "hold_sessions": 10,
+            "basis": "existing_price_replay_proxy"
+          }
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.089426068303188,
+      "turnover20": 109635250.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3547",
+      "name": "ユニシアホールディングス",
+      "close": 2030.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03254548033448254,
+          "roic": 0.30581090535836064
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 79.2303338992643
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.08360030916892014,
+      "turnover20": 146106187.57080078,
+      "buy_permission": false
+    },
+    {
+      "code": "9889",
+      "name": "ＪＢＣＣホールディングス",
+      "close": 2157.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.040299115815880436,
+          "roic": 0.5893591293833131
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 97.99094510469722
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 48,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.07953687070483761,
+      "turnover20": 1212363550.0,
+      "buy_permission": false
+    },
+    {
+      "code": "2767",
+      "name": "円谷フィールズホールディングス",
+      "close": 2499.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.07542428645842884,
+          "roic": 0.3449810873369841
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 96.71760045274476
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 53,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.07653967139065498,
+      "turnover20": 659906770.0,
+      "buy_permission": false
+    },
+    {
+      "code": "5288",
+      "name": "アジアパイルホールディングス",
+      "close": 1557.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 75.09903791737408
+        },
+        "2W": {
+          "tier": "OPERATIONAL",
+          "label": "A+",
+          "score": 92,
+          "timing": "DEFER_MARKET",
+          "levels": {
+            "limit": 1557.0,
+            "stop": 1514.0357142857142,
+            "target": 1642.9285714285716,
+            "rr": 2,
+            "entry_sessions": 3,
+            "hold_sessions": 10,
+            "basis": "existing_price_replay_proxy"
+          }
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.07218717530870578,
+      "turnover20": 217247595.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6745",
+      "name": "ホーチキ",
+      "close": 2267.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.04227818288396482,
+          "roic": 0.2088413088895207
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 92.52971137521222
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.07024925029417894,
+      "turnover20": 299178040.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7239",
+      "name": "タチエス",
+      "close": 2345.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.10029163387017342,
+          "roic": 0.12240771432876298
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 77.13638936049801
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.050411783857926995,
+      "turnover20": 359733045.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7085",
+      "name": "カーブスホールディングス",
+      "close": 1084.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.04834065097137997,
+          "roic": 0.3188827209445766
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 93.18053197509903
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.03255639818823042,
+      "turnover20": 222917980.0,
+      "buy_permission": false
+    },
+    {
+      "code": "2433",
+      "name": "博報堂ＤＹホールディングス",
+      "close": 1338.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03809938287545449,
+          "roic": 0.10857933419200737
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 81.0413129598189
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.03169423218754264,
+      "turnover20": 977475462.5,
+      "buy_permission": false
+    },
+    {
+      "code": "8848",
+      "name": "レオパレス２１",
+      "close": 990.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.08283931448001328,
+          "roic": 1.2510445907340704
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 97.6796830786644
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.026056354082779398,
+      "turnover20": 1780068335.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3569",
+      "name": "セーレン",
+      "close": 3520.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.04008964752710569,
+          "roic": 0.1181516199859026
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 71.64685908319186
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.025440104020267418,
+      "turnover20": 555215300.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9722",
+      "name": "藤田観光",
+      "close": 2862.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.03547597389078229,
+          "roic": 0.19153510511701705
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 90.09620826259196
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.01864470424098319,
+      "turnover20": 623274115.0,
+      "buy_permission": false
+    },
+    {
       "code": "4712",
       "name": "ＫｅｙＨｏｌｄｅｒ",
       "close": 1081.0,
@@ -423,6 +998,62 @@
       "avwap_research_grade": "A",
       "relative_strength20": 0.018331350058378604,
       "turnover20": 146242085.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4432",
+      "name": "ウイングアーク１ｓｔ",
+      "close": 3490.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.034684257286850276,
+          "roic": 0.1647098861534678
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 87.15336728919073
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.01814884907189085,
+      "turnover20": 309640275.0,
+      "buy_permission": false
+    },
+    {
+      "code": "5273",
+      "name": "三谷セキサン",
+      "close": 2239.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.0850325947120333,
+          "roic": 0.2465733957807934
+        },
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "DEFER_MARKET",
+          "rsr_proxy": 90.26598754951895
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.017274288244707114,
+      "turnover20": 135168340.0,
       "buy_permission": false
     },
     {
@@ -513,6 +1144,14 @@
               "rr": 2.9455029384808395
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 45,
+          "score_max": 60,
+          "timing": "DEFER_MARKET",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -588,6 +1227,38 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.10639314499986008,
       "turnover20": 132301885.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1930",
+      "name": "北陸電気工事",
+      "close": 1581.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "S",
+          "ep_ev": 0.09050455864220304,
+          "roic": 0.14998117233588554
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P3_RESEARCH",
+              "rr": 2.040205413088261
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.09682786856041159,
+      "turnover20": 156166960.0,
       "buy_permission": false
     },
     {
@@ -885,6 +1556,33 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.07415910650337643,
       "turnover20": 301973040.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6750",
+      "name": "エレコム",
+      "close": 1942.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.08305320582554997,
+          "roic": 0.2424779945781318
+        },
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "ACE_PROXY",
+          "rsr_proxy": 75.58698727015559,
+          "freshness": "UNKNOWN"
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.0725868296520833,
+      "turnover20": 275798385.0,
       "buy_permission": false
     },
     {
@@ -1520,6 +2218,38 @@
       "buy_permission": false
     },
     {
+      "code": "6194",
+      "name": "アトラエ",
+      "close": 844.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.08006356674585782,
+          "roic": 0.8649489471070029
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.1463824425076123
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.023983512963420273,
+      "turnover20": 115306515.0,
+      "buy_permission": false
+    },
+    {
       "code": "2805",
       "name": "ヱスビー食品",
       "close": 7460.0,
@@ -1616,6 +2346,38 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.0111962555782259,
       "turnover20": 2357834195.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7564",
+      "name": "ワークマン",
+      "close": 5220.0,
+      "evidence": {
+        "EP": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "ep_ev": 0.049245711401292094,
+          "roic": 0.32441329576761285
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "inverse_head_shoulders",
+              "stage": "P3_RESEARCH",
+              "rr": 3.2629921259842463
+            }
+          ]
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.006627860201328328,
+      "turnover20": 1907411650.0,
       "buy_permission": false
     },
     {
