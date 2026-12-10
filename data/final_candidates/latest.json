@@ -1228,6 +1228,19 @@
       "reason": "overheat"
     },
     {
+      "code": "1942",
+      "name": "関電工",
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "operational_count": 2,
+      "status": "EXCLUDED",
+      "score": null,
+      "buy_permission": false,
+      "reason": "missing_chart"
+    },
+    {
       "code": "4498",
       "name": "サイバートラスト",
       "methods": [
@@ -1252,19 +1265,6 @@
       "score": null,
       "buy_permission": false,
       "reason": "overheat"
-    },
-    {
-      "code": "1942",
-      "name": null,
-      "methods": [
-        "AnalystHunter",
-        "EP"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_chart"
     }
   ],
   "buy_permission": false,
