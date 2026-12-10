@@ -1,0 +1,172 @@
+{
+  "code": "9368",
+  "quality": "RESTATED_ANNUAL_RESEARCH_ONLY",
+  "official_pass": null,
+  "positive_increasing_ep_five": false,
+  "rows": [
+    {
+      "fiscal_year_end": "2022-03-31",
+      "doc_id": "S100ZAQ1",
+      "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZAQ1.pdf",
+      "pages": {
+        "balance": 46,
+        "profit": 47,
+        "cashflow": 52,
+        "debt": 83
+      },
+      "sha256": "d0b4e78ebeee7469eee43a191d6c6c89e96acb9b7f1a5f39c4fc635dfe6531aa",
+      "balances": [
+        {
+          "parent_equity_million": 29319,
+          "debt_schedule_total_million": 14097,
+          "visible_borrowing_and_lease_million": 6236,
+          "installment_payable_million": 7861,
+          "cash_equivalents_million": 7956
+        },
+        {
+          "parent_equity_million": 31944,
+          "debt_schedule_total_million": 12756,
+          "visible_borrowing_and_lease_million": 6069,
+          "installment_payable_million": 6685,
+          "cash_equivalents_million": 8218
+        }
+      ],
+      "operating_profit_million": 2970,
+      "average_capital_million": 35971.0,
+      "ep_million": -79.26,
+      "ep_stress_million": -798.68
+    },
+    {
+      "fiscal_year_end": "2023-03-31",
+      "doc_id": "S100ZAQB",
+      "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZAQB.pdf",
+      "pages": {
+        "balance": 52,
+        "profit": 53,
+        "cashflow": 58,
+        "debt": 91
+      },
+      "sha256": "085c5f396c824058cd492fc831a8558ae7e86bac8d7ffdaede7bc9f71464dcc2",
+      "balances": [
+        {
+          "parent_equity_million": 31944,
+          "debt_schedule_total_million": 12756,
+          "visible_borrowing_and_lease_million": 6069,
+          "installment_payable_million": 6685,
+          "cash_equivalents_million": 8218
+        },
+        {
+          "parent_equity_million": 33401,
+          "debt_schedule_total_million": 11480,
+          "visible_borrowing_and_lease_million": 5558,
+          "installment_payable_million": 5920,
+          "cash_equivalents_million": 9258
+        }
+      ],
+      "operating_profit_million": 3307,
+      "average_capital_million": 36052.5,
+      "ep_million": 151.75,
+      "ep_stress_million": -569.3
+    },
+    {
+      "fiscal_year_end": "2024-03-31",
+      "doc_id": "S100ZAQT",
+      "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZAQT.pdf",
+      "pages": {
+        "balance": 54,
+        "profit": 55,
+        "cashflow": 60,
+        "debt": 93
+      },
+      "sha256": "684c86167e19d2e41d30ff69dd889b09ce074bf9a151f4ed83c2c1ae0020be13",
+      "balances": [
+        {
+          "parent_equity_million": 33401,
+          "debt_schedule_total_million": 11480,
+          "visible_borrowing_and_lease_million": 5558,
+          "installment_payable_million": 5920,
+          "cash_equivalents_million": 9258
+        },
+        {
+          "parent_equity_million": 38650,
+          "debt_schedule_total_million": 11245,
+          "visible_borrowing_and_lease_million": 5767,
+          "installment_payable_million": 5476,
+          "cash_equivalents_million": 11972
+        }
+      ],
+      "operating_profit_million": 4156,
+      "average_capital_million": 36773.0,
+      "ep_million": 702.82,
+      "ep_stress_million": -32.64
+    },
+    {
+      "fiscal_year_end": "2025-03-31",
+      "doc_id": "S100ZAR8",
+      "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZAR8.pdf",
+      "pages": {
+        "balance": 56,
+        "profit": 57,
+        "cashflow": 62,
+        "debt": 95
+      },
+      "sha256": "ef63367a5798e9c57df5f57d4184e97cd0406913552c8f2809f031441abf27c7",
+      "balances": [
+        {
+          "parent_equity_million": 38650,
+          "debt_schedule_total_million": 11245,
+          "visible_borrowing_and_lease_million": 5767,
+          "installment_payable_million": 5476,
+          "cash_equivalents_million": 11972
+        },
+        {
+          "parent_equity_million": 39198,
+          "debt_schedule_total_million": 10065,
+          "visible_borrowing_and_lease_million": 4616,
+          "installment_payable_million": 5448,
+          "cash_equivalents_million": 11605
+        }
+      ],
+      "operating_profit_million": 4520,
+      "average_capital_million": 37790.5,
+      "ep_million": 896.57,
+      "ep_stress_million": 140.76
+    },
+    {
+      "fiscal_year_end": "2026-03-31",
+      "doc_id": "S100ZARO",
+      "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZARO.pdf",
+      "pages": {
+        "balance": 63,
+        "profit": 64,
+        "cashflow": 69,
+        "debt": 101
+      },
+      "sha256": "130bd63d476327a2b5a3aeaef31aece0dc70a60bd8d5981ed5c459d02c034471",
+      "balances": [
+        {
+          "parent_equity_million": 39198,
+          "debt_schedule_total_million": 10065,
+          "visible_borrowing_and_lease_million": 4616,
+          "installment_payable_million": 5448,
+          "cash_equivalents_million": 11605
+        },
+        {
+          "parent_equity_million": 44022,
+          "debt_schedule_total_million": 10154,
+          "visible_borrowing_and_lease_million": 3930,
+          "installment_payable_million": 6222,
+          "cash_equivalents_million": 11328
+        }
+      ],
+      "operating_profit_million": 4946,
+      "average_capital_million": 40253.0,
+      "ep_million": 1047.02,
+      "ep_stress_million": 241.96
+    }
+  ],
+  "limitations": [
+    "Amounts shown at issuer PDF precision.",
+    "TTM not certified: interim installment-payable principal is not separately evidenced here."
+  ]
+}
