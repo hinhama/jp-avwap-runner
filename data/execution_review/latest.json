@@ -1,17 +1,17 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-10",
-  "observed_at": "2026-12-11T08:11:27.827814+09:00",
+  "observed_at": "2026-12-11T08:36:57.448991+09:00",
   "regime": "C",
-  "attempted": 31,
-  "raw_usable": 31,
+  "attempted": 33,
+  "raw_usable": 33,
   "raw_plan_count": 2,
   "earnings_counts": {
-    "UNKNOWN": 16,
+    "UNKNOWN": 18,
     "VENDOR_DATE_OUTSIDE_10_SESSIONS": 15
   },
   "timing_counts": {
-    "DEFER_MARKET": 31
+    "DEFER_MARKET": 33
   },
   "top5": [
     {
@@ -857,6 +857,37 @@
       "official_earnings_verified": false
     },
     {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "rank_score": 48,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3210.0,
+      "raw_features": {
+        "close": 3210.0,
+        "atr14": 62.5,
+        "prior10_low": 3005.0,
+        "prior20_high": 3230.0,
+        "ma": {
+          "25": 3073.52
+        },
+        "turnover20": 240761975.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
       "code": "8157",
       "name": "都築電気",
       "rank_score": 48,
@@ -1067,6 +1098,37 @@
         "turnover20": 146634785.0,
         "price_basis": "VENDOR_RAW_OHLC",
         "dividend_events_35_sessions": 1
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "5013",
+      "name": "ユシロ",
+      "rank_score": 43,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3135.0,
+      "raw_features": {
+        "close": 3135.0,
+        "atr14": 77.21428571428571,
+        "prior10_low": 2918.0,
+        "prior20_high": 3255.0,
+        "ma": {
+          "25": 3038.84
+        },
+        "turnover20": 113361390.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
       },
       "raw_levels": null,
       "plan_blocker": "risk_width",
