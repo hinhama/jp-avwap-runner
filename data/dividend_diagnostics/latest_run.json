@@ -2,27 +2,29 @@
   "run_id": "48645855927",
   "sha": "0a17c9937c7783f025b74e05ca82ac5cb5c7f45c",
   "event": "schedule",
-  "recorded_at": "2026-12-10T21:07:43.416362+00:00",
+  "recorded_at": "2026-12-10T23:10:07.976564+00:00",
   "tests": "success",
   "universe": "success",
-  "collector": "failure",
-  "publish": "skipped",
+  "collector": "success",
+  "publish": "success",
   "summary": {
     "asof": "2026-12-10",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
     "attempted": 3689,
-    "usable": 0,
-    "unavailable": 3689,
-    "watch_count": 0,
+    "usable": 3573,
+    "unavailable": 116,
+    "watch_count": 1565,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
     "coverage": "FULL_ATTEMPT",
     "failure_reasons": {
-      "stale close": 3687,
-      "short price history": 2
+      "missing price/distribution fields": 1,
+      "no complete annual yield window": 55,
+      "short price history": 59,
+      "stale close": 1
     },
     "provider_outage": false,
     "market_overlay_error": null,
@@ -46,6 +48,7 @@
       "official_pass_count": null,
       "review_required": 3689,
       "observed_counts": {
+        "price_history": 3573,
         "tdnet_document": 3019,
         "annual_report": 2097,
         "total_forecast": 2300,
@@ -53,32 +56,30 @@
         "policy_candidate": 999
       },
       "missing_counts": {
+        "aligned_avwap": 2899,
         "formal_rule_and_market_gate_validation": 3689,
-        "valid_price_history": 3689,
         "verified_current_company_disclosure": 3689,
         "verified_dividend_safety": 3689,
         "verified_latest_ordinary_dps": 3689,
         "verified_ordinary_yield_history": 3689,
-        "aligned_avwap": 2899,
-        "resolve_forecast_conflict": 13
+        "resolve_forecast_conflict": 13,
+        "valid_price_history": 116
       },
-      "three_source_overlap": 0
+      "three_source_overlap": 2015
     },
-    "history_saved": 0,
+    "history_saved": 3573,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-09": 3686,
-      "2026-12-10": 2,
+      "2026-12-10": 3687,
       "2026-11-30": 1
     },
     "recent_windows_observed_dates": {
-      "raw_recent_exact_session 2026-12-09": 3686,
-      "raw_recent_relative_range 2026-12-09": 3686,
       "raw_recent_exact_session 2026-11-30": 1,
       "raw_recent_relative_range 2026-11-30": 1
     },
     "history_sources": {
-      "unavailable": 3689
+      "batch_explicit_range": 3573,
+      "unavailable": 116
     }
   }
 }
