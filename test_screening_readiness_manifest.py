@@ -1,7 +1,7 @@
 import unittest,json,tempfile
 from pathlib import Path
 from datetime import datetime
-from screening_readiness_manifest import build,expected_session
+from screening_readiness_manifest import build,expected_session,dividend_handoff_session
 class ManifestTests(unittest.TestCase):
     def test_session(self):
         self.assertEqual(expected_session(datetime.fromisoformat('2026-12-07T08:00:00+09:00')),'2026-12-04')
@@ -43,3 +43,28 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(r['methods']['EP']['formal_cohort']['not_evaluable'],1)
             self.assertIsNone(r['methods']['EP']['official_pass_count'])
             self.assertEqual(build(root,'2026-12-08')['methods']['EP']['formal_status'],'NOT_EVALUABLE')
+
+    def test_dividend_completion_matches_published_receipt_not_pilot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def save(p,v):
+                path=root/p;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(v))
+            day='2026-12-09'
+            full=dict(asof=day,universe=2,quality='DIAGNOSTIC_ONLY',coverage='FULL_ATTEMPT',
+                      attempted=2,usable=1,unavailable=1,provider_outage=False,official_pass_count=None)
+            save('dividend_diagnostics/index.json',full)
+            receipt=dict(run_id='42',sha='head',collector='success',publish='success',summary=full)
+            save('dividend_diagnostics/published_run.json',receipt)
+            self.assertEqual(dividend_handoff_session(root,day,'42','head'),day)
+            self.assertIsNone(dividend_handoff_session(root,day,'43','head'))
+            self.assertIsNone(dividend_handoff_session(root,day,'42','other'))
+            self.assertIsNone(dividend_handoff_session(root,'2026-12-10','42','head'))
+            save('screening_readiness/latest.json',dict(asof='2026-12-10'))
+            self.assertIsNone(dividend_handoff_session(root,day,'42','head'))
+            save('screening_readiness/latest.json',dict(asof=day,sources={'dividend':{'valid':False}}))
+            self.assertEqual(dividend_handoff_session(root,'2026-12-10',repair=True),day)
+            save('screening_readiness/latest.json',dict(asof=day,sources={
+                'dividend':{'valid':False},'technical':{'valid':True}}))
+            self.assertIsNone(dividend_handoff_session(root,'2026-12-10',repair=True))
+            save('dividend_diagnostics/published_run.json',dict(receipt,summary=dict(full,coverage='PILOT')))
+            self.assertIsNone(dividend_handoff_session(root,day,'42','head'))

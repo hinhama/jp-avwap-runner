@@ -65,9 +65,44 @@ def build(root,asof):
         research_inputs_ready=sum(m['data_status']=='FULL_RESEARCH_INPUT' for m in methods.values()),
         formal_methods_ready=0,notes='Missing evidence is not zero passes. Published full indices preferred over pilot receipts. Analyst receipt must itself be full; a pilot is rejected.')
 
+def dividend_handoff_session(root, expected, run_id=None, run_sha=None, repair=False):
+    idx=load(root,'dividend_diagnostics/index.json')
+    receipt=load(root,'dividend_diagnostics/published_run.json')
+    existing=load(root,'screening_readiness/latest.json')
+    if not all(isinstance(x,dict) for x in (idx,receipt,existing)):
+        return None
+    if receipt.get('collector')!='success' or receipt.get('publish')!='success' or receipt.get('summary')!=idx:
+        return None
+    session=idx.get('asof')
+    if not isinstance(session,str):
+        return None
+    if not receipt.get('run_id') or not receipt.get('sha'):
+        return None
+    if repair:
+        # A code push may repair only the already published session, never
+        # promote an older upstream publication to today's readiness.
+        if session>expected or existing.get('asof')!=session or existing.get('sources',{}).get('dividend',{}).get('valid') is not False:
+            return None
+    elif (not run_id or not run_sha or str(receipt.get('run_id'))!=str(run_id)
+          or receipt.get('sha')!=run_sha or session!=expected or existing.get('asof','')>session):
+        return None
+    candidate=build(root,session)
+    if not candidate['sources']['dividend']['valid']:
+        return None
+    if repair and any(v.get('valid') is True and not candidate['sources'].get(k,{}).get('valid')
+                      for k,v in existing.get('sources',{}).items()):
+        return None
+    return session
+
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--root',default='data');p.add_argument('--output',required=True);p.add_argument('--asof');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--root',default='data');p.add_argument('--output',required=True);p.add_argument('--asof');p.add_argument('--dividend-run-id');p.add_argument('--dividend-run-sha');p.add_argument('--repair-current-manifest',action='store_true');a=p.parse_args()
     asof=a.asof or expected_session(datetime.now(JST))
+    if a.dividend_run_id is not None or a.dividend_run_sha is not None or a.repair_current_manifest:
+        asof=dividend_handoff_session(a.root,asof,a.dividend_run_id,a.dividend_run_sha,a.repair_current_manifest)
+        if asof is None:
+            print('No eligible full dividend publication; readiness unchanged')
+            return
     result=build(a.root,asof)
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')

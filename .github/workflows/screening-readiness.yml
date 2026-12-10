@@ -1,10 +1,15 @@
 name: Screening notification readiness
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Dividend history diagnostics"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '30 21 * * 0-4'
     - cron: '15 14 * * 1-5'
   push:
+    branches: [main]
     paths:
       - screening_readiness_manifest.py
       - test_screening_readiness_manifest.py
@@ -16,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   manifest:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -27,25 +33,37 @@ jobs:
           python-version: '3.11'
       - run: pip install exchange-calendars
       - run: python -m unittest -v test_screening_readiness_manifest
-      - run: python screening_readiness_manifest.py --output readiness/latest.json
-      - uses: actions/upload-artifact@v5
-        with:
-          name: screening-notification-readiness
-          path: readiness/latest.json
-          retention-days: 90
-      - name: Publish only readiness, never official passes
+      - name: Rebuild from current main and atomically publish readiness only
+        env:
+          DIVIDEND_RUN_ID: ${{ github.event.workflow_run.id }}
+          DIVIDEND_RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           git config user.name github-actions
           git config user.email github-actions@github.com
-          mkdir -p data/screening_readiness
-          cp readiness/latest.json data/screening_readiness/latest.json
-          git add data/screening_readiness/latest.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Publish screening notification readiness [skip ci]"
+          args=()
+          case "$GITHUB_EVENT_NAME" in
+            workflow_run) args+=(--dividend-run-id "$DIVIDEND_RUN_ID" --dividend-run-sha "$DIVIDEND_RUN_SHA") ;;
+            push) args+=(--repair-current-manifest) ;;
+          esac
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
-            git rebase --abort || true
+            git fetch origin main
+            git reset --hard origin/main
+            rm -f readiness/latest.json
+            python screening_readiness_manifest.py --output readiness/latest.json "${args[@]}"
+            test -f readiness/latest.json || exit 0
+            mkdir -p data/screening_readiness
+            cp readiness/latest.json data/screening_readiness/latest.json
+            git add data/screening_readiness/latest.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Publish screening notification readiness [skip ci]"
+            git push origin HEAD:main && exit 0
             sleep 3
           done
           exit 1
+      - uses: actions/upload-artifact@v5
+        with:
+          name: screening-notification-readiness
+          path: readiness/latest.json
+          if-no-files-found: ignore
+          retention-days: 90
