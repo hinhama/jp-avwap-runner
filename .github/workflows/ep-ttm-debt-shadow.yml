@@ -1,0 +1,40 @@
+name: TTM EP debt-sensitivity replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ep_ttm_debt_shadow.py
+      - test_ep_ttm_debt_shadow.py
+      - .github/workflows/ep-ttm-debt-shadow.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_ep_ttm_debt_shadow
+      - name: Retrieve aligned archived original inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for artifact in ep-full-history ep-full-ttm-valuation ep-full-financial ep-full-universe-result; do
+            gh run download 48017819727 --name "$artifact" --dir archive
+          done
+      - name: Reproduce closed-period TTM sensitivity
+        run: |
+          python ep_ttm_debt_shadow.py archive/history.json archive/ttm.json archive/financial_verified.json archive/formal.json data/ep_formal/evidence_reviews/2026-12-07-debt-schedules.json ep_hunter_rules_v1.json report/ttm_debt_replay.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ttm-debt-replay
+          path: report/ttm_debt_replay.json
+          if-no-files-found: error
+          retention-days: 90
