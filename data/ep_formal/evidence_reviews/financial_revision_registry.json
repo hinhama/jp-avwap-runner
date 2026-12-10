@@ -1,0 +1,15 @@
+{
+  "version": "FINANCIAL_REVISION_REGISTRY_V1",
+  "rows": [
+    {
+      "code": "9368",
+      "period": "2026-03-31",
+      "published": "2026-10-29",
+      "corrected_operating_profit_million_yen": 4946,
+      "superseded_operating_profit_million_yen": 4957,
+      "source_url": "https://www2.jpx.co.jp/disc/93680/140120261028558347.pdf",
+      "source_sha256": "e43402f3de4f0e0b8092ccde14107b0fbe0b4c9697ffa096e91ac1f4dd5a3f37",
+      "source_page": 2
+    }
+  ]
+}

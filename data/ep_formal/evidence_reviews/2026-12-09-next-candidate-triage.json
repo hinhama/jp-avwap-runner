@@ -1,0 +1,62 @@
+{
+  "version": "FORMAL_EP_CANDIDATE_TRIAGE_V1",
+  "formal_cutoff": "2026-12-07",
+  "price_asof": "2026-12-09",
+  "price_source": "data/shared_financial/part-*.csv",
+  "cohort_size": 33,
+  "ordinary_dividend_yield_min": 0.04,
+  "notes": [
+    "Total forecast yield is an upper bound for ordinary yield; exceeding 4% is not proof of a pass.",
+    "Selection is from archived detailed EP candidates without known numerical failures and with PER/PBR checks true. No external trades or grade changes."
+  ],
+  "rows": [
+    {
+      "code": "6643",
+      "source_url": "https://www.togami-elec.co.jp/document/ir/sihanki_2027_3_2.pdf#page=1",
+      "close_yen": 4860,
+      "total_forecast_dps_yen": 140,
+      "total_forecast_yield": 0.02880658436213992,
+      "fy2027_operating_forecast_million_yen": 3800,
+      "fy2027_operating_forecast_yoy": 0.014,
+      "reason": "TOTAL_DIVIDEND_YIELD_BELOW_4_PERCENT"
+    },
+    {
+      "code": "9368",
+      "source_url": "https://www2.jpx.co.jp/disc/93680/140120261023555513.pdf#page=1",
+      "close_yen": 909,
+      "total_forecast_dps_yen": 38,
+      "total_forecast_yield": 0.041804180418041806,
+      "fy2027_operating_forecast_million_yen": 5100,
+      "fy2027_operating_forecast_yoy": 0.031,
+      "reason": "HOLD_UNTIL_RESTATED_HISTORY_RECONCILED",
+      "official_restatement": {
+        "source_url": "https://www2.jpx.co.jp/disc/93680/140120261028558290.pdf",
+        "filing_date": "2026-10-29",
+        "primary_support": "https://www2.jpx.co.jp/disc/93680/140120261028558347.pdf#page=2",
+        "operating_profit_million_yen": {
+          "fy26_old": 4957,
+          "fy26_corrected": 4946,
+          "fy25_corrected": 4520,
+          "h1_2026": 2883,
+          "h1_2025_corrected": 2325,
+          "h1_2024_corrected": 2431,
+          "ttm_2026_09": 5504,
+          "ttm_2025_09": 4414
+        },
+        "ttm_operating_profit_growth": 0.2469415496148617,
+        "material_weakness_notice": "https://www2.jpx.co.jp/disc/93680/140120261028558264.pdf",
+        "not_ttm_ep": true
+      }
+    },
+    {
+      "code": "9906",
+      "source_url": "https://www.fujii.co.jp/wp/wp-content/uploads/2026/11/732qtanshin.pdf#page=1",
+      "close_yen": 3870,
+      "total_forecast_dps_yen": 160,
+      "total_forecast_yield": 0.041343669250646,
+      "fy2027_operating_forecast_million_yen": 5300,
+      "fy2027_operating_forecast_yoy": -0.145,
+      "reason": "HOLD_FORECAST_OPERATING_PROFIT_DECLINE_AND_ANNUAL_SOURCE_DISCONTINUITY"
+    }
+  ]
+}
