@@ -11,5 +11,5 @@ class ScopeTTM(unittest.TestCase):
         for k in ("ep_yen","ep_ev","ep_yoy","stress_ep_yen"):
             self.assertLess(higher[k],plain[k])
     def test_disclosed_bucket_totals(self):
-        self.assertEqual(sum(FLOORS["6674"]["amounts_million_yen"].values()),111605)
+        self.assertEqual(sum(FLOORS["6674"]["amounts_million_yen"].values()),141105)
         self.assertEqual(sum(FLOORS["9934"]["amounts_million_yen"].values()),244)

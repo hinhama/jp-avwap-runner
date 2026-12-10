@@ -9,7 +9,7 @@ from ep_ttm_debt_shadow import recalc, unique
 ASOF = "2026-12-07"
 FLOORS = {
     "6674": {"source":"https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZCXH.pdf#page=11",
-             "amounts_million_yen":{"short_term_loans":21789,"current_bonds":10000,
+             "amounts_million_yen":{"short_term_loans":21789,"commercial_paper":29500,"current_bonds":10000,
              "noncurrent_bonds":20000,"noncurrent_loans":48500,"noncurrent_leases":11316}},
     "9934": {"source":"https://www2.jpx.co.jp/disc/99340/140120261029559040.pdf",
              "amounts_million_yen":{"short_term_loans":244}},
