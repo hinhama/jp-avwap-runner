@@ -8,8 +8,10 @@ import math
 import re
 import subprocess
 import unicodedata
+import time
 from pathlib import Path
 from statistics import fmean
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -26,8 +28,15 @@ MAX_BYTES=9_000_000
 SPDJI="https://www.spglobal.com/spdji/en//index-family/equity/us-equity/"
 
 def fetch_bytes(url):
-    with urlopen(Request(url,headers={"User-Agent":"jp-avwap-runner macro evidence diagnostic/1.0"}),timeout=12) as f:
-        raw=f.read(MAX_BYTES+1)
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url,headers={"User-Agent":"jp-avwap-runner macro evidence diagnostic/1.0"}),timeout=12) as f:
+                raw=f.read(MAX_BYTES+1)
+            break
+        except (URLError, TimeoutError) as ex:
+            if attempt>=2 or (isinstance(ex,HTTPError) and ex.code not in (408,429,500,502,503,504)):
+                raise
+            time.sleep(1+attempt)
     if len(raw)>MAX_BYTES:
         raise ValueError("source_too_large")
     return raw
