@@ -18,6 +18,10 @@ TECH={
     "Kabu-oji":("kabuoji_operational","KABUOJI_PROXY_V1")}
 DEPENDENT={"Kabu-oji"}
 
+class CaptureDeferred(ValueError):
+    """A known unavailable source blocks new immutable cohorts, not existing outcomes."""
+
+
 def read(p): return json.loads(Path(p).read_text(encoding="utf-8"))
 def write(p,x):
     p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
@@ -34,8 +38,10 @@ def capture(root,now):
     m=read(root/"multi_screen/latest.json")
     if m["asof"]!=asof or m["regime"] not in ("A","B","C"):
         raise ValueError("stale or missing market regime")
-    for k in ("technical","EP","dividend_operational"):
+    for k in ("technical","EP"):
         if m["sources"][k]["state"]!="READY": raise ValueError("missing "+k)
+    if m["sources"]["dividend_operational"]["state"]!="READY":
+        raise CaptureDeferred("missing dividend_operational")
     if m["sources"]["analyst"]["state"]!="PARTIAL_HISTORY": raise ValueError("analyst snapshot unavailable")
     tech=read(root/"technical_diagnostics/index.json")
     ep=read(root/"ep_formal/daily_index.json")
@@ -192,10 +198,21 @@ def forward(root,now):
             "No return-based threshold fitting or portfolio drawdown claim; dividends excluded."])
     write(path,x);return x
 
+def run_cycle(root,now):
+    """Never manufacture a partial cohort; continue tracking previously frozen cohorts."""
+    try:
+        c=capture(root,now)
+        capture_status=dict(status="CAPTURED_OR_EXISTING",source_session=c["asof"],
+            captured_at=c["captured_at"],method_counts=c["method_counts"],unique_codes=len(c["rows"]))
+    except CaptureDeferred as exc:
+        capture_status=dict(status="DEFERRED_SOURCE",source_session=expected_session(now),reason=str(exc))
+    x=forward(root,now)
+    x["capture_status"]=capture_status
+    write(Path(root)/"forward/performance.json",x)
+    return x
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--root",default="data");a=p.parse_args()
-    now=datetime.now(JST)
-    c=capture(a.root,now)
-    x=forward(a.root,now)
-    print(json.dumps(dict(cohort=c["asof"],captured_at=c["captured_at"],method_counts=c["method_counts"],
-        unique_codes=len(c["rows"]),signals=x["signal_count"],status_counts=x["status_counts"]),ensure_ascii=False))
+    x=run_cycle(a.root,datetime.now(JST))
+    print(json.dumps(dict(capture_status=x["capture_status"],signals=x["signal_count"],
+        status_counts=x["status_counts"]),ensure_ascii=False))

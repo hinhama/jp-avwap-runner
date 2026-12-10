@@ -1,5 +1,11 @@
 import unittest
-from operational_forward import trial,group_report
+from operational_forward import trial,group_report,run_cycle,CaptureDeferred
+from unittest.mock import patch
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import json
 class ForwardTests(unittest.TestCase):
     def s(self):
         return dict(signal_date="2026-12-09",methods=["EP","Fujiko4","Kabu-oji"],regime="C",code="1234")
@@ -19,4 +25,22 @@ class ForwardTests(unittest.TestCase):
         x=group_report([dict(self.s(),status="pending")])
         self.assertEqual(x["ALL"]["closed"],0)
         self.assertIsNone(x["ALL"]["win_rate"])
+    def test_dividend_outage_keeps_prior_outcomes_and_no_new_cohort(self):
+        now=datetime(2026,12,11,6,49,tzinfo=ZoneInfo("Asia/Tokyo"))
+        with TemporaryDirectory() as root:
+            prior={"signal_count":2,"status_counts":{"pending":2},"results":[]}
+            with patch("operational_forward.capture",side_effect=CaptureDeferred("missing dividend_operational")), patch("operational_forward.forward",return_value=prior) as advance:
+                x=run_cycle(root,now)
+                advance.assert_called_once_with(root,now)
+            self.assertEqual(x["capture_status"]["status"],"DEFERRED_SOURCE")
+            self.assertEqual(x["capture_status"]["source_session"],"2026-12-10")
+            self.assertEqual(x["signal_count"],2)
+            self.assertFalse((Path(root)/"forward/snapshots/2026-12-10.json").exists())
+            self.assertEqual(json.loads((Path(root)/"forward/performance.json").read_text()),x)
+    def test_integrity_error_still_fails_closed(self):
+        now=datetime(2026,12,11,6,49,tzinfo=ZoneInfo("Asia/Tokyo"))
+        with patch("operational_forward.capture",side_effect=ValueError("pass count mismatch")), patch("operational_forward.forward") as advance:
+            with self.assertRaisesRegex(ValueError,"pass count mismatch"):
+                run_cycle("unused",now)
+            advance.assert_not_called()
 if __name__=="__main__": unittest.main()
