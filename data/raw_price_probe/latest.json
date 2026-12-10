@@ -1,0 +1,453 @@
+{
+  "asof": "2026-12-10",
+  "observed_at": "2026-12-11T08:03:14.905058+09:00",
+  "quality": "PILOT_ONLY",
+  "codes": [
+    "4712",
+    "7239",
+    "1961",
+    "3563",
+    "3626",
+    "3687",
+    "4258",
+    "4418",
+    "6055",
+    "6327"
+  ],
+  "windows": {
+    "long": {
+      "4712": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 1081.0
+      },
+      "7239": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 2345.0
+      },
+      "1961": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 2672.0
+      },
+      "3563": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 5843.0
+      },
+      "3626": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 4727.0
+      },
+      "3687": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 1609.0
+      },
+      "4258": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1213,
+        "close": 7880.0
+      },
+      "4418": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1215,
+        "close": 1151.0
+      },
+      "6055": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 1649.0
+      },
+      "6327": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 1474,
+        "close": 2118.0
+      }
+    },
+    "execution_95d": {
+      "4712": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1081.0
+      },
+      "7239": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 2345.0
+      },
+      "1961": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 2672.0
+      },
+      "3563": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 5843.0
+      },
+      "3626": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 4727.0
+      },
+      "3687": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1609.0
+      },
+      "4258": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 7880.0
+      },
+      "4418": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1151.0
+      },
+      "6055": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1649.0
+      },
+      "6327": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 2118.0
+      }
+    },
+    "exact_95d": {
+      "4712": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1081.0
+      },
+      "7239": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 2345.0
+      },
+      "1961": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 2672.0
+      },
+      "3563": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 5843.0
+      },
+      "3626": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 4727.0
+      },
+      "3687": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1609.0
+      },
+      "4258": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 7880.0
+      },
+      "4418": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1151.0
+      },
+      "6055": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 1649.0
+      },
+      "6327": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 63,
+        "close": 2118.0
+      }
+    },
+    "exact_7d": {
+      "4712": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1081.0
+      },
+      "7239": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2345.0
+      },
+      "1961": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2672.0
+      },
+      "3563": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 5843.0
+      },
+      "3626": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 4727.0
+      },
+      "3687": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1609.0
+      },
+      "4258": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 7880.0
+      },
+      "4418": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1151.0
+      },
+      "6055": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1649.0
+      },
+      "6327": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2118.0
+      }
+    },
+    "forward_2d": {
+      "4712": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 1081.0
+      },
+      "7239": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 2345.0
+      },
+      "1961": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 2672.0
+      },
+      "3563": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 5843.0
+      },
+      "3626": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 4727.0
+      },
+      "3687": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 1609.0
+      },
+      "4258": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 7880.0
+      },
+      "4418": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 1151.0
+      },
+      "6055": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 1649.0
+      },
+      "6327": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 2,
+        "close": 2118.0
+      }
+    },
+    "period_5d": {
+      "4712": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1081.0
+      },
+      "7239": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2345.0
+      },
+      "1961": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2672.0
+      },
+      "3563": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 5843.0
+      },
+      "3626": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 4727.0
+      },
+      "3687": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1609.0
+      },
+      "4258": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 7880.0
+      },
+      "4418": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1151.0
+      },
+      "6055": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1649.0
+      },
+      "6327": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2118.0
+      }
+    },
+    "ticker_history_7d": {
+      "4712": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1081.0
+      },
+      "7239": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2345.0
+      },
+      "1961": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2672.0
+      },
+      "3563": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 5843.0
+      },
+      "3626": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 4727.0
+      },
+      "3687": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1609.0
+      },
+      "4258": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 7880.0
+      },
+      "4418": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1151.0
+      },
+      "6055": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 1649.0
+      },
+      "6327": {
+        "status": "fresh",
+        "last": "2026-12-10",
+        "rows": 5,
+        "close": 2118.0
+      }
+    }
+  }
+}
