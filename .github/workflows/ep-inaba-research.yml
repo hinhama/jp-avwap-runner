@@ -1,0 +1,37 @@
+name: Inaba interim debt and forecast EP research
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ep_inaba_research.py
+      - test_ep_inaba_research.py
+      - .github/workflows/ep-inaba-research.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_ep_inaba_research test_ep_scope_ttm_replay
+      - name: Load verified dated research outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48499563210 --name ep-scope-debt-replay --dir archive
+          gh run download 48499892930 --name ep-scope-ttm-replay --dir archive
+      - run: python ep_inaba_research.py archive/scope_debt_replay.json archive/ttm_debt_replay.json ep_hunter_rules_v1.json report/inaba_research.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-inaba-research
+          path: report/inaba_research.json
+          if-no-files-found: error
+          retention-days: 90
