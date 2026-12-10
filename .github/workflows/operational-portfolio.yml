@@ -31,22 +31,37 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - run: python -m unittest -v test_operational_portfolio
-      - run: python operational_portfolio.py --output data/forward_portfolio/latest.json
-      - uses: actions/upload-artifact@v5
-        with:
-          name: operational-portfolio
-          path: data/forward_portfolio/latest.json
       - name: Publish prospective portfolio evidence
         run: |
           set -euo pipefail
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add data/forward_portfolio/latest.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Record operational portfolio validation"
+          # Recompute on the newest input revision, never rebase an obsolete result.
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git fetch origin main
+            git reset --hard origin/main
+            python operational_portfolio.py --output data/forward_portfolio/latest.json
+            git add data/forward_portfolio/latest.json
+            git fetch origin main
+            if ! git diff --quiet HEAD origin/main -- data/forward/snapshots data/forward/performance.json operational_portfolio.py; then
+              echo 'Upstream inputs changed; recomputing'
+              sleep 2
+              continue
+            fi
+            if git diff --cached --quiet; then
+              echo 'Output already matches this input revision'
+              exit 0
+            fi
+            git commit -m "Record operational portfolio validation"
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
             git rebase --abort || true
             sleep 3
           done
+          echo 'Could not publish a consistent input/output revision' >&2
           exit 1
+      - uses: actions/upload-artifact@v5
+        with:
+          name: operational-portfolio
+          path: data/forward_portfolio/latest.json
