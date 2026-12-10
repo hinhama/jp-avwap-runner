@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-10",
   "regime": "C",
-  "input_count": 35,
-  "watch_count": 31,
+  "input_count": 37,
+  "watch_count": 33,
   "exclusions": {
     "overheat": 3,
     "missing_chart": 1
@@ -765,6 +765,38 @@
       "price_verified": false
     },
     {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 48,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3210.0,
+      "turnover20": 240761975.0,
+      "relative_strength20": 0.09639328772934586,
+      "rsi14": 62.64855742040045,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "8157",
       "name": "都築電気",
       "methods": [
@@ -982,6 +1014,38 @@
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "5013",
+      "name": "ユシロ",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 43,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 10,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3135.0,
+      "turnover20": 113361390.0,
+      "relative_strength20": 0.03221489168499114,
+      "rsi14": 56.176116176946664,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
       "levels": null,
       "plan_blocker": "risk_width",
       "timing": "DEFER_MARKET",
