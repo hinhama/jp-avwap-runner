@@ -21,7 +21,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   aggregate:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Push-triggered history runs are pilots unless the producer was explicitly told to publish a full scan.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       (github.event.workflow_run.name != 'Dividend history diagnostics' ||
+        github.event.workflow_run.event != 'push' ||
+        contains(github.event.workflow_run.head_commit.message, '[full-dividend-join]')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
