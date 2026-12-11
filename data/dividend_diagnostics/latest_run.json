@@ -1,8 +1,8 @@
 {
-  "run_id": "48775386724",
-  "sha": "04e53fb942c43ae91fa38903293c1c6ec1333327",
+  "run_id": "48776646156",
+  "sha": "934f11ecb406f266efb86635b854fcc9b1f24e82",
   "event": "push",
-  "recorded_at": "2026-12-11T11:41:50.597491+00:00",
+  "recorded_at": "2026-12-11T11:50:04.407045+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -12,15 +12,17 @@
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
     "attempted": 40,
-    "usable": 40,
-    "unavailable": 0,
-    "watch_count": 23,
+    "usable": 39,
+    "unavailable": 1,
+    "watch_count": 22,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
     "coverage": "PILOT",
-    "failure_reasons": {},
+    "failure_reasons": {
+      "missing price/distribution fields": 1
+    },
     "provider_outage": false,
     "market_overlay_error": null,
     "market_overlay_counts": {
@@ -43,7 +45,7 @@
       "official_pass_count": null,
       "review_required": 40,
       "observed_counts": {
-        "price_history": 40,
+        "price_history": 39,
         "tdnet_document": 27,
         "annual_report": 14,
         "total_forecast": 22,
@@ -56,18 +58,20 @@
         "verified_current_company_disclosure": 40,
         "verified_dividend_safety": 40,
         "verified_latest_ordinary_dps": 40,
-        "verified_ordinary_yield_history": 40
+        "verified_ordinary_yield_history": 40,
+        "valid_price_history": 1
       },
       "three_source_overlap": 14
     },
-    "history_saved": 40,
+    "history_saved": 39,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-10": 40
+      "2026-12-10": 39
     },
     "recent_windows_observed_dates": {},
     "history_sources": {
-      "batch_explicit_range": 40
+      "batch_explicit_range": 39,
+      "unavailable": 1
     }
   }
 }
