@@ -167,7 +167,22 @@ def add_confirmed_sp_close(rows,days,evidence,now):
         return rows,{"status":"MULTIPLE_SESSIONS_MISSING"}
     return rows|{days[-1]:price},{"status":"FINAL_SESSION_FROM_INDEX_PROVIDER","evidence":evidence}
 
-def collect(now,sp_close_evidence=None):
+def dated_sp_evidence(directory,session):
+    # Use an explicit session key, derived from the market calendar. Never
+    # pick the latest filename or substitute a prior observation.
+    day=datetime.strptime(session,"%Y-%m-%d").date().isoformat()
+    if day!=session:
+        raise ValueError("noncanonical_session_date")
+    p=Path(directory)/f"{day}-sp500.json"
+    try:
+        row=json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    if not isinstance(row,dict) or row.get("session")!=session:
+        raise ValueError("source_fixture_session_mismatch")
+    return row
+
+def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
     local=now.astimezone(JP)
     eastern=now.astimezone(US)
     # Avoid today's potentially incomplete close before 16:30 local time.
@@ -175,6 +190,8 @@ def collect(now,sp_close_evidence=None):
     cut_jp=local.date()-timedelta(days=int((local.hour,local.minute)<(17,0)))
     sp=sessions("XNYS",cut_us,200)
     jp=sessions("XTKS",cut_jp,6)
+    if sp_evidence_directory is not None:
+        sp_close_evidence=dated_sp_evidence(sp_evidence_directory,sp[-1])
     urls={
         "us10y_treasury":(TREASURY.format(year=cut_us.year),sp[-1:],"us10y_treasury"),
         "us10y_fred":(FRED.format(code="DGS10",start=sp[-20],end=sp[-1]),sp[-1:],"DGS10"),
@@ -229,10 +246,12 @@ def collect(now,sp_close_evidence=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--sp500-close-evidence",type=Path)
+    evidence_arg=p.add_mutually_exclusive_group()
+    evidence_arg.add_argument("--sp500-close-evidence",type=Path)
+    evidence_arg.add_argument("--sp500-evidence-dir",type=Path)
     a=p.parse_args()
     evidence=json.loads(a.sp500_close_evidence.read_text()) if a.sp500_close_evidence else None
-    report=collect(datetime.now(JP),evidence)
+    report=collect(datetime.now(JP),evidence,a.sp500_evidence_dir)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     for k,v in report["sources"].items():

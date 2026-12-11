@@ -1,5 +1,5 @@
 import unittest
-from credit_macro_probe import audit,parse_csv,parse_boj,parse_boj_pdf, add_confirmed_sp_close, SPDJI
+from credit_macro_probe import audit,parse_csv,parse_boj,parse_boj_pdf, add_confirmed_sp_close, dated_sp_evidence, SPDJI
 from datetime import datetime
 
 class ProbeTest(unittest.TestCase):
@@ -44,3 +44,16 @@ class ProbeTest(unittest.TestCase):
             add_confirmed_sp_close(r|{days[1]:7200},days,ev,now)
         with self.assertRaisesRegex(ValueError,"timestamp"):
             add_confirmed_sp_close({days[0]:7257.08},days,ev|{"source_timestamp":"2026-12-09T13:05:00-05:00"},now)
+
+    def test_sp500_lookup_does_not_reuse_prior_day(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as root:
+            p=Path(root)
+            (p/"2026-12-09-sp500.json").write_text(json.dumps({"session":"2026-12-09"}))
+            self.assertIsNone(dated_sp_evidence(p,"2026-12-10"))
+            self.assertEqual(dated_sp_evidence(p,"2026-12-09")["session"],"2026-12-09")
+            (p/"2026-12-10-sp500.json").write_text(json.dumps({"session":"2026-12-09"}))
+            with self.assertRaisesRegex(ValueError,"session_mismatch"):
+                dated_sp_evidence(p,"2026-12-10")
