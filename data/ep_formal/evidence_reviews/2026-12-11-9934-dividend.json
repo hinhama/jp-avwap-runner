@@ -1,0 +1,23 @@
+{
+  "code": "9934",
+  "asof": "2026-12-11",
+  "price": {
+    "session": "2026-12-11",
+    "basis": "session_close",
+    "yen": "2665",
+    "share_basis": "post-2025-12-01-split",
+    "source": "https://s.minkabu.jp/stock/9934/daily_bar"
+  },
+  "dividend": {
+    "disclosed": "2026-11-30",
+    "fiscal_end": "2027-03-31",
+    "share_basis": "post-2025-12-01-split",
+    "total_yen": 105,
+    "interim_ordinary_yen": 40,
+    "year_end_ordinary_yen": 45,
+    "special_yen": 20,
+    "issuer_notice": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261130/20261130588437.pdf",
+    "issuer_policy": "https://www.inaba.co.jp/financer/stocksinfo/complimentary/"
+  },
+  "scope": "Only the existing ordinary yield overlay is evaluated, not the formal EP grade or buy timing."
+}

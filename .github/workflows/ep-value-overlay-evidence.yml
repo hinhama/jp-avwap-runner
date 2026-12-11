@@ -1,0 +1,31 @@
+name: Dated EP ordinary-dividend overlay audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ep_value_overlay_evidence.py
+      - test_ep_value_overlay_evidence.py
+      - data/ep_formal/evidence_reviews/2026-12-11-9934-dividend.json
+      - .github/workflows/ep-value-overlay-evidence.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_ep_value_overlay_evidence
+      - run: python ep_value_overlay_evidence.py data/ep_formal/evidence_reviews/2026-12-11-9934-dividend.json ep_hunter_rules_v1.json report/9934_ordinary_dividend_overlay.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dated-ep-ordinary-dividend-overlay
+          path: report/9934_ordinary_dividend_overlay.json
+          if-no-files-found: error
+          retention-days: 90
