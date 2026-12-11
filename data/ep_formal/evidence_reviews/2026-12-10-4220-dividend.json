@@ -1,0 +1,21 @@
+{
+  "code": "4220",
+  "asof": "2026-12-10",
+  "price": {
+    "session": "2026-12-10",
+    "basis": "session_close",
+    "yen": 2498,
+    "share_basis": "2026-12-current-share",
+    "source": "https://raw.githubusercontent.com/hinhama/jp-avwap-data/b4e6227736b152874f0e9b9fe032fc60242bd9e9/data/chunks/42.csv",
+    "source_column": "close_adjusted; reconciled to that session's cash close"
+  },
+  "dividend": {
+    "disclosed": "2026-10-30",
+    "fiscal_end": "2027-03-31",
+    "share_basis": "2026-12-current-share",
+    "total_yen": 89,
+    "ordinary_breakdown": "unverified_upper_bound",
+    "issuer_notice": "https://www2.jpx.co.jp/disc/42200/140120261030560622.pdf#page=1"
+  },
+  "scope": "Read-only dividend condition; not a formal EP grade or a buy signal."
+}

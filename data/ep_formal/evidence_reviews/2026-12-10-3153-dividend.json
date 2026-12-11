@@ -1,0 +1,23 @@
+{
+  "code": "3153",
+  "asof": "2026-12-10",
+  "price": {
+    "session": "2026-12-10",
+    "basis": "session_close",
+    "yen": 2787,
+    "share_basis": "2026-12-current-share",
+    "source": "https://raw.githubusercontent.com/hinhama/jp-avwap-data/b4e6227736b152874f0e9b9fe032fc60242bd9e9/data/chunks/31.csv",
+    "source_column": "close_adjusted; reconciled to that session's cash close"
+  },
+  "dividend": {
+    "disclosed": "2026-10-30",
+    "fiscal_end": "2027-03-31",
+    "share_basis": "2026-12-current-share",
+    "total_yen": 66,
+    "interim_ordinary_yen": 0,
+    "year_end_ordinary_yen": 60,
+    "special_yen": 6,
+    "issuer_notice": "https://japanir.jp/wp-content/uploads/2026/10/3153-20261030-01.pdf#page=2"
+  },
+  "scope": "Read-only dividend condition; not a formal EP grade or a buy signal."
+}

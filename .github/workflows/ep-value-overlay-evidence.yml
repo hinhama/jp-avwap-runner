@@ -9,7 +9,7 @@ on:
       - test_dividend_cashflow_evidence.py
       - data/ep_formal/evidence_reviews/2026-12-11-6674-fcf.json
       - test_ep_value_overlay_evidence.py
-      - data/ep_formal/evidence_reviews/2026-12-11-9934-dividend.json
+      - data/ep_formal/evidence_reviews/*-dividend.json
       - .github/workflows/ep-value-overlay-evidence.yml
 permissions:
   contents: read
@@ -27,9 +27,12 @@ jobs:
       - run: python -m pip install requests
       - run: python -m unittest -v test_ep_value_overlay_evidence test_dividend_cashflow_evidence
       - run: python ep_value_overlay_evidence.py data/ep_formal/evidence_reviews/2026-12-11-9934-dividend.json ep_hunter_rules_v1.json report/9934_ordinary_dividend_overlay.json
+      - run: |
+          python ep_value_overlay_evidence.py data/ep_formal/evidence_reviews/2026-12-10-3153-dividend.json ep_hunter_rules_v1.json report/3153_ordinary_dividend_overlay.json
+          python ep_value_overlay_evidence.py data/ep_formal/evidence_reviews/2026-12-10-4220-dividend.json ep_hunter_rules_v1.json report/4220_ordinary_dividend_overlay.json
       - uses: actions/upload-artifact@v5
         with:
           name: dated-ep-ordinary-dividend-overlay
-          path: report/9934_ordinary_dividend_overlay.json
+          path: report/*_ordinary_dividend_overlay.json
           if-no-files-found: error
           retention-days: 90
