@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install exchange-calendars
-      - run: python -m unittest -v test_daily_pipeline_recovery
+      - run: python -m unittest -v test_daily_pipeline_recovery test_publish_avwap_chunks
       - name: Recover and validate daily publications
         env:
           GH_TOKEN: ${{ github.token }}
