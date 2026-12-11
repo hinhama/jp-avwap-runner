@@ -3,7 +3,7 @@ import csv
 import json
 import os
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -13,7 +13,8 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / os.environ.get('AVWAP_OUTPUT_DIR', 'output_market')
 OUT.mkdir(parents=True, exist_ok=True)
-TODAY = datetime.now(ZoneInfo('Asia/Tokyo')).date()
+TODAY = (date.fromisoformat(os.environ['AVWAP_TARGET_SESSION']) if os.environ.get('AVWAP_TARGET_SESSION')
+         else datetime.now(ZoneInfo('Asia/Tokyo')).date())
 START = (TODAY - timedelta(days=550)).isoformat()
 
 
@@ -213,6 +214,9 @@ def main():
             if isinstance(df.columns, pd.MultiIndex):
                 df.columns = df.columns.get_level_values(0)
             df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+            df = df.sort_index().loc[:pd.Timestamp(TODAY)]
+            if df.empty or df.index.has_duplicates:
+                raise ValueError('empty or duplicate target-session history')
             # Preserve adjusted OHLCV separately; never label it unadjusted or dividend history.
             if os.environ.get('AVWAP_SAVE_HISTORY') == '1':
                 history_dir=OUT / 'adjusted_history'

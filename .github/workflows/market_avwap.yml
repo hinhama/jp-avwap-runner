@@ -3,6 +3,11 @@ name: JPX AVWAP full-market daily
 on:
   schedule:
     - cron: '0 10 * * 1-5' # 19:00 JST, weekdays
+    - cron: '10 15 * * 1-5' # 00:10 JST next calendar day, recovery only
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/market_avwap.yml
   workflow_dispatch:
     inputs:
       limit:
@@ -23,16 +28,44 @@ concurrency:
 
 jobs:
   prepare:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[full-avwap-recovery]')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       expected: ${{ steps.config.outputs.expected }}
+      session: ${{ steps.session.outputs.session }}
+      needed: ${{ steps.session.outputs.needed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt exchange-calendars
+      - name: Pin completed exchange session and check recovery need
+        id: session
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          python - <<'PY'
+          import csv,io,os,json
+          from datetime import datetime
+          from urllib.request import urlopen
+          from screening_readiness_manifest import expected_session,JST
+          day=expected_session(datetime.now(JST))
+          needed=True
+          if os.environ['CRON']=='10 15 * * 1-5':
+              try:
+                  base='https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/'
+                  with urlopen(base+'avwap_index.json',timeout=20) as f: idx=json.load(f)
+                  with urlopen(base+'avwap_market_latest.csv',timeout=30) as f: rows=list(csv.DictReader(io.StringIO(f.read().decode('utf-8-sig'))))
+                  fresh=sum(r.get('status')=='ok' and r.get('price_date')==day for r in rows)
+                  needed=not(idx['price_date']==day and len(rows)==idx['total_rows'] and len(rows)>=3000 and fresh>=.95*len(rows))
+              except Exception as ex: print('Recovery publication check unavailable:',type(ex).__name__)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('session='+day,file=f);print('needed='+str(needed).lower(),file=f)
+          print('Target completed session',day,'scan needed',needed)
+          PY
       - name: Select scope
         id: config
         env:
@@ -40,14 +73,16 @@ jobs:
           REQUESTED_LIMIT: ${{ inputs.limit }}
         shell: bash
         run: |
-          if [ "$EVENT_NAME" = schedule ]; then limit=0; else limit="${REQUESTED_LIMIT:-200}"; fi
+          if [ "$EVENT_NAME" = schedule ] || [ "$EVENT_NAME" = push ]; then limit=0; else limit="${REQUESTED_LIMIT:-200}"; fi
           echo "limit=$limit" >> "$GITHUB_OUTPUT"
           echo "expected=$limit" >> "$GITHUB_OUTPUT"
       - name: Prepare JPX domestic equities
+        if: steps.session.outputs.needed == 'true'
         env:
           LIMIT: ${{ steps.config.outputs.limit }}
         run: python market_prepare.py --limit "$LIMIT" --shards 8
       - uses: actions/upload-artifact@v4
+        if: steps.session.outputs.needed == 'true'
         with:
           name: market-shards
           path: market_shards/
@@ -55,6 +90,7 @@ jobs:
 
   calculate:
     needs: prepare
+    if: needs.prepare.outputs.needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -85,6 +121,7 @@ jobs:
           TDNET_CANDIDATES_FILE: market_results/shard_${{ matrix.shard }}/tdnet_auto_candidates.csv
           AVWAP_SLEEP: '1.5'
           AVWAP_SAVE_HISTORY: '1'
+          AVWAP_TARGET_SESSION: ${{ needs.prepare.outputs.session }}
         run: python avwap_market.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -121,6 +158,7 @@ jobs:
       - name: Validate coverage and calculations
         env:
           EXPECTED_LIMIT: ${{ needs.prepare.outputs.expected }}
+          TARGET_SESSION: ${{ needs.prepare.outputs.session }}
         run: |
           python - <<'PY'
           import csv, os
@@ -146,7 +184,13 @@ jobs:
           assert set(expected) == set(codes), f'Missing={len(set(expected)-set(codes))}, extra={len(set(codes)-set(expected))}'
           ok = sum(r.get('status') == 'ok' for r in actual)
           assert ok >= len(expected) * 0.95, f'Only {ok}/{len(expected)} calculations succeeded'
-          print(f'Validated {len(expected)} unique stocks; successful calculations {ok}')
+          target = os.environ['TARGET_SESSION']
+          assert all(r.get('asof_jst') == target for r in actual), 'Mixed calculation sessions'
+          assert all(not r.get('price_date') or r['price_date'] <= target for r in actual), 'Future price date'
+          fresh = sum(r.get('status') == 'ok' and r.get('price_date') == target for r in actual)
+          if os.environ['EXPECTED_LIMIT'] == '0':
+              assert fresh >= len(expected) * 0.95, f'Only {fresh}/{len(expected)} on target session {target}'
+          print(f'Validated {len(expected)} unique stocks; successful calculations {ok}; target-session prices {fresh}')
           PY
       - run: python market_merge.py
       - run: python market_quality.py
