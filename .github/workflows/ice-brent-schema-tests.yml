@@ -1,0 +1,23 @@
+name: ICE Brent settlement schema tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ice_brent_settlement.py
+      - test_ice_brent_settlement.py
+      - .github/workflows/ice-brent-schema-tests.yml
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_ice_brent_settlement
