@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 
 import exchange_calendars as xc
 from screening_readiness_manifest import expected_session
+from dividend_retry_guard import has_publication
 
 CORE = {
     "Readiness": ("screening_readiness/latest.json", "quality", "NOTIFICATION_RESEARCH_READINESS_ONLY"),
@@ -46,6 +47,7 @@ def audit(root, expected, decision, expected_cutoff=None):
     # Forward reports deliberately use the previous calendar day, not the previous exchange session.
     expected_cutoff = expected_cutoff or expected
     checks = []
+    dividend_notified = False
 
     def add(name, state, severity="ok", observed=None):
         checks.append(dict(name=name, state=state, severity=severity, observed=observed))
@@ -74,7 +76,9 @@ def audit(root, expected, decision, expected_cutoff=None):
             continue
         if name == "Readiness":
             sources = map_or_empty(obj.get("sources"))
-            for source in ("technical", "dividend", "financial", "analyst"):
+            dividend = map_or_empty(sources.get("dividend"))
+            dividend_notified = dividend.get("valid") is True and dividend.get("asof") == expected
+            for source in ("technical", "financial", "analyst"):
                 item = map_or_empty(sources.get(source))
                 if item.get("valid") is not True or item.get("asof") != expected:
                     add("Readiness: " + source, "SOURCE_NOT_READY", "warning")
@@ -86,6 +90,20 @@ def audit(root, expected, decision, expected_cutoff=None):
             elif (grade not in ("A", "B", "C") or
                   receipt.get("decision_session") != decision):
                 add("Credit receipt", "NOT_CONFIRMED", "warning")
+
+    dividend_root = root / "dividend_diagnostics"
+    if has_publication(dividend_root, expected):
+        if dividend_notified:
+            add("Dividend handoff", "CURRENT", observed=expected)
+        else:
+            add("Dividend handoff", "PUBLISHED_NOTIFICATION_PENDING", "warning", expected)
+    else:
+        index, _ = load(dividend_root, "index.json")
+        observed = index.get("asof") if valid_date(index.get("asof")) else None
+        if dividend_notified:
+            add("Dividend handoff", "NOTIFICATION_WITHOUT_VERIFIED_PUBLICATION", "error", observed)
+        else:
+            add("Dividend handoff", "FULL_PUBLICATION_NOT_READY", "warning", observed)
 
     for name, path in (
         ("Forward portfolio", "forward_portfolio/latest.json"),

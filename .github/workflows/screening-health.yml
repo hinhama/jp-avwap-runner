@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - screening_health.py
+      - dividend_retry_guard.py
       - test_screening_health.py
       - .github/workflows/screening-health.yml
 permissions:
@@ -28,11 +29,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install exchange-calendars
-      - run: python -m unittest -v test_screening_health
+      - run: python -m unittest -v test_screening_health test_dividend_retry_guard
+      # Run regression tests on pushes; evaluate live freshness only at the audit entry point.
       - name: Audit the published reports
+        if: github.event_name != 'push'
         run: python screening_health.py --output report/health.json --summary "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v5
-        if: always()
+        if: always() && github.event_name != 'push'
         with:
           name: screening-pipeline-health
           path: report/health.json

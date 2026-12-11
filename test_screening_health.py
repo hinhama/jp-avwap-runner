@@ -26,6 +26,12 @@ class ScreeningHealthTest(unittest.TestCase):
             self.write(path, obj)
         for path in ("forward_portfolio/latest.json", "pattern_rr/latest.json"):
             self.write(path, {"price_cutoff": EXPECTED})
+        dividend = dict(asof=EXPECTED, quality="DIAGNOSTIC_ONLY", coverage="FULL_ATTEMPT",
+                        universe=10, attempted=10, usable=8, unavailable=2,
+                        provider_outage=False, official_pass_count=None)
+        self.write("dividend_diagnostics/index.json", dividend)
+        self.write("dividend_diagnostics/published_run.json",
+                   dict(run_id="123", collector="success", publish="success", summary=dividend))
         self.write("ep_formal/latest.json", {"asof": EXPECTED, "evaluated": 100,
                                              "official_pass_count": 0})
 
@@ -41,6 +47,31 @@ class ScreeningHealthTest(unittest.TestCase):
         report = self.report()
         self.assertEqual(report["state"], "OK")
         self.assertNotIn("must never appear", json.dumps(report))
+
+    def dividend_state(self):
+        return next(c for c in self.report()["checks"] if c["name"] == "Dividend handoff")
+
+    def clear_notification_dividend(self):
+        path = "screening_readiness/latest.json"
+        obj = json.loads((self.root / path).read_text())
+        obj["sources"]["dividend"]["valid"] = False
+        self.write(path, obj)
+
+    def test_full_dividend_with_old_notification_is_handoff_delay(self):
+        self.clear_notification_dividend()
+        self.assertEqual(self.dividend_state()["state"], "PUBLISHED_NOTIFICATION_PENDING")
+
+    def test_dividend_pilot_does_not_stand_in_for_full_publication(self):
+        self.clear_notification_dividend()
+        receipt = self.root / "dividend_diagnostics/published_run.json"
+        receipt.rename(receipt.with_name("latest_run.json"))
+        self.assertEqual(self.dividend_state()["state"], "FULL_PUBLICATION_NOT_READY")
+
+    def test_notification_without_matching_full_receipt_is_error(self):
+        self.write("dividend_diagnostics/published_run.json",
+                   dict(run_id="123", collector="success", publish="success", summary={}))
+        self.assertEqual(self.dividend_state()["state"], "NOTIFICATION_WITHOUT_VERIFIED_PUBLICATION")
+        self.assertEqual(self.report()["state"], "ERROR")
 
     def test_missing_and_bad_json_are_independent_errors(self):
         (self.root / "final_candidates/latest.json").unlink()
