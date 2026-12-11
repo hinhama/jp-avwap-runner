@@ -17,12 +17,14 @@ from zoneinfo import ZoneInfo
 
 import exchange_calendars as xc
 import pandas as pd
+from lxml import html
 
 US=ZoneInfo("America/New_York")
 JP=ZoneInfo("Asia/Tokyo")
 BOJ="https://www.stat-search.boj.or.jp/ssi/mtshtml/fm08_d_1_en.html"
 BOJ_PDF="https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx{day}.pdf"
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start}&coed={end}"
+FRED_SP500_TABLE="https://fred.stlouisfed.org/data/SP500"
 TREASURY="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
 MAX_BYTES=9_000_000
 SPDJI="https://www.spglobal.com/spdji/en//index-family/equity/us-equity/"
@@ -64,6 +66,64 @@ def parse_csv(raw,key,treasury=False):
             raise ValueError("duplicate_observation")
         rows[day]=positive(row[key])
     return rows
+
+def parse_fred_sp500_table(raw):
+    doc=html.fromstring(raw)
+    meta={}
+    for tr in doc.xpath("//tr[th and td]"):
+        label=tr.xpath("normalize-space(th[1])")
+        value=tr.xpath("normalize-space(td[1])")
+        if label in {"Series ID","Source","Frequency"}:
+            if label in meta and meta[label]!=value:
+                raise ValueError("conflicting_fred_metadata")
+            meta[label]=value
+    if meta!={"Series ID":"SP500","Source":"S&P Dow Jones Indices LLC","Frequency":"Daily, Close"}:
+        raise ValueError("fred_close_table_identity_unconfirmed")
+    panels=doc.xpath("//*[@id='extra-rows']")
+    if len(panels)!=1:
+        raise ValueError("fred_close_table_rows_unconfirmed")
+    rows={}
+    for line in panels[0].text_content().splitlines():
+        if not line.strip():
+            continue
+        m=re.fullmatch(r"\s*#(\d{4}-\d\d-\d\d)\|\s*(\d+(?:\.\d+)?|\.)\s*",line)
+        if not m:
+            raise ValueError("fred_close_table_row_invalid")
+        d,v=m.groups()
+        if d in rows:
+            raise ValueError("duplicate_fred_close_table_session")
+        rows[d]=positive(v)
+    if not rows:
+        raise ValueError("empty_fred_close_table")
+    return rows
+
+def retrieve_fred_sp500(csv_url,dates):
+    """Use the exact same S&P series through a second official FRED endpoint."""
+    errors={}
+    try:
+        rows=parse_csv(fetch(csv_url),"SP500")
+    except (OSError,ValueError) as ex:
+        rows={}
+        errors["csv"]=type(ex).__name__+":"+str(ex)[:110]
+    if all(rows.get(d) is not None for d in dates):
+        return rows,{"history_endpoint":"FRED_CSV","history_source":csv_url}
+    try:
+        table=parse_fred_sp500_table(fetch(FRED_SP500_TABLE))
+    except (OSError,ValueError) as ex:
+        errors["table"]=type(ex).__name__+":"+str(ex)[:110]
+        if rows:
+            return rows,{"history_endpoint":"FRED_CSV","history_source":csv_url,"endpoint_errors":errors}
+        raise ValueError("fred_csv_and_table_unavailable") from ex
+    if any(rows.get(d) is not None and table.get(d) is not None and
+           not math.isclose(rows[d],table[d],rel_tol=0,abs_tol=.005) for d in dates):
+        raise ValueError("fred_csv_table_disagreement")
+    final=rows.copy()
+    additions=[d for d in dates if final.get(d) is None and table.get(d) is not None]
+    for d in additions:
+        final[d]=table[d]
+    return final,{"history_endpoint":"FRED_CSV_AND_TABLE" if rows and additions else "FRED_CSV" if rows else "FRED_TABLE",
+                  "history_source":FRED_SP500_TABLE if not rows or additions else csv_url,
+                  "fred_table_sessions_added":len(additions),"endpoint_errors":errors}
 
 def parse_boj(raw):
     # Require the table containing the exact 17:00 series code; the neighboring
@@ -224,14 +284,14 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
                         else:
                             rows[d],used[d]=pair
                 result=audit(rows,dates,name)|dict(daily_pdf_sources=used,unavailable_fallbacks=errors)
+            elif name=="sp500":
+                rows,history_provenance=retrieve_fred_sp500(url,dates)
+                rows,close_provenance=add_confirmed_sp_close(rows,dates,sp_close_evidence,now)
+                result=audit(rows,dates,name)|history_provenance|{"latest_close_provenance":close_provenance}
             else:
                 body=fetch(url)
                 rows=parse_csv(body,"10 Yr",True) if name=="us10y_treasury" else parse_csv(body,key)
-                if name=="sp500":
-                    rows,close_provenance=add_confirmed_sp_close(rows,dates,sp_close_evidence,now)
-                    result=audit(rows,dates,name)|{"latest_close_provenance":close_provenance}
-                else:
-                    result=audit(rows,dates,name)
+                result=audit(rows,dates,name)
         except Exception as ex:
             result=dict(status="SOURCE_UNAVAILABLE",reason=type(ex).__name__+":"+str(ex)[:140],
                         expected_observation_date=dates[-1])

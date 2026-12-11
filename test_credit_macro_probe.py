@@ -57,3 +57,21 @@ class ProbeTest(unittest.TestCase):
             (p/"2026-12-10-sp500.json").write_text(json.dumps({"session":"2026-12-09"}))
             with self.assertRaisesRegex(ValueError,"session_mismatch"):
                 dated_sp_evidence(p,"2026-12-10")
+
+    def test_fred_table_backup_preserves_missing_and_rejects_disagreement(self):
+        from unittest.mock import patch
+        from credit_macro_probe import retrieve_fred_sp500
+        h=("<table><tr><th>Series ID</th><td>SP500</td></tr>"
+           "<tr><th>Source</th><td>S&amp;P Dow Jones Indices LLC</td></tr>"
+           "<tr><th>Frequency</th><td>Daily, Close</td></tr></table>"
+           '<div id="extra-rows">\n#2026-12-08|7257.08\n#2026-12-09|.\n</div>')
+        dates=["2026-12-08","2026-12-09"]
+        with patch("credit_macro_probe.fetch",side_effect=[TimeoutError(),h]):
+            rows,proof=retrieve_fred_sp500("csv",dates)
+        self.assertEqual(rows,{"2026-12-08":7257.08})
+        self.assertEqual(proof["history_endpoint"],"FRED_TABLE")
+        self.assertEqual(audit(rows,dates,"sp500")["missing_sessions"],1)
+        bad="observation_date,SP500\n2026-12-08,7500\n"
+        with patch("credit_macro_probe.fetch",side_effect=[bad,h]):
+            with self.assertRaisesRegex(ValueError,"disagreement"):
+                retrieve_fred_sp500("csv",dates)
