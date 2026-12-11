@@ -1,5 +1,5 @@
 """Recover a missed daily chain without changing signal or freshness rules."""
-import csv,io,json,subprocess,os
+import csv,io,json,subprocess,os,hashlib
 from datetime import datetime,time
 from pathlib import Path
 from urllib.request import urlopen
@@ -18,7 +18,8 @@ def public_state(day):
     try:
         rev=cmd("git","ls-remote","https://github.com/hinhama/jp-avwap-data.git","refs/heads/main").split()[0]
         with urlopen(base+rev+"/data/avwap_market_latest.csv",timeout=30) as f:
-            rows=list(csv.DictReader(io.StringIO(f.read().decode("utf-8-sig"))))
+            body=f.read()
+            rows=list(csv.DictReader(io.StringIO(body.decode("utf-8-sig"))))
         codes=[r.get("code") for r in rows]
         if len(rows)<3000 or len(set(codes))!=len(rows) or any(not c or len(c)!=4 for c in codes):
             return "MISSING"
@@ -27,6 +28,11 @@ def public_state(day):
             return "MISSING"
         with urlopen(base+rev+"/data/avwap_index.json",timeout=25) as f:x=json.load(f)
         if x.get("price_date")==day and x.get("total_rows")==len(rows) and sum(v["count"] for v in x["chunks"].values())==len(rows):
+            # New atomic publications have a digest; legacy ones remain readable.
+            try:
+                with urlopen(base+rev+"/data/avwap_publication.json",timeout=20) as f:receipt=json.load(f)
+            except Exception:receipt={}
+            if receipt.get("price_date")==day and receipt.get("source_sha256")!=hashlib.sha256(body).hexdigest():return "SPLIT_PENDING"
             return "READY"
         return "SPLIT_PENDING"
     except Exception as e:
