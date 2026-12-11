@@ -1,10 +1,13 @@
-name: Dated EP ordinary-dividend overlay audit
+name: Dated EP source evidence audit
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - ep_value_overlay_evidence.py
+      - dividend_cashflow_evidence.py
+      - test_dividend_cashflow_evidence.py
+      - data/ep_formal/evidence_reviews/2026-12-11-6674-fcf.json
       - test_ep_value_overlay_evidence.py
       - data/ep_formal/evidence_reviews/2026-12-11-9934-dividend.json
       - .github/workflows/ep-value-overlay-evidence.yml
@@ -21,7 +24,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_ep_value_overlay_evidence
+      - run: python -m pip install requests
+      - run: python -m unittest -v test_ep_value_overlay_evidence test_dividend_cashflow_evidence
       - run: python ep_value_overlay_evidence.py data/ep_formal/evidence_reviews/2026-12-11-9934-dividend.json ep_hunter_rules_v1.json report/9934_ordinary_dividend_overlay.json
       - uses: actions/upload-artifact@v5
         with:

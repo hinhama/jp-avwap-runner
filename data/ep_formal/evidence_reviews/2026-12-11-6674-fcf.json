@@ -1,0 +1,32 @@
+{
+  "code": "6674",
+  "issuer": "GS Yuasa Corporation",
+  "review_asof": "2026-12-11",
+  "scope": "consolidated annual cash-flow statement, gross asset purchases",
+  "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YH71.pdf#page=88",
+  "edinet_document": "S100YH71",
+  "printed_pdf_pages": [
+    88,
+    89
+  ],
+  "unit": "million JPY; signed cash flow",
+  "years": [
+    {
+      "ended": "2025-03-31",
+      "cf": 39296,
+      "investing_cf": -58824,
+      "ppe_purchase": -65506,
+      "intangible_purchase": -745,
+      "fcf_expected": -26955
+    },
+    {
+      "ended": "2026-03-31",
+      "cf": 49543,
+      "investing_cf": -44898,
+      "ppe_purchase": -50372,
+      "intangible_purchase": -771,
+      "fcf_expected": -1600
+    }
+  ],
+  "use": "Evidence for the existing FCF condition only; no change to the formal decision, candidate ranking, or trading permission."
+}
