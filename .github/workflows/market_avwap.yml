@@ -2,7 +2,7 @@ name: JPX AVWAP full-market daily
 
 on:
   schedule:
-    - cron: '0 10 * * 1-5' # 19:00 JST, weekdays
+    - cron: '7 10 * * 1-5' # 19:07 JST, avoid top-of-hour load
     - cron: '10 15 * * 1-5' # 00:10 JST next calendar day, recovery only
   push:
     branches: [main]
@@ -54,7 +54,7 @@ jobs:
           from screening_readiness_manifest import expected_session,JST
           day=expected_session(datetime.now(JST))
           needed=True
-          if os.environ['CRON']=='10 15 * * 1-5':
+          if os.environ['EVENT_NAME']=='schedule':
               try:
                   base='https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/'
                   with urlopen(base+'avwap_index.json',timeout=20) as f: idx=json.load(f)

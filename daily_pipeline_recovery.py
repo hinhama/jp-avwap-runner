@@ -1,6 +1,6 @@
 """Recover a missed daily chain without changing signal or freshness rules."""
-import json,subprocess,time,os
-from datetime import datetime
+import csv,io,json,subprocess,os
+from datetime import datetime,time
 from pathlib import Path
 from urllib.request import urlopen
 from screening_readiness_manifest import expected_session,JST
@@ -12,13 +12,26 @@ def read(path):
     except (subprocess.CalledProcessError,ValueError):return {}
 def sync():
     subprocess.run(["git","fetch","origin","main","--quiet"],check=True)
-def public_ready(day):
+def public_state(day):
+    """Distinguish a missing calculation from a pending split publication."""
     base="https://raw.githubusercontent.com/hinhama/jp-avwap-data/"
     try:
         rev=cmd("git","ls-remote","https://github.com/hinhama/jp-avwap-data.git","refs/heads/main").split()[0]
+        with urlopen(base+rev+"/data/avwap_market_latest.csv",timeout=30) as f:
+            rows=list(csv.DictReader(io.StringIO(f.read().decode("utf-8-sig"))))
+        codes=[r.get("code") for r in rows]
+        if len(rows)<3000 or len(set(codes))!=len(rows) or any(not c or len(c)!=4 for c in codes):
+            return "MISSING"
+        if any(r.get("price_date","")>day for r in rows):return "MISSING"
+        if sum(r.get("status")=="ok" and r.get("price_date")==day for r in rows)<.95*len(rows):
+            return "MISSING"
         with urlopen(base+rev+"/data/avwap_index.json",timeout=25) as f:x=json.load(f)
-        return x.get("price_date")==day and x.get("total_rows",0)>=3000 and sum(v["count"] for v in x["chunks"].values())==x["total_rows"]
-    except Exception:return False
+        if x.get("price_date")==day and x.get("total_rows")==len(rows) and sum(v["count"] for v in x["chunks"].values())==len(rows):
+            return "READY"
+        return "SPLIT_PENDING"
+    except Exception as e:
+        print("Public evidence check unavailable:",type(e).__name__,flush=True)
+        return "UNKNOWN"
 def full(x,day):
     return x.get("asof")==day and x.get("coverage")=="FULL_ATTEMPT" and x.get("universe",0)>=3000 and x.get("attempted")==x.get("universe") and x.get("usable",0)>0 and not x.get("provider_outage",True)
 def td_ok(day):
@@ -26,10 +39,10 @@ def td_ok(day):
     return counts.get(day,0)>=3000 and counts.get(day,0)>=.95*sum(counts.values()) and bool(x.get("run_id"))
 def ep_ok(day):
     x=read("ep/ep_index.json");f=read("shared_financial/index.json")
-    return x.get("asof")==day and f.get("asof")==day and f.get("universe",0)>=3000
+    return x.get("asof")==day and f.get("asof")==day and f.get("universe",0)>=3000 and bool(x.get("run_id"))
 def ep_daily_ok(day):
     x=read("ep_formal/daily_index.json")
-    return x.get("asof")==day and x.get("fresh") is True and x.get("operational_rule_version")=="EP_HUNTER_V2_ANNUAL" and x.get("attempted")==x.get("universe") and x.get("universe",0)>=3000
+    return x.get("asof")==day and x.get("fresh") is True and x.get("operational_rule_version")=="EP_HUNTER_V2_ANNUAL" and x.get("coverage")=="FULL_UNIVERSE_ATTEMPT" and x.get("attempted")==x.get("universe") and x.get("universe",0)>=3000
 def tech_ok(day):
     x=read("technical_diagnostics/index.json")
     return full(x,day) and x.get("tdnet_run_id")==read("tdnet/index.json").get("run_id")
@@ -58,52 +71,56 @@ def portfolio_ok(day):
     x=read("forward_portfolio/latest.json");f=read("forward/performance.json")
     return forward_ok(day) and x.get("cohorts")==f.get("cohorts") and x.get("price_cutoff")==f.get("price_cutoff") and x.get("version")=="OPERATIONAL_PORTFOLIO_V1"
 def runs(workflow):
-    return json.loads(cmd("gh","run","list","--workflow",workflow,"--branch","main","--limit","12","--json","databaseId,status,conclusion,createdAt"))
-def active(workflow):
-    return [v for v in runs(workflow) if v["status"]!="completed"]
+    return json.loads(cmd("gh","run","list","--workflow",workflow,"--branch","main","--limit","30","--json","databaseId,status,conclusion,createdAt,event"))
 def dispatch(workflow,inputs):
     subprocess.run(["gh","workflow","run",workflow,"--ref","main",*inputs],check=True)
     print("Dispatched",workflow,flush=True)
-def ensure(workflow,check,day,inputs=(),minutes=100):
-    end=time.monotonic()+minutes*60
-    launched=False
-    print("Checking",workflow,day,flush=True)
-    while time.monotonic()<end:
-        if expected_session(datetime.now(JST))!=day:raise RuntimeError("recovery session advanced; refuse stale publication")
-        sync()
-        running=active(workflow)
-        if check(day) and not running:
-            print("Verified current",workflow,flush=True);return
-        if not running and not launched:
-            dispatch(workflow,inputs);launched=True
-        time.sleep(25)
-    raise RuntimeError("current publication not verified: "+workflow)
-
+def launch_decision(history,ready,day):
+    if ready:return "READY"
+    if any(v["status"]!="completed" for v in history):return "ACTIVE"
+    # Count only recovery dispatches, not scheduled runs or developer pilots.
+    cutoff=datetime.combine(datetime.fromisoformat(day).date(),time(16),JST)
+    attempts=sum(v.get("event")=="workflow_dispatch" and datetime.fromisoformat(v["createdAt"])>=cutoff for v in history)
+    return "RETRY_LIMIT" if attempts>=2 else "DISPATCH"
+def check_stage(workflow,ready,day,inputs=()):
+    action=launch_decision(runs(workflow),ready,day)
+    if action=="DISPATCH":
+        dispatch(workflow,inputs);action="DISPATCHED"
+    print(workflow,action,flush=True)
+    return action=="READY"
+def tick(day):
+    """One bounded reconciliation pass; no long wait or reliance on event-chain depth."""
+    sync()
+    public=public_state(day)
+    print("Public AVWAP",public,day,flush=True)
+    if public!="READY":
+        if public=="MISSING":check_stage("market_avwap.yml",False,day,("-f","limit=0"))
+        return False
+    # Independent producers may run concurrently. Dependent stages only see published current inputs.
+    td=check_stage("tdnet-verify-full.yml",td_ok(day),day)
+    ep=check_stage("ep-v10-daily.yml",ep_ok(day),day)
+    analyst=check_stage("analyst-diagnostics.yml",analyst_ok(day),day,("-f","limit=0"))
+    ep_daily=ep and check_stage("ep-hunter-daily.yml",ep_daily_ok(day),day)
+    tech=td and ep and check_stage("technical-diagnostics.yml",tech_ok(day),day,("-f","limit=0"))
+    div=tech and check_stage("dividend-history.yml",div_ok(day),day,("-f","limit=0"))
+    div_proxy=div and check_stage("dividend-operational.yml",div_proxy_ok(day),day)
+    if not all((td,ep,analyst,ep_daily,tech,div,div_proxy)):return False
+    readiness=read("screening_readiness/latest.json")
+    check_stage("screening-readiness.yml",readiness.get("asof")==day and all(v.get("valid") for v in readiness.get("sources",{}).values()) and len(readiness.get("sources",{}))==4,day)
+    if not check_stage("multi-screen-daily.yml",multi_ok(day),day):return False
+    final=check_stage("final-candidate-daily.yml",final_ok(day),day)
+    forward=check_stage("operational-forward.yml",forward_ok(day),day)
+    portfolio=forward and check_stage("operational-portfolio.yml",portfolio_ok(day),day)
+    if not final:return False
+    audit=check_stage("candidate-avwap-audit.yml",candidate_match("candidate_avwap_audit/latest.json",day,"attempted"),day)
+    execution=check_stage("execution-review.yml",candidate_match("execution_review/latest.json",day,"attempted"),day)
+    credit=execution and check_stage("credit-risk-daily.yml",candidate_match("credit_risk/latest.json",day,"attempted"),day)
+    return all((audit,execution,credit,portfolio))
 def main():
     day=expected_session(datetime.now(JST))
-    if os.environ.get("UPSTREAM_RUN"):
-        jobs=json.loads(cmd("gh","run","view",os.environ["UPSTREAM_RUN"],"--json","jobs"))["jobs"]
-        if not any(j["name"]=="publish" and j["conclusion"]=="success" for j in jobs):
-            print("No full AVWAP publication in triggering run; nothing to recover");return
-    for i in range(40):
-        if public_ready(day):break
-        time.sleep(15)
-    else:raise RuntimeError("public split index not current")
-    # All dispatches are for main and reuse the established full-scan workflows.
-    # Fresh evidence or an already running job prevents redundant dispatch.
-    ensure("tdnet-verify-full.yml",td_ok,day,minutes=150)
-    ensure("ep-v10-daily.yml",ep_ok,day,minutes=150)
-    ensure("ep-hunter-daily.yml",ep_daily_ok,day,minutes=30)
-    ensure("technical-diagnostics.yml",tech_ok,day,("-f","limit=0"),minutes=90)
-    ensure("dividend-history.yml",div_ok,day,("-f","limit=0"),minutes=90)
-    ensure("dividend-operational.yml",div_proxy_ok,day,minutes=30)
-    ensure("analyst-diagnostics.yml",analyst_ok,day,("-f","limit=0"),minutes=180)
-    ensure("multi-screen-daily.yml",multi_ok,day,minutes=25)
-    ensure("final-candidate-daily.yml",final_ok,day,minutes=25)
-    ensure("candidate-avwap-audit.yml",lambda d:candidate_match("candidate_avwap_audit/latest.json",d,"attempted"),day,minutes=25)
-    ensure("execution-review.yml",lambda d:candidate_match("execution_review/latest.json",d,"attempted"),day,minutes=35)
-    ensure("credit-risk-daily.yml",lambda d:candidate_match("credit_risk/latest.json",d,"attempted"),day,minutes=25)
-    ensure("operational-forward.yml",forward_ok,day,minutes=70)
-    ensure("operational-portfolio.yml",portfolio_ok,day,minutes=70)
-    print("Daily recovery chain verified",day,flush=True)
+    complete=tick(day)
+    print("Daily recovery chain", "VERIFIED" if complete else "PENDING_OR_BLOCKED",day,flush=True)
+    # Incomplete is not success evidence for screening; this process only orchestrates.
+    with open(os.environ.get("GITHUB_STEP_SUMMARY","recovery_summary.md"),"a") as f:
+        f.write("## Daily recovery: "+("VERIFIED" if complete else "PENDING_OR_BLOCKED")+" — "+day+"\\n")
 if __name__=="__main__":main()
