@@ -51,3 +51,8 @@ class LateRetryTests(unittest.TestCase):
                 self.assertFalse(has_publication(self.root, "2026-12-11"))
         (self.root / "published_run.json").write_text("[")
         self.assertFalse(has_publication(self.root, "2026-12-11"))
+
+    def test_successful_pilot_receipt_never_substitutes_for_full_publication(self):
+        self.publish()
+        (self.root / "published_run.json").rename(self.root / "latest_run.json")
+        self.assertFalse(has_publication(self.root, "2026-12-11"))
