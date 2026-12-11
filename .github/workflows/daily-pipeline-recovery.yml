@@ -1,0 +1,32 @@
+name: Daily pipeline recovery
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['JPX AVWAP full-market daily']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: daily-pipeline-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars
+      - run: python -m py_compile daily_pipeline_recovery.py
+      - name: Recover and validate daily publications
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_RUN: ${{ github.event.workflow_run.id }}
+        run: python daily_pipeline_recovery.py
