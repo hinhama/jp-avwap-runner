@@ -27,6 +27,7 @@ FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start}&coe
 FRED_SP500_TABLE="https://fred.stlouisfed.org/data/SP500"
 TREASURY="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
 MAX_BYTES=9_000_000
+CBOE_SPX="https://www.cboe.com/data/quotes/SPX/metrics"
 SPDJI="https://www.spglobal.com/spdji/en//index-family/equity/us-equity/"
 
 def fetch_bytes(url):
@@ -204,16 +205,23 @@ def add_confirmed_sp_close(rows,days,evidence,now):
     """Only fill the final session with a separately checked index-provider quote."""
     if evidence is None or evidence.get("session")!=days[-1]:
         return rows,{"status":"NO_MATCHING_INDEX_PROVIDER_EVIDENCE"}
-    if (evidence.get("source")!=SPDJI or evidence.get("instrument")!="S&P 500 USD Price Return"
-            or evidence.get("review")!="INDEX_PROVIDER_PAGE_RECONCILED"):
+    research=(evidence.get("source")==CBOE_SPX and evidence.get("review")=="CBOE_POST_CLOSE_AP_MATCH_RESEARCH_ONLY")
+    provider=(evidence.get("source")==SPDJI and evidence.get("review")=="INDEX_PROVIDER_PAGE_RECONCILED")
+    if evidence.get("instrument")!="S&P 500 USD Price Return" or not (research or provider):
         raise ValueError("sp_close_source_or_instrument_unconfirmed")
+    if research:
+        corroboration=evidence.get("corroboration") or {}
+        if (not re.fullmatch(r"https://apnews\.com/article/[a-zA-Z0-9-]+",corroboration.get("source",""))
+                or corroboration.get("session")!=days[-1]
+                or positive(corroboration.get("close"))!=positive(evidence.get("close"))):
+            raise ValueError("sp_close_corroboration_mismatch")
     stamp=datetime.fromisoformat(evidence["source_timestamp"])
     if stamp.tzinfo is None:
         raise ValueError("sp_close_unzoned")
     e=stamp.astimezone(US)
     # Require a dated post-close provider observation rather than an
     # intraday print, futures quote, or a stale quote shown on the page.
-    if stamp>now or e.date().isoformat()!=days[-1] or (e.hour,e.minute)<(16,30):
+    if stamp>now or e.date().isoformat()!=days[-1] or (e.hour,e.minute)<((16,0) if research else (16,30)):
         raise ValueError("sp_close_timestamp_unconfirmed")
     price=positive(evidence.get("close"))
     if price is None:
@@ -225,7 +233,9 @@ def add_confirmed_sp_close(rows,days,evidence,now):
         return rows,{"status":"FRED_AND_INDEX_PROVIDER_AGREE","evidence":evidence}
     if any(rows.get(d) is None for d in days[:-1]):
         return rows,{"status":"MULTIPLE_SESSIONS_MISSING"}
-    return rows|{days[-1]:price},{"status":"FINAL_SESSION_FROM_INDEX_PROVIDER","evidence":evidence}
+    return rows|{days[-1]:price},{"status":"CORROBORATED_POST_CLOSE_RESEARCH_ONLY" if research else
+                                  "FINAL_SESSION_FROM_INDEX_PROVIDER","evidence":evidence,
+                                  "needs_official_close_for_production":research}
 
 def dated_sp_evidence(directory,session):
     # Use an explicit session key, derived from the market calendar. Never
@@ -288,6 +298,9 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
                 rows,history_provenance=retrieve_fred_sp500(url,dates)
                 rows,close_provenance=add_confirmed_sp_close(rows,dates,sp_close_evidence,now)
                 result=audit(rows,dates,name)|history_provenance|{"latest_close_provenance":close_provenance}
+                if (result["status"]=="EXACT_WINDOW_AVAILABLE" and
+                        close_provenance.get("needs_official_close_for_production")):
+                    result["status"]="RESEARCH_WINDOW_AVAILABLE_OFFICIAL_CLOSE_UNCONFIRMED"
             else:
                 body=fetch(url)
                 rows=parse_csv(body,"10 Yr",True) if name=="us10y_treasury" else parse_csv(body,key)

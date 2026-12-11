@@ -75,3 +75,19 @@ class ProbeTest(unittest.TestCase):
         with patch("credit_macro_probe.fetch",side_effect=[bad,h]):
             with self.assertRaisesRegex(ValueError,"disagreement"):
                 retrieve_fred_sp500("csv",dates)
+
+    def test_post_close_crosscheck_is_not_official_and_requires_matching_day_and_price(self):
+        from credit_macro_probe import CBOE_SPX
+        now=datetime.fromisoformat("2026-12-11T08:00:00-05:00")
+        days=["2026-12-09","2026-12-10"]
+        ev=dict(session=days[-1],source=CBOE_SPX,instrument="S&P 500 USD Price Return",
+                review="CBOE_POST_CLOSE_AP_MATCH_RESEARCH_ONLY",
+                source_timestamp="2026-12-10T16:14:59-05:00",close=7046.57,
+                corroboration=dict(source="https://apnews.com/article/sample",session=days[-1],close=7046.57))
+        rows,proof=add_confirmed_sp_close({days[0]:7258.07},days,ev,now)
+        self.assertEqual(rows[days[-1]],7046.57)
+        self.assertTrue(proof["needs_official_close_for_production"])
+        with self.assertRaisesRegex(ValueError,"corroboration"):
+            add_confirmed_sp_close({},days,ev|{"corroboration":ev["corroboration"]|{"close":7046.56}},now)
+        with self.assertRaisesRegex(ValueError,"timestamp"):
+            add_confirmed_sp_close({},days,ev|{"source_timestamp":"2026-12-10T15:55:00-05:00"},now)

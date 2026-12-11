@@ -1,0 +1,14 @@
+{
+  "instrument": "S&P 500 USD Price Return",
+  "session": "2026-12-10",
+  "close": 7046.57,
+  "source": "https://www.cboe.com/data/quotes/SPX/metrics",
+  "source_timestamp": "2026-12-10T16:14:59-05:00",
+  "review": "CBOE_POST_CLOSE_AP_MATCH_RESEARCH_ONLY",
+  "corroboration": {
+    "source": "https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8",
+    "session": "2026-12-10",
+    "close": 7046.57
+  },
+  "note": "Cboe displayed a post-close index snapshot, not a field labelled official close. Associated Press independently reported the same close. This is research-only evidence, not authority to publish a credit grade."
+}
