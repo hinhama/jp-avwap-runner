@@ -10,6 +10,8 @@ on:
     - cron: '15 15 * * 1-5'
     # Retry next morning (05:00 JST), before morning notification.
     - cron: '0 20 * * 1-5'
+    # Safety net at 08:37 JST the next calendar day, including Saturday.
+    - cron: '37 23 * * 1-5'
   push:
     paths:
       - dividend_forecast_gate.py
@@ -26,6 +28,8 @@ on:
       - test_dividend_forecast_gate.py
       - dividend_history_diagnostics.py
       - test_dividend_history_diagnostics.py
+      - dividend_retry_guard.py
+      - test_dividend_retry_guard.py
       - .github/workflows/dividend-history.yml
 permissions:
   contents: write
@@ -44,9 +48,14 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan test_dividend_market_overlay test_dividend_evidence_join test_dividend_readiness
+        run: python -m unittest -v test_dividend_history_diagnostics test_dividend_forecast_gate test_dividend_policy_gate test_dividend_entry_plan test_dividend_market_overlay test_dividend_evidence_join test_dividend_readiness test_dividend_retry_guard
+      - id: late_retry
+        name: Skip late retry only if same-session full history is already published
+        if: github.event_name == 'schedule' && github.event.schedule == '37 23 * * 1-5'
+        run: python dividend_retry_guard.py
       - id: universe
         name: Pin AVWAP universe revision
+        if: steps.late_retry.outputs.already_published != 'true'
         run: |
           set -euo pipefail
           rev=$(git ls-remote https://github.com/hinhama/jp-avwap-data.git refs/heads/main | cut -f1)
@@ -55,6 +64,7 @@ jobs:
           curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
           curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
       - name: Retrieve full technical evidence
+        if: steps.late_retry.outputs.already_published != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -64,6 +74,7 @@ jobs:
             gh run download "$run" --name technical-market-diagnostics --dir shared_technical || echo 'Technical evidence unavailable'
           fi
       - name: Retrieve candidate dividend evidence
+        if: steps.late_retry.outputs.already_published != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -107,11 +118,12 @@ jobs:
           done
       - id: collector
         name: Run diagnostics
+        if: steps.late_retry.outputs.already_published != 'true'
         env:
           LIMIT: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full-dividend-join]') && '40' || github.event.inputs.limit || '0' }}
         run: python dividend_history_diagnostics.py universe.csv avwap_index.json dividend_results --limit "$LIMIT"
       - uses: actions/upload-artifact@v5
-        if: always()
+        if: always() && steps.late_retry.outputs.already_published != 'true'
         with:
           name: dividend-history-diagnostics
           path: |
@@ -125,7 +137,7 @@ jobs:
           if-no-files-found: error
       - id: publish
         name: Publish full diagnostic snapshot only
-        if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[full-dividend-join]'))
+        if: steps.late_retry.outputs.already_published != 'true' && github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[full-dividend-join]'))
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -172,7 +184,7 @@ jobs:
           done
           exit 1
       - name: Record execution receipt
-        if: always() && github.ref == 'refs/heads/main'
+        if: always() && steps.late_retry.outputs.already_published != 'true' && github.ref == 'refs/heads/main'
         env:
           TESTS: ${{ steps.tests.outcome }}
           UNIVERSE: ${{ steps.universe.outcome }}
