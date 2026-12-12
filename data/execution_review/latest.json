@@ -1,11 +1,11 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-11",
-  "observed_at": "2026-12-12T19:28:52.624127+09:00",
+  "observed_at": "2026-12-12T21:29:25.010773+09:00",
   "regime": "C",
   "attempted": 38,
-  "raw_usable": 38,
-  "raw_plan_count": 2,
+  "raw_usable": 37,
+  "raw_plan_count": 1,
   "earnings_counts": {
     "VENDOR_DATE_OUTSIDE_10_SESSIONS": 19,
     "UNKNOWN": 19
@@ -51,34 +51,11 @@
       "code": "1860",
       "name": "戸田建設",
       "rank_score": 64,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 1482.0,
-      "raw_features": {
-        "close": 1482.0,
-        "atr14": 33.285714285714285,
-        "prior10_low": 1400.0,
-        "prior20_high": 1637.0,
-        "ma": {
-          "25": 1443.0
-        },
-        "turnover20": 1668449122.5,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": {
-        "limit": 1465.357142857143,
-        "stop": 1396.6714285714286,
-        "target1": 1602.7285714285715,
-        "target2": 1671.4142857142858,
-        "rr": 2,
-        "risk_pct": 0.046873019741652464,
-        "entry_sessions": 3,
-        "hold_sessions": 10,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "execution_price_verified": false,
-        "basis": "ATR_and_structural_support_proxy"
-      },
-      "plan_blocker": null,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
       "earnings": {
         "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
         "source": "Yahoo Finance calendar; not primary IR",
@@ -90,7 +67,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
     },
     {
       "code": "9960",
@@ -202,51 +180,6 @@
   ],
   "planned_top5": [
     {
-      "code": "1860",
-      "name": "戸田建設",
-      "rank_score": 64,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 1482.0,
-      "raw_features": {
-        "close": 1482.0,
-        "atr14": 33.285714285714285,
-        "prior10_low": 1400.0,
-        "prior20_high": 1637.0,
-        "ma": {
-          "25": 1443.0
-        },
-        "turnover20": 1668449122.5,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": {
-        "limit": 1465.357142857143,
-        "stop": 1396.6714285714286,
-        "target1": 1602.7285714285715,
-        "target2": 1671.4142857142858,
-        "rr": 2,
-        "risk_pct": 0.046873019741652464,
-        "entry_sessions": 3,
-        "hold_sessions": 10,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "execution_price_verified": false,
-        "basis": "ATR_and_structural_support_proxy"
-      },
-      "plan_blocker": null,
-      "earnings": {
-        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
-        "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [
-          "2027-02-12"
-        ],
-        "sessions_to_earliest": 41
-      },
-      "timing": "DEFER_MARKET",
-      "buy_permission": false,
-      "broker_price_verified": false,
-      "official_earnings_verified": false
-    },
-    {
       "code": "9960",
       "name": "東テク",
       "rank_score": 63,
@@ -328,34 +261,11 @@
       "code": "1860",
       "name": "戸田建設",
       "rank_score": 64,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 1482.0,
-      "raw_features": {
-        "close": 1482.0,
-        "atr14": 33.285714285714285,
-        "prior10_low": 1400.0,
-        "prior20_high": 1637.0,
-        "ma": {
-          "25": 1443.0
-        },
-        "turnover20": 1668449122.5,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": {
-        "limit": 1465.357142857143,
-        "stop": 1396.6714285714286,
-        "target1": 1602.7285714285715,
-        "target2": 1671.4142857142858,
-        "rr": 2,
-        "risk_pct": 0.046873019741652464,
-        "entry_sessions": 3,
-        "hold_sessions": 10,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "execution_price_verified": false,
-        "basis": "ATR_and_structural_support_proxy"
-      },
-      "plan_blocker": null,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
       "earnings": {
         "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
         "source": "Yahoo Finance calendar; not primary IR",
@@ -367,7 +277,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
     },
     {
       "code": "9960",
