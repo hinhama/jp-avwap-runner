@@ -1,32 +1,35 @@
 {
-  "run_id": "48776646156",
-  "sha": "934f11ecb406f266efb86635b854fcc9b1f24e82",
-  "event": "push",
-  "recorded_at": "2026-12-11T11:50:04.407045+00:00",
+  "run_id": "48948123372",
+  "sha": "48ab8331082a4294f7ad4d4fb5840f3c1731a463",
+  "event": "schedule",
+  "recorded_at": "2026-12-12T07:46:23.871246+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "skipped",
+  "publish": "success",
   "summary": {
-    "asof": "2026-12-10",
+    "asof": "2026-12-11",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
-    "attempted": 40,
-    "usable": 39,
-    "unavailable": 1,
-    "watch_count": 22,
+    "attempted": 3689,
+    "usable": 3571,
+    "unavailable": 118,
+    "watch_count": 1625,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
-    "coverage": "PILOT",
+    "coverage": "FULL_ATTEMPT",
     "failure_reasons": {
-      "missing price/distribution fields": 1
+      "missing price/distribution fields": 1,
+      "no complete annual yield window": 54,
+      "stale close": 4,
+      "short price history": 59
     },
     "provider_outage": false,
     "market_overlay_error": null,
     "market_overlay_counts": {
-      "DEFER_NEW_BUY_WEAK_MARKET": 40
+      "DEFER_NEW_BUY_WEAK_MARKET": 3689
     },
     "candidate_source_coverage": {
       "tdnet": "FULL_ELIGIBLE_ATTEMPT",
@@ -34,44 +37,52 @@
     },
     "candidate_source_errors": {},
     "candidate_join_counts": {
-      "tdnet_documents": 27,
-      "annual_documents": 14,
-      "annual_candidate": 14,
-      "forecast_conflict": 0,
-      "component_candidates": 1,
-      "forecast_total_dps_candidate": 22
+      "tdnet_documents": 3052,
+      "annual_documents": 2097,
+      "annual_candidate": 2097,
+      "forecast_conflict": 13,
+      "component_candidates": 35,
+      "forecast_total_dps_candidate": 2319
     },
     "readiness": {
       "official_pass_count": null,
-      "review_required": 40,
+      "review_required": 3689,
       "observed_counts": {
-        "price_history": 39,
-        "tdnet_document": 27,
-        "annual_report": 14,
-        "total_forecast": 22,
-        "cashflow_candidate": 5,
-        "policy_candidate": 5
+        "price_history": 3571,
+        "tdnet_document": 3052,
+        "annual_report": 2097,
+        "total_forecast": 2319,
+        "cashflow_candidate": 1264,
+        "policy_candidate": 1007
       },
       "missing_counts": {
-        "aligned_avwap": 32,
-        "formal_rule_and_market_gate_validation": 40,
-        "verified_current_company_disclosure": 40,
-        "verified_dividend_safety": 40,
-        "verified_latest_ordinary_dps": 40,
-        "verified_ordinary_yield_history": 40,
-        "valid_price_history": 1
+        "aligned_avwap": 3026,
+        "formal_rule_and_market_gate_validation": 3689,
+        "verified_current_company_disclosure": 3689,
+        "verified_dividend_safety": 3689,
+        "verified_latest_ordinary_dps": 3689,
+        "verified_ordinary_yield_history": 3689,
+        "resolve_forecast_conflict": 13,
+        "valid_price_history": 118
       },
-      "three_source_overlap": 14
+      "three_source_overlap": 1998
     },
-    "history_saved": 39,
+    "history_saved": 3571,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-10": 39
+      "2026-12-11": 3684,
+      "2026-12-10": 3,
+      "2026-11-30": 1
     },
-    "recent_windows_observed_dates": {},
+    "recent_windows_observed_dates": {
+      "raw_recent_exact_session 2026-12-10": 3,
+      "raw_recent_relative_range 2026-12-10": 3,
+      "raw_recent_exact_session 2026-11-30": 1,
+      "raw_recent_relative_range 2026-11-30": 1
+    },
     "history_sources": {
-      "batch_explicit_range": 39,
-      "unavailable": 1
+      "batch_explicit_range": 3571,
+      "unavailable": 118
     }
   }
 }
