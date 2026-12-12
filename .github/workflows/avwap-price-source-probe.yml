@@ -1,0 +1,25 @@
+name: AVWAP adjusted price source probe
+on:
+  push:
+    branches: [main]
+    paths:
+      - avwap_price_history.py
+      - test_avwap_price_history.py
+      - .github/workflows/avwap-price-source-probe.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_avwap_price_history
+      - name: Probe exact completed Tokyo session before enabling fallback
+        run: python avwap_price_history.py --target 2026-12-11 7203 8306 6758 3153 4220 7611
