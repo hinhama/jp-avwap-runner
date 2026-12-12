@@ -1,0 +1,45 @@
+{
+  "version": "FORMAL_EP_FORECAST_RESEARCH_V1",
+  "review_date": "2026-12-12",
+  "code": "9906",
+  "issuer": "藤井産業ホールディングス",
+  "quality": "RESEARCH_ONLY_NOT_FORMAL_CERTIFICATION",
+  "source": {
+    "filing_date": "2026-11-12",
+    "forecast_period_end": "2027-03-31",
+    "interim_period_end": "2026-09-30",
+    "forecast_url": "https://www.fujii.co.jp/wp/wp-content/uploads/2026/11/732qtanshin.pdf#page=1",
+    "balance_sheet_url": "https://www.fujii.co.jp/wp/wp-content/uploads/2026/11/732qtanshin.pdf#page=7",
+    "cash_flow_url": "https://www.fujii.co.jp/wp/wp-content/uploads/2026/11/732qtanshin.pdf#page=10"
+  },
+  "yen_million": {
+    "company_forecast_operating_profit": 5300,
+    "interim_parent_equity": 42907,
+    "interim_cash_equivalents": 21922,
+    "interim_current_leases": 118,
+    "interim_noncurrent_leases": 954,
+    "interim_observed_capital_floor": 22057,
+    "forecast_ep_upper_bound_under_september_balance_sheet_model": 2386.58,
+    "archived_annual_ep_candidate": 3125.02,
+    "operating_profit_needed_at_observed_capital_floor": 6354.914285714286
+  },
+  "model": {
+    "tax_rate": 0.3,
+    "wacc": 0.06,
+    "forecast_growth_upper_bound_vs_archived_annual_ep": -0.23629928768455888,
+    "forecast_growth_threshold": 0
+  },
+  "archived_annual_source": {
+    "asof": "2026-12-07",
+    "path": "data/ep_formal/latest.json",
+    "ref": "c30c4c22818755efccc1ead4631719d9818d4656"
+  },
+  "triage": "DEPRIORITIZE_AT_DISCLOSED_FORECAST",
+  "official_ep": null,
+  "official_pass": null,
+  "notes": [
+    "This is a constant September capital scenario under the existing rule, not a bound on actual future EP or a certification of the archived annual baseline.",
+    "Unitemized interest-bearing liabilities are not assumed zero; additional debt would lower model EP. September balance sheet predates the October reorganization.",
+    "No inference of later revision completeness, exact debt, TTM EP, or verified ordinary dividend. No production change."
+  ]
+}
