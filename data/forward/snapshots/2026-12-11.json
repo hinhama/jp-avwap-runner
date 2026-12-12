@@ -1,0 +1,7170 @@
+{
+  "version": "OPERATIONAL_FORWARD_V1",
+  "asof": "2026-12-11",
+  "captured_at": "2026-12-12T16:47:57.272071+09:00",
+  "signal_date": "2026-12-12",
+  "regime": "C",
+  "universe": 3689,
+  "method_counts": {
+    "Fujiko4": 385,
+    "Pattern-0": 0,
+    "2W": 1,
+    "Kabu-oji": 44,
+    "EP": 123,
+    "HighDividend": 24,
+    "AnalystHunter": 16
+  },
+  "analyst_observed": 462,
+  "rows": [
+    {
+      "code": "1379",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "141A",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1518",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1721",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1723",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1762",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1801",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1810",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1814",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1835",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1853",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1860",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "1898",
+      "evidence": {
+        "2W": {
+          "grade": "A+",
+          "rule_version": "TWO_WEEK_DAILY_PROXY_V1"
+        }
+      },
+      "methods": [
+        "2W"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1926",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "1930",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1934",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1938",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1939",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1941",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1942",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        },
+        "AnalystHunter": {
+          "grade": "A_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "1944",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "A_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1952",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1959",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        },
+        "AnalystHunter": {
+          "grade": "A_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "1961",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "1975",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "1980",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "1982",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2001",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2002",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2004",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2053",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2060",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2108",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2121",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2124",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2127",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "212A",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "2146",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "2154",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2157",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "215A",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2175",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2181",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "2207",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2212",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2222",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2229",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2264",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "AnalystHunter": {
+          "grade": "A_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "2267",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2269",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2317",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2326",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2327",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2331",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2384",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2429",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2432",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2433",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "2492",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2501",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2502",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2503",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "256A",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2579",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2587",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2593",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2594",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2602",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2607",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2612",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2664",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2670",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2702",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2705",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2726",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2730",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2733",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2749",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2767",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "2782",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2801",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2802",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2805",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2809",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2810",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2820",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2871",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "2875",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3001",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3002",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3028",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3034",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3038",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3046",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "3048",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3064",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3076",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3086",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3087",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3088",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3091",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3092",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3093",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3097",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "3099",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3107",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3153",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3182",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3191",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3193",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3197",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3371",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3387",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3393",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "3397",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3399",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "3401",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3402",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3407",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3415",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3433",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3496",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3547",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3549",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3563",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3569",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "3626",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "3628",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3632",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3635",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3636",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3652",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3660",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3661",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3668",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "367A",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3687",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3697",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3708",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3762",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3774",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3788",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3817",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3843",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3844",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3858",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3864",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3915",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3916",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3922",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3923",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3932",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3941",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3950",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "3968",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4008",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4021",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4022",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4025",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4027",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4028",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4041",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4044",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4051",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4064",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4088",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4091",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4116",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4118",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4151",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "417A",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4187",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4189",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4194",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4202",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4203",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "4206",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "4220",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "4228",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4238",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4246",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4255",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4258",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4307",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4343",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4347",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4373",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4377",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4398",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4410",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4417",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4432",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "4434",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4452",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "446A",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4475",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4493",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4498",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "4502",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4503",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4507",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4523",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4526",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4536",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4540",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4543",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4544",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4547",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4565",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "456A",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4578",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4588",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4611",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4612",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4613",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4617",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4620",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4631",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4634",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4635",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4658",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "4661",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4665",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4674",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4680",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4684",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4686",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4704",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4712",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4716",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4722",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4725",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4732",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4733",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4746",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4751",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4768",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "4776",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4816",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4828",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4847",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4884",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4901",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4911",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4912",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4919",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4927",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4933",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4958",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4966",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4972",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4975",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "4997",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5032",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5101",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5108",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5121",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5136",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5142",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5192",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5218",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5273",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "5288",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5393",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "A_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5401",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5537",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5805",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5889",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5901",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5930",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "5949",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6005",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6013",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6036",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6055",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6058",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6062",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6071",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6088",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6098",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "6099",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6118",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6145",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6191",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6194",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6196",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6226",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6231",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6237",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6238",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6245",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6284",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6317",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6327",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6328",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6357",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6367",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6368",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6379",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6391",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6418",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6419",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6448",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "6455",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6457",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6460",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6465",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6473",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6474",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6490",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6504",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6505",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6532",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6533",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6570",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6592",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6653",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6674",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6676",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6701",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6706",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6727",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "6730",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6736",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6744",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6745",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "6750",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6758",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6777",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6785",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6794",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6809",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "6814",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6820",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6844",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6845",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "6869",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6877",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6914",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6929",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6932",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6941",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6947",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6952",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6961",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6988",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "6989",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7047",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7085",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "7128",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7131",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7181",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7231",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7236",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7239",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "7245",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7267",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7269",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7272",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7280",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7282",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7296",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7309",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7366",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7414",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7419",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7453",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7459",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7476",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7480",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7483",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        },
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "7504",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7513",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7516",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7522",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7537",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7550",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7552",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7564",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7575",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7581",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7606",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7609",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7611",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7613",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7616",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7630",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7649",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7685",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7701",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7716",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7729",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7733",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7740",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7741",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7745",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7747",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7751",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7760",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7780",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7803",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7826",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "7832",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7839",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7844",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7846",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7860",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7864",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7867",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7906",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7921",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7942",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7947",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7951",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7956",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7976",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7979",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7988",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7990",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "7994",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8001",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8005",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8012",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8020",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8022",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8043",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8056",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8057",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "8058",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8059",
+      "evidence": {
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8060",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "S_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "8061",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8070",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8095",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8103",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8113",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8130",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8136",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8153",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8154",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "8157",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8158",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8159",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8163",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8173",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8179",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8194",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8200",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8218",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8237",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8253",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "8255",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8281",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8306",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8410",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8473",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "A_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8630",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8697",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8725",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8766",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8802",
+      "evidence": {
+        "AnalystHunter": {
+          "grade": "S_PROXY",
+          "rule_version": "ANALYST_HUNTER_PROXY_V1"
+        }
+      },
+      "methods": [
+        "AnalystHunter"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8848",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "8850",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "8876",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9009",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9010",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9021",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9022",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9025",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9042",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9048",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9064",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9075",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9110",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9143",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9147",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9201",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "9202",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9204",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9211",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9247",
+      "evidence": {
+        "HighDividend": {
+          "grade": "STRONG_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "HighDividend"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9279",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9369",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9401",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9416",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9418",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9449",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9468",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9470",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9504",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9534",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9536",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9551",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9602",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9605",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9616",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9632",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9658",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9678",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9684",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9697",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9706",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9715",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        },
+        "HighDividend": {
+          "grade": "START_PROXY",
+          "rule_version": "HIGH_DIVIDEND_PROXY_V1"
+        }
+      },
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "9722",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "9735",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9743",
+      "evidence": {
+        "EP": {
+          "grade": "S",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9746",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9757",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "9759",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "9766",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9824",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    },
+    {
+      "code": "9831",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9843",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9861",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9882",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9888",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9889",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "A",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4",
+        "Kabu-oji"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "9900",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        }
+      },
+      "methods": [
+        "Fujiko4"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9934",
+      "evidence": {
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP"
+      ],
+      "independent_count": 1
+    },
+    {
+      "code": "9960",
+      "evidence": {
+        "Fujiko4": {
+          "grade": "ACE",
+          "rule_version": "FUJIKO_4_APPROX_V1"
+        },
+        "EP": {
+          "grade": "A",
+          "rule_version": "EP_HUNTER_V2_ANNUAL"
+        }
+      },
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "independent_count": 2
+    },
+    {
+      "code": "9983",
+      "evidence": {
+        "Kabu-oji": {
+          "grade": "A_PROXY",
+          "rule_version": "KABUOJI_PROXY_V1"
+        }
+      },
+      "methods": [
+        "Kabu-oji"
+      ],
+      "independent_count": 0
+    }
+  ],
+  "policy": {
+    "entry": "next_complete_session_open",
+    "stop_pct": 0.05,
+    "target_pct": 0.1,
+    "hold_sessions": 10,
+    "round_trip_cost_bps": 20,
+    "dividend_return": false,
+    "dependent_methods": [
+      "Kabu-oji"
+    ]
+  },
+  "source_hashes": {
+    "multi_screen/latest.json": "9b3b72dd2f470a3ce1e195285107d02ca9e1f16ba2ee705d9d8e8e0008e89fcf",
+    "technical_diagnostics/index.json": "35c945489226ba4be1cb0ef3c350fb0f7c2ce67d6f1483aafdb59844b67f8011",
+    "ep_formal/daily_index.json": "61984d84ef4d386ffd722a902376a478a4b559bc8f681e77c7ae4ddcad162d1f",
+    "dividend_operational/latest.json": "3a648a9df1236210a7a6f0016ac6ba53a40a3e9c9a00a9defaa88aa512b9ad88"
+  }
+}
