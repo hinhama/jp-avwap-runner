@@ -1,99 +1,34 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-11",
-  "observed_at": "2026-12-12T15:38:48.287572+09:00",
+  "observed_at": "2026-12-12T16:47:47.415463+09:00",
   "regime": "C",
-  "attempted": 3,
-  "raw_usable": 3,
-  "raw_plan_count": 0,
+  "attempted": 32,
+  "raw_usable": 31,
+  "raw_plan_count": 1,
   "earnings_counts": {
-    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 3
+    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 14,
+    "UNKNOWN": 18
   },
   "timing_counts": {
-    "DEFER_MARKET": 3
+    "DEFER_MARKET": 32
   },
   "top5": [
     {
-      "code": "8253",
-      "name": "クレディセゾン",
-      "rank_score": 50,
+      "code": "1980",
+      "name": "ダイダン",
+      "rank_score": 65,
       "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 4633.0,
+      "raw_close": 3545.0,
       "raw_features": {
-        "close": 4633.0,
-        "atr14": 112.07142857142857,
-        "prior10_low": 4640.0,
-        "prior20_high": 5016.0,
+        "close": 3545.0,
+        "atr14": 178.14285714285714,
+        "prior10_low": 3165.0,
+        "prior20_high": 3710.0,
         "ma": {
-          "25": 4590.84
+          "25": 3197.8
         },
-        "turnover20": 5958511535.0,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": null,
-      "plan_blocker": "support_or_overheat",
-      "earnings": {
-        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
-        "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [
-          "2027-02-12"
-        ],
-        "sessions_to_earliest": 41
-      },
-      "timing": "DEFER_MARKET",
-      "buy_permission": false,
-      "broker_price_verified": false,
-      "official_earnings_verified": false
-    },
-    {
-      "code": "2264",
-      "name": "森永乳業",
-      "rank_score": 49,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 1237.5,
-      "raw_features": {
-        "close": 1237.5,
-        "atr14": 39.892857142857146,
-        "prior10_low": 1179.0,
-        "prior20_high": 1311.5,
-        "ma": {
-          "25": 1224.46
-        },
-        "turnover20": 2580050680.0,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": null,
-      "plan_blocker": "overhead_resistance",
-      "earnings": {
-        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
-        "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [
-          "2027-02-12"
-        ],
-        "sessions_to_earliest": 41
-      },
-      "timing": "DEFER_MARKET",
-      "buy_permission": false,
-      "broker_price_verified": false,
-      "official_earnings_verified": false
-    },
-    {
-      "code": "6098",
-      "name": "リクルートホールディングス",
-      "rank_score": 49,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 16080.0,
-      "raw_features": {
-        "close": 16080.0,
-        "atr14": 738.5714285714286,
-        "prior10_low": 16435.0,
-        "prior20_high": 18305.0,
-        "ma": {
-          "25": 17313.6
-        },
-        "turnover20": 74688902425.0,
+        "turnover20": 2185331505.0,
         "price_basis": "VENDOR_RAW_OHLC",
         "dividend_events_35_sessions": 0
       },
@@ -106,6 +41,146 @@
           "2027-02-09"
         ],
         "sessions_to_earliest": 39
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9960",
+      "name": "東テク",
+      "rank_score": 63,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4440.0,
+      "raw_features": {
+        "close": 4440.0,
+        "atr14": 167.5,
+        "prior10_low": 4165.0,
+        "prior20_high": 4860.0,
+        "ma": {
+          "25": 4354.8
+        },
+        "turnover20": 449904225.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": {
+        "limit": 4356.25,
+        "stop": 4105.0,
+        "target1": 4858.75,
+        "target2": 5110.0,
+        "rr": 2,
+        "risk_pct": 0.05767575322812052,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9201",
+      "name": "日本航空",
+      "rank_score": 59,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3569.0,
+      "raw_features": {
+        "close": 3569.0,
+        "atr14": 84.07142857142857,
+        "prior10_low": 3424.0,
+        "prior20_high": 3643.0,
+        "ma": {
+          "25": 3512.8
+        },
+        "turnover20": 7810296290.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 35
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "1961",
+      "name": "三機工業",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2581.0,
+      "raw_features": {
+        "close": 2581.0,
+        "atr14": 114.07142857142857,
+        "prior10_low": 2402.0,
+        "prior20_high": 2740.0,
+        "ma": {
+          "25": 2481.44
+        },
+        "turnover20": 1410133135.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "3626",
+      "name": "ＴＩＳＩ",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4591.0,
+      "raw_features": {
+        "close": 4591.0,
+        "atr14": 128.64285714285714,
+        "prior10_low": 4260.0,
+        "prior20_high": 4796.0,
+        "ma": {
+          "25": 4370.04
+        },
+        "turnover20": 3284537315.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 35
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -113,8 +188,440 @@
       "official_earnings_verified": false
     }
   ],
-  "planned_top5": [],
+  "planned_top5": [
+    {
+      "code": "9960",
+      "name": "東テク",
+      "rank_score": 63,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4440.0,
+      "raw_features": {
+        "close": 4440.0,
+        "atr14": 167.5,
+        "prior10_low": 4165.0,
+        "prior20_high": 4860.0,
+        "ma": {
+          "25": 4354.8
+        },
+        "turnover20": 449904225.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": {
+        "limit": 4356.25,
+        "stop": 4105.0,
+        "target1": 4858.75,
+        "target2": 5110.0,
+        "rr": 2,
+        "risk_pct": 0.05767575322812052,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    }
+  ],
   "rows": [
+    {
+      "code": "1980",
+      "name": "ダイダン",
+      "rank_score": 65,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3545.0,
+      "raw_features": {
+        "close": 3545.0,
+        "atr14": 178.14285714285714,
+        "prior10_low": 3165.0,
+        "prior20_high": 3710.0,
+        "ma": {
+          "25": 3197.8
+        },
+        "turnover20": 2185331505.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-09"
+        ],
+        "sessions_to_earliest": 39
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9960",
+      "name": "東テク",
+      "rank_score": 63,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4440.0,
+      "raw_features": {
+        "close": 4440.0,
+        "atr14": 167.5,
+        "prior10_low": 4165.0,
+        "prior20_high": 4860.0,
+        "ma": {
+          "25": 4354.8
+        },
+        "turnover20": 449904225.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": {
+        "limit": 4356.25,
+        "stop": 4105.0,
+        "target1": 4858.75,
+        "target2": 5110.0,
+        "rr": 2,
+        "risk_pct": 0.05767575322812052,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9201",
+      "name": "日本航空",
+      "rank_score": 59,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3569.0,
+      "raw_features": {
+        "close": 3569.0,
+        "atr14": 84.07142857142857,
+        "prior10_low": 3424.0,
+        "prior20_high": 3643.0,
+        "ma": {
+          "25": 3512.8
+        },
+        "turnover20": 7810296290.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 35
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "1961",
+      "name": "三機工業",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2581.0,
+      "raw_features": {
+        "close": 2581.0,
+        "atr14": 114.07142857142857,
+        "prior10_low": 2402.0,
+        "prior20_high": 2740.0,
+        "ma": {
+          "25": 2481.44
+        },
+        "turnover20": 1410133135.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "3626",
+      "name": "ＴＩＳＩ",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4591.0,
+      "raw_features": {
+        "close": 4591.0,
+        "atr14": 128.64285714285714,
+        "prior10_low": 4260.0,
+        "prior20_high": 4796.0,
+        "ma": {
+          "25": 4370.04
+        },
+        "turnover20": 3284537315.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 35
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "4768",
+      "name": "大塚商会",
+      "rank_score": 54,
+      "raw_price_status": "UNAVAILABLE",
+      "raw_close": null,
+      "raw_features": null,
+      "raw_levels": null,
+      "plan_blocker": "raw_price_unavailable",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-02"
+        ],
+        "sessions_to_earliest": 34
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
+    },
+    {
+      "code": "6845",
+      "name": "アズビル",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1594.5,
+      "raw_features": {
+        "close": 1594.5,
+        "atr14": 38.92857142857143,
+        "prior10_low": 1527.0,
+        "prior20_high": 1651.0,
+        "ma": {
+          "25": 1539.4
+        },
+        "turnover20": 2244309455.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-04"
+        ],
+        "sessions_to_earliest": 36
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "8848",
+      "name": "レオパレス２１",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 990.0,
+      "raw_features": {
+        "close": 990.0,
+        "atr14": 1.4285714285714286,
+        "prior10_low": 988.0,
+        "prior20_high": 991.0,
+        "ma": {
+          "25": 988.4
+        },
+        "turnover20": 1644907795.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 41
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "5273",
+      "name": "三谷セキサン",
+      "rank_score": 53,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2206.0,
+      "raw_features": {
+        "close": 2206.0,
+        "atr14": 95.21428571428571,
+        "prior10_low": 2143.0,
+        "prior20_high": 2421.0,
+        "ma": {
+          "25": 2247.8
+        },
+        "turnover20": 130111530.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "8057",
+      "name": "内田洋行",
+      "rank_score": 53,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2705.0,
+      "raw_features": {
+        "close": 2705.0,
+        "atr14": 79.14285714285714,
+        "prior10_low": 2449.0,
+        "prior20_high": 2819.0,
+        "ma": {
+          "25": 2526.44
+        },
+        "turnover20": 347559970.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "1926",
+      "name": "ライト工業",
+      "rank_score": 51,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1045.0,
+      "raw_features": {
+        "close": 1045.0,
+        "atr14": 23.214285714285715,
+        "prior10_low": 1008.0,
+        "prior20_high": 1063.0,
+        "ma": {
+          "25": 998.72
+        },
+        "turnover20": 673043720.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9759",
+      "name": "ＮＳＤ",
+      "rank_score": 51,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3300.0,
+      "raw_features": {
+        "close": 3300.0,
+        "atr14": 71.85714285714286,
+        "prior10_low": 3151.0,
+        "prior20_high": 3390.0,
+        "ma": {
+          "25": 3203.96
+        },
+        "turnover20": 735177525.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-29"
+        ],
+        "sessions_to_earliest": 32
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
     {
       "code": "8253",
       "name": "クレディセゾン",
@@ -208,6 +715,541 @@
           "2027-02-09"
         ],
         "sessions_to_earliest": 39
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "8060",
+      "name": "キヤノンマーケティングジャパン",
+      "rank_score": 49,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4230.0,
+      "raw_features": {
+        "close": 4230.0,
+        "atr14": 96.5,
+        "prior10_low": 4110.0,
+        "prior20_high": 4452.0,
+        "ma": {
+          "25": 4103.12
+        },
+        "turnover20": 1537074875.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-27"
+        ],
+        "sessions_to_earliest": 30
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9889",
+      "name": "ＪＢＣＣホールディングス",
+      "rank_score": 49,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2045.0,
+      "raw_features": {
+        "close": 2045.0,
+        "atr14": 107.71428571428571,
+        "prior10_low": 1917.0,
+        "prior20_high": 2287.0,
+        "ma": {
+          "25": 2090.96
+        },
+        "turnover20": 1225040600.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "212A",
+      "name": "フィットイージー",
+      "rank_score": 48,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2850.0,
+      "raw_features": {
+        "close": 2850.0,
+        "atr14": 81.14285714285714,
+        "prior10_low": 2664.0,
+        "prior20_high": 2968.0,
+        "ma": {
+          "25": 2686.36
+        },
+        "turnover20": 382106580.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 1
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "3393",
+      "name": "スターティアホールディングス",
+      "rank_score": 48,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3135.0,
+      "raw_features": {
+        "close": 3135.0,
+        "atr14": 67.14285714285714,
+        "prior10_low": 2985.0,
+        "prior20_high": 3225.0,
+        "ma": {
+          "25": 3102.48
+        },
+        "turnover20": 110134175.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "4658",
+      "name": "日本空調サービス",
+      "rank_score": 48,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1645.0,
+      "raw_features": {
+        "close": 1645.0,
+        "atr14": 48.357142857142854,
+        "prior10_low": 1426.0,
+        "prior20_high": 1682.0,
+        "ma": {
+          "25": 1487.6
+        },
+        "turnover20": 279849715.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "7085",
+      "name": "カーブスホールディングス",
+      "rank_score": 48,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1045.0,
+      "raw_features": {
+        "close": 1045.0,
+        "atr14": 27.142857142857142,
+        "prior10_low": 1034.0,
+        "prior20_high": 1101.0,
+        "ma": {
+          "25": 1071.12
+        },
+        "turnover20": 220960955.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "7239",
+      "name": "タチエス",
+      "rank_score": 48,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2318.0,
+      "raw_features": {
+        "close": 2318.0,
+        "atr14": 39.285714285714285,
+        "prior10_low": 2295.0,
+        "prior20_high": 2512.0,
+        "ma": {
+          "25": 2318.2
+        },
+        "turnover20": 360333105.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "2767",
+      "name": "円谷フィールズホールディングス",
+      "rank_score": 46,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2529.0,
+      "raw_features": {
+        "close": 2529.0,
+        "atr14": 57.214285714285715,
+        "prior10_low": 2353.0,
+        "prior20_high": 2537.0,
+        "ma": {
+          "25": 2440.52
+        },
+        "turnover20": 656603075.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "9722",
+      "name": "藤田観光",
+      "rank_score": 46,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2806.0,
+      "raw_features": {
+        "close": 2806.0,
+        "atr14": 72.92857142857143,
+        "prior10_low": 2697.0,
+        "prior20_high": 2882.0,
+        "ma": {
+          "25": 2775.0
+        },
+        "turnover20": 615488555.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-18"
+        ],
+        "sessions_to_earliest": 45
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "1959",
+      "name": "クラフティア",
+      "rank_score": 44,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 7618.0,
+      "raw_features": {
+        "close": 7618.0,
+        "atr14": 221.07142857142858,
+        "prior10_low": 7349.0,
+        "prior20_high": 8027.0,
+        "ma": {
+          "25": 7560.92
+        },
+        "turnover20": 1223168400.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-29"
+        ],
+        "sessions_to_earliest": 32
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "6745",
+      "name": "ホーチキ",
+      "rank_score": 43,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2230.0,
+      "raw_features": {
+        "close": 2230.0,
+        "atr14": 101.57142857142857,
+        "prior10_low": 2001.0,
+        "prior20_high": 2309.0,
+        "ma": {
+          "25": 2096.28
+        },
+        "turnover20": 294867490.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "6809",
+      "name": "ＴＯＡ",
+      "rank_score": 43,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1968.0,
+      "raw_features": {
+        "close": 1968.0,
+        "atr14": 52.857142857142854,
+        "prior10_low": 1723.0,
+        "prior20_high": 1985.0,
+        "ma": {
+          "25": 1827.8
+        },
+        "turnover20": 187946930.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "3569",
+      "name": "セーレン",
+      "rank_score": 41,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3445.0,
+      "raw_features": {
+        "close": 3445.0,
+        "atr14": 70.71428571428571,
+        "prior10_low": 3400.0,
+        "prior20_high": 3710.0,
+        "ma": {
+          "25": 3467.0
+        },
+        "turnover20": 503871950.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "4220",
+      "name": "リケンテクノス",
+      "rank_score": 39,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 2419.0,
+      "raw_features": {
+        "close": 2419.0,
+        "atr14": 77.57142857142857,
+        "prior10_low": 2386.0,
+        "prior20_high": 2688.0,
+        "ma": {
+          "25": 2483.08
+        },
+        "turnover20": 303615960.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "4432",
+      "name": "ウイングアーク１ｓｔ",
+      "rank_score": 38,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 3405.0,
+      "raw_features": {
+        "close": 3405.0,
+        "atr14": 95.35714285714286,
+        "prior10_low": 3335.0,
+        "prior20_high": 3605.0,
+        "ma": {
+          "25": 3476.2
+        },
+        "turnover20": 303998100.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "3399",
+      "name": "丸千代山岡家",
+      "rank_score": 34,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 5100.0,
+      "raw_features": {
+        "close": 5100.0,
+        "atr14": 269.2857142857143,
+        "prior10_low": 5040.0,
+        "prior20_high": 6200.0,
+        "ma": {
+          "25": 5519.6
+        },
+        "turnover20": 1146553800.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "2433",
+      "name": "博報堂ＤＹホールディングス",
+      "rank_score": 27,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1298.0,
+      "raw_features": {
+        "close": 1298.0,
+        "atr14": 39.357142857142854,
+        "prior10_low": 1291.0,
+        "prior20_high": 1470.0,
+        "ma": {
+          "25": 1372.64
+        },
+        "turnover20": 954415610.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 41
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
