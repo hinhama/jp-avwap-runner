@@ -1,17 +1,17 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-11",
-  "observed_at": "2026-12-12T16:51:59.102249+09:00",
+  "observed_at": "2026-12-12T17:53:52.759553+09:00",
   "regime": "C",
-  "attempted": 35,
-  "raw_usable": 35,
+  "attempted": 38,
+  "raw_usable": 38,
   "raw_plan_count": 2,
   "earnings_counts": {
-    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 16,
+    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 19,
     "UNKNOWN": 19
   },
   "timing_counts": {
-    "DEFER_MARKET": 35
+    "DEFER_MARKET": 38
   },
   "top5": [
     {
@@ -510,6 +510,39 @@
       "official_earnings_verified": false
     },
     {
+      "code": "4373",
+      "name": "シンプレクス・ホールディングス",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1271.0,
+      "raw_features": {
+        "close": 1271.0,
+        "atr14": 45.642857142857146,
+        "prior10_low": 1156.0,
+        "prior20_high": 1377.0,
+        "ma": {
+          "25": 1206.0
+        },
+        "turnover20": 1048625085.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-01-28"
+        ],
+        "sessions_to_earliest": 31
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
       "code": "4768",
       "name": "大塚商会",
       "rank_score": 54,
@@ -827,6 +860,39 @@
           "2027-02-09"
         ],
         "sessions_to_earliest": 39
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "rank_score": 49,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4091.0,
+      "raw_features": {
+        "close": 4091.0,
+        "atr14": 114.57142857142857,
+        "prior10_low": 4098.0,
+        "prior20_high": 4563.0,
+        "ma": {
+          "25": 4289.32
+        },
+        "turnover20": 78032299220.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-04"
+        ],
+        "sessions_to_earliest": 36
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
@@ -1300,6 +1366,39 @@
         "source": "Yahoo Finance calendar; not primary IR",
         "dates": [],
         "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "rank_score": 40,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1492.0,
+      "raw_features": {
+        "close": 1492.0,
+        "atr14": 37.714285714285715,
+        "prior10_low": 1484.0,
+        "prior20_high": 1582.5,
+        "ma": {
+          "25": 1512.22
+        },
+        "turnover20": 1600026377.5,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 35
       },
       "timing": "DEFER_MARKET",
       "buy_permission": false,
