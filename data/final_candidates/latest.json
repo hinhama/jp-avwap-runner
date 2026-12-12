@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-11",
   "regime": "C",
-  "input_count": 36,
-  "watch_count": 32,
+  "input_count": 39,
+  "watch_count": 35,
   "exclusions": {
     "overheat": 3,
     "missing_chart": 1
@@ -38,6 +38,50 @@
       "tdnet_event_verified": true,
       "levels": null,
       "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "1860",
+      "name": "戸田建設",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 64,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 15,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 15
+      },
+      "close": 1482.0,
+      "turnover20": 1668449122.5,
+      "relative_strength20": 0.06371840329636691,
+      "rsi14": 56.91520741672693,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
+      "levels": {
+        "limit": 1465.357142857143,
+        "stop": 1396.6714285714286,
+        "target1": 1602.7285714285715,
+        "target2": 1671.4142857142858,
+        "rr": 2,
+        "risk_pct": 0.046873019741652464,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -149,38 +193,6 @@
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
-    },
-    {
-      "code": "3626",
-      "name": "ＴＩＳＩ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 54,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 5,
-        "relative_strength": 15,
-        "liquidity": 10,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 4591.0,
-      "turnover20": 3284537315.0,
-      "relative_strength20": 0.14265698169847996,
-      "rsi14": 60.25906628203913,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": false,
-      "levels": null,
-      "plan_blocker": "risk_width",
-      "timing": "DEFER_MARKET",
-      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
-      "price_verified": false
     }
   ],
   "rows": [
@@ -212,6 +224,50 @@
       "tdnet_event_verified": true,
       "levels": null,
       "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "1860",
+      "name": "戸田建設",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 64,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 15,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 15
+      },
+      "close": 1482.0,
+      "turnover20": 1668449122.5,
+      "relative_strength20": 0.06371840329636691,
+      "rsi14": 56.91520741672693,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": true,
+      "levels": {
+        "limit": 1465.357142857143,
+        "stop": 1396.6714285714286,
+        "target1": 1602.7285714285715,
+        "target2": 1671.4142857142858,
+        "rr": 2,
+        "risk_pct": 0.046873019741652464,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -896,6 +952,70 @@
       "tdnet_event_verified": true,
       "levels": null,
       "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 48,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3185.0,
+      "turnover20": 260249075.0,
+      "relative_strength20": 0.11426572837458404,
+      "rsi14": 59.32296932605018,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 48,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3505.0,
+      "turnover20": 300881850.0,
+      "relative_strength20": 0.06566203190926978,
+      "rsi14": 54.562609601329,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
