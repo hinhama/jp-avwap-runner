@@ -5,8 +5,8 @@
   "public_sha": "cee19fedcaf801eb25e9580aeedf880e195cef1f",
   "public_total": 3689,
   "chunks_total": 87,
-  "chunks_fetched": 27,
-  "public_rows_fetched": 1286,
+  "chunks_fetched": 29,
+  "public_rows_fetched": 1421,
   "chunk_counts": {
     "18": 45,
     "19": 48,
@@ -17,7 +17,9 @@
     "33": 45,
     "35": 38,
     "36": 64,
+    "39": 75,
     "42": 55,
+    "43": 60,
     "44": 72,
     "46": 54,
     "47": 47,
@@ -37,10 +39,10 @@
     "99": 42
   },
   "tdnet_run_id": "48932540931",
-  "attempted": 35,
-  "position_aligned": 31,
-  "event_aligned": 31,
-  "technical_aligned": 31,
+  "attempted": 38,
+  "position_aligned": 33,
+  "event_aligned": 33,
+  "technical_aligned": 33,
   "official_anchor_verified": 0,
   "buy_permission": false,
   "rows": [
@@ -379,6 +381,21 @@
         }
       },
       "research_grade": null
+    },
+    {
+      "code": "4373",
+      "name": "シンプレクス・ホールディングス",
+      "status": "HOLD",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "reason": "missing_AVWAP_value",
+      "values": {
+        "y": 1041.6203,
+        "e": null,
+        "s": 1150.9889
+      }
     },
     {
       "code": "4768",
@@ -925,6 +942,62 @@
         },
         "e": {
           "slope5": -0.003385487934472242,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 4091.0,
+      "values": {
+        "y": 3607.4635,
+        "e": 4299.8686,
+        "s": 3814.6157
+      },
+      "gap_pct": {
+        "y": 13.403780800554198,
+        "e": -4.857557740252805,
+        "s": 7.245403514697446
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-06",
+        "s": "2026-06-19"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 2,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": -0.00588179596292393,
           "retest_long": false,
           "quality": "ENDPOINT_MATCH_RESEARCH",
           "history_quality": null,
@@ -1687,6 +1760,62 @@
           "quality": null,
           "history_quality": "UNAVAILABLE",
           "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 1492.0,
+      "values": {
+        "y": 1411.4674,
+        "e": 1509.5225,
+        "s": 1510.9759
+      },
+      "gap_pct": {
+        "y": 5.705594050560436,
+        "e": -1.1607975369694712,
+        "s": -1.255870460938513
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-06",
+        "s": "2026-06-23"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 1,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": 0.00476350162282535,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
         },
         "s": {
           "slope5": null,
