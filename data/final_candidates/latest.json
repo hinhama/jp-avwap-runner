@@ -2,11 +2,11 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-11",
   "regime": "C",
-  "input_count": 39,
-  "watch_count": 35,
+  "input_count": 43,
+  "watch_count": 38,
   "exclusions": {
     "overheat": 3,
-    "missing_chart": 1
+    "missing_chart": 2
   },
   "review_ready_count": 0,
   "top5": [
@@ -413,6 +413,38 @@
       "price_verified": false
     },
     {
+      "code": "4373",
+      "name": "シンプレクス・ホールディングス",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 54,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1271.0,
+      "turnover20": 1048625085.0,
+      "relative_strength20": 0.13705620442659483,
+      "rsi14": 56.14090800666019,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "4768",
       "name": "大塚商会",
       "methods": [
@@ -726,6 +758,38 @@
       "avwap_grade": null,
       "avwap_above_count": 2,
       "tdnet_event_verified": true,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 49,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 10,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 4091.0,
+      "turnover20": 78032299220.0,
+      "relative_strength20": 0.009649259330822835,
+      "rsi14": 41.47198470241169,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "support_or_overheat",
       "timing": "DEFER_MARKET",
@@ -1213,6 +1277,38 @@
       "price_verified": false
     },
     {
+      "code": "3941",
+      "name": "レンゴー",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 40,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 10,
+        "liquidity": 10,
+        "avwap": 0,
+        "plan": 0
+      },
+      "close": 1492.0,
+      "turnover20": 1600026377.5,
+      "relative_strength20": 0.02828369068137504,
+      "rsi14": 44.973692336619635,
+      "avwap_grade": null,
+      "avwap_above_count": 1,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "4220",
       "name": "リケンテクノス",
       "methods": [
@@ -1358,6 +1454,19 @@
     {
       "code": "1942",
       "name": "関電工",
+      "methods": [
+        "AnalystHunter",
+        "EP"
+      ],
+      "operational_count": 2,
+      "status": "EXCLUDED",
+      "score": null,
+      "buy_permission": false,
+      "reason": "missing_chart"
+    },
+    {
+      "code": "7741",
+      "name": "ＨＯＹＡ",
       "methods": [
         "AnalystHunter",
         "EP"
