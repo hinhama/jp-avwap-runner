@@ -1,0 +1,38 @@
+{
+  "asof": "2026-12-11",
+  "quality": "OPERATIONAL_DIAGNOSTIC_ONLY",
+  "source_revision": "801ff7684059fb87a03f66574abd1a78936d93f7",
+  "source_parts": 42,
+  "watch_rows": 2085,
+  "universe": 3689,
+  "operational_counts": {
+    "NO_PASS": 3639,
+    "NOT_EVALUABLE": 50
+  },
+  "formal_pass_count": null,
+  "measurement_unit": "pattern record, not unique stock",
+  "p4": {
+    "records": 75,
+    "unique_codes": 73,
+    "below_75": 75,
+    "best_score": 74.87,
+    "rr_below_2": 60,
+    "rr_at_least_2": 15,
+    "no_levels": 0
+  },
+  "p5": {
+    "records": 4,
+    "unique_codes": 4,
+    "below_75": 4,
+    "best_score": 64.85,
+    "rr_below_2": 3,
+    "rr_at_least_2": 0,
+    "no_levels": 1
+  },
+  "research_nikkei_grade": "C",
+  "notes": [
+    "C contributes zero score points; the timing veto is downstream of the operational score and reward/risk conditions.",
+    "The P5_RESEARCH count is a different pre-filtered diagnostic and not the number of operational P5 records.",
+    "No thresholds were changed."
+  ]
+}
