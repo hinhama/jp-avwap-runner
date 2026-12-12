@@ -1,8 +1,8 @@
 {
-  "run_id": "48942135940",
-  "sha": "4e99e3163b93700f4a8602f512aa558552ea8b24",
-  "event": "schedule",
-  "recorded_at": "2026-12-12T06:37:35.195731+00:00",
+  "run_id": "48942935979",
+  "sha": "75b5014737d63807857b65cffbc6d37bb2e313ab",
+  "event": "workflow_run",
+  "recorded_at": "2026-12-12T06:47:07.929599+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -178,7 +178,7 @@
       "DEFER_MARKET": 44
     },
     "kabuoji_usable": 2519,
-    "kabuoji_fujiko_overlap": 1,
+    "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
     "fujiko_operational_usable": 3622,
     "fujiko_operational_counts": {
@@ -194,7 +194,7 @@
       "DEFER_MARKET": 385
     },
     "fujiko_usable": 3622,
-    "fujiko_fresh": 37,
+    "fujiko_fresh": 0,
     "fujiko_watch": 55,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
