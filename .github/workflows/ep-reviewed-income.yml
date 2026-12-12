@@ -1,0 +1,22 @@
+name: EP reviewed income regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - ep_verified_operating_income.py
+      - ep_market_v8.py
+      - test_ep_verified_operating_income.py
+      - .github/workflows/ep-reviewed-income.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance
+      - run: python -m unittest -v test_ep_verified_operating_income

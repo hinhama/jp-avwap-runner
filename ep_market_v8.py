@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 import requests
+from ep_verified_operating_income import reviewed_operating_income
 
 def val(frame, names, date):
     for n in names:
@@ -92,6 +93,11 @@ def inspect(code, asof, official=None, sector=None):
     if len(dates)<4: raise ValueError('need four annual balance sheets')
     sources=[]
     def read(field, d, fn):
+        if field == 'op':
+            reviewed, source = reviewed_operating_income(code, str(d.date()), asof)
+            if reviewed is not None:
+                sources.append('op:'+str(d.date())+':'+source)
+                return reviewed
         try: return fn()
         except ValueError:
             if official is None: raise
