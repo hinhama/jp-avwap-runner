@@ -120,7 +120,7 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3571,
+        "usable": 3572,
         "watch": 1625,
         "verified_evidence": 0
       },
@@ -139,8 +139,8 @@
       ],
       "research_observations": {
         "eligible": 3661,
-        "basic_gate": 42,
-        "consensus_usable": 291,
+        "basic_gate": 109,
+        "consensus_usable": 633,
         "revision_1m": 0,
         "revision_3m": 0
       },
