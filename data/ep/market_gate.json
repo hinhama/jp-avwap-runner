@@ -1,34 +1,24 @@
 {
   "grade": "C",
-  "asof": "2026-12-10",
+  "asof": "2026-12-11",
   "attempts": [
     {
       "method": "history",
-      "rows": 484,
-      "last": "2026-12-09"
-    },
-    {
-      "method": "download",
-      "rows": 484,
-      "last": "2026-12-09"
-    },
-    {
-      "method": "fred",
       "rows": 485,
-      "last": "2026-12-10"
+      "last": "2026-12-11"
     }
   ],
-  "raw_grade": "B",
-  "close": 59814.04,
+  "raw_grade": "C",
+  "close": 57564.609375,
   "ma": {
-    "5": 59749.88999999999,
-    "25": 59506.833600000005,
-    "75": 63539.2176,
-    "200": 62572.75875
+    "5": 59273.86484375,
+    "25": 59366.30171875,
+    "75": 63423.855,
+    "200": 62576.549609375
   },
   "ma25_rising": false,
   "reason": "daily MA gate with 2/3 session confirmation",
-  "source": "FRED NIKKEI225",
-  "expected_asof": "2026-12-10",
+  "source": "Yahoo Finance ^N225",
+  "expected_asof": "2026-12-11",
   "fresh": true
 }
