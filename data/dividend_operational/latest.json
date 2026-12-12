@@ -13,12 +13,11 @@
   },
   "reasons": {
     "annual_safety_or_liquidity": 290,
-    "same_session_financial_missing": 758,
+    "same_session_financial_missing": 759,
     "invalid_input:fromisoformat: argument must be str": 366,
     "invalid_input:'fiscal_end_candidate'": 390,
     "annual_financial_incomplete": 296,
     "capex_fact_ambiguity": 163,
-    "price_history_missing": 118,
     "invalid_input:'period_end'": 374,
     "cashflow_fact_ambiguity": 201,
     "yield_gate": 71,
@@ -31,6 +30,7 @@
     "distribution_or_share_basis_anomaly": 80,
     "dated_evidence_mismatch": 6,
     "missing_or_conflicting_source": 8,
+    "price_history_missing": 117,
     "distinct_yield_band_missing": 3,
     "missing_numeric_input": 1
   },
