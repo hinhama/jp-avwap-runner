@@ -169,7 +169,7 @@
     "DEFER_MARKET": 44
   },
   "kabuoji_usable": 2519,
-  "kabuoji_fujiko_overlap": 1,
+  "kabuoji_fujiko_overlap": 0,
   "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
   "fujiko_operational_usable": 3622,
   "fujiko_operational_counts": {
@@ -185,7 +185,7 @@
     "DEFER_MARKET": 385
   },
   "fujiko_usable": 3622,
-  "fujiko_fresh": 37,
+  "fujiko_fresh": 0,
   "fujiko_watch": 55,
   "pattern_operational_version": "PATTERN_0_APPROX_V1",
   "pattern_operational_counts": {
