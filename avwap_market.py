@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
+from avwap_price_history import acquire
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / os.environ.get('AVWAP_OUTPUT_DIR', 'output_market')
@@ -207,16 +208,9 @@ def main():
         try:
             if not (len(code) == 4 and code.isalnum()):
                 raise ValueError('code must be four alphanumeric characters')
-            df = yf.download(f'{code}.T', start=START, end=(TODAY + timedelta(days=1)).isoformat(),
-                             auto_adjust=True, actions=False, progress=False, threads=False, timeout=25)
-            if df.empty:
-                raise ValueError('no price data')
-            if isinstance(df.columns, pd.MultiIndex):
-                df.columns = df.columns.get_level_values(0)
-            df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
-            df = df.sort_index().loc[:pd.Timestamp(TODAY)]
-            if df.empty or df.index.has_duplicates:
-                raise ValueError('empty or duplicate target-session history')
+            df, price_source, recent_dates = acquire(yf.download, code, START, TODAY)
+            if price_source != 'bounded':
+                print(f'{code}: adjusted history recovered by {price_source}: {recent_dates}', flush=True)
             # Preserve adjusted OHLCV separately; never label it unadjusted or dividend history.
             if os.environ.get('AVWAP_SAVE_HISTORY') == '1':
                 history_dir=OUT / 'adjusted_history'

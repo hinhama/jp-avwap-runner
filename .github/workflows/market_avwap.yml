@@ -41,6 +41,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt exchange-calendars
+      - name: Verify adjusted price freshness rules
+        run: python -m unittest -v test_avwap_price_history
       - name: Pin completed exchange session and check recovery need
         id: session
         env:
