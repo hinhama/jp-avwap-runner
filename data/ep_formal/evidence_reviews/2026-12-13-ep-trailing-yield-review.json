@@ -1,0 +1,51 @@
+{
+  "version": "EP_TRAILING_YIELD_REVIEW_V1",
+  "quality": "RESEARCH_ONLY",
+  "price_asof": "2026-12-11",
+  "source_ref": "280f3bbe92f81e377006b7bcc7d2933c5eca384c",
+  "official_pass_count": null,
+  "rows": [
+    {
+      "code": "6929",
+      "close_yen": 3285,
+      "forecast_total_yen": 165,
+      "forecast_total_yield": 0.0502283105022831,
+      "company_forecast_op_million": 6500,
+      "prior_ep_proxy_million": 3302.06,
+      "forecast_ep_cash_deposits_case_million": 3439.7,
+      "forecast_ep_cash_equivalents_case_million": 2762.84,
+      "debt_assumption": "No separately identified borrowing in Q3; scenarios use zero additional debt, not certification.",
+      "status": "CASH_SCOPE_CHANGES_VERDICT",
+      "forecast_source": "https://fs2.magicalir.net/tdnet/2026/6929/20261026555877.pdf#page=1",
+      "balance_and_cf_source": "https://www.nicera.co.jp/wordpress/wp-content/uploads/2026/11/2026_3Qtanshin_ja.pdf"
+    },
+    {
+      "code": "1975",
+      "close_yen": 3360,
+      "prior_disclosed_forecast_ordinary_yen": 144,
+      "yield_at_forecast": 0.04285714285714286,
+      "halfyear_period_end": "2026-09-30",
+      "extended_filing_deadline": "2027-02-12",
+      "status": "HOLD_UNTIL_DELAYED_FILING_AND_ACCOUNTING_INQUIRY",
+      "forecast_source": "https://www2.jpx.co.jp/disc/19750/140120260513531184.pdf#page=1",
+      "delay_source": "https://www.asahikogyosha.co.jp/wp-content/uploads/2026/11/J_140120261110571428.pdf",
+      "extension_source": "https://www.asahikogyosha.co.jp/wp-content/uploads/2026/11/0420dbae510527eb60e2b4c4ad272894.pdf"
+    },
+    {
+      "code": "9743",
+      "close_yen": 1488,
+      "forecast_total_yen": 80,
+      "ordinary_yen": 72,
+      "anniversary_yen": 8,
+      "ordinary_yield": 0.04838709677419355,
+      "q3_op_million": 4809,
+      "prior_q3_op_million": 7915,
+      "forecast_ep_upper_bound_million": 4001.48,
+      "capital_floor_for_scenario_million": 26642,
+      "prior_ep_proxy_million": 4731.12,
+      "status": "HOLD_AT_CURRENT_FORECAST",
+      "source": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261211/20261210594538.pdf",
+      "notes": "The October balance sheet capital floor includes disclosed borrowings and generously subtracts all listed cash/deposits and short-term securities."
+    }
+  ]
+}
