@@ -10,13 +10,19 @@ on:
       - dividend_review_shortlist.py
       - dividend_ordinary_review.py
       - test_dividend_review_shortlist.py
+      - dividend_shortlist_input.py
+      - test_dividend_shortlist_input.py
+      - dividend_retry_guard.py
       - .github/workflows/dividend-review-shortlist.yml
 permissions:
   contents: read
   actions: read
 jobs:
   review:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,18 +32,33 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_dividend_review_shortlist
-      - name: Download latest complete dividend snapshot
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_dividend_review_shortlist test_dividend_shortlist_input test_dividend_retry_guard
+      - name: Select matching full dividend publication
+        id: publication
+        env:
+          TRIGGER_RUN: ${{ github.event.workflow_run.id }}
+        run: python dividend_shortlist_input.py
+      - name: Review the selected publication
+        if: steps.publication.outputs.run_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.publication.outputs.run_id }}
         run: |
           set -euo pipefail
-          run=$(gh run list --workflow dividend-history.yml --branch main --status success --limit 40 --json databaseId,event,displayTitle | jq -r '[.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Run full dividend join with completed EDINET TDnet")))][0].databaseId // empty')
-          test -n "$run"
-          gh run download "$run" --name dividend-history-diagnostics --dir dividend_input
+          gh run download "$RUN_ID" --name dividend-history-diagnostics --dir dividend_input
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          current = json.loads(Path("data/dividend_diagnostics/index.json").read_text())
+          downloaded = json.loads(Path("dividend_input/index.json").read_text())
+          if downloaded != current:
+              raise SystemExit("Downloaded index does not match validated publication")
+          PY
           python dividend_review_shortlist.py dividend_input review_results
           python dividend_ordinary_review.py dividend_input review_results review_results
       - uses: actions/upload-artifact@v5
+        if: steps.publication.outputs.run_id != ''
         with:
           name: dividend-evidence-review
           path: review_results/
