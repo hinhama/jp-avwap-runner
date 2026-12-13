@@ -8,29 +8,33 @@
   "operational_rule_version": "EP_HUNTER_V2_ANNUAL",
   "operational_counts": {
     "FAIL": 2396,
-    "NOT_EVALUABLE": 1000,
-    "PASS": 123,
+    "NOT_EVALUABLE": 1002,
+    "PASS": 121,
     "EXCLUDED_FINANCIAL": 170
   },
   "operational_grade_counts": {
-    "S": 44,
+    "S": 42,
     "A": 79
   },
-  "operational_confirmed_pass_count": 123,
-  "operational_not_evaluable": 1000,
-  "operational_evaluated": 2519,
+  "operational_confirmed_pass_count": 121,
+  "operational_not_evaluable": 1002,
+  "operational_evaluated": 2517,
   "operational_excluded": 170,
+  "annual_source_holds": {
+    "ANNUAL_SOURCE_OPERATING_INCOME_CONFLICT": 1,
+    "ANNUAL_SOURCE_PERIOD_BEHIND": 1
+  },
   "universe": 3689,
   "attempted": 3689,
   "market_regime": "C",
   "annual_counts": {
     "FAIL": 2396,
-    "NOT_EVALUABLE": 1000,
-    "PASS": 123,
+    "NOT_EVALUABLE": 1002,
+    "PASS": 121,
     "EXCLUDED_FINANCIAL": 170
   },
   "annual_model": "3 annual EP periods; fixed tax30%, WACC6%/8%; CF3 positive via original base_pass; annual-only numerical grade",
-  "annual_candidates": 123,
+  "annual_candidates": 121,
   "strict_counts": {
     "NOT_EVALUABLE": 3689
   },
