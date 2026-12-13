@@ -1,0 +1,32 @@
+{
+  "version": "FORMAL_EP_BOUNDED_TRIAGE_V1",
+  "quality": "RESEARCH_ONLY",
+  "code": "3922",
+  "review_date": "2026-12-13",
+  "price_asof": "2026-12-11",
+  "forecast_disclosure": "2026-10-14",
+  "forecast_period": "2027-02-28",
+  "sources": {
+    "issuer_annual": "https://prtimes.jp/main/html/rd/p/000001646.000000112.html",
+    "issuer_forecast": "https://prtimes.jp/main/html/rd/p/000001707.000000112.html",
+    "issuer_dividend": "https://prtimes.jp/main/html/rd/p/000001706.000000112.html",
+    "repository_financial_path": "data/shared_financial/part-39.csv",
+    "repository_ref": "205bdff4cd476d6bb71ab0c65935009cc0801d2f"
+  },
+  "forecast_annual_operating_income_yen": 3250000000,
+  "annual_ep_baseline_yen": 2467979250,
+  "model_tax_rate": 0.3,
+  "forecast_ep_ceiling_under_nonnegative_capital_yen": 2275000000,
+  "forecast_growth_ceiling_against_operational_baseline": -0.07819322224852576,
+  "close_yen": 2145,
+  "forecast_total_dividend_yen": 74.3,
+  "ordinary_dividend_yield_upper_bound": 0.034638694638694636,
+  "ordinary_dividend_threshold": 0.04,
+  "triage": "DO_NOT_PROMOTE_BASED_ON_CURRENT_FORECAST",
+  "official_pass": null,
+  "notes": [
+    "Nonnegative invested capital is a model assumption; no exact TTM or forecast EP is certified. With 6% capital cost, positive capital can only lower the bound.",
+    "The baseline is the 12/11 annual proxy, not audited annual EP. This test does not replace the existing annual-only grade or formal V1 workflow.",
+    "The full announced payout is used as an upper bound for the separate 4% overlay."
+  ]
+}
