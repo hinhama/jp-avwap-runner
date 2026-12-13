@@ -1,11 +1,15 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-11",
-  "observed_at": "2026-12-13T16:42:58.704158+09:00",
+  "observed_at": "2026-12-13T21:06:04.041554+09:00",
   "regime": "C",
   "attempted": 38,
-  "raw_usable": 37,
-  "raw_plan_count": 1,
+  "raw_usable": 38,
+  "raw_plan_count": 2,
+  "raw_intake_counts": {
+    "BATCH": 38
+  },
+  "raw_retry_attempted": 0,
   "earnings_counts": {
     "VENDOR_DATE_OUTSIDE_10_SESSIONS": 19,
     "UNKNOWN": 19
@@ -45,7 +49,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "1860",
@@ -90,17 +95,41 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "9960",
       "name": "東テク",
       "rank_score": 63,
-      "raw_price_status": "UNAVAILABLE",
-      "raw_close": null,
-      "raw_features": null,
-      "raw_levels": null,
-      "plan_blocker": "raw_price_unavailable",
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4440.0,
+      "raw_features": {
+        "close": 4440.0,
+        "atr14": 167.5,
+        "prior10_low": 4165.0,
+        "prior20_high": 4860.0,
+        "ma": {
+          "25": 4354.8
+        },
+        "turnover20": 449904225.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": {
+        "limit": 4356.25,
+        "stop": 4105.0,
+        "target1": 4858.75,
+        "target2": 5110.0,
+        "rr": 2,
+        "risk_pct": 0.05767575322812052,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
       "earnings": {
         "status": "UNKNOWN",
         "source": "Yahoo Finance calendar; not primary IR",
@@ -111,7 +140,7 @@
       "buy_permission": false,
       "broker_price_verified": false,
       "official_earnings_verified": false,
-      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
+      "raw_intake": "BATCH"
     },
     {
       "code": "9201",
@@ -144,7 +173,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "1961",
@@ -175,7 +205,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     }
   ],
   "planned_top5": [
@@ -222,7 +253,52 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    },
+    {
+      "code": "9960",
+      "name": "東テク",
+      "rank_score": 63,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4440.0,
+      "raw_features": {
+        "close": 4440.0,
+        "atr14": 167.5,
+        "prior10_low": 4165.0,
+        "prior20_high": 4860.0,
+        "ma": {
+          "25": 4354.8
+        },
+        "turnover20": 449904225.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": {
+        "limit": 4356.25,
+        "stop": 4105.0,
+        "target1": 4858.75,
+        "target2": 5110.0,
+        "rr": 2,
+        "risk_pct": 0.05767575322812052,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "DEFER_MARKET",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     }
   ],
   "rows": [
@@ -257,7 +333,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "1860",
@@ -302,17 +379,41 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "9960",
       "name": "東テク",
       "rank_score": 63,
-      "raw_price_status": "UNAVAILABLE",
-      "raw_close": null,
-      "raw_features": null,
-      "raw_levels": null,
-      "plan_blocker": "raw_price_unavailable",
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 4440.0,
+      "raw_features": {
+        "close": 4440.0,
+        "atr14": 167.5,
+        "prior10_low": 4165.0,
+        "prior20_high": 4860.0,
+        "ma": {
+          "25": 4354.8
+        },
+        "turnover20": 449904225.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": {
+        "limit": 4356.25,
+        "stop": 4105.0,
+        "target1": 4858.75,
+        "target2": 5110.0,
+        "rr": 2,
+        "risk_pct": 0.05767575322812052,
+        "entry_sessions": 3,
+        "hold_sessions": 10,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "execution_price_verified": false,
+        "basis": "ATR_and_structural_support_proxy"
+      },
+      "plan_blocker": null,
       "earnings": {
         "status": "UNKNOWN",
         "source": "Yahoo Finance calendar; not primary IR",
@@ -323,7 +424,7 @@
       "buy_permission": false,
       "broker_price_verified": false,
       "official_earnings_verified": false,
-      "raw_error": "\"['Stock Splits', 'Dividends'] not in index\""
+      "raw_intake": "BATCH"
     },
     {
       "code": "9201",
@@ -356,7 +457,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "1961",
@@ -387,7 +489,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "3626",
@@ -420,7 +523,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "4373",
@@ -453,7 +557,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "4768",
@@ -486,7 +591,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "6845",
@@ -519,7 +625,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "8848",
@@ -552,7 +659,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "5273",
@@ -583,7 +691,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "8057",
@@ -614,7 +723,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "1926",
@@ -645,7 +755,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "9759",
@@ -678,7 +789,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "8253",
@@ -711,7 +823,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "2264",
@@ -744,7 +857,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "6098",
@@ -777,7 +891,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "6758",
@@ -810,7 +925,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "8060",
@@ -843,7 +959,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "9889",
@@ -874,7 +991,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "212A",
@@ -905,7 +1023,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "3393",
@@ -936,7 +1055,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "4658",
@@ -967,7 +1087,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "7085",
@@ -998,7 +1119,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "7239",
@@ -1029,7 +1151,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "7483",
@@ -1060,7 +1183,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "9715",
@@ -1093,7 +1217,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "2767",
@@ -1124,7 +1249,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "9722",
@@ -1157,7 +1283,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "1959",
@@ -1190,7 +1317,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "6745",
@@ -1221,7 +1349,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "6809",
@@ -1252,7 +1381,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "3569",
@@ -1283,7 +1413,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "3941",
@@ -1316,7 +1447,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "4220",
@@ -1347,7 +1479,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "4432",
@@ -1378,7 +1511,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "3399",
@@ -1409,7 +1543,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     },
     {
       "code": "2433",
@@ -1442,7 +1577,8 @@
       "timing": "DEFER_MARKET",
       "buy_permission": false,
       "broker_price_verified": false,
-      "official_earnings_verified": false
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
     }
   ],
   "buy_permission": false,
