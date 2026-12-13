@@ -1,7 +1,7 @@
 {
   "version": "OPERATIONAL_PORTFOLIO_V1",
-  "asof": "2026-12-12",
-  "price_cutoff": "2026-12-11",
+  "asof": "2026-12-13",
+  "price_cutoff": "2026-12-12",
   "cohorts": 4,
   "sessions": 3,
   "codes_requested": 23,
