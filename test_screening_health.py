@@ -43,6 +43,19 @@ class ScreeningHealthTest(unittest.TestCase):
     def report(self):
         return audit(self.root, EXPECTED, DECISION)
 
+    def test_stale_fiscal_period_warns_despite_current_price(self):
+        from hashlib import sha256
+        from financial_revision_health import REGISTRY
+        buf = f"code,status,price_date,financial_date\n4751,ok,{EXPECTED},2025-09-30\n"
+        self.write(REGISTRY, {"version": "FINANCIAL_REVISION_REGISTRY_V1", "rows": [
+            {"code": "4751", "kind": "ANNUAL_FILING_PERIOD", "period": "2026-09-30",
+             "published": "2026-11-11"}]})
+        self.write("shared_financial/index.json", {"asof": EXPECTED, "quality": "ANNUAL_PROXY_ONLY",
+                   "parts": [{"path": "part-47.csv", "sha256": sha256(buf.encode()).hexdigest()}]})
+        (self.root / "shared_financial/part-47.csv").write_text(buf)
+        self.assertIn({"name": "Annual filing period 4751", "state": "ANNUAL_INPUT_PERIOD_BEHIND",
+                       "severity": "warning", "observed": "2025-09-30"}, self.report()["checks"])
+
     def test_current_including_valid_zero(self):
         report = self.report()
         self.assertEqual(report["state"], "OK")

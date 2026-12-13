@@ -26,7 +26,8 @@ def check_row(root, expected, record):
     code, period=record["code"],record["period"]
     if not re.fullmatch(r"[0-9A-Z]{4}",code) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",period):
         raise ValueError("invalid code or period")
-    name=f"Financial revision {code}"
+    latest = record.get("kind") == "ANNUAL_FILING_PERIOD"
+    name=f"Annual filing period {code}" if latest else f"Financial revision {code}"
     if expected<record["published"]:
         return name,"REVISION_NOT_YET_EFFECTIVE",None
     try:
@@ -45,6 +46,13 @@ def check_row(root, expected, record):
         if len(matches)!=1 or matches[0]["status"]!="ok" or matches[0]["price_date"]!=expected:
             raise ValueError("financial row unavailable")
         row=matches[0]
+        if latest:
+            from datetime import date
+            used=date.fromisoformat(row["financial_date"])
+            floor=date.fromisoformat(period)
+            if used>date.fromisoformat(expected):
+                return name,"ANNUAL_INPUT_PERIOD_IN_FUTURE",str(used)
+            return name,("ANNUAL_INPUT_PERIOD_BEHIND" if used<floor else "ANNUAL_INPUT_PERIOD_CURRENT"),str(used)
         if row["financial_date"]>period:
             return name,"REVISION_HISTORICAL_ROW_NOT_CHECKED",expected
         if row["financial_date"]!=period:

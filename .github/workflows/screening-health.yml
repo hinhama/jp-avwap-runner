@@ -10,6 +10,9 @@ on:
       - screening_health.py
       - dividend_retry_guard.py
       - test_screening_health.py
+      - financial_revision_health.py
+      - test_financial_revision_health.py
+      - data/ep_formal/evidence_reviews/financial_revision_registry.json
       - .github/workflows/screening-health.yml
 permissions:
   contents: read
@@ -29,7 +32,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install exchange-calendars
-      - run: python -m unittest -v test_screening_health test_dividend_retry_guard
+      - run: python -m unittest -v test_screening_health test_dividend_retry_guard test_financial_revision_health
       # Run regression tests on pushes; evaluate live freshness only at the audit entry point.
       - name: Audit the published reports
         if: github.event_name != 'push'

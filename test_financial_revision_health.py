@@ -35,3 +35,12 @@ class RestatementChecks(unittest.TestCase):
         p.parent.mkdir(parents=True)
         p.write_text("{")
         self.assertEqual(checks(self.root,"2026-12-09")[0][1],"REVISION_REGISTRY_UNAVAILABLE")
+
+    def test_annual_filing_detects_older_fiscal_period(self):
+        self.rev = dict(code="9368",kind="ANNUAL_FILING_PERIOD",period="2026-09-30",published="2026-11-11")
+        self.assertEqual(self.file(4946000000,"2025-09-30"),"ANNUAL_INPUT_PERIOD_BEHIND")
+        self.assertEqual(self.file(4946000000,"2026-09-30"),"ANNUAL_INPUT_PERIOD_CURRENT")
+        self.assertEqual(self.file(4946000000,"2026-10-31"),"ANNUAL_INPUT_PERIOD_CURRENT")
+        self.assertEqual(self.file(4946000000,"2026-12-10"),"ANNUAL_INPUT_PERIOD_IN_FUTURE")
+        self.assertEqual(self.file(4946000000,"not-a-date"),"REVISION_INPUT_UNAVAILABLE")
+        self.assertEqual(check_row(self.root,"2026-11-10",self.rev)[1],"REVISION_NOT_YET_EFFECTIVE")

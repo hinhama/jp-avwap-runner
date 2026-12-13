@@ -10,6 +10,14 @@
       "source_url": "https://www2.jpx.co.jp/disc/93680/140120261028558347.pdf",
       "source_sha256": "e43402f3de4f0e0b8092ccde14107b0fbe0b4c9697ffa096e91ac1f4dd5a3f37",
       "source_page": 2
+    },
+    {
+      "code": "4751",
+      "kind": "ANNUAL_FILING_PERIOD",
+      "period": "2026-09-30",
+      "published": "2026-11-11",
+      "source_url": "https://pdf.cyberagent.co.jp/C4751/xoA3/DnNg/R9oj/QgWY.pdf#page=1",
+      "reported_operating_profit_million_yen": 77249
     }
   ]
 }

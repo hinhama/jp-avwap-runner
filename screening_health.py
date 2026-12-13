@@ -111,6 +111,10 @@ def audit(root, expected, decision, expected_cutoff=None):
     ):
         inspect(name, path, "price_cutoff", "warning", reference=expected_cutoff)
 
+    from financial_revision_health import checks as issuer_financial_checks
+    for label, condition, observed in issuer_financial_checks(root, expected):
+        if condition in ("ANNUAL_INPUT_PERIOD_BEHIND", "ANNUAL_INPUT_PERIOD_IN_FUTURE"):
+            add(label, condition, "warning", observed)
     ep = inspect("Formal EP", "ep_formal/latest.json", "asof", "warning")
     if ep is not None and (ep.get("official_pass_count") is None or ep.get("evaluated") == 0):
         add("Formal EP coverage", "NOT_FULLY_EVALUABLE", "warning")
