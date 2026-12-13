@@ -1,0 +1,85 @@
+{
+  "version": "ANNUAL_EP_ISSUER_REPLAY_V1",
+  "quality": "RESEARCH_ONLY_NOT_FORMAL_CERTIFICATION",
+  "review_date": "2026-12-13",
+  "code": "4751",
+  "units": "JPY millions",
+  "sources": {
+    "fy2025_balance": "https://pdf.cyberagent.co.jp/C4751/lAG8/ELbd/HDw5.pdf#page=7",
+    "fy2026_balance": "https://pdf.cyberagent.co.jp/C4751/xoA3/DnNg/R9oj/fa0E.pdf#page=7",
+    "fy2026_operating_income": "https://pdf.cyberagent.co.jp/C4751/xoA3/DnNg/R9oj/fa0E.pdf#page=8",
+    "point_in_time_filing": "https://www.cyberagent.co.jp/news/detail/id=34004",
+    "historical_cash_equivalents": "https://www.cyberagent.co.jp/ir/library/trend5year/"
+  },
+  "model": {
+    "tax_rate": 0.3,
+    "wacc": 0.06,
+    "mean_of_opening_and_closing_capital": true,
+    "comparison_minimum_growth": 0.1
+  },
+  "fiscal_inputs": [
+    {
+      "year": 2024,
+      "stock_equity": 142439,
+      "oci": 13194,
+      "short_debt": 600,
+      "convertible_current": 20016,
+      "convertible_noncurrent": 40439,
+      "long_debt": 45722,
+      "cash_eq": 211135,
+      "op": 40083,
+      "cash_deposits": 210041
+    },
+    {
+      "year": 2025,
+      "stock_equity": 166285,
+      "oci": 13707,
+      "short_debt": 600,
+      "convertible_current": 0,
+      "convertible_noncurrent": 40353,
+      "long_debt": 52418,
+      "cash_eq": 226151,
+      "op": 71702,
+      "cash_deposits": 229849
+    },
+    {
+      "year": 2026,
+      "stock_equity": 200592,
+      "oci": 9659,
+      "short_debt": 1815,
+      "convertible_current": 0,
+      "convertible_noncurrent": 40217,
+      "long_debt": 54472,
+      "cash_eq": 200834,
+      "op": 77249,
+      "cash_deposits": 234222
+    }
+  ],
+  "cash_equivalents_case": {
+    "capital_by_fy": [
+      51275,
+      47212,
+      105921
+    ],
+    "ep_2025": 47236.79,
+    "ep_2026": 49480.31,
+    "growth": 0.04749518330945013
+  },
+  "cash_deposits_sensitivity": {
+    "capital_by_fy": [
+      52369,
+      43514,
+      72533
+    ],
+    "ep_2025": 47314.91,
+    "ep_2026": 50592.89,
+    "growth": 0.06928006414891219
+  },
+  "official_ep": null,
+  "official_pass": null,
+  "notes": [
+    "Parent equity sums shareholders' equity and OCI, excluding non-controlling interests and share options.",
+    "Debt sums statement lines for short/long borrowings and current/noncurrent convertible bonds. Zero current convertibles in FY2025 and FY2026 means there is no separately reported current amount; aggregate other liabilities and possible leases are not independently certified.",
+    "Cash is measured consistently within each scenario. EP growth is below the existing 10% annual test in both scenarios; no production promotion, no result about price or orders."
+  ]
+}
