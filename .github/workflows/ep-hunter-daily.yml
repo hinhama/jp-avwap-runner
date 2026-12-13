@@ -8,6 +8,8 @@ on:
     paths:
       - ep_hunter_rules_v2.json
       - ep_hunter_daily.py
+      - ep_verified_operating_income.py
+      - data/ep_formal/evidence_reviews/financial_revision_registry.json
       - test_ep_hunter_daily.py
       - .github/workflows/ep-hunter-daily.yml
 permissions:
