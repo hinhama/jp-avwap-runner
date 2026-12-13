@@ -14,7 +14,7 @@
     "EP": {
       "state": "READY",
       "asof": "2026-12-11",
-      "rows": 123
+      "rows": 121
     },
     "dividend": {
       "state": "READY",
@@ -948,11 +948,11 @@
       }
     ]
   },
-  "overlap_count": 452,
+  "overlap_count": 451,
   "method_counts": {
-    "EP": 97,
+    "EP": 95,
     "Pattern-0": 228,
-    "HighDividend": 361,
+    "HighDividend": 360,
     "AnalystHunter": 72,
     "Fujiko4": 186,
     "Kabu-oji": 17,
@@ -3478,40 +3478,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.029756064518404624,
       "turnover20": 228052740.0,
-      "buy_permission": false
-    },
-    {
-      "code": "4751",
-      "name": "サイバーエージェント",
-      "close": 1275.5,
-      "evidence": {
-        "EP": {
-          "tier": "OPERATIONAL",
-          "label": "S",
-          "ep_ev": 0.09342352699026084,
-          "roic": 0.9813837535561705
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.01568012544100353
-        },
-        "AnalystHunter": {
-          "tier": "RESEARCH",
-          "label": "BASIC_GATE",
-          "analysts": 15.0,
-          "consensus": 4.33333,
-          "upside": 0.344309368874951,
-          "eps_revision_1m": -0.06361409118590111
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 2,
-      "overlap_count": 3,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": null,
       "buy_permission": false
     },
     {
@@ -7497,32 +7463,6 @@
           "tier": "RESEARCH",
           "label": "TRAILING_YIELD_WATCH",
           "trailing_yield": 0.025817555938037865
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": null,
-      "buy_permission": false
-    },
-    {
-      "code": "3193",
-      "name": "エターナルホスピタリティグループ",
-      "close": 1240.0,
-      "evidence": {
-        "EP": {
-          "tier": "OPERATIONAL",
-          "label": "S",
-          "ep_ev": 1.022945066968572,
-          "roic": 5.225450720494238
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.027822580645161292
         }
       },
       "formal_count": 0,
@@ -14234,6 +14174,34 @@
       "avwap_research_grade": "C",
       "relative_strength20": null,
       "turnover20": 2882575.0,
+      "buy_permission": false
+    },
+    {
+      "code": "4751",
+      "name": "サイバーエージェント",
+      "close": 1275.5,
+      "evidence": {
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.01568012544100353
+        },
+        "AnalystHunter": {
+          "tier": "RESEARCH",
+          "label": "BASIC_GATE",
+          "analysts": 15.0,
+          "consensus": 4.33333,
+          "upside": 0.344309368874951,
+          "eps_revision_1m": -0.06361409118590111
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": null,
       "buy_permission": false
     },
     {
