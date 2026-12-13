@@ -2,7 +2,7 @@ name: Multi-screen daily evidence
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['Technical market diagnostics', 'Dividend history diagnostics', 'Analyst market diagnostics', 'High dividend operational proxy']
+    workflows: ['Technical market diagnostics', 'Dividend history diagnostics', 'Analyst market diagnostics', 'High dividend operational proxy', 'EP Hunter daily status']
     types: [completed]
     branches: [main]
   schedule:
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   aggregate:
-    # Push-triggered history runs are pilots unless the producer was explicitly told to publish a full scan.
+    # EP annual-list updates also refresh this aggregate; dividend pilots still cannot trigger it.
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.conclusion == 'success' &&
