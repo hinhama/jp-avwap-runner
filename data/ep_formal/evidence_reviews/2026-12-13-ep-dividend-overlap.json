@@ -1,0 +1,50 @@
+{
+  "version": "EP_AND_DIVIDEND_OVERLAP_TRIAGE_V1",
+  "quality": "RESEARCH_ONLY_NO_FORMAL_PASS",
+  "asof": "2026-12-11",
+  "review_date": "2026-12-13",
+  "source_ref": "c3e43bb9525077f24519f753545e0ab8f9ce1eb6",
+  "source_paths": [
+    "data/ep_formal/operational_candidates.json",
+    "data/dividend_operational/latest.json",
+    "data/final_candidates/latest.json"
+  ],
+  "operational_annual_ep_names": 121,
+  "operational_high_dividend_names": 24,
+  "intersection": 2,
+  "ordinary_dividend_overlay_min": 0.04,
+  "rows": [
+    {
+      "code": "9715",
+      "close_yen": 3505,
+      "forecast_total_dividend_yen": 145,
+      "total_forecast_yield": 0.04136947218259629,
+      "ordinary_dividend_verified": false,
+      "overlay_status": "ABOVE_THRESHOLD_ON_TOTAL_ONLY",
+      "h1_operating_profit_million_yen": 6734,
+      "prior_h1_operating_profit_million_yen": 8072,
+      "prior_full_year_operating_profit_million_yen": 16558,
+      "full_year_forecast_operating_profit_million_yen": 16800,
+      "required_h2_growth_vs_prior": 0.18618901720480796,
+      "source": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261030/20261028557422.pdf#page=1",
+      "annual_results_source": "https://www.trans-cosmos.co.jp/ir/library/pdf/2026/pre260430.pdf#page=23",
+      "review_priority": "VERIFY_ORDINARY_DPS_AND_FORMAL_EP"
+    },
+    {
+      "code": "7483",
+      "close_yen": 3185,
+      "forecast_total_dividend_yen": 120,
+      "total_forecast_yield": 0.03767660910518053,
+      "ordinary_dividend_verified": false,
+      "overlay_status": "BELOW_THRESHOLD_EVEN_ON_TOTAL",
+      "source": "https://www.doshisha.co.jp/dcs/wp-content/uploads/2026/10/26-10-30-3.pdf#page=1",
+      "review_priority": "NO_PRIORITY_FOR_4PCT_OVERLAY"
+    }
+  ],
+  "official_pass_count": null,
+  "buy_permission": false,
+  "notes": [
+    "Intersection is among two operational lists, not all formal or research dividend prospects.",
+    "Reported portfolio context and formal status were not changed."
+  ]
+}
