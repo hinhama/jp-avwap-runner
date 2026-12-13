@@ -28,7 +28,23 @@
       "required_h2_growth_vs_prior": 0.18618901720480796,
       "source": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261030/20261028557422.pdf#page=1",
       "annual_results_source": "https://www.trans-cosmos.co.jp/ir/library/pdf/2026/pre260430.pdf#page=23",
-      "review_priority": "VERIFY_ORDINARY_DPS_AND_FORMAL_EP"
+      "review_priority": "HOLD_AT_CURRENT_FORECAST_UNDER_SEPTEMBER_CAPITAL_SCENARIO",
+      "interim_disclosed_parent_equity_million_yen": 129423,
+      "interim_cash_equivalents_million_yen": 70387,
+      "interim_disclosed_debt_components_million_yen": {
+        "short_borrowing": 10,
+        "current_convertibles": 10004,
+        "current_long_term_borrowing": 2014,
+        "long_term_borrowing": 30
+      },
+      "interim_capital_floor_million_yen": 71094,
+      "forecast_ep_ceiling_million_yen": 7494.360000000001,
+      "annual_ep_proxy_million_yen": 7873.25,
+      "forecast_ep_growth_ceiling_against_annual_proxy": -0.048123710030800404,
+      "balance_sheet_source": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261030/20261028557422.pdf#page=7",
+      "cash_flow_source": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261030/20261028557422.pdf#page=11",
+      "annual_ep_reference_path": "data/shared_financial/part-97.csv",
+      "assumptions": "Fixed 30% tax and 6% WACC; non-itemized debt not assumed zero. Ceiling only in constant September invested-capital scenario; prior EP remains a proxy."
     },
     {
       "code": "7483",
