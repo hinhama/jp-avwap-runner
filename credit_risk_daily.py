@@ -1,9 +1,9 @@
 """Combine independent Nikkei and credit gates; no live account data or orders."""
 import argparse,json,math
 from collections import Counter
-from datetime import datetime,date,timedelta
+from datetime import datetime,time,timedelta
 from pathlib import Path
-from decimal import Decimal,ROUND_FLOOR
+from zoneinfo import ZoneInfo
 import exchange_calendars as xc
 from screening_readiness_manifest import expected_session,JST
 
@@ -21,32 +21,78 @@ def decision_session(now):
     if local.hour>=16:d+=timedelta(days=1)
     return str(cal.date_to_session(d.isoformat(),direction="next").date())
 
+# Production entries require independently reviewed ICE and US Treasury session
+# calendars, a licensed final ICE source, and the exact delivery month. Never
+# populate this policy from the receipt under validation. No feed approved yet.
+REVIEWED_SESSIONS = {}
+SOURCES = {
+    "brent": ("ICE_FUTURES_EUROPE", "FINAL_SETTLEMENT"),
+    "us10y": ("US_TREASURY", "PAR_YIELD_10Y"),
+    "sp500": ("SP_DJI", "SP500_OFFICIAL_CLOSE"),
+    "boj_usdjpy": ("BANK_OF_JAPAN", "USDJPY_TOKYO_1700_MID"),
+}
+US = ZoneInfo("America/New_York")
+
+def timestamp(value):
+    stamp = datetime.fromisoformat(value)
+    if stamp.utcoffset() is None:
+        raise ValueError("timestamp_requires_offset")
+    return stamp
+
+def previous_session(calendar, day):
+    return xc.get_calendar(calendar).date_to_session(day.isoformat(), direction="previous")
+
 def credit_receipt(x,now):
-    """Only accept explicitly reported confirmed grades; never infer from missing data."""
+    """Validate trusted-producer receipt metadata; never infer missing data."""
+    day = decision_session(now)
     try:
-        day=decision_session(now); stamp=datetime.fromisoformat(x["observed_at"])
-        local=now.astimezone(JST)
-        if stamp.tzinfo is None or stamp>now or stamp.astimezone(JST).date().isoformat()!=day:
-            raise ValueError("observation_date_mismatch")
-        if x["decision_session"]!=day or x["rule_version"]!="CREDIT_GATE_V1_REPORTED":
+        cutoff = datetime.combine(datetime.fromisoformat(day).date(), time(7, 50), JST)
+        if x["decision_session"] != day or x["rule_version"] != "CREDIT_GATE_V2_REPORTED":
             raise ValueError("session_or_rule_mismatch")
-        if x["grade"] not in CAP or x["forced_c"] not in (True,False) or type(x["forced_c"]) is not bool:
+        stamp = timestamp(x["observed_at"])
+        if stamp.astimezone(JST).date().isoformat() != day or stamp > min(now, cutoff):
+            raise ValueError("decision_after_cutoff_or_wrong_date")
+        if x["grade"] not in CAP or type(x["forced_c"]) is not bool:
             raise ValueError("invalid_grade")
-        if x["forced_c"] and x["grade"]!="C":raise ValueError("forced_C_conflict")
-        if x.get("hysteresis_confirmed") is not True:raise ValueError("hysteresis_unconfirmed")
-        fields=x["components"]
-        if set(fields)!=REQUIRED or not num(x["total_score"]):raise ValueError("missing_macro_components")
-        for k,v in fields.items():
-            if not num(v.get("score")) or not isinstance(v.get("source"),str) or not v["source"].strip() or not v.get("observation_date"):
-                raise ValueError("missing_macro_evidence:"+k)
-            d=date.fromisoformat(v["observation_date"])
-            if not 0<=(local.date()-d).days<=4:raise ValueError("stale_macro_component:"+k)
-        if not math.isclose(sum(v["score"] for v in fields.values()),x["total_score"],abs_tol=1e-8):
+        if x["forced_c"] and x["grade"] != "C":
+            raise ValueError("forced_C_conflict")
+        if x.get("hysteresis_confirmed") is not True:
+            raise ValueError("hysteresis_unconfirmed")
+        fields = x["components"]
+        if set(fields) != REQUIRED or not num(x["total_score"]):
+            raise ValueError("missing_macro_components")
+        reviewed = REVIEWED_SESSIONS.get(day)
+        if reviewed is None:
+            raise ValueError("treasury_and_ice_session_policy_unconfirmed")
+        jp_end = previous_session("XTKS", cutoff.date() - timedelta(days=1))
+        jp_cal = xc.get_calendar("XTKS")
+        comparison = jp_cal.sessions[jp_cal.sessions.get_loc(jp_end) - 5]
+        ny = cutoff.astimezone(US)
+        us_end = previous_session("XNYS", ny.date() - timedelta(days=int(ny.hour < 17)))
+        dates = {"sp500": str(us_end.date()), "boj_usdjpy": str(jp_end.date()),
+                 "brent": reviewed["ice_session"], "us10y": reviewed["treasury_session"]}
+        for k, v in fields.items():
+            if not num(v.get("score")):
+                raise ValueError("missing_macro_evidence:" + k)
+            if (v.get("source"), v.get("basis")) != SOURCES[k]:
+                raise ValueError("wrong_macro_source_or_basis:" + k)
+            if v.get("observation_date") != dates[k]:
+                raise ValueError("wrong_macro_session:" + k)
+            evidence_at = timestamp(v["evidence_available_at"])
+            if evidence_at > stamp or evidence_at.astimezone(JST).date() < datetime.fromisoformat(dates[k]).date():
+                raise ValueError("late_or_invalid_macro_evidence:" + k)
+        if fields["brent"].get("delivery_month") != reviewed["ice_delivery_month"]:
+            raise ValueError("wrong_brent_delivery_month")
+        if (fields["boj_usdjpy"].get("comparison_date") != str(comparison.date())
+                or fields["boj_usdjpy"].get("comparison_basis") != SOURCES["boj_usdjpy"][1]):
+            raise ValueError("wrong_boj_comparison")
+        if not math.isclose(sum(v["score"] for v in fields.values()), x["total_score"], rel_tol=0, abs_tol=1e-8):
             raise ValueError("macro_score_mismatch")
-        return dict(status="REPORTED_CURRENT",grade=x["grade"],decision_session=day,
-                    observed_at=x["observed_at"],total_score=x["total_score"],forced_c=x["forced_c"])
-    except (KeyError,TypeError,ValueError,OverflowError) as e:
-        return dict(status="UNKNOWN",grade=None,reason=str(e)[:150],decision_session=decision_session(now))
+        return dict(status="REPORTED_CURRENT", grade=x["grade"], decision_session=day,
+                    observed_at=x["observed_at"], decision_cutoff=cutoff.isoformat(),
+                    total_score=x["total_score"], forced_c=x["forced_c"])
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError) as e:
+        return dict(status="UNKNOWN", grade=None, reason=str(e)[:150], decision_session=day)
 
 def combine(nikkei,credit):
     g=credit.get("grade") if credit.get("status")=="REPORTED_CURRENT" else None
