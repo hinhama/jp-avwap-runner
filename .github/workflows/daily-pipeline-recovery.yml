@@ -31,9 +31,7 @@ jobs:
           python-version: '3.11'
       - run: pip install exchange-calendars
       - run: python -m unittest -v test_daily_pipeline_recovery test_publish_avwap_chunks
-      # A push can also run a bounded reconciliation when the scheduler is late.
-    # The script checks current publications, active runs and retry limits before dispatch.
-    - name: Reconcile missing current-session publications
+      - name: Recover and validate daily publications
         env:
           GH_TOKEN: ${{ github.token }}
         run: python daily_pipeline_recovery.py
