@@ -1,0 +1,28 @@
+name: Credit receipt fixtures
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - credit_risk_daily.py
+      - test_credit_risk_daily.py
+      - test_credit_receipt_holidays.py
+      - .github/workflows/credit-receipt-fixtures.yml
+  pull_request:
+    paths:
+      - credit_risk_daily.py
+      - test_credit_risk_daily.py
+      - test_credit_receipt_holidays.py
+      - .github/workflows/credit-receipt-fixtures.yml
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_credit_risk_daily test_credit_receipt_holidays
