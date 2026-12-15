@@ -1,7 +1,7 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-15",
-  "observed_at": "2026-12-16T01:03:10.859571+09:00",
+  "observed_at": "2026-12-16T01:14:58.897802+09:00",
   "regime": "C",
   "attempted": 38,
   "raw_usable": 0,
@@ -543,7 +543,7 @@
       "broker_price_verified": false,
       "official_earnings_verified": false,
       "raw_intake": "RETRY_BUDGET_EXHAUSTED",
-      "raw_error": "missing_raw_fields"
+      "raw_error": "missing_raw_sessions"
     },
     {
       "code": "8157",
