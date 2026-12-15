@@ -16468,7 +16468,7 @@
       ],
       "independent_count": 2,
       "status": "data_error",
-      "reason": "missing split metadata"
+      "reason": "missing_sessions"
     },
     {
       "id": "2026-12-09:1926",
@@ -16492,7 +16492,7 @@
       ],
       "independent_count": 2,
       "status": "data_error",
-      "reason": "missing split metadata"
+      "reason": "missing_sessions"
     },
     {
       "id": "2026-12-10:1926",
@@ -16516,7 +16516,7 @@
       ],
       "independent_count": 2,
       "status": "data_error",
-      "reason": "missing split metadata"
+      "reason": "missing_sessions"
     },
     {
       "id": "2026-12-11:1926",
@@ -16540,7 +16540,7 @@
       ],
       "independent_count": 2,
       "status": "data_error",
-      "reason": "missing split metadata"
+      "reason": "missing_sessions"
     },
     {
       "id": "2026-12-08:1930",
