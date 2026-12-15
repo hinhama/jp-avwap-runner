@@ -1,9 +1,9 @@
 {
-  "run_id": "49501234378",
+  "run_id": "49537314101",
   "attempt": "1",
-  "sha": "c306a9a800aaa241b2148e324a3fc34680771ffb",
-  "event": "workflow_dispatch",
-  "recorded_at": "2026-12-15T09:40:04.884044+00:00",
+  "sha": "9651300d42603fb72330ebdef454ca0f4f7244e6",
+  "event": "schedule",
+  "recorded_at": "2026-12-15T13:05:45.409920+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -16,7 +16,7 @@
     "history_codes": 979,
     "history_observations": 8342,
     "usable": 3642,
-    "basic_gate": 107,
+    "basic_gate": 108,
     "official_pass_count": null,
     "field_coverage": {
       "analyst_count": 976,
