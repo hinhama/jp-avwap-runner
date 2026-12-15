@@ -5,9 +5,7 @@
   "cohorts": 5,
   "sessions": 5,
   "codes_requested": 28,
-  "errors": {
-    "9201": "'Stock Splits'"
-  },
+  "errors": {},
   "policy": {
     "initial_yen": 10000000,
     "max_positions": 10,
@@ -140,11 +138,11 @@
     },
     "multi:all_regimes:cash": {
       "status": "DATA_BLOCKED",
-      "reason": "missing bar 9201 2026-12-11"
+      "reason": "invalid bar 5273 2026-12-15"
     },
     "multi:all_regimes:credit_proxy": {
       "status": "DATA_BLOCKED",
-      "reason": "missing bar 9201 2026-12-11"
+      "reason": "invalid bar 5273 2026-12-15"
     },
     "multi:AB:cash": {
       "status": "INSUFFICIENT_SAMPLE",
@@ -256,11 +254,11 @@
     },
     "all:all_regimes:cash": {
       "status": "DATA_BLOCKED",
-      "reason": "missing bar 9201 2026-12-11"
+      "reason": "invalid bar 5273 2026-12-15"
     },
     "all:all_regimes:credit_proxy": {
       "status": "DATA_BLOCKED",
-      "reason": "missing bar 9201 2026-12-11"
+      "reason": "invalid bar 5273 2026-12-15"
     },
     "all:AB:cash": {
       "status": "INSUFFICIENT_SAMPLE",
