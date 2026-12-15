@@ -1,7 +1,7 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-15",
-  "observed_at": "2026-12-15T21:06:25.995116+09:00",
+  "observed_at": "2026-12-15T21:14:37.618533+09:00",
   "regime": "C",
   "attempted": 38,
   "raw_usable": 38,
@@ -539,8 +539,7 @@
       "buy_permission": false,
       "broker_price_verified": false,
       "official_earnings_verified": false,
-      "raw_intake": "SINGLE_RETRY",
-      "raw_batch_error": "missing_raw_fields"
+      "raw_intake": "BATCH"
     },
     {
       "code": "7741",
@@ -640,7 +639,8 @@
       "buy_permission": false,
       "broker_price_verified": false,
       "official_earnings_verified": false,
-      "raw_intake": "BATCH"
+      "raw_intake": "SINGLE_RETRY",
+      "raw_batch_error": "missing_raw_fields"
     },
     {
       "code": "8057",
