@@ -1,29 +1,29 @@
 {
-  "asof": "2026-12-14",
+  "asof": "2026-12-15",
   "quality": "NOTIFICATION_RESEARCH_READINESS_ONLY",
   "sources": {
     "technical": {
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "universe": 3689,
       "valid": true
     },
     "dividend": {
       "asof": "2026-12-14",
       "universe": 3689,
-      "valid": true
+      "valid": false
     },
     "financial": {
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "universe": 3689,
       "valid": true
     },
     "analyst": {
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "universe": 3689,
       "valid": true
     }
   },
-  "research_regime": null,
+  "research_regime": "C",
   "official_regime": null,
   "methods": {
     "Pattern-0": {
@@ -32,8 +32,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3639,
-        "p5_research": 94
+        "usable": 3605,
+        "p5_research": 78
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -50,8 +50,8 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 3623,
-        "watch": 12
+        "usable": 3588,
+        "watch": 7
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -68,9 +68,9 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3623,
-        "watch": 86,
-        "fresh": 51
+        "usable": 3588,
+        "watch": 91,
+        "fresh": 71
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -86,7 +86,7 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 2518,
+        "usable": 2498,
         "overlap": 0
       },
       "formal_status": "NOT_EVALUABLE",
@@ -103,7 +103,7 @@
         "financial"
       ],
       "research_observations": {
-        "annual_proxy_ok": 2518
+        "annual_proxy_ok": 2500
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -114,22 +114,19 @@
       ]
     },
     "HighDividend": {
-      "data_status": "FULL_RESEARCH_INPUT",
+      "data_status": "INPUT_NOT_READY",
       "sources": [
         "dividend",
         "technical"
       ],
-      "research_observations": {
-        "usable": 3573,
-        "watch": 1563,
-        "verified_evidence": 0
-      },
+      "research_observations": null,
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
       "blockers": [
         "verified_ordinary_DPS_and_history",
         "verified_dividend_safety",
-        "formal_market_gate"
+        "formal_market_gate",
+        "missing_stale_or_partial_source"
       ]
     },
     "AnalystHunter": {
@@ -138,7 +135,7 @@
         "analyst"
       ],
       "research_observations": {
-        "eligible": 3652,
+        "eligible": 3642,
         "basic_gate": 107,
         "consensus_usable": 640,
         "revision_1m": 0,
@@ -155,7 +152,7 @@
   },
   "official_pass_count": null,
   "formal_buy_permission": null,
-  "research_inputs_ready": 7,
+  "research_inputs_ready": 6,
   "formal_methods_ready": 0,
   "notes": "Missing evidence is not zero passes. Published full indices preferred over pilot receipts. Analyst receipt must itself be full; a pilot is rejected."
 }
