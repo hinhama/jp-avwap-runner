@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-15",
   "regime": "C",
-  "input_count": 40,
-  "watch_count": 35,
+  "input_count": 43,
+  "watch_count": 38,
   "exclusions": {
     "overheat": 3,
     "missing_chart": 1,
@@ -722,6 +722,38 @@
       "price_verified": false
     },
     {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 48,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3280.0,
+      "turnover20": 278469325.0,
+      "relative_strength20": 0.08118937792568692,
+      "rsi14": 66.77442881144849,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "8157",
       "name": "都築電気",
       "methods": [
@@ -882,6 +914,38 @@
       "price_verified": false
     },
     {
+      "code": "2053",
+      "name": "中部飼料",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 43,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 10,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 2028.0,
+      "turnover20": 107057610.0,
+      "relative_strength20": 0.002414901940333003,
+      "rsi14": 56.062655059024486,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "6745",
       "name": "ホーチキ",
       "methods": [
@@ -906,6 +970,38 @@
       "rsi14": 60.52713661860749,
       "avwap_grade": null,
       "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 43,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 10,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3520.0,
+      "turnover20": 302406575.0,
+      "relative_strength20": 0.012211914448404304,
+      "rsi14": 55.8787115352596,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "risk_width",
