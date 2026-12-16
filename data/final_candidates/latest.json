@@ -1,12 +1,11 @@
 {
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-16",
-  "regime": "C",
-  "input_count": 41,
+  "regime": null,
+  "input_count": 37,
   "watch_count": 0,
   "exclusions": {
-    "missing_features": 40,
-    "missing_chart": 1
+    "missing_features": 37
   },
   "review_ready_count": 0,
   "top5": [],
@@ -18,32 +17,6 @@
       "methods": [
         "AnalystHunter",
         "EP"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "2317",
-      "name": "システナ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "1926",
-      "name": "ライト工業",
-      "methods": [
-        "EP",
-        "Fujiko4"
       ],
       "operational_count": 2,
       "status": "EXCLUDED",
@@ -143,19 +116,6 @@
       "reason": "missing_features"
     },
     {
-      "code": "6284",
-      "name": "日精エー・エス・ビー機械",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
       "code": "642A",
       "name": "キューデンホールディングス",
       "methods": [
@@ -218,7 +178,7 @@
       "status": "EXCLUDED",
       "score": null,
       "buy_permission": false,
-      "reason": "missing_chart"
+      "reason": "missing_features"
     },
     {
       "code": "8157",
@@ -444,19 +404,6 @@
     {
       "code": "6809",
       "name": "ＴＯＡ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "7239",
-      "name": "タチエス",
       "methods": [
         "EP",
         "Fujiko4"
