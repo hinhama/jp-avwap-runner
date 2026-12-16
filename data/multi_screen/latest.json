@@ -19,7 +19,7 @@
     "dividend": {
       "state": "READY",
       "asof": "2026-12-16",
-      "rows": 1583
+      "rows": 1600
     },
     "analyst": {
       "state": "PARTIAL_HISTORY",
@@ -921,13 +921,13 @@
       }
     ]
   },
-  "overlap_count": 388,
+  "overlap_count": 390,
   "method_counts": {
     "EP": 39,
-    "Pattern-0": 248,
-    "HighDividend": 303,
+    "Pattern-0": 249,
+    "HighDividend": 305,
     "AnalystHunter": 72,
-    "Fujiko4": 140,
+    "Fujiko4": 141,
     "Kabu-oji": 2,
     "2W": 2
   },
@@ -7497,6 +7497,32 @@
       "buy_permission": false
     },
     {
+      "code": "2961",
+      "name": "日本調理機",
+      "close": 1543.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "RESEARCH",
+          "label": "ACE_PROXY",
+          "rsr_proxy": 87.83783783783784,
+          "freshness": "UNKNOWN"
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.04860661049902787
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": 1042980.0,
+      "buy_permission": false
+    },
+    {
       "code": "2984",
       "name": "ヤマイチエステート",
       "close": 695.0,
@@ -11182,6 +11208,37 @@
       "avwap_research_grade": null,
       "relative_strength20": null,
       "turnover20": 37334200.0,
+      "buy_permission": false
+    },
+    {
+      "code": "7531",
+      "name": "清和中央ホールディングス",
+      "close": 1231.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.4319827257716256
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.016246953696181964
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": 681690.0,
       "buy_permission": false
     },
     {
