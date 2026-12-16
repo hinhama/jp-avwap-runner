@@ -23,7 +23,7 @@
       "valid": true
     }
   },
-  "research_regime": "C",
+  "research_regime": null,
   "official_regime": null,
   "methods": {
     "Pattern-0": {
@@ -32,8 +32,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3591,
-        "p5_research": 99
+        "usable": 3639,
+        "p5_research": 100
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -50,8 +50,8 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 3573,
-        "watch": 5
+        "usable": 3626,
+        "watch": 4
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -68,9 +68,9 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3573,
-        "watch": 54,
-        "fresh": 29
+        "usable": 3626,
+        "watch": 42,
+        "fresh": 0
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -86,7 +86,7 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 2488,
+        "usable": 2517,
         "overlap": 0
       },
       "formal_status": "NOT_EVALUABLE",
@@ -103,7 +103,7 @@
         "financial"
       ],
       "research_observations": {
-        "annual_proxy_ok": 2491
+        "annual_proxy_ok": 2518
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
