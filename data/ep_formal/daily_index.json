@@ -1,24 +1,24 @@
 {
-  "asof": "2026-12-15",
-  "expected_asof": "2026-12-15",
+  "asof": "2026-12-16",
+  "expected_asof": "2026-12-16",
   "fresh": true,
   "rule_version": "EP_HUNTER_V1",
   "quality": "DAILY_ANNUAL_SCREEN_AND_FORMAL_STATUS",
   "coverage": "FULL_UNIVERSE_ATTEMPT",
   "operational_rule_version": "EP_HUNTER_V2_ANNUAL",
   "operational_counts": {
-    "FAIL": 2401,
-    "NOT_EVALUABLE": 1000,
+    "FAIL": 2371,
+    "NOT_EVALUABLE": 1030,
     "PASS": 118,
     "EXCLUDED_FINANCIAL": 170
   },
   "operational_grade_counts": {
-    "S": 42,
-    "A": 76
+    "S": 41,
+    "A": 77
   },
   "operational_confirmed_pass_count": 118,
-  "operational_not_evaluable": 1000,
-  "operational_evaluated": 2519,
+  "operational_not_evaluable": 1030,
+  "operational_evaluated": 2489,
   "operational_excluded": 170,
   "annual_source_holds": {
     "ANNUAL_SOURCE_PERIOD_BEHIND": 1
@@ -27,8 +27,8 @@
   "attempted": 3689,
   "market_regime": "C",
   "annual_counts": {
-    "FAIL": 2401,
-    "NOT_EVALUABLE": 1000,
+    "FAIL": 2371,
+    "NOT_EVALUABLE": 1030,
     "PASS": 118,
     "EXCLUDED_FINANCIAL": 170
   },
