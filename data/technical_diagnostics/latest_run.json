@@ -1,8 +1,8 @@
 {
-  "run_id": "49915551436",
-  "sha": "d0db1f7cee34c55b996eba3ea26baf79c4863002",
-  "event": "workflow_run",
-  "recorded_at": "2026-12-16T22:07:50.832897+00:00",
+  "run_id": "49929182024",
+  "sha": "187f88f999247e38a165dd7d1c292b2b7f9696c6",
+  "event": "push",
+  "recorded_at": "2026-12-16T23:22:41.101790+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -24,18 +24,134 @@
       "p5_research": 100
     },
     "market": {
-      "quality": "UNAVAILABLE",
+      "asof": "2026-12-16",
+      "close": 58033.11,
+      "ma": {
+        "5": 58458.70599999999,
+        "25": 59296.103200000005,
+        "75": 63124.04186666666,
+        "200": 62595.23335
+      },
+      "slope5": {
+        "5": -0.02745602651393908,
+        "25": -0.005129273139007462,
+        "75": -0.007682019634774662,
+        "200": 0.0005888090319141615
+      },
+      "raw_grade": "C",
+      "prior20_high": 61609.9,
+      "prior20_low": 56436.65,
       "official_grade": null,
-      "reason": "Nikkei unavailable: probe: invalid benchmark/stock history; invalid benchmark/stock history; invalid benchmark/stock history"
+      "quality": "PRICE_ONLY_NO_HYSTERESIS",
+      "history_request": "FRED_NIKKEI225_CLOSE_ONLY",
+      "momentum": {
+        "rsi14": 42.59202308858068,
+        "macd": -778.0636302361308,
+        "macd_signal": -786.8022604794292,
+        "macd_hist": 8.738630243298303,
+        "divergence": {
+          "long": {
+            "rsi": null,
+            "macd": null
+          },
+          "short": {
+            "rsi": null,
+            "macd": null
+          }
+        },
+        "quality": "CLOSE_ONLY",
+        "decision": "diagnostic_only",
+        "ohlc_unavailable_reason": "\"['High', 'Low'] not in index\""
+      },
+      "hysteresis": {
+        "asof": "2026-12-16",
+        "quality": "PRICE_ONLY_HYSTERESIS",
+        "research_grade": "C",
+        "official_grade": null,
+        "history": [
+          {
+            "date": "2026-12-03",
+            "raw": "B",
+            "grade": "B",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-04",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-07",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-08",
+            "raw": "B",
+            "grade": "C",
+            "pending": "B",
+            "count": 1
+          },
+          {
+            "date": "2026-12-09",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-10",
+            "raw": "B",
+            "grade": "C",
+            "pending": "B",
+            "count": 1
+          },
+          {
+            "date": "2026-12-11",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-14",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-15",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          },
+          {
+            "date": "2026-12-16",
+            "raw": "C",
+            "grade": "C",
+            "pending": null,
+            "count": 0
+          }
+        ]
+      }
     },
     "tdnet_run_id": "49899255294",
     "tdnet_event_verified": 272,
     "avwap_history_usable": 2464,
     "avwap_position_usable": 3589,
-    "relative_strength_usable": 0,
+    "relative_strength_usable": 3639,
     "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
     "two_week_operational_counts": {
-      "NOT_EVALUABLE": 3689
+      "FAIL": 2325,
+      "NOT_EVALUABLE": 1211,
+      "WATCH": 153
     },
     "two_week_operational_grades": {},
     "two_week_operational_timing": {},
