@@ -7,8 +7,8 @@
   "coverage": "FULL_UNIVERSE_ATTEMPT",
   "operational_rule_version": "EP_HUNTER_V2_ANNUAL",
   "operational_counts": {
-    "FAIL": 2381,
-    "NOT_EVALUABLE": 1020,
+    "FAIL": 2401,
+    "NOT_EVALUABLE": 1000,
     "PASS": 118,
     "EXCLUDED_FINANCIAL": 170
   },
@@ -17,8 +17,8 @@
     "A": 76
   },
   "operational_confirmed_pass_count": 118,
-  "operational_not_evaluable": 1020,
-  "operational_evaluated": 2499,
+  "operational_not_evaluable": 1000,
+  "operational_evaluated": 2519,
   "operational_excluded": 170,
   "annual_source_holds": {
     "ANNUAL_SOURCE_PERIOD_BEHIND": 1
@@ -27,8 +27,8 @@
   "attempted": 3689,
   "market_regime": "C",
   "annual_counts": {
-    "FAIL": 2381,
-    "NOT_EVALUABLE": 1020,
+    "FAIL": 2401,
+    "NOT_EVALUABLE": 1000,
     "PASS": 118,
     "EXCLUDED_FINANCIAL": 170
   },
