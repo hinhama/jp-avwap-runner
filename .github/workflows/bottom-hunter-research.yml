@@ -22,6 +22,7 @@ jobs:
           set -o pipefail
           python research/bottom_hunter_data.py | tee bottom_hunter_summary.txt
           test -s bottom_hunter_comparison.csv
+          python research/bottom_hunter_depth.py | tee bottom_hunter_depth_summary.txt
       - uses: actions/upload-artifact@v4
         with:
           name: bottom-hunter-research
@@ -30,4 +31,6 @@ jobs:
             bottom_hunter_scored.csv
             bottom_hunter_comparison.csv
             bottom_hunter_summary.txt
+            bottom_hunter_depth.csv
+            bottom_hunter_depth_summary.txt
           if-no-files-found: error
