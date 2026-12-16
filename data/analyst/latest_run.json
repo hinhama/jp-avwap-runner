@@ -1,9 +1,9 @@
 {
-  "run_id": "49755919500",
+  "run_id": "49924386002",
   "attempt": "1",
-  "sha": "abdae00915182148b7046893ceab64caa98c79ea",
-  "event": "workflow_dispatch",
-  "recorded_at": "2026-12-16T09:46:08.491085+00:00",
+  "sha": "2ddfbe4d2de13b40db43f36698efc7f805df73f2",
+  "event": "schedule",
+  "recorded_at": "2026-12-16T23:41:55.521628+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -29,7 +29,7 @@
       "downgrades": 3
     },
     "split_evidence_usable": 973,
-    "consensus_usable": 615,
+    "consensus_usable": 616,
     "coverage": "ELIGIBLE_ATTEMPT"
   }
 }
