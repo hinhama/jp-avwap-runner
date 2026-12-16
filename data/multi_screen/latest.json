@@ -30,7 +30,7 @@
     "dividend_operational": {
       "state": "READY",
       "asof": "2026-12-16",
-      "rows": 25
+      "rows": 9
     }
   },
   "universe": 3689,
@@ -3341,42 +3341,6 @@
       "buy_permission": false
     },
     {
-      "code": "2733",
-      "name": "あらた",
-      "close": 2602.0,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 2.9448848386492723
-            }
-          ]
-        },
-        "HighDividend": {
-          "tier": "OPERATIONAL",
-          "label": "STRONG_PROXY",
-          "forecast_total_yield": 0.04304381245196003,
-          "entry_start": 2764.7068716325034,
-          "entry_strong": 2689.5994639666465,
-          "timing": "DEFER_MARKET",
-          "nopat_payout_proxy": 0.3989226492444483,
-          "fcf_coverage_proxy": 2.767353579175705
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": 225987550.0,
-      "buy_permission": false
-    },
-    {
       "code": "2749",
       "name": "ＪＰホールディングス",
       "close": 623.0,
@@ -5887,42 +5851,6 @@
       "buy_permission": false
     },
     {
-      "code": "8059",
-      "name": "第一実業",
-      "close": 3160.0,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 3.9176584110646533
-            }
-          ]
-        },
-        "HighDividend": {
-          "tier": "OPERATIONAL",
-          "label": "START_PROXY",
-          "forecast_total_yield": 0.03955696202531646,
-          "entry_start": 3396.9103624296135,
-          "entry_strong": 2989.5913887295133,
-          "timing": "DEFER_MARKET",
-          "nopat_payout_proxy": 0.3388204876929974,
-          "fcf_coverage_proxy": 4.684923076923077
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": null,
-      "turnover20": 121063350.0,
-      "buy_permission": false
-    },
-    {
       "code": "8179",
       "name": "ロイヤルホールディングス",
       "close": 1691.0,
@@ -7316,6 +7244,37 @@
       "avwap_research_grade": null,
       "relative_strength20": null,
       "turnover20": 1043984290.0,
+      "buy_permission": false
+    },
+    {
+      "code": "2733",
+      "name": "あらた",
+      "close": 2602.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.9448848386492723
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.04304381245196003
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": 225987550.0,
       "buy_permission": false
     },
     {
@@ -11847,6 +11806,37 @@
       "avwap_research_grade": null,
       "relative_strength20": null,
       "turnover20": 18827290.0,
+      "buy_permission": false
+    },
+    {
+      "code": "8059",
+      "name": "第一実業",
+      "close": 3160.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 3.9176584110646533
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.043037974683544304
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": null,
+      "turnover20": 121063350.0,
       "buy_permission": false
     },
     {
