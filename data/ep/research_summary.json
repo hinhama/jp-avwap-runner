@@ -4,14 +4,14 @@
     "2026-12-16"
   ],
   "universe": 3696,
-  "clean_ep": 2492,
-  "complete_cases": 2486,
+  "clean_ep": 2519,
+  "complete_cases": 1047,
   "coverage": {
-    "gross_profit_assets": 2487,
-    "operating_income_assets_proxy": 2492,
-    "book_to_market": 2491,
-    "ebit_ev": 2491,
-    "ep_ev": 2491
+    "gross_profit_assets": 2514,
+    "operating_income_assets_proxy": 2519,
+    "book_to_market": 1049,
+    "ebit_ev": 1049,
+    "ep_ev": 1049
   },
   "basis": "clean annual EP subset; not historical point-in-time; correlations are cross-sectional, not predictive"
 }

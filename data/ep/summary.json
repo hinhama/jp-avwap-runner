@@ -8,11 +8,11 @@
     "saved": 0
   },
   "status": {
-    "ok": 2492,
-    "unavailable": 500,
-    "proxy_shares": 254,
+    "ok": 2519,
+    "unavailable": 486,
+    "proxy_shares": 259,
     "excluded_financial": 170,
-    "special_capital": 127,
+    "special_capital": 109,
     "short_history": 97,
     "partial_cf": 56
   },

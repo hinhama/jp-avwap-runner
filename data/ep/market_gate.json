@@ -5,20 +5,30 @@
     {
       "method": "history",
       "rows": 484,
+      "last": "2026-12-15"
+    },
+    {
+      "method": "download",
+      "rows": 484,
+      "last": "2026-12-15"
+    },
+    {
+      "method": "fred",
+      "rows": 485,
       "last": "2026-12-16"
     }
   ],
   "raw_grade": "C",
-  "close": 58033.109375,
+  "close": 58033.11,
   "ma": {
-    "5": 58690.0609375,
-    "25": 59386.55765625,
-    "75": 63226.15125,
-    "200": 62591.58130859375
+    "5": 58458.70599999999,
+    "25": 59296.103200000005,
+    "75": 63124.04186666666,
+    "200": 62595.23335
   },
   "ma25_rising": false,
   "reason": "daily MA gate with 2/3 session confirmation",
-  "source": "Yahoo Finance ^N225",
+  "source": "FRED NIKKEI225",
   "expected_asof": "2026-12-16",
   "fresh": true
 }
