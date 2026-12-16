@@ -1,0 +1,24 @@
+"""Daily diagnostic only; never authorizes credit trades."""
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import pandas as pd
+
+d=pd.read_csv('bottom_hunter_scored.csv',parse_dates=['date']).sort_values('date')
+now=datetime.now(ZoneInfo('Asia/Tokyo'))
+d=d[d.date<pd.Timestamp(now.date())]
+if d.empty: raise RuntimeError('No completed prior Japanese session')
+r=d.iloc[-1]
+keys=['p1','p2','p3','p4','p5','p8','p9']
+points={k:None if pd.isna(r[k]) else int(r[k]) for k in keys}
+dd=d.close/d.close.rolling(60).max()-1
+cross=d.reduced_score.ge(4)&d.reduced_score.shift().lt(4)
+idx=[i for i,x in enumerate(cross) if x]
+out=dict(rule_version='BOTTOM_HUNTER_V1_2_DIAGNOSTIC',observed_at=now.isoformat(),
+    jp_date=str(r.date.date()),sp_date=str(r.sp_low_date),vix_date=str(r.vix_date),
+    source='Yahoo Finance via yfinance',points=points,
+    score=None if None in points.values() else sum(points.values()),
+    recent_drawdown=float(dd.tail(20).min()),distance=float(r.close/d.low.tail(20).min()-1),
+    sessions_since_four=len(d)-1-idx[-1] if idx else None,
+    credit_authorization=False)
+print(json.dumps(out,ensure_ascii=False,allow_nan=False))
