@@ -1,21 +1,1063 @@
 {
   "version": "CANDIDATE_AVWAP_AUDIT_V1",
   "asof": "2026-12-16",
-  "regime": null,
+  "regime": "C",
   "public_sha": "73e69ceb589dfde350f0d57a7d27eecb5e9fa3b9",
   "public_total": 3689,
   "chunks_total": 87,
-  "chunks_fetched": 0,
-  "public_rows_fetched": 0,
-  "chunk_counts": {},
+  "chunks_fetched": 17,
+  "public_rows_fetched": 853,
+  "chunk_counts": {
+    "19": 48,
+    "22": 34,
+    "39": 75,
+    "41": 45,
+    "42": 55,
+    "45": 59,
+    "47": 47,
+    "60": 57,
+    "64": 59,
+    "67": 47,
+    "68": 52,
+    "80": 59,
+    "81": 48,
+    "82": 31,
+    "92": 51,
+    "97": 44,
+    "99": 42
+  },
   "tdnet_run_id": "49899255294",
-  "attempted": 0,
-  "position_aligned": 0,
-  "event_aligned": 0,
-  "technical_aligned": 0,
+  "attempted": 19,
+  "position_aligned": 18,
+  "event_aligned": 18,
+  "technical_aligned": 18,
   "official_anchor_verified": 0,
   "buy_permission": false,
-  "rows": [],
+  "rows": [
+    {
+      "code": "4768",
+      "name": "大塚商会",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 4037.0,
+      "values": {
+        "y": 3297.2264,
+        "e": 3912.6514,
+        "s": 3620.8985
+      },
+      "gap_pct": {
+        "y": 22.43623913723365,
+        "e": 3.1781159957158467,
+        "s": 11.491664292716308
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-02",
+        "s": "2026-06-23"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": 0.006139088327337339,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": 0.004679563206533066,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "9201",
+      "name": "日本航空",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 3714.0,
+      "values": {
+        "y": 2847.4296,
+        "e": 3485.6541,
+        "s": 3154.1789
+      },
+      "gap_pct": {
+        "y": 30.43342669472846,
+        "e": 6.551020079703251,
+        "s": 17.748552563077524
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-04",
+        "s": "2026-07-24"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": 0.008594090246271335,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "6845",
+      "name": "アズビル",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 1639.5,
+      "values": {
+        "y": 1476.7633,
+        "e": 1562.5407,
+        "s": 1542.3234
+      },
+      "gap_pct": {
+        "y": 11.019822878859454,
+        "e": 4.925266906647607,
+        "s": 6.300663012698893
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-11",
+        "s": "2026-11-06"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "8057",
+      "name": "内田洋行",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 2695.0,
+      "values": {
+        "y": 2123.5434,
+        "e": 2702.9697,
+        "s": 2242.5716
+      },
+      "gap_pct": {
+        "y": 26.91052134842169,
+        "e": -0.29484977208587004,
+        "s": 20.174535341480283
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-12-04",
+        "s": "2026-06-19"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E1_EVENT",
+      "event_match": true,
+      "above_count": 2,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "15:30",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "missing anchor or insufficient history"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "4187",
+      "name": "大阪有機化学工業",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 4980.0,
+      "values": {
+        "y": 4615.026,
+        "e": 4528.4183,
+        "s": 4434.8316
+      },
+      "gap_pct": {
+        "y": 7.908384481474218,
+        "e": 9.972172844544858,
+        "s": 12.292877141039572
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-10-13",
+        "s": "2026-11-06"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E3",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "9759",
+      "name": "ＮＳＤ",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 3293.0,
+      "values": {
+        "y": 2861.3442,
+        "e": 3191.8901,
+        "s": 2945.6103
+      },
+      "gap_pct": {
+        "y": 15.085769828040952,
+        "e": 3.1677124472424545,
+        "s": 11.793471118701614
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-10-30",
+        "s": "2026-06-26"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "8157",
+      "name": "都築電気",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 4225.0,
+      "values": {
+        "y": 3897.8662,
+        "e": 3980.666,
+        "s": 4133.9687
+      },
+      "gap_pct": {
+        "y": 8.392638002812935,
+        "e": 6.138018110537269,
+        "s": 2.2020316699543407
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-02",
+        "s": "2026-08-03"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 1525.5,
+      "values": {
+        "y": 1412.4291,
+        "e": 1510.1008,
+        "s": 1511.0927
+      },
+      "gap_pct": {
+        "y": 8.00542129866908,
+        "e": 1.019746496392826,
+        "s": 0.953435881200404
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-06",
+        "s": "2026-06-23"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": 0.0013847918707143858,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "status": "HOLD",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "reason": "missing_AVWAP_value",
+      "values": {
+        "y": 1837.2782,
+        "e": null,
+        "s": 1951.6694
+      }
+    },
+    {
+      "code": "6809",
+      "name": "ＴＯＡ",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 1975.0,
+      "values": {
+        "y": 1659.2071,
+        "e": 1826.6274,
+        "s": 1713.1289
+      },
+      "gap_pct": {
+        "y": 19.032759683827294,
+        "e": 8.122762200983068,
+        "s": 15.286129374152768
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-05",
+        "s": "2026-07-01"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "9960",
+      "name": "東テク",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 4445.0,
+      "values": {
+        "y": 4054.2565,
+        "e": 4435.7918,
+        "s": 4239.5547
+      },
+      "gap_pct": {
+        "y": 9.637858384145147,
+        "e": 0.2075886429115048,
+        "s": 4.845916954438634
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-11",
+        "s": "2026-08-20"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": 0.0008960014659245008,
+          "retest_long": true,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "4536",
+      "name": "参天製薬",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 1951.5,
+      "values": {
+        "y": 1835.9822,
+        "e": 2001.5672,
+        "s": 1901.962
+      },
+      "gap_pct": {
+        "y": 6.291880171823028,
+        "e": -2.5013999030359835,
+        "s": 2.6045735929529634
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-06",
+        "s": "2026-10-02"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 2,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 16800.0,
+      "values": {
+        "y": 11274.2745,
+        "e": 17180.4507,
+        "s": 15858.1992
+      },
+      "gap_pct": {
+        "y": 49.01180559334439,
+        "e": -2.2144395781188764,
+        "s": 5.938888698030742
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-12",
+        "s": "2026-06-19"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 2,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 4020.0,
+      "values": {
+        "y": 3612.3269,
+        "e": 4284.1815,
+        "s": 3820.8147
+      },
+      "gap_pct": {
+        "y": 11.285609284143128,
+        "e": -6.166440427418863,
+        "s": 5.213163046090674
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-06",
+        "s": "2026-06-19"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 2,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": -0.007039030647720379,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "8253",
+      "name": "クレディセゾン",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 4591.0,
+      "values": {
+        "y": 4421.1275,
+        "e": 4759.4996,
+        "s": 4656.1856
+      },
+      "gap_pct": {
+        "y": 3.8422890993304426,
+        "e": -3.5402797386515195,
+        "s": -1.399978557555781
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-16",
+        "s": "2026-11-06"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 1,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": -0.00014631600688352897,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 1250.5,
+      "values": {
+        "y": 1161.6557,
+        "e": 1235.0889,
+        "s": 1183.1179
+      },
+      "gap_pct": {
+        "y": 7.648075070780447,
+        "e": 1.2477725287629138,
+        "s": 5.695298837081242
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-10",
+        "s": "2026-10-16"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 3,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 3470.0,
+      "values": {
+        "y": 3680.8452,
+        "e": 3427.1757,
+        "s": 3427.1757
+      },
+      "gap_pct": {
+        "y": -5.728173518408219,
+        "e": 1.2495507598282884,
+        "s": 1.2495507598282884
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-02",
+        "s": "2026-11-02"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 2,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "1959",
+      "name": "クラフティア",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 7493.0,
+      "values": {
+        "y": 8612.8731,
+        "e": 7566.6191,
+        "s": 7525.2088
+      },
+      "gap_pct": {
+        "y": -13.002317426457854,
+        "e": -0.9729457638484762,
+        "s": -0.4280120439980384
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-10-30",
+        "s": "2026-11-06"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 0,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": 0.0006291343296476182,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    },
+    {
+      "code": "4220",
+      "name": "リケンテクノス",
+      "status": "POSITION_EVENT_ALIGNED",
+      "buy_permission": false,
+      "official_grade": null,
+      "latest_release_verified": false,
+      "trade_eligible": false,
+      "close": 2439.0,
+      "values": {
+        "y": 2071.1174,
+        "e": 2463.7996,
+        "s": 2380.9289
+      },
+      "gap_pct": {
+        "y": 17.762517952869295,
+        "e": -1.0065591373584093,
+        "s": 2.439010253519136
+      },
+      "anchors": {
+        "y": "2026-01-05",
+        "e": "2026-11-02",
+        "s": "2026-06-24"
+      },
+      "e_source": "tdnet_api_candidate_unverified",
+      "e_event_grade": "E2",
+      "event_match": true,
+      "above_count": 2,
+      "price_basis": "auto_adjusted_daily_typical_price_volume",
+      "official_time": "",
+      "technical_position_match": true,
+      "history_research": {
+        "y": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        },
+        "e": {
+          "slope5": -0.0011979587171435657,
+          "retest_long": false,
+          "quality": "ENDPOINT_MATCH_RESEARCH",
+          "history_quality": null,
+          "history_reason": null
+        },
+        "s": {
+          "slope5": null,
+          "retest_long": null,
+          "quality": null,
+          "history_quality": "UNAVAILABLE",
+          "history_reason": "endpoint mismatch or ambiguous price basis"
+        }
+      },
+      "research_grade": null
+    }
+  ],
   "limitations": [
     "Candidate-only audit, not full universe retrieval.",
     "E1_EVENT confirms listed event only; no latest release or anchor certification.",
