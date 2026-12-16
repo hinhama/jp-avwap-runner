@@ -23,6 +23,7 @@ jobs:
           python research/bottom_hunter_data.py | tee bottom_hunter_summary.txt
           test -s bottom_hunter_comparison.csv
           python research/bottom_hunter_depth.py | tee bottom_hunter_depth_summary.txt
+          python research/bottom_hunter_delay.py | tee bottom_hunter_delay_summary.txt
       - uses: actions/upload-artifact@v4
         with:
           name: bottom-hunter-research
@@ -33,4 +34,6 @@ jobs:
             bottom_hunter_summary.txt
             bottom_hunter_depth.csv
             bottom_hunter_depth_summary.txt
+            bottom_hunter_delay.csv
+            bottom_hunter_delay_summary.txt
           if-no-files-found: error
