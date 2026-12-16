@@ -13,9 +13,9 @@
       "valid": true
     },
     "financial": {
-      "asof": "2026-12-15",
+      "asof": "2026-12-16",
       "universe": 3689,
-      "valid": false
+      "valid": true
     },
     "analyst": {
       "asof": "2026-12-15",
@@ -89,18 +89,19 @@
       ]
     },
     "EP": {
-      "data_status": "INPUT_NOT_READY",
+      "data_status": "FULL_RESEARCH_INPUT",
       "sources": [
         "financial"
       ],
-      "research_observations": null,
+      "research_observations": {
+        "annual_proxy_ok": 2491
+      },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
       "blockers": [
         "verified_debt_and_capital",
         "point_in_time_TTM",
-        "formal_EP_grade",
-        "missing_stale_or_partial_source"
+        "formal_EP_grade"
       ]
     },
     "HighDividend": {
@@ -137,7 +138,7 @@
   },
   "official_pass_count": null,
   "formal_buy_permission": null,
-  "research_inputs_ready": 0,
+  "research_inputs_ready": 1,
   "formal_methods_ready": 0,
   "notes": "Missing evidence is not zero passes. Published full indices preferred over pilot receipts. Analyst receipt must itself be full; a pilot is rejected."
 }
