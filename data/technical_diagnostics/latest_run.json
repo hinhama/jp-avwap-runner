@@ -1,8 +1,8 @@
 {
-  "run_id": "49912100035",
-  "sha": "125b9ffb20c2f4dfbd96f39b0e7172a827bdc9cd",
-  "event": "schedule",
-  "recorded_at": "2026-12-16T21:50:11.136712+00:00",
+  "run_id": "49915551436",
+  "sha": "d0db1f7cee34c55b996eba3ea26baf79c4863002",
+  "event": "workflow_run",
+  "recorded_at": "2026-12-16T22:07:50.832897+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -15,7 +15,7 @@
     "shared_price_usable": 0,
     "usable": 3639,
     "unavailable": 50,
-    "watch_count": 2166,
+    "watch_count": 2163,
     "categories": {
       "breakout_watch": 48,
       "compression_watch": 799,
@@ -45,19 +45,19 @@
     "financial_error": null,
     "kabuoji_operational_version": "KABUOJI_PROXY_V1",
     "kabuoji_operational_counts": {
-      "FAIL": 2352,
-      "NOT_EVALUABLE": 1183,
-      "EXCLUDED": 121,
-      "PASS": 33
+      "NOT_EVALUABLE": 2574,
+      "FAIL": 981,
+      "EXCLUDED": 122,
+      "PASS": 12
     },
     "kabuoji_operational_grades": {
-      "S_PROXY": 6,
-      "A_PROXY": 27
+      "A_PROXY": 10,
+      "S_PROXY": 2
     },
     "kabuoji_operational_timing": {
-      "DEFER_MARKET": 33
+      "DEFER_MARKET": 12
     },
-    "kabuoji_usable": 2490,
+    "kabuoji_usable": 2517,
     "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
     "fujiko_operational_usable": 3626,
