@@ -1,8 +1,8 @@
 {
-  "run_id": "49522429892",
-  "sha": "71b6dcb7db422109decac1f498bf6283b45e9e5b",
-  "event": "schedule",
-  "recorded_at": "2026-12-15T10:54:36.957645+00:00",
+  "run_id": "49732942311",
+  "sha": "7a1a8b9f3d599ce274f51610d87dbba3fa51744d",
+  "event": "workflow_dispatch",
+  "recorded_at": "2026-12-16T06:21:43.454054+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -12,16 +12,16 @@
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
     "attempted": 3689,
-    "shared_price_usable": 3603,
-    "usable": 3605,
-    "unavailable": 84,
-    "watch_count": 2184,
+    "shared_price_usable": 0,
+    "usable": 3639,
+    "unavailable": 50,
+    "watch_count": 2177,
     "categories": {
-      "breakout_watch": 54,
-      "compression_watch": 838,
-      "trend_watch": 729,
-      "swing_pattern_watch": 1302,
-      "p5_research": 78
+      "breakout_watch": 55,
+      "compression_watch": 852,
+      "trend_watch": 674,
+      "swing_pattern_watch": 1307,
+      "p5_research": 77
     },
     "market": {
       "asof": "2026-12-15",
@@ -141,16 +141,16 @@
         ]
       }
     },
-    "tdnet_run_id": "49501222121",
+    "tdnet_run_id": "49726342812",
     "tdnet_event_verified": 228,
-    "avwap_history_usable": 2817,
-    "avwap_position_usable": 3604,
-    "relative_strength_usable": 3322,
+    "avwap_history_usable": 2492,
+    "avwap_position_usable": 3603,
+    "relative_strength_usable": 3639,
     "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
     "two_week_operational_counts": {
-      "FAIL": 2103,
-      "NOT_EVALUABLE": 1375,
-      "WATCH": 210,
+      "FAIL": 2268,
+      "NOT_EVALUABLE": 1212,
+      "WATCH": 208,
       "PASS": 1
     },
     "two_week_operational_grades": {
@@ -159,48 +159,48 @@
     "two_week_operational_timing": {
       "DEFER_MARKET": 1
     },
-    "two_week_usable": 3588,
-    "two_week_watch": 7,
+    "two_week_usable": 3627,
+    "two_week_watch": 8,
     "financial_rows": 3689,
     "financial_error": null,
     "kabuoji_operational_version": "KABUOJI_PROXY_V1",
     "kabuoji_operational_counts": {
-      "FAIL": 2349,
-      "NOT_EVALUABLE": 1175,
+      "FAIL": 2359,
+      "NOT_EVALUABLE": 1173,
       "EXCLUDED": 123,
-      "PASS": 42
+      "PASS": 34
     },
     "kabuoji_operational_grades": {
-      "A_PROXY": 33,
-      "S_PROXY": 9
+      "S_PROXY": 6,
+      "A_PROXY": 28
     },
     "kabuoji_operational_timing": {
-      "DEFER_MARKET": 42
+      "DEFER_MARKET": 34
     },
-    "kabuoji_usable": 2498,
+    "kabuoji_usable": 2500,
     "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
-    "fujiko_operational_usable": 3588,
+    "fujiko_operational_usable": 3627,
     "fujiko_operational_counts": {
-      "FAIL": 3173,
-      "PASS": 415,
-      "NOT_EVALUABLE": 101
+      "FAIL": 3253,
+      "PASS": 374,
+      "NOT_EVALUABLE": 62
     },
     "fujiko_operational_grades": {
-      "A": 165,
-      "ACE": 250
+      "A": 150,
+      "ACE": 224
     },
     "fujiko_operational_timing": {
-      "DEFER_MARKET": 415
+      "DEFER_MARKET": 374
     },
-    "fujiko_usable": 3588,
-    "fujiko_fresh": 71,
-    "fujiko_watch": 91,
+    "fujiko_usable": 3627,
+    "fujiko_fresh": 0,
+    "fujiko_watch": 71,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
-      "NO_PASS": 3604,
-      "NOT_EVALUABLE": 84,
-      "PASS": 1
+      "NO_PASS": 3638,
+      "PASS": 1,
+      "NOT_EVALUABLE": 50
     },
     "pattern_operational_stages": {
       "P4": 1
@@ -208,7 +208,7 @@
     "pattern_operational_timing": {
       "DEFER_MARKET": 1
     },
-    "pattern_usable": 3605,
+    "pattern_usable": 3639,
     "official_pass_count": null,
     "coverage": "FULL_ATTEMPT",
     "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -259,8 +259,7 @@
       "part-043.json"
     ],
     "failure_reasons": {
-      "invalid OHLCV": 4,
-      "short or stale history": 80
+      "short or stale history": 50
     },
     "provider_outage": false
   }
