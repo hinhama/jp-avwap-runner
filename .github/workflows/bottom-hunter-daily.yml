@@ -18,11 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas numpy yfinance
+      - run: pip install pandas numpy yfinance exchange-calendars
       - run: |
           set -o pipefail
-          python research/bottom_hunter_data.py
-          python research/bottom_hunter_daily.py | tee bottom_hunter_daily.json
+          for attempt in 1 2 3; do
+            python research/bottom_hunter_data.py
+            python research/bottom_hunter_daily.py | tee bottom_hunter_daily.json
+            if python -c "import json,sys; sys.exit(json.load(open('bottom_hunter_daily.json'))['status']!='fresh')"; then break; fi
+            if [ "$attempt" != 3 ]; then sleep 30; fi
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: bottom-hunter-daily
