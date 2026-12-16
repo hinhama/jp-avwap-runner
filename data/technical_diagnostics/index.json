@@ -139,8 +139,8 @@
   "relative_strength_usable": 3639,
   "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
   "two_week_operational_counts": {
-    "FAIL": 2268,
-    "NOT_EVALUABLE": 1212,
+    "FAIL": 2270,
+    "NOT_EVALUABLE": 1210,
     "WATCH": 208,
     "PASS": 1
   },
@@ -156,8 +156,8 @@
   "financial_error": null,
   "kabuoji_operational_version": "KABUOJI_PROXY_V1",
   "kabuoji_operational_counts": {
-    "FAIL": 2359,
-    "NOT_EVALUABLE": 1173,
+    "FAIL": 2379,
+    "NOT_EVALUABLE": 1153,
     "EXCLUDED": 123,
     "PASS": 34
   },
@@ -168,7 +168,7 @@
   "kabuoji_operational_timing": {
     "DEFER_MARKET": 34
   },
-  "kabuoji_usable": 2500,
+  "kabuoji_usable": 2520,
   "kabuoji_fujiko_overlap": 0,
   "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
   "fujiko_operational_usable": 3627,
