@@ -1,0 +1,29 @@
+name: Bottom hunter daily diagnostic
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bottom-hunter-daily.yml'
+      - 'research/bottom_hunter_daily.py'
+  schedule:
+    - cron: '15 22 * * 0-4'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy yfinance
+      - run: |
+          set -o pipefail
+          python research/bottom_hunter_data.py
+          python research/bottom_hunter_daily.py | tee bottom_hunter_daily.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bottom-hunter-daily
+          path: bottom_hunter_daily.json
