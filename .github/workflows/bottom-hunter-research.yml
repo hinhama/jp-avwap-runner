@@ -1,0 +1,33 @@
+name: Bottom hunter research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bottom-hunter-research.yml'
+      - 'research/bottom_hunter*.py'
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy yfinance
+      - name: Historical comparison
+        run: |
+          set -o pipefail
+          python research/bottom_hunter_data.py | tee bottom_hunter_summary.txt
+          test -s bottom_hunter_comparison.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bottom-hunter-research
+          path: |
+            bottom_hunter_input.csv
+            bottom_hunter_scored.csv
+            bottom_hunter_comparison.csv
+            bottom_hunter_summary.txt
+          if-no-files-found: error
