@@ -6,7 +6,7 @@
   "shared_price_usable": 0,
   "usable": 3639,
   "unavailable": 50,
-  "watch_count": 2166,
+  "watch_count": 2163,
   "categories": {
     "breakout_watch": 48,
     "compression_watch": 799,
@@ -36,19 +36,19 @@
   "financial_error": null,
   "kabuoji_operational_version": "KABUOJI_PROXY_V1",
   "kabuoji_operational_counts": {
-    "FAIL": 2352,
-    "NOT_EVALUABLE": 1183,
-    "EXCLUDED": 121,
-    "PASS": 33
+    "NOT_EVALUABLE": 2574,
+    "FAIL": 981,
+    "EXCLUDED": 122,
+    "PASS": 12
   },
   "kabuoji_operational_grades": {
-    "S_PROXY": 6,
-    "A_PROXY": 27
+    "A_PROXY": 10,
+    "S_PROXY": 2
   },
   "kabuoji_operational_timing": {
-    "DEFER_MARKET": 33
+    "DEFER_MARKET": 12
   },
-  "kabuoji_usable": 2490,
+  "kabuoji_usable": 2517,
   "kabuoji_fujiko_overlap": 0,
   "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
   "fujiko_operational_usable": 3626,
