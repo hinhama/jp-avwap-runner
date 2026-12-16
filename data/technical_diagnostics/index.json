@@ -1,45 +1,45 @@
 {
-  "asof": "2026-12-15",
+  "asof": "2026-12-16",
   "quality": "DIAGNOSTIC_ONLY",
   "universe": 3689,
   "attempted": 3689,
-  "shared_price_usable": 0,
-  "usable": 3639,
-  "unavailable": 50,
-  "watch_count": 2177,
+  "shared_price_usable": 3588,
+  "usable": 3591,
+  "unavailable": 98,
+  "watch_count": 2168,
   "categories": {
-    "breakout_watch": 55,
-    "compression_watch": 852,
-    "trend_watch": 674,
-    "swing_pattern_watch": 1307,
-    "p5_research": 77
+    "breakout_watch": 46,
+    "compression_watch": 782,
+    "trend_watch": 668,
+    "swing_pattern_watch": 1347,
+    "p5_research": 99
   },
   "market": {
-    "asof": "2026-12-15",
-    "close": 58198.2109375,
+    "asof": "2026-12-16",
+    "close": 58033.109375,
     "ma": {
-      "5": 58723.08125,
-      "25": 59393.16171875,
-      "75": 63228.35260416667,
-      "200": 62592.40681640625
+      "5": 58690.0609375,
+      "25": 59386.55765625,
+      "75": 63226.15125,
+      "200": 62591.58130859375
     },
     "slope5": {
-      "5": -0.027193551685266715,
-      "25": -0.005987023619393739,
-      "75": -0.007728085629048698,
-      "200": 0.0006808060384455583
+      "5": -0.027740566117098298,
+      "25": -0.006097550212554759,
+      "75": -0.007762632502772315,
+      "200": 0.0006676084340520028
     },
     "raw_grade": "C",
     "prior20_high": 61609.8984375,
     "prior20_low": 56436.6484375,
     "official_grade": null,
     "quality": "PRICE_ONLY_NO_HYSTERESIS",
-    "history_request": "same_session_probe_artifact",
+    "history_request": "period_2y",
     "momentum": {
-      "rsi14": 43.14281337529401,
-      "macd": -744.7506806230886,
-      "macd_signal": -788.9870365793815,
-      "macd_hist": 44.23635595629298,
+      "rsi14": 42.63089604453931,
+      "macd": -757.9211756373334,
+      "macd_signal": -791.6211355822304,
+      "macd_hist": 33.699959944897046,
       "divergence": {
         "long": {
           "rsi": true,
@@ -54,7 +54,7 @@
       "decision": "diagnostic_only"
     },
     "hysteresis": {
-      "asof": "2026-12-15",
+      "asof": "2026-12-16",
       "quality": "PRICE_ONLY_HYSTERESIS",
       "research_grade": "C",
       "official_grade": null,
@@ -123,7 +123,7 @@
           "count": 0
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-16",
           "raw": "C",
           "grade": "C",
           "pending": null,
@@ -132,74 +132,62 @@
       ]
     }
   },
-  "tdnet_run_id": "49726342812",
-  "tdnet_event_verified": 228,
-  "avwap_history_usable": 2492,
-  "avwap_position_usable": 3603,
-  "relative_strength_usable": 3639,
+  "tdnet_run_id": "49755906302",
+  "tdnet_event_verified": 279,
+  "avwap_history_usable": 2789,
+  "avwap_position_usable": 3589,
+  "relative_strength_usable": 2,
   "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
   "two_week_operational_counts": {
-    "FAIL": 2270,
-    "NOT_EVALUABLE": 1210,
-    "WATCH": 208,
-    "PASS": 1
+    "NOT_EVALUABLE": 3689
   },
-  "two_week_operational_grades": {
-    "A+": 1
-  },
-  "two_week_operational_timing": {
-    "DEFER_MARKET": 1
-  },
-  "two_week_usable": 3627,
-  "two_week_watch": 8,
+  "two_week_operational_grades": {},
+  "two_week_operational_timing": {},
+  "two_week_usable": 3573,
+  "two_week_watch": 5,
   "financial_rows": 3689,
   "financial_error": null,
   "kabuoji_operational_version": "KABUOJI_PROXY_V1",
   "kabuoji_operational_counts": {
-    "FAIL": 2379,
-    "NOT_EVALUABLE": 1153,
-    "EXCLUDED": 123,
-    "PASS": 34
+    "FAIL": 2341,
+    "NOT_EVALUABLE": 1185,
+    "EXCLUDED": 121,
+    "PASS": 42
   },
   "kabuoji_operational_grades": {
-    "S_PROXY": 6,
-    "A_PROXY": 28
+    "A_PROXY": 33,
+    "S_PROXY": 9
   },
   "kabuoji_operational_timing": {
-    "DEFER_MARKET": 34
+    "DEFER_MARKET": 42
   },
-  "kabuoji_usable": 2520,
+  "kabuoji_usable": 2488,
   "kabuoji_fujiko_overlap": 0,
   "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
-  "fujiko_operational_usable": 3627,
+  "fujiko_operational_usable": 3573,
   "fujiko_operational_counts": {
-    "FAIL": 3253,
-    "PASS": 374,
-    "NOT_EVALUABLE": 62
+    "FAIL": 3191,
+    "PASS": 382,
+    "NOT_EVALUABLE": 116
   },
   "fujiko_operational_grades": {
-    "A": 150,
-    "ACE": 224
+    "A": 155,
+    "ACE": 227
   },
   "fujiko_operational_timing": {
-    "DEFER_MARKET": 374
+    "DEFER_MARKET": 382
   },
-  "fujiko_usable": 3627,
-  "fujiko_fresh": 0,
-  "fujiko_watch": 71,
+  "fujiko_usable": 3573,
+  "fujiko_fresh": 29,
+  "fujiko_watch": 54,
   "pattern_operational_version": "PATTERN_0_APPROX_V1",
   "pattern_operational_counts": {
-    "NO_PASS": 3638,
-    "PASS": 1,
-    "NOT_EVALUABLE": 50
+    "NO_PASS": 3591,
+    "NOT_EVALUABLE": 98
   },
-  "pattern_operational_stages": {
-    "P4": 1
-  },
-  "pattern_operational_timing": {
-    "DEFER_MARKET": 1
-  },
-  "pattern_usable": 3639,
+  "pattern_operational_stages": {},
+  "pattern_operational_timing": {},
+  "pattern_usable": 3591,
   "official_pass_count": null,
   "coverage": "FULL_ATTEMPT",
   "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -250,7 +238,8 @@
     "part-043.json"
   ],
   "failure_reasons": {
-    "short or stale history": 50
+    "short or stale history": 93,
+    "invalid OHLCV": 5
   },
   "provider_outage": false
 }
