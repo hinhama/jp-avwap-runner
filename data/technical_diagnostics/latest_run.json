@@ -1,27 +1,27 @@
 {
-  "run_id": "49907817198",
-  "sha": "482986ab6570d3dea1e63fd2fb1c7a1aa8eaa0a1",
-  "event": "workflow_dispatch",
-  "recorded_at": "2026-12-16T21:27:15.521514+00:00",
+  "run_id": "49912100035",
+  "sha": "125b9ffb20c2f4dfbd96f39b0e7172a827bdc9cd",
+  "event": "schedule",
+  "recorded_at": "2026-12-16T21:50:11.136712+00:00",
   "tests": "success",
   "universe": "success",
-  "collector": "failure",
-  "publish": "skipped",
+  "collector": "success",
+  "publish": "success",
   "summary": {
     "asof": "2026-12-16",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
     "attempted": 3689,
     "shared_price_usable": 0,
-    "usable": 0,
-    "unavailable": 3689,
-    "watch_count": 0,
+    "usable": 3639,
+    "unavailable": 50,
+    "watch_count": 2166,
     "categories": {
-      "breakout_watch": 0,
-      "compression_watch": 0,
-      "trend_watch": 0,
-      "swing_pattern_watch": 0,
-      "p5_research": 0
+      "breakout_watch": 48,
+      "compression_watch": 799,
+      "trend_watch": 614,
+      "swing_pattern_watch": 1361,
+      "p5_research": 100
     },
     "market": {
       "quality": "UNAVAILABLE",
@@ -29,9 +29,9 @@
       "reason": "Nikkei unavailable: probe: invalid benchmark/stock history; invalid benchmark/stock history; invalid benchmark/stock history"
     },
     "tdnet_run_id": "49899255294",
-    "tdnet_event_verified": 0,
-    "avwap_history_usable": 0,
-    "avwap_position_usable": 0,
+    "tdnet_event_verified": 272,
+    "avwap_history_usable": 2464,
+    "avwap_position_usable": 3589,
     "relative_strength_usable": 0,
     "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
     "two_week_operational_counts": {
@@ -39,41 +39,102 @@
     },
     "two_week_operational_grades": {},
     "two_week_operational_timing": {},
-    "two_week_usable": 0,
-    "two_week_watch": 0,
+    "two_week_usable": 3626,
+    "two_week_watch": 4,
     "financial_rows": 3689,
     "financial_error": null,
     "kabuoji_operational_version": "KABUOJI_PROXY_V1",
     "kabuoji_operational_counts": {
-      "NOT_EVALUABLE": 3689
+      "FAIL": 2352,
+      "NOT_EVALUABLE": 1183,
+      "EXCLUDED": 121,
+      "PASS": 33
     },
-    "kabuoji_operational_grades": {},
-    "kabuoji_operational_timing": {},
-    "kabuoji_usable": 0,
+    "kabuoji_operational_grades": {
+      "S_PROXY": 6,
+      "A_PROXY": 27
+    },
+    "kabuoji_operational_timing": {
+      "DEFER_MARKET": 33
+    },
+    "kabuoji_usable": 2490,
     "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
-    "fujiko_operational_usable": 0,
+    "fujiko_operational_usable": 3626,
     "fujiko_operational_counts": {
-      "NOT_EVALUABLE": 3689
+      "FAIL": 3275,
+      "PASS": 351,
+      "NOT_EVALUABLE": 63
     },
-    "fujiko_operational_grades": {},
-    "fujiko_operational_timing": {},
-    "fujiko_usable": 0,
+    "fujiko_operational_grades": {
+      "A": 147,
+      "ACE": 204
+    },
+    "fujiko_operational_timing": {
+      "DEFER_MARKET": 351
+    },
+    "fujiko_usable": 3626,
     "fujiko_fresh": 0,
-    "fujiko_watch": 0,
+    "fujiko_watch": 42,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
-      "NOT_EVALUABLE": 3689
+      "NO_PASS": 3639,
+      "NOT_EVALUABLE": 50
     },
     "pattern_operational_stages": {},
     "pattern_operational_timing": {},
-    "pattern_usable": 0,
+    "pattern_usable": 3639,
     "official_pass_count": null,
     "coverage": "FULL_ATTEMPT",
     "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
-    "parts": [],
+    "parts": [
+      "part-000.json",
+      "part-001.json",
+      "part-002.json",
+      "part-003.json",
+      "part-004.json",
+      "part-005.json",
+      "part-006.json",
+      "part-007.json",
+      "part-008.json",
+      "part-009.json",
+      "part-010.json",
+      "part-011.json",
+      "part-012.json",
+      "part-013.json",
+      "part-014.json",
+      "part-015.json",
+      "part-016.json",
+      "part-017.json",
+      "part-018.json",
+      "part-019.json",
+      "part-020.json",
+      "part-021.json",
+      "part-022.json",
+      "part-023.json",
+      "part-024.json",
+      "part-025.json",
+      "part-026.json",
+      "part-027.json",
+      "part-028.json",
+      "part-029.json",
+      "part-030.json",
+      "part-031.json",
+      "part-032.json",
+      "part-033.json",
+      "part-034.json",
+      "part-035.json",
+      "part-036.json",
+      "part-037.json",
+      "part-038.json",
+      "part-039.json",
+      "part-040.json",
+      "part-041.json",
+      "part-042.json",
+      "part-043.json"
+    ],
     "failure_reasons": {
-      "short or stale history": 3689
+      "short or stale history": 50
     },
     "provider_outage": false
   }
