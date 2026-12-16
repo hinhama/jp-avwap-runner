@@ -2,10 +2,10 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-16",
   "regime": null,
-  "input_count": 37,
+  "input_count": 21,
   "watch_count": 0,
   "exclusions": {
-    "missing_features": 37
+    "missing_features": 21
   },
   "review_ready_count": 0,
   "top5": [],
@@ -17,71 +17,6 @@
       "methods": [
         "AnalystHunter",
         "EP"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "1942",
-      "name": "関電工",
-      "methods": [
-        "AnalystHunter",
-        "EP"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "2767",
-      "name": "円谷フィールズホールディングス",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "3046",
-      "name": "ジンズホールディングス",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "3569",
-      "name": "セーレン",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "3626",
-      "name": "ＴＩＳＩ",
-      "methods": [
-        "EP",
-        "Fujiko4"
       ],
       "operational_count": 2,
       "status": "EXCLUDED",
@@ -155,32 +90,6 @@
       "reason": "missing_features"
     },
     {
-      "code": "7085",
-      "name": "カーブスホールディングス",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "7741",
-      "name": "ＨＯＹＡ",
-      "methods": [
-        "AnalystHunter",
-        "EP"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
       "code": "8157",
       "name": "都築電気",
       "methods": [
@@ -225,19 +134,6 @@
       "methods": [
         "EP",
         "HighDividend"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "1961",
-      "name": "三機工業",
-      "methods": [
-        "EP",
-        "Fujiko4"
       ],
       "operational_count": 2,
       "status": "EXCLUDED",
@@ -298,32 +194,6 @@
       "reason": "missing_features"
     },
     {
-      "code": "4432",
-      "name": "ウイングアーク１ｓｔ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "4498",
-      "name": "サイバートラスト",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
       "code": "4536",
       "name": "参天製薬",
       "methods": [
@@ -337,34 +207,8 @@
       "reason": "missing_features"
     },
     {
-      "code": "4658",
-      "name": "日本空調サービス",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
       "code": "4768",
       "name": "大塚商会",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "5273",
-      "name": "三谷セキサン",
       "methods": [
         "EP",
         "Fujiko4"
@@ -389,37 +233,11 @@
       "reason": "missing_features"
     },
     {
-      "code": "6745",
-      "name": "ホーチキ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
       "code": "6809",
       "name": "ＴＯＡ",
       "methods": [
         "EP",
         "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "7483",
-      "name": "ドウシシャ",
-      "methods": [
-        "EP",
-        "HighDividend"
       ],
       "operational_count": 2,
       "status": "EXCLUDED",
@@ -441,34 +259,8 @@
       "reason": "missing_features"
     },
     {
-      "code": "8060",
-      "name": "キヤノンマーケティングジャパン",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
       "code": "9759",
       "name": "ＮＳＤ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "EXCLUDED",
-      "score": null,
-      "buy_permission": false,
-      "reason": "missing_features"
-    },
-    {
-      "code": "9889",
-      "name": "ＪＢＣＣホールディングス",
       "methods": [
         "EP",
         "Fujiko4"
