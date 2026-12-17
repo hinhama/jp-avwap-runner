@@ -7,8 +7,7 @@
   "status_counts": {
     "closed": 463,
     "pending": 526,
-    "open": 2183,
-    "data_error": 5
+    "open": 2188
   },
   "groups": {
     "ALL": {
@@ -16,7 +15,7 @@
       "closed": 463,
       "expired": 0,
       "pending": 526,
-      "open": 2183,
+      "open": 2188,
       "win_rate": 0.12095032397408208,
       "expectancy": -0.0317731152167643,
       "profit_factor": 0.33110382520428683,
@@ -28,8 +27,7 @@
       "status_counts": {
         "closed": 463,
         "pending": 526,
-        "open": 2183,
-        "data_error": 5
+        "open": 2188
       },
       "quality": "EXPLORATORY"
     },
@@ -213,7 +211,7 @@
       "closed": 317,
       "expired": 0,
       "pending": 346,
-      "open": 1489,
+      "open": 1494,
       "win_rate": 0.1167192429022082,
       "expectancy": -0.031596338986192234,
       "profit_factor": 0.3297835276691223,
@@ -225,8 +223,7 @@
       "status_counts": {
         "closed": 317,
         "pending": 346,
-        "open": 1489,
-        "data_error": 5
+        "open": 1494
       },
       "quality": "EXPLORATORY"
     },
@@ -325,7 +322,7 @@
       "closed": 425,
       "expired": 0,
       "pending": 475,
-      "open": 1973,
+      "open": 1978,
       "win_rate": 0.12,
       "expectancy": -0.032541123748126656,
       "profit_factor": 0.3163380081439585,
@@ -337,8 +334,7 @@
       "status_counts": {
         "closed": 425,
         "pending": 475,
-        "open": 1973,
-        "data_error": 5
+        "open": 1978
       },
       "quality": "EXPLORATORY"
     },
@@ -426,7 +422,7 @@
       "closed": 351,
       "expired": 0,
       "pending": 382,
-      "open": 1640,
+      "open": 1645,
       "win_rate": 0.1168091168091168,
       "expectancy": -0.03082121533985144,
       "profit_factor": 0.34559139580342363,
@@ -438,8 +434,7 @@
       "status_counts": {
         "closed": 351,
         "pending": 382,
-        "open": 1640,
-        "data_error": 5
+        "open": 1645
       },
       "quality": "EXPLORATORY"
     },
@@ -506,7 +501,7 @@
       "closed": 463,
       "expired": 0,
       "pending": 526,
-      "open": 2183,
+      "open": 2188,
       "win_rate": 0.12095032397408208,
       "expectancy": -0.0317731152167643,
       "profit_factor": 0.33110382520428683,
@@ -518,8 +513,7 @@
       "status_counts": {
         "closed": 463,
         "pending": 526,
-        "open": 2183,
-        "data_error": 5
+        "open": 2188
       },
       "quality": "EXPLORATORY"
     },
@@ -549,7 +543,7 @@
       "closed": 425,
       "expired": 0,
       "pending": 475,
-      "open": 1973,
+      "open": 1978,
       "win_rate": 0.12,
       "expectancy": -0.032541123748126656,
       "profit_factor": 0.3163380081439585,
@@ -561,8 +555,7 @@
       "status_counts": {
         "closed": 425,
         "pending": 475,
-        "open": 1973,
-        "data_error": 5
+        "open": 1978
       },
       "quality": "EXPLORATORY"
     },
@@ -25069,8 +25062,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-09:2001",
@@ -25088,8 +25080,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-10:2001",
@@ -25107,8 +25098,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-11:2001",
@@ -25126,8 +25116,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-15:2001",
@@ -25145,8 +25134,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-08:2002",
