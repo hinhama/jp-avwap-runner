@@ -7,8 +7,7 @@
   "status_counts": {
     "closed": 463,
     "pending": 526,
-    "open": 2183,
-    "data_error": 5
+    "open": 2188
   },
   "groups": {
     "ALL": {
@@ -16,7 +15,7 @@
       "closed": 463,
       "expired": 0,
       "pending": 526,
-      "open": 2183,
+      "open": 2188,
       "win_rate": 0.12095032397408208,
       "expectancy": -0.0317731152167643,
       "profit_factor": 0.33110382520428683,
@@ -28,8 +27,7 @@
       "status_counts": {
         "closed": 463,
         "pending": 526,
-        "open": 2183,
-        "data_error": 5
+        "open": 2188
       },
       "quality": "EXPLORATORY"
     },
@@ -91,7 +89,7 @@
       "closed": 23,
       "expired": 0,
       "pending": 21,
-      "open": 56,
+      "open": 61,
       "win_rate": 0.043478260869565216,
       "expectancy": -0.053215216699022745,
       "profit_factor": 0.07413291060961429,
@@ -103,8 +101,7 @@
       "status_counts": {
         "closed": 23,
         "pending": 21,
-        "open": 56,
-        "data_error": 5
+        "open": 61
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -325,7 +322,7 @@
       "closed": 425,
       "expired": 0,
       "pending": 475,
-      "open": 1973,
+      "open": 1978,
       "win_rate": 0.12,
       "expectancy": -0.032541123748126656,
       "profit_factor": 0.3163380081439585,
@@ -337,8 +334,7 @@
       "status_counts": {
         "closed": 425,
         "pending": 475,
-        "open": 1973,
-        "data_error": 5
+        "open": 1978
       },
       "quality": "EXPLORATORY"
     },
@@ -384,7 +380,7 @@
       "closed": 35,
       "expired": 0,
       "pending": 32,
-      "open": 91,
+      "open": 96,
       "win_rate": 0.05714285714285714,
       "expectancy": -0.049075222039686166,
       "profit_factor": 0.10242299511715247,
@@ -396,8 +392,7 @@
       "status_counts": {
         "closed": 35,
         "pending": 32,
-        "open": 91,
-        "data_error": 5
+        "open": 96
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -506,7 +501,7 @@
       "closed": 463,
       "expired": 0,
       "pending": 526,
-      "open": 2183,
+      "open": 2188,
       "win_rate": 0.12095032397408208,
       "expectancy": -0.0317731152167643,
       "profit_factor": 0.33110382520428683,
@@ -518,8 +513,7 @@
       "status_counts": {
         "closed": 463,
         "pending": 526,
-        "open": 2183,
-        "data_error": 5
+        "open": 2188
       },
       "quality": "EXPLORATORY"
     },
@@ -549,7 +543,7 @@
       "closed": 425,
       "expired": 0,
       "pending": 475,
-      "open": 1973,
+      "open": 1978,
       "win_rate": 0.12,
       "expectancy": -0.032541123748126656,
       "profit_factor": 0.3163380081439585,
@@ -561,8 +555,7 @@
       "status_counts": {
         "closed": 425,
         "pending": 475,
-        "open": 1973,
-        "data_error": 5
+        "open": 1978
       },
       "quality": "EXPLORATORY"
     },
@@ -24438,8 +24431,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-09:1944",
@@ -24457,8 +24449,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-10:1944",
@@ -24476,8 +24467,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-11:1944",
@@ -24495,8 +24485,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-15:1944",
@@ -24514,8 +24503,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-08:1952",
