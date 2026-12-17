@@ -91,3 +91,17 @@ class ProbeTest(unittest.TestCase):
             add_confirmed_sp_close({},days,ev|{"corroboration":ev["corroboration"]|{"close":7046.56}},now)
         with self.assertRaisesRegex(ValueError,"timestamp"):
             add_confirmed_sp_close({},days,ev|{"source_timestamp":"2026-12-10T15:55:00-05:00"},now)
+
+    def test_fred_table_accepts_grouped_records_but_rejects_bad_text(self):
+        from credit_macro_probe import parse_fred_sp500_table
+        prefix=("<table><tr><th>Series ID</th><td>SP500</td></tr>"
+                "<tr><th>Source</th><td>S&amp;P Dow Jones Indices LLC</td></tr>"
+                "<tr><th>Frequency</th><td>Daily, Close</td></tr></table>")
+        def page(rows):
+            return prefix+'<div id="extra-rows">'+rows+'</div>'
+        data="#2026-12-15|6893.46 #2026-12-16|6974.08"
+        self.assertEqual(parse_fred_sp500_table(page(data)),{"2026-12-15":6893.46,"2026-12-16":6974.08})
+        with self.assertRaisesRegex(ValueError,"row_invalid"):
+            parse_fred_sp500_table(page(data+" unexpected"))
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            parse_fred_sp500_table(page(data+" #2026-12-16|6974.08"))
