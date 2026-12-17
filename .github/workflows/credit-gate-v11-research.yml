@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/credit_gate_v11_candidate.py'
       - 'research/credit_gate_v11_backtest.py'
+      - 'research/credit_gate_combined.py'
       - '.github/workflows/credit-gate-v11-research.yml'
 permissions:
   contents: read
@@ -22,9 +23,13 @@ jobs:
       - run: |
           set -o pipefail
           python research/credit_gate_v11_backtest.py | tee credit_gate_v11_proxy_summary.txt
+          python research/bottom_hunter_data.py
+          python research/credit_gate_combined.py | tee credit_gate_combined_summary.txt
       - uses: actions/upload-artifact@v4
         with:
           name: credit-gate-v11-proxy
           path: |
             credit_gate_v11_proxy.csv
             credit_gate_v11_proxy_summary.txt
+            credit_gate_combined_summary.csv
+            credit_gate_combined_summary.txt
