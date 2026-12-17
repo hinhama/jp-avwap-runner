@@ -105,3 +105,24 @@ class ProbeTest(unittest.TestCase):
             parse_fred_sp500_table(page(data+" unexpected"))
         with self.assertRaisesRegex(ValueError,"duplicate"):
             parse_fred_sp500_table(page(data+" #2026-12-16|6974.08"))
+
+    def test_forced_c_diagnostic_one_confirmed_trigger_is_sufficient(self):
+        from credit_macro_probe import forced_c_diagnostic
+        exact="EXACT_WINDOW_AVAILABLE"
+        inputs={"us10y_treasury":{"status":exact,"last_published_value":4.9},
+                "sp500":{"status":exact,"close":6900,"sma200":7300,"observations":200},
+                "boj_usdjpy":{"status":exact,"return_5_sessions":0.0068}}
+        r=forced_c_diagnostic(inputs)
+        self.assertTrue(r["forced_c"])
+        self.assertFalse(r["credit_authorization"])
+        self.assertIsNone(r["formal_grade"])
+        self.assertIsNone(r["flags"]["brent"])
+        inputs["sp500"]["status"]="RESEARCH_WINDOW_AVAILABLE_OFFICIAL_CLOSE_UNCONFIRMED"
+        self.assertIsNone(forced_c_diagnostic(inputs)["forced_c"])
+        inputs["boj_usdjpy"]["return_5_sessions"]=-.05
+        self.assertTrue(forced_c_diagnostic(inputs)["forced_c"])
+        inputs["boj_usdjpy"]["return_5_sessions"]=-.0499
+        inputs["us10y_treasury"]["last_published_value"]=5.50
+        self.assertIsNone(forced_c_diagnostic(inputs)["forced_c"])
+        inputs["us10y_treasury"]["last_published_value"]=5.51
+        self.assertTrue(forced_c_diagnostic(inputs)["forced_c"])
