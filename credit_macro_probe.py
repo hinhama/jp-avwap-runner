@@ -33,7 +33,7 @@ SPDJI="https://www.spglobal.com/spdji/en//index-family/equity/us-equity/"
 def fetch_bytes(url):
     for attempt in range(3):
         try:
-            with urlopen(Request(url,headers={"User-Agent":"jp-avwap-runner macro evidence diagnostic/1.0"}),timeout=12) as f:
+            with urlopen(Request(url,headers={"User-Agent":"jp-avwap-runner macro evidence diagnostic/1.0"}),timeout=25 if 'fred.stlouisfed.org' in url else 12) as f:
                 raw=f.read(MAX_BYTES+1)
             break
         except (URLError, TimeoutError) as ex:
@@ -84,13 +84,15 @@ def parse_fred_sp500_table(raw):
     if len(panels)!=1:
         raise ValueError("fred_close_table_rows_unconfirmed")
     rows={}
-    for line in panels[0].text_content().splitlines():
-        if not line.strip():
-            continue
-        m=re.fullmatch(r"\s*#(\d{4}-\d\d-\d\d)\|\s*(\d+(?:\.\d+)?|\.)\s*",line)
-        if not m:
-            raise ValueError("fred_close_table_row_invalid")
+    # Accept whitespace-separated records as well as one record per line.
+    # Reject unexpected residual text instead of silently dropping it.
+    raw_rows=panels[0].text_content()
+    pattern=r"#(\d{4}-\d\d-\d\d)\|\s*(\d+(?:\.\d+)?|\.)(?=\s|#|$)"
+    if re.sub(pattern,"",raw_rows).strip():
+        raise ValueError("fred_close_table_row_invalid")
+    for m in re.finditer(pattern,raw_rows):
         d,v=m.groups()
+        datetime.strptime(d,"%Y-%m-%d")
         if d in rows:
             raise ValueError("duplicate_fred_close_table_session")
         rows[d]=positive(v)
@@ -114,7 +116,7 @@ def retrieve_fred_sp500(csv_url,dates):
         errors["table"]=type(ex).__name__+":"+str(ex)[:110]
         if rows:
             return rows,{"history_endpoint":"FRED_CSV","history_source":csv_url,"endpoint_errors":errors}
-        raise ValueError("fred_csv_and_table_unavailable") from ex
+        raise ValueError("fred_csv_and_table_unavailable: "+str(errors)) from ex
     if any(rows.get(d) is not None and table.get(d) is not None and
            not math.isclose(rows[d],table[d],rel_tol=0,abs_tol=.005) for d in dates):
         raise ValueError("fred_csv_table_disagreement")
