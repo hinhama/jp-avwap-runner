@@ -52,6 +52,21 @@ def main(a,b):
             'former_pass_to_not_evaluable':Counter(q[k][1] for k in p
                 if p[k][0]=='PASS' and q[k][0]=='NOT_EVALUABLE'),
             'transitions':Counter(p[k][0]+' -> '+q[k][0] for k in p)}
+    ev_lost=[k for k in p if p[k][0] in ('PASS','FAIL') and q[k]==('NOT_EVALUABLE','ev')]
+    cols=('close','shares','shares_date','interest_debt','cash','capital','ev','ep_ev','financial_date')
+    def kind(v):
+        n=number(v)
+        return 'missing_or_nonfinite' if n is None else 'nonpositive' if n<=0 else 'positive'
+    result['lost_ev_field_states']={col:Counter(kind(y[k].get(col)) for k in ev_lost)
+        for col in ('close','shares','interest_debt','cash','ev','capital','ep_ev')}
+    result['lost_ev_changed_fields']={col:sum(x[k].get(col)!=y[k].get(col) for k in ev_lost) for col in cols}
+    formula=Counter()
+    for k in ev_lost:
+        close,shares,debt,cash=(number(y[k].get(c)) for c in ('close','shares','interest_debt','cash'))
+        formula['insufficient_inputs' if None in (close,shares,debt,cash)
+                else 'nonpositive' if close*shares+debt-cash<=0 else 'positive']+=1
+    result['lost_ev_implied_formula_diagnostic_only']=formula
+    result['examples']=[{c:y[k].get(c) for c in ('code',)+cols} for k in ev_lost[:3]]
     print(json.dumps(result,indent=2,ensure_ascii=False))
 
 if __name__=='__main__':main(*sys.argv[1:])
