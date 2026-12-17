@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/bottom-hunter-daily.yml'
       - 'research/bottom_hunter_daily.py'
+      - 'research/bottom_hunter_data.py'
+      - 'research/bottom_hunter_v1.py'
   schedule:
     - cron: '15 22 * * 0-4'
 permissions:
