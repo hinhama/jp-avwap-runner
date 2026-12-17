@@ -254,6 +254,28 @@ def dated_sp_evidence(directory,session):
         raise ValueError("source_fixture_session_mismatch")
     return row
 
+def yahoo_sp500_research(days):
+    """Secondary diagnostic only; does not replace the official close window."""
+    import yfinance as yf
+    end=(pd.Timestamp(days[-1])+pd.Timedelta(days=1)).date().isoformat()
+    x=yf.download("^GSPC",start=days[0],end=end,auto_adjust=False,progress=False,timeout=15)
+    if isinstance(x.columns,pd.MultiIndex):
+        x.columns=x.columns.get_level_values(0)
+    if x.empty or "Close" not in x:
+        raise ValueError("yahoo_sp500_empty")
+    dates=pd.to_datetime(x.index).tz_localize(None).strftime("%Y-%m-%d")
+    if dates.duplicated().any():
+        raise ValueError("yahoo_duplicate_session")
+    rows={d:positive(v) for d,v in zip(dates,x["Close"])}
+    result=audit(rows,days,"sp500")
+    result["source"]="https://finance.yahoo.com/quote/%5EGSPC/history/"
+    result["instrument"]="S&P 500 price index (^GSPC)"
+    if result["status"]=="EXACT_WINDOW_AVAILABLE":
+        result["status"]="RESEARCH_WINDOW_AVAILABLE_OFFICIAL_CLOSE_UNCONFIRMED"
+        result["below_sma200_research"]=result["close"]<result["sma200"]
+    result["production_eligible"]=False
+    return result
+
 def forced_c_diagnostic(report):
     """A confirmed trigger suffices to block; absence of one is not an A/B grade."""
     def exact(name):
@@ -337,6 +359,11 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
         return name,dict(source=url,**result)
     with ThreadPoolExecutor(max_workers=len(urls)) as pool:
         report=dict(pool.map(worker,urls.items()))
+    if report["sp500"]["status"]!="EXACT_WINDOW_AVAILABLE":
+        try:
+            report["sp500_yahoo_research"]=yahoo_sp500_research(sp)
+        except Exception as ex:
+            report["sp500_yahoo_research"]={"status":"SOURCE_UNAVAILABLE","reason":type(ex).__name__+":"+str(ex)[:140],"production_eligible":False}
     return dict(kind="CREDIT_INPUT_PROBE_ONLY",observed_at=local.isoformat(),sources=report,forced_c_diagnostic=forced_c_diagnostic(report),
                 limitations=["Brent is EIA spot, not any futures contract. Do not substitute instruments.",
                              "Missing dates are not forward-filled. US stock and bond calendars may differ.",
