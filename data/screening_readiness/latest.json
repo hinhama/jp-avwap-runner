@@ -23,7 +23,7 @@
       "valid": true
     }
   },
-  "research_regime": null,
+  "research_regime": "C",
   "official_regime": null,
   "methods": {
     "Pattern-0": {
@@ -120,7 +120,7 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3574,
+        "usable": 3573,
         "watch": 1600,
         "verified_evidence": 0
       },
@@ -140,7 +140,7 @@
       "research_observations": {
         "eligible": 3627,
         "basic_gate": 107,
-        "consensus_usable": 615,
+        "consensus_usable": 616,
         "revision_1m": 0,
         "revision_3m": 0
       },
