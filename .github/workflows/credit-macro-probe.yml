@@ -18,7 +18,7 @@ concurrency:
 jobs:
   diagnostic:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
         with:
@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y poppler-utils)
-      - run: pip install exchange-calendars pandas lxml
+      - run: pip install exchange-calendars pandas lxml yfinance
       - run: python -m unittest -v test_credit_macro_probe
       - run: python credit_macro_probe.py --output report/credit_macro_sources.json --sp500-evidence-dir data/credit_research
       - uses: actions/upload-artifact@v5
