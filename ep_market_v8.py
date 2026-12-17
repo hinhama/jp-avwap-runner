@@ -57,7 +57,37 @@ def dated_shares(t,bs,asof):
         except Exception: continue
     raise ValueError('missing verified shares outstanding')
 
+def valid_price_window(hist,asof):
+    if not isinstance(hist,pd.DataFrame) or not {'Close','Volume'}<=set(hist):
+        raise ValueError('missing raw price columns')
+    h=hist[['Close','Volume']].copy()
+    idx=pd.DatetimeIndex(h.index)
+    if idx.tz is not None: idx=idx.tz_convert('Asia/Tokyo').tz_localize(None)
+    h.index=idx.normalize()
+    h=h.sort_index().loc[:pd.Timestamp(asof)].tail(20)
+    if len(h)!=20 or h.index.has_duplicates or h.index[-1]!=pd.Timestamp(asof):
+        raise ValueError('missing reference-date raw close or price history')
+    h=h.apply(pd.to_numeric,errors='coerce')
+    if not h.apply(lambda col:col.map(math.isfinite)).all().all() or (h.Close<=0).any() or (h.Volume<0).any():
+        raise ValueError('missing or invalid raw close/volume')
+    close=float(h.Close.iloc[-1]);turnover=float((h.Close*h.Volume).mean())
+    if not math.isfinite(turnover):raise ValueError('nonfinite turnover')
+    return close,turnover
+
+def acquire_price_window(t,asof):
+    day=pd.Timestamp(asof)
+    primary=dict(start=(day-pd.Timedelta(days=90)).strftime('%Y-%m-%d'),
+                 end=(day+pd.Timedelta(days=1)).strftime('%Y-%m-%d'))
+    for kwargs in (primary,dict(period='3mo')):
+        try:
+            return valid_price_window(t.history(**kwargs,auto_adjust=False,timeout=20),asof)
+        except (KeyError,TypeError,ValueError) as exc:
+            error=exc
+    raise ValueError('raw price evidence unavailable: '+str(error)) from error
+
 def calculate(nopat, capital, ev, wacc):
+    if not all(math.isfinite(x) for x in (nopat,capital,ev,wacc)):
+        raise ValueError('nonfinite EP inputs')
     if capital<=0 or ev<=0: raise ValueError('nonpositive capital/EV')
     ep=nopat-capital*wacc
     return ep, ep/ev, nopat/capital-wacc
@@ -113,10 +143,7 @@ def inspect(code, asof, official=None, sector=None):
         n=read('op',d,lambda: val(inc,['Operating Income'],d))*.7; c=(cap(d)+cap(dates[i+1]))/2
         if c<=0: raise ValueError('nonpositive capital')
         eps.append(n-.06*c); nops.append(n); caps.append(c)
-    hist=t.history(start=(pd.Timestamp(asof)-pd.Timedelta(days=90)).strftime('%Y-%m-%d'), end=(pd.Timestamp(asof)+pd.Timedelta(days=1)).strftime('%Y-%m-%d'),auto_adjust=False)
-    if hist.empty or str(hist.index[-1].date()) != asof: raise ValueError('missing reference-date close')
-    if len(hist)<20: raise ValueError('missing prices')
-    close=float(hist.Close.iloc[-1]); turnover=float((hist.Close*hist.Volume).tail(20).mean())
+    close,turnover=acquire_price_window(t,asof)
     shares,shares_date,shares_source=dated_shares(t,bs,asof)
     latest_debt=debt(bs,dates[0]); latest_cash=cash(dates[0])
     ev=close*shares+latest_debt-latest_cash

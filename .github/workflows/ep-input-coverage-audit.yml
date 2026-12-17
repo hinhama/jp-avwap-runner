@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - ep_input_coverage_audit.py
+      - ep_market_v8.py
+      - test_ep_market_price_window.py
       - .github/workflows/ep-input-coverage-audit.yml
   workflow_dispatch:
     inputs:
@@ -25,7 +27,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install pandas exchange-calendars
+      - run: pip install pandas exchange-calendars yfinance requests
+      - run: python -m unittest -v test_ep_market_price_window test_ep_verified_operating_income
       - name: Compare two same-session producer artifacts without publishing
         env:
           GH_TOKEN: ${{ github.token }}
