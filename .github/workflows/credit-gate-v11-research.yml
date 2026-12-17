@@ -1,0 +1,20 @@
+name: Credit gate v1.1 candidate research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/credit_gate_v11_candidate.py'
+      - 'research/credit_gate_v11_backtest.py'
+      - '.github/workflows/credit-gate-v11-research.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python research/credit_gate_v11_candidate.py -v
