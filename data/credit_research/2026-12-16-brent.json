@@ -1,0 +1,20 @@
+{
+  "kind": "BRENT_SETTLEMENT_EVIDENCE_ONLY",
+  "session": "2026-12-16",
+  "instrument": "ICE Brent Crude Futures",
+  "delivery_month": "2027-02",
+  "unit": "USD/bbl",
+  "settlement": 86.18,
+  "review": "DATED_SETTLEMENT_CORROBORATED_BY_NEWS_NOT_EXCHANGE_FILE",
+  "sources": [
+    {
+      "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/oil-ends-3-us-crude-draw-adds-hormuz",
+      "role": "delivery month and settlement"
+    },
+    {
+      "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/",
+      "role": "settlement corroboration"
+    }
+  ],
+  "formal_grade": null
+}
