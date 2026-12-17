@@ -1,6 +1,6 @@
 {
-  "run_id": "49922576460",
-  "sha": "3c5bdf411b035f68cf150a6d7ad9f236379b4556",
+  "run_id": "49948079951",
+  "sha": "20d677a5ce4d415f281ab0466de1d50913e833da",
   "collector": "success",
   "publish": "success",
   "summary": {
@@ -8,8 +8,8 @@
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
     "attempted": 3689,
-    "usable": 3574,
-    "unavailable": 115,
+    "usable": 3573,
+    "unavailable": 116,
     "watch_count": 1600,
     "official_pass_count": null,
     "forecast_usable": 0,
@@ -17,9 +17,10 @@
     "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
     "coverage": "FULL_ATTEMPT",
     "failure_reasons": {
+      "missing price/distribution fields": 3,
       "no complete annual yield window": 52,
       "stale close": 5,
-      "short price history": 58
+      "short price history": 56
     },
     "provider_outage": false,
     "market_overlay_error": null,
@@ -43,7 +44,7 @@
       "official_pass_count": null,
       "review_required": 3689,
       "observed_counts": {
-        "price_history": 3574,
+        "price_history": 3573,
         "tdnet_document": 3112,
         "annual_report": 2097,
         "total_forecast": 2348,
@@ -59,14 +60,14 @@
         "verified_latest_ordinary_dps": 3689,
         "verified_ordinary_yield_history": 3689,
         "resolve_forecast_conflict": 13,
-        "valid_price_history": 115
+        "valid_price_history": 116
       },
       "three_source_overlap": 1981
     },
-    "history_saved": 3574,
+    "history_saved": 3573,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-16": 3684,
+      "2026-12-16": 3681,
       "2026-12-15": 1,
       "2026-12-10": 3,
       "2026-11-30": 1
@@ -80,8 +81,8 @@
       "raw_recent_relative_range 2026-11-30": 1
     },
     "history_sources": {
-      "batch_explicit_range": 3574,
-      "unavailable": 115
+      "batch_explicit_range": 3573,
+      "unavailable": 116
     }
   }
 }
