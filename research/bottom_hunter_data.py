@@ -9,11 +9,17 @@ import yfinance as yf
 from bottom_hunter_v1 import score
 
 def download(ticker,start,end):
+    # Explicit exclusive end avoids provider default-date ambiguity.
+    end=end or str((pd.Timestamp.now(tz='Asia/Tokyo').normalize()+pd.Timedelta(days=1)).date())
     x=yf.download(ticker,start=start,end=end,auto_adjust=False,progress=False)
     if isinstance(x.columns,pd.MultiIndex): x.columns=x.columns.get_level_values(0)
     if x.empty: raise RuntimeError('No data: '+ticker)
     x.index=pd.to_datetime(x.index).tz_localize(None).normalize()
-    return x.sort_index()
+    x=x.sort_index()
+    required=['Open','High','Low','Close']
+    invalid=x[required].isna().any(axis=1)
+    print('Daily source',ticker,'requested_end',end,'last_row',str(x.index[-1].date()),'incomplete_rows',int(invalid.sum()),'last_valid',str(x.loc[~invalid].index[-1].date()) if (~invalid).any() else None)
+    return x
 
 def main():
     p=argparse.ArgumentParser()
