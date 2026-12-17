@@ -1,0 +1,43 @@
+name: EP input coverage comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - ep_input_coverage_audit.py
+      - .github/workflows/ep-input-coverage-audit.yml
+  workflow_dispatch:
+    inputs:
+      earlier_run:
+        required: true
+        default: '49755912829'
+      later_run:
+        required: true
+        default: '49907088390'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas exchange-calendars
+      - name: Compare two same-session producer artifacts without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EARLIER: ${{ inputs.earlier_run || '49755912829' }}
+          LATER: ${{ inputs.later_run || '49907088390' }}
+        run: |
+          set -euo pipefail
+          [[ "$EARLIER" =~ ^[0-9]+$ && "$LATER" =~ ^[0-9]+$ ]]
+          gh run download "$EARLIER" --name EP-v12-daily-results --dir earlier
+          gh run download "$LATER" --name EP-v12-daily-results --dir later
+          python ep_input_coverage_audit.py earlier later | tee audit.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-input-coverage-comparison
+          path: audit.json
