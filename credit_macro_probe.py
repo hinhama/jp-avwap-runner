@@ -254,6 +254,30 @@ def dated_sp_evidence(directory,session):
         raise ValueError("source_fixture_session_mismatch")
     return row
 
+def forced_c_diagnostic(report):
+    """A confirmed trigger suffices to block; absence of one is not an A/B grade."""
+    def exact(name):
+        row=report.get(name,{})
+        return row if row.get("status")=="EXACT_WINDOW_AVAILABLE" else {}
+    def compare(value, threshold, op):
+        if not isinstance(value,(int,float)) or not math.isfinite(value):
+            return None
+        return op(value,threshold)
+    from operator import gt, le
+    bond=exact("us10y_treasury")
+    sp=exact("sp500")
+    fx=exact("boj_usdjpy")
+    # The spot price and news-only evidence are not exchange settlement.
+    spclose=positive(sp.get("close"))
+    sma=positive(sp.get("sma200"))
+    flags={"brent":None,
+           "us10y":compare(bond.get("last_published_value"),5.50,gt),
+           "sp500":spclose<sma if spclose is not None and sma is not None and sp.get("observations")==200 else None,
+           "boj_usdjpy":compare(fx.get("return_5_sessions"),-.05,le)}
+    return {"kind":"FORCED_C_DIAGNOSTIC_ONLY","flags":flags,
+            "forced_c":True if any(v is True for v in flags.values()) else False if all(v is False for v in flags.values()) else None,
+            "credit_authorization":False,"formal_grade":None}
+
 def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
     local=now.astimezone(JP)
     eastern=now.astimezone(US)
@@ -313,7 +337,7 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
         return name,dict(source=url,**result)
     with ThreadPoolExecutor(max_workers=len(urls)) as pool:
         report=dict(pool.map(worker,urls.items()))
-    return dict(kind="CREDIT_INPUT_PROBE_ONLY",observed_at=local.isoformat(),sources=report,
+    return dict(kind="CREDIT_INPUT_PROBE_ONLY",observed_at=local.isoformat(),sources=report,forced_c_diagnostic=forced_c_diagnostic(report),
                 limitations=["Brent is EIA spot, not any futures contract. Do not substitute instruments.",
                              "Missing dates are not forward-filled. US stock and bond calendars may differ.",
                              "No scoring, hysteresis, formal gate, receipt publication, or order action."])
@@ -331,6 +355,7 @@ def main():
     a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     for k,v in report["sources"].items():
         print("Macro probe",k,json.dumps(v,allow_nan=False))
+    print("Forced C diagnostic",json.dumps(report["forced_c_diagnostic"],allow_nan=False))
 
 if __name__=="__main__":
     main()
