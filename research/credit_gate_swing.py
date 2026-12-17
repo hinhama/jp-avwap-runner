@@ -20,6 +20,8 @@ def build_events(g,s,prices):
     g["signal_date"]=g.date.shift()
     g=g.merge(s[["date","reduced_score"]].rename(columns={"date":"signal_date"}),
               on="signal_date",how="left",validate="many_to_one")
+    # Exploratory: remember the last five strictly lagged JP daily scores.
+    g["score_max5"]=g.reduced_score.rolling(5,min_periods=5).max()
     g["prev_grade"]=g.grade.shift()
     g["episode"]=g.grade.ne(g.prev_grade).cumsum()
     g["period"]=np.where(g.date<SPLIT,"development","holdout")
@@ -54,7 +56,7 @@ def build_events(g,s,prices):
             returns.append(window.Close.iloc[-1]/entry-1-cost)
             mae.append(window.Low.min()/entry-1)
         row=dict(date=r.date,period=r.period,episode=r.episode,prior=r.prev_grade,
-                 row=i,score=r.reduced_score,exit_date=end,
+                 row=i,score=r.reduced_score,score_max5=r.score_max5,exit_date=end,
                  valid=len(returns)==len(p),stocks=len(returns))
         if row["valid"]:
             row.update(net10=np.mean(returns),stock_win=np.mean(np.array(returns)>0),
@@ -106,6 +108,21 @@ def episode_report(events,g):
     cov=pd.DataFrame(coverage,columns=["period","episode","origin","entry","eligible5","matched"])
     return pairs,cov
 
+def recent_report(events):
+    # First C-to-B session only: prior 5 scores are all known at decision time.
+    d=events[events.prior.eq("C")&events.valid&events.score_max5.notna()]
+    rows=[]
+    for period,x in d.groupby("period"):
+        masks={"all_C_to_B":x.score.notna(),"same_day_5":x.score.ge(5),
+               "recent5_ge5":x.score_max5.ge(5),"recent5_eq4":x.score_max5.eq(4),
+               "recent5_le3":x.score_max5.le(3)}
+        for label,mask in masks.items():
+            a=x[mask]
+            rows.append(dict(period=period,group=label,dates=len(a),
+                mean_net10=a.net10.mean(),basket_win=(a.net10>0).mean(),
+                avg_stock_mae=a.avg_stock_mae.mean()))
+    return pd.DataFrame(rows)
+
 def main():
     from bottom_hunter_data import download
     g=pd.read_csv("credit_gate_v11_proxy.csv",parse_dates=["date"])
@@ -122,6 +139,8 @@ def main():
     summary.to_csv("credit_gate_swing_summary.csv",index=False)
     pairs.to_csv("credit_gate_swing_pairs.csv",index=False)
     cov.to_csv("credit_gate_swing_coverage.csv",index=False)
+    print("EXPLORATORY: first C-to-B entry and maximum of last five lagged daily scores")
+    print(recent_report(events).to_string(index=False))
     print("RESEARCH ONLY; fixed current-survivor basket",",".join(TICKERS))
     print("Complete basket required; B dates with valid windows / possible")
     print(events.groupby("period").valid.agg(["sum","size"]).to_string())
