@@ -15,7 +15,7 @@
     "missing_numeric_input": 367,
     "same_session_financial_missing": 765,
     "invalid_input:'fiscal_end_candidate'": 407,
-    "invalid_input:fromisoformat: argument must be str": 337,
+    "invalid_input:fromisoformat: argument must be str": 336,
     "annual_financial_incomplete": 294,
     "capex_fact_ambiguity": 158,
     "invalid_input:'period_end'": 401,
@@ -24,6 +24,7 @@
     "special_sector": 122,
     "annual_safety_or_liquidity": 128,
     "special_dividend_review": 204,
+    "price_history_missing": 116,
     "cashflow_or_nopat_payout_proxy": 39,
     "policy_change_review": 44,
     "pass": 9,
@@ -31,7 +32,6 @@
     "dated_evidence_mismatch": 6,
     "missing_or_conflicting_source": 8,
     "distribution_or_share_basis_anomaly": 34,
-    "price_history_missing": 115,
     "distinct_yield_band_missing": 2
   },
   "grades": {
@@ -41,7 +41,7 @@
   "timing": {
     "DEFER_MARKET": 9
   },
-  "regime": null,
+  "regime": "C",
   "operational_pass_count": 9,
   "official_pass_count": null,
   "buy_permission": false,
