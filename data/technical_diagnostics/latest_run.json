@@ -1,12 +1,12 @@
 {
-  "run_id": "49929182024",
-  "sha": "187f88f999247e38a165dd7d1c292b2b7f9696c6",
-  "event": "push",
-  "recorded_at": "2026-12-16T23:22:41.101790+00:00",
+  "run_id": "50125824019",
+  "sha": "06477f7cfeef577c935719428ed0e75bdb64ec25",
+  "event": "schedule",
+  "recorded_at": "2026-12-17T18:34:04.193617+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "success",
+  "publish": "failure",
   "summary": {
     "asof": "2026-12-16",
     "quality": "DIAGNOSTIC_ONLY",
@@ -25,43 +25,42 @@
     },
     "market": {
       "asof": "2026-12-16",
-      "close": 58033.11,
+      "close": 58033.109375,
       "ma": {
-        "5": 58458.70599999999,
-        "25": 59296.103200000005,
-        "75": 63124.04186666666,
-        "200": 62595.23335
+        "5": 58458.70546875,
+        "25": 59296.10296875,
+        "75": 63124.041666666664,
+        "200": 62595.23322265625
       },
       "slope5": {
-        "5": -0.02745602651393908,
-        "25": -0.005129273139007462,
-        "75": -0.007682019634774662,
-        "200": 0.0005888090319141615
+        "5": -0.027456018161155504,
+        "25": -0.005129271594038087,
+        "75": -0.007682020178905846,
+        "200": 0.0005888092080521545
       },
       "raw_grade": "C",
-      "prior20_high": 61609.9,
-      "prior20_low": 56436.65,
+      "prior20_high": 61609.8984375,
+      "prior20_low": 56436.6484375,
       "official_grade": null,
       "quality": "PRICE_ONLY_NO_HYSTERESIS",
-      "history_request": "FRED_NIKKEI225_CLOSE_ONLY",
+      "history_request": "period_2y",
       "momentum": {
-        "rsi14": 42.59202308858068,
-        "macd": -778.0636302361308,
-        "macd_signal": -786.8022604794292,
-        "macd_hist": 8.738630243298303,
+        "rsi14": 42.59202052007983,
+        "macd": -778.0637376876621,
+        "macd_signal": -786.8023768010377,
+        "macd_hist": 8.738639113375598,
         "divergence": {
           "long": {
-            "rsi": null,
-            "macd": null
+            "rsi": true,
+            "macd": false
           },
           "short": {
-            "rsi": null,
-            "macd": null
+            "rsi": false,
+            "macd": false
           }
         },
-        "quality": "CLOSE_ONLY",
-        "decision": "diagnostic_only",
-        "ohlc_unavailable_reason": "\"['High', 'Low'] not in index\""
+        "quality": "OHLC",
+        "decision": "diagnostic_only"
       },
       "hysteresis": {
         "asof": "2026-12-16",
@@ -142,8 +141,8 @@
         ]
       }
     },
-    "tdnet_run_id": "49899255294",
-    "tdnet_event_verified": 272,
+    "tdnet_run_id": "50114079582",
+    "tdnet_event_verified": 221,
     "avwap_history_usable": 2464,
     "avwap_position_usable": 3589,
     "relative_strength_usable": 3639,
