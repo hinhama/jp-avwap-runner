@@ -126,3 +126,22 @@ class ProbeTest(unittest.TestCase):
         self.assertIsNone(forced_c_diagnostic(inputs)["forced_c"])
         inputs["us10y_treasury"]["last_published_value"]=5.51
         self.assertTrue(forced_c_diagnostic(inputs)["forced_c"])
+
+    def test_v1_exact_sp_window_and_boj_comparisons(self):
+        from datetime import date,timedelta
+        days=[str(date(2025,1,1)+timedelta(days=i)) for i in range(200)]
+        rows={d:100+i for i,d in enumerate(days)}
+        a=audit(rows,days,"sp500")
+        self.assertEqual(a["v1_sessions"],days)
+        self.assertEqual(a["v1_closes"],list(range(100,300)))
+        self.assertEqual(a["high60"],299)
+        self.assertEqual(a["sma50"],274.5)
+        j=days[-21:]
+        b=audit(rows,j,"boj_usdjpy")
+        self.assertEqual(b["comparison_date"],j[-6])
+        self.assertEqual(b["comparison_20_date"],j[0])
+        self.assertAlmostEqual(b["return_5_sessions"],299/294-1)
+        self.assertAlmostEqual(b["return_20_sessions"],299/279-1)
+        missing=rows.copy();missing.pop(j[0])
+        self.assertEqual(audit(missing,j,"boj_usdjpy")["status"],"EXPECTED_WINDOW_UNAVAILABLE")
+        self.assertEqual(audit(missing,j[-6:],"boj_usdjpy")["status"],"EXACT_WINDOW_AVAILABLE")
