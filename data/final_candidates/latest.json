@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-17",
   "regime": "C",
-  "input_count": 34,
-  "watch_count": 30,
+  "input_count": 37,
+  "watch_count": 33,
   "exclusions": {
     "overheat": 2,
     "unfavorable_avwap": 1,
@@ -550,6 +550,38 @@
       "price_verified": false
     },
     {
+      "code": "1860",
+      "name": "戸田建設",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 49,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 10,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1500.0,
+      "turnover20": 1322178512.5,
+      "relative_strength20": 0.012913087599079276,
+      "rsi14": 58.24097212204532,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "5273",
       "name": "三谷セキサン",
       "methods": [
@@ -609,6 +641,38 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "7483",
+      "name": "ドウシシャ",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 48,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3305.0,
+      "turnover20": 291058950.0,
+      "relative_strength20": 0.06840779399413544,
+      "rsi14": 67.92220954044917,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -1025,6 +1089,38 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "overhead_resistance",
+      "timing": "DEFER_MARKET",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "9715",
+      "name": "トランス・コスモス",
+      "methods": [
+        "EP",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 33,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 0,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 3440.0,
+      "turnover20": 311640925.0,
+      "relative_strength20": -0.02376135177950789,
+      "rsi14": 47.18173012300444,
+      "avwap_grade": null,
+      "avwap_above_count": 2,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
       "timing": "DEFER_MARKET",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
