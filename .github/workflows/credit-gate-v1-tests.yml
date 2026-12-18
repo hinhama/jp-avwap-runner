@@ -1,0 +1,21 @@
+name: Credit gate v1 scoring unit checks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - credit_gate_v1.py
+      - .github/workflows/credit-gate-v1-tests.yml
+permissions:
+  contents: read
+jobs:
+  scoring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python credit_gate_v1.py -v
