@@ -1,0 +1,33 @@
+name: Credit AVWAP cross-sectional replication
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/credit_gate_avwap_replication.py'
+      - '.github/workflows/credit-avwap-replication.yml'
+permissions:
+  contents: read
+jobs:
+  replication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy yfinance
+      - run: |
+          set -o pipefail
+          python research/credit_gate_v11_backtest.py | tee credit_gate_v11_proxy_summary.txt
+          python research/credit_gate_avwap_replication.py | tee credit_gate_avwap_replication_summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: credit-gate-avwap-replication
+          if-no-files-found: error
+          path: |
+            credit_gate_v11_proxy_summary.txt
+            credit_gate_avwap_replication_events.csv
+            credit_gate_avwap_replication_coverage.csv
+            credit_gate_avwap_replication_summary.csv
+            credit_gate_avwap_replication_summary.txt
