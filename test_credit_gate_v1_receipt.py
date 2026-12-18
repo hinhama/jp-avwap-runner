@@ -109,6 +109,18 @@ class ReceiptTest(unittest.TestCase):
         self.history[d]=self.record(d,"A","A")
         self.history[d]["total_score"]=1
         with self.assertRaisesRegex(ValueError,"receipt_sum"): self.build()
+    def test_calendar_integration(self):
+        from importlib.util import find_spec
+        if not all(find_spec(x) is not None for x in ("exchange_calendars","pandas_market_calendars")):
+            self.skipTest("calendar dependencies absent locally; installed in Actions")
+        from credit_gate_v1_receipt import calendar_windows
+        cutoff,windows,prior=calendar_windows("2026-12-21")
+        self.assertEqual(cutoff.isoformat(),"2026-12-21T07:50:00+09:00")
+        self.assertEqual(prior[-1],"2026-12-18")
+        self.assertEqual(len(windows["sp500"]),200)
+        self.assertEqual({k:v[-1] for k,v in windows.items()},dict.fromkeys(KEYS,"2026-12-18"))
+        with self.assertRaisesRegex(ValueError,"japan_market_closed"):
+            calendar_windows("2026-12-19")
     def test_save_plan(self):
         self.force()
         r=self.build()["receipt"]
