@@ -1,8 +1,8 @@
 {
-  "run_id": "50374267193",
-  "sha": "e6f559779f4d840f9d200fc98f73edb16d6d86b4",
+  "run_id": "50408209667",
+  "sha": "8301e4934dae2200e8e78753ddf05c3a588996f1",
   "event": "schedule",
-  "recorded_at": "2026-12-18T19:48:10.396871+00:00",
+  "recorded_at": "2026-12-18T23:18:37.194365+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -23,8 +23,8 @@
     "failure_reasons": {
       "no complete annual yield window": 52,
       "stale close": 6,
-      "short price history": 51,
-      "missing price/distribution fields": 7
+      "short price history": 56,
+      "missing price/distribution fields": 2
     },
     "provider_outage": false,
     "market_overlay_error": null,
@@ -70,7 +70,7 @@
     "history_saved": 3573,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
     "observed_batch_last_dates": {
-      "2026-12-17": 3676,
+      "2026-12-17": 3681,
       "2026-12-15": 1,
       "2026-12-10": 3,
       "2026-12-16": 1,
