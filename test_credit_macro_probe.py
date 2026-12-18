@@ -145,3 +145,24 @@ class ProbeTest(unittest.TestCase):
         missing=rows.copy();missing.pop(j[0])
         self.assertEqual(audit(missing,j,"boj_usdjpy")["status"],"EXPECTED_WINDOW_UNAVAILABLE")
         self.assertEqual(audit(missing,j[-6:],"boj_usdjpy")["status"],"EXACT_WINDOW_AVAILABLE")
+
+    def test_independent_treasury_session_calendar(self):
+        from datetime import date
+        from credit_macro_probe import treasury_sessions
+        self.assertEqual(treasury_sessions(date(2026,12,17)),
+                         ["2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17"])
+        self.assertNotIn("2026-11-11",treasury_sessions(date(2026,11,12)))
+        self.assertEqual(treasury_sessions(date(2026,11,11))[-1],"2026-11-10")
+
+    def test_treasury_six_sessions_and_calendar_mismatch(self):
+        from credit_macro_probe import treasury_window
+        days=["2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17"]
+        rows=dict(zip(days,[4.93,4.88,4.86,4.84,4.90,4.99]))
+        a=treasury_window(rows,days)
+        self.assertEqual(a["status"],"EXACT_WINDOW_AVAILABLE")
+        self.assertEqual(a["v1_observation_candidate"]["status"],"SIFMA_CALENDAR_MATCH")
+        self.assertEqual(a["v1_observation_candidate"]["change_5_bp"],6.0)
+        for bad in (rows|{days[2]:None},rows|{"2026-12-13":4.99}):
+            a=treasury_window(bad,days)
+            self.assertEqual(a["status"],"EXPECTED_WINDOW_UNAVAILABLE")
+            self.assertNotIn("change_5_bp",a["v1_observation_candidate"])

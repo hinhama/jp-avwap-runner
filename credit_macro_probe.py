@@ -186,6 +186,34 @@ def sessions(calendar,day,count):
     last=c.date_to_session(day.isoformat(),direction="previous")
     return [str(x.date()) for x in c.sessions[c.sessions.get_loc(last)-count+1:c.sessions.get_loc(last)+1]]
 
+def treasury_sessions(day):
+    """Independent US fixed-income calendar; never infer sessions from available rows."""
+    import pandas_market_calendars as pmc
+    cal=pmc.get_calendar("SIFMAUS")
+    valid=cal.valid_days(start_date=day-timedelta(days=45),end_date=day)
+    days=[str(x.date()) for x in valid][-6:]
+    if len(days)!=6:
+        raise ValueError("treasury_calendar_window_unavailable")
+    return days
+
+def treasury_window(rows,days):
+    """Require six actual published Treasury observations on expected sessions."""
+    if len(days)!=6 or days!=sorted(set(days)):
+        raise ValueError("invalid_treasury_calendar_window")
+    out=audit(rows,days,"us10y_treasury")
+    observed=sorted(k for k,v in rows.items() if days[0]<=k<=days[-1] and v is not None)
+    candidate=dict(calendar="SIFMAUS",calendar_reference="https://www.sifma.org/resources/guidelines/holiday-schedule",
+                   expected_dates=days,observed_dates=observed)
+    if observed==days:
+        candidate.update(dates=days,values=[rows[k] for k in days],
+                         change_5_bp=round((rows[days[-1]]-rows[days[0]])*100,8),
+                         status="SIFMA_CALENDAR_MATCH")
+    else:
+        candidate.update(status="TREASURY_CALENDAR_OR_OBSERVATION_MISMATCH")
+        out["status"]="EXPECTED_WINDOW_UNAVAILABLE"
+    out["v1_observation_candidate"]=candidate
+    return out
+
 def audit(rows,days,kind):
     d=days[-1]
     observations=[k for k,v in rows.items() if v is not None and k<=d]
@@ -315,13 +343,21 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
     jp=sessions("XTKS",cut_jp,21)
     if sp_evidence_directory is not None:
         sp_close_evidence=dated_sp_evidence(sp_evidence_directory,sp[-1])
+    # SIFMA fixed-income holidays can differ from XNYS (e.g. Veterans Day).
+    try:
+        bond=treasury_sessions(cut_us)
+        bond_error=None
+    except Exception as ex:
+        bond=[]
+        bond_error=type(ex).__name__+":"+str(ex)[:140]
     urls={
-        "us10y_treasury":(TREASURY.format(year=cut_us.year),sp[-1:],"us10y_treasury"),
         "us10y_fred":(FRED.format(code="DGS10",start=sp[-20],end=sp[-1]),sp[-1:],"DGS10"),
         "sp500":(FRED.format(code="SP500",start=sp[0],end=sp[-1]),sp,"SP500"),
         "brent_spot_only":(FRED.format(code="DCOILBRENTEU",start=sp[-20],end=sp[-1]),sp[-1:],"DCOILBRENTEU"),
         "boj_usdjpy":(BOJ,jp,"BOJ"),
     }
+    if bond:
+        urls["us10y_treasury"]=(TREASURY.format(year=int(bond[-1][:4])),bond,"us10y_treasury")
     report={}
     from concurrent.futures import ThreadPoolExecutor
     def worker(item):
@@ -355,28 +391,29 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
                 if (result["status"]=="EXACT_WINDOW_AVAILABLE" and
                         close_provenance.get("needs_official_close_for_production")):
                     result["status"]="RESEARCH_WINDOW_AVAILABLE_OFFICIAL_CLOSE_UNCONFIRMED"
+            elif name=="us10y_treasury":
+                # Fetch each required calendar year; don't silently skip a failed year.
+                years=sorted(set(int(d[:4]) for d in dates))
+                rows={}
+                sources=[TREASURY.format(year=y) for y in years]
+                for source in sources:
+                    part=parse_csv(fetch(source),"10 Yr",True)
+                    if set(rows)&set(part):
+                        raise ValueError("treasury_year_overlap")
+                    rows.update(part)
+                result=treasury_window(rows,dates)|{"observation_sources":sources}
             else:
-                body=fetch(url)
-                rows=parse_csv(body,"10 Yr",True) if name=="us10y_treasury" else parse_csv(body,key)
+                rows=parse_csv(fetch(url),key)
                 result=audit(rows,dates,name)
-                if name=="us10y_treasury":
-                    # Treasury observation dates, not NYSE assumptions; verify bond
-                    # business calendar independently before formal use.
-                    if datetime.strptime(dates[-1],"%Y-%m-%d").month==1:
-                        prior_url=TREASURY.format(year=datetime.strptime(dates[-1],"%Y-%m-%d").year-1)
-                        try: rows=parse_csv(fetch(prior_url),"10 Yr",True)|rows
-                        except Exception: pass
-                    observed=sorted(k for k,v in rows.items() if k<=dates[-1] and v is not None)[-6:]
-                    if len(observed)==6 and observed[-1]==dates[-1]:
-                        result["v1_observation_candidate"]={"dates":observed,"values":[rows[k] for k in observed],
-                            "change_5_bp":(rows[observed[-1]]-rows[observed[0]])*100,
-                            "status":"VERIFY_TREASURY_SESSION_CALENDAR_BEFORE_FORMAL"}
         except Exception as ex:
             result=dict(status="SOURCE_UNAVAILABLE",reason=type(ex).__name__+":"+str(ex)[:140],
                         expected_observation_date=dates[-1])
         return name,dict(source=url,**result)
     with ThreadPoolExecutor(max_workers=len(urls)) as pool:
         report=dict(pool.map(worker,urls.items()))
+    if not bond:
+        report["us10y_treasury"]={"status":"CALENDAR_UNAVAILABLE","reason":bond_error,
+                                  "source":TREASURY,"expected_observation_date":None}
     if report["sp500"]["status"]!="EXACT_WINDOW_AVAILABLE":
         try:
             report["sp500_yahoo_research"]=yahoo_sp500_research(sp)
@@ -384,7 +421,7 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
             report["sp500_yahoo_research"]={"status":"SOURCE_UNAVAILABLE","reason":type(ex).__name__+":"+str(ex)[:140],"production_eligible":False}
     return dict(kind="CREDIT_INPUT_PROBE_ONLY",observed_at=local.isoformat(),sources=report,forced_c_diagnostic=forced_c_diagnostic(report),
                 limitations=["Brent is EIA spot, not any futures contract. Do not substitute instruments.",
-                             "Missing dates are not forward-filled. US stock and bond calendars may differ.",
+                             "Missing dates are not forward-filled. Treasury uses an independent SIFMAUS session window; mismatches are held for review.",
                              "No scoring, hysteresis, formal gate, receipt publication, or order action."])
 
 def main():
