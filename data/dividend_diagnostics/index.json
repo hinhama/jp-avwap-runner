@@ -1,11 +1,11 @@
 {
-  "asof": "2026-12-16",
+  "asof": "2026-12-17",
   "quality": "DIAGNOSTIC_ONLY",
   "universe": 3689,
   "attempted": 3689,
-  "usable": 3573,
-  "unavailable": 116,
-  "watch_count": 1600,
+  "usable": 3572,
+  "unavailable": 117,
+  "watch_count": 1576,
   "official_pass_count": null,
   "forecast_usable": 0,
   "verified_evidence_rows": 0,
@@ -14,13 +14,13 @@
   "failure_reasons": {
     "missing price/distribution fields": 3,
     "no complete annual yield window": 52,
-    "stale close": 5,
+    "stale close": 6,
     "short price history": 56
   },
   "provider_outage": false,
   "market_overlay_error": null,
   "market_overlay_counts": {
-    "HOLD_MISSING_REGIME": 3689
+    "DEFER_NEW_BUY_WEAK_MARKET": 3689
   },
   "candidate_source_coverage": {
     "tdnet": "FULL_ELIGIBLE_ATTEMPT",
@@ -28,43 +28,43 @@
   },
   "candidate_source_errors": {},
   "candidate_join_counts": {
-    "tdnet_documents": 3112,
+    "tdnet_documents": 3109,
     "annual_documents": 2097,
     "annual_candidate": 2097,
     "forecast_conflict": 13,
     "component_candidates": 36,
-    "forecast_total_dps_candidate": 2348
+    "forecast_total_dps_candidate": 2343
   },
   "readiness": {
     "official_pass_count": null,
     "review_required": 3689,
     "observed_counts": {
-      "price_history": 3573,
-      "tdnet_document": 3112,
+      "price_history": 3572,
+      "tdnet_document": 3109,
       "annual_report": 2097,
-      "total_forecast": 2348,
+      "total_forecast": 2343,
       "cashflow_candidate": 1264,
       "policy_candidate": 1016
     },
     "missing_counts": {
-      "aligned_avwap": 3346,
+      "aligned_avwap": 3021,
       "formal_rule_and_market_gate_validation": 3689,
-      "same_session_regime": 3689,
       "verified_current_company_disclosure": 3689,
       "verified_dividend_safety": 3689,
       "verified_latest_ordinary_dps": 3689,
       "verified_ordinary_yield_history": 3689,
       "resolve_forecast_conflict": 13,
-      "valid_price_history": 116
+      "valid_price_history": 117
     },
-    "three_source_overlap": 1981
+    "three_source_overlap": 1972
   },
-  "history_saved": 3573,
+  "history_saved": 3572,
   "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
   "observed_batch_last_dates": {
-    "2026-12-16": 3681,
+    "2026-12-17": 3680,
     "2026-12-15": 1,
     "2026-12-10": 3,
+    "2026-12-16": 1,
     "2026-11-30": 1
   },
   "recent_windows_observed_dates": {
@@ -72,11 +72,13 @@
     "raw_recent_relative_range 2026-12-15": 1,
     "raw_recent_exact_session 2026-12-10": 3,
     "raw_recent_relative_range 2026-12-10": 3,
+    "raw_recent_exact_session 2026-12-16": 1,
+    "raw_recent_relative_range 2026-12-16": 1,
     "raw_recent_exact_session 2026-11-30": 1,
     "raw_recent_relative_range 2026-11-30": 1
   },
   "history_sources": {
-    "batch_explicit_range": 3573,
-    "unavailable": 116
+    "batch_explicit_range": 3572,
+    "unavailable": 117
   }
 }
