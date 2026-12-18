@@ -7,6 +7,7 @@ on:
       - 'research/credit_gate_v11_backtest.py'
       - 'research/credit_gate_combined.py'
       - 'research/credit_gate_swing.py'
+      - 'research/credit_gate_stock_reversal.py'
       - '.github/workflows/credit-gate-v11-research.yml'
 permissions:
   contents: read
@@ -27,6 +28,7 @@ jobs:
           python research/bottom_hunter_data.py
           python research/credit_gate_combined.py | tee credit_gate_combined_summary.txt
           python research/credit_gate_swing.py | tee credit_gate_swing_summary.txt
+          python research/credit_gate_stock_reversal.py | tee credit_gate_stock_reversal_summary.txt
       - uses: actions/upload-artifact@v4
         with:
           name: credit-gate-v11-proxy
@@ -40,3 +42,6 @@ jobs:
             credit_gate_swing_pairs.csv
             credit_gate_swing_coverage.csv
             credit_gate_swing_summary.txt
+            credit_gate_stock_reversal_events.csv
+            credit_gate_stock_reversal_summary.csv
+            credit_gate_stock_reversal_summary.txt
