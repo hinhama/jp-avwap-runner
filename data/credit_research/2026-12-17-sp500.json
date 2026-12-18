@@ -1,0 +1,32 @@
+{
+  "session": "2026-12-17",
+  "source": "https://www.spglobal.com/spdji/en//index-family/equity/us-equity/",
+  "instrument": "S&P 500 USD Price Return",
+  "review": "INDEX_PROVIDER_PAGE_RECONCILED",
+  "source_timestamp": "2026-12-17T17:53:00-05:00",
+  "close": 7196.6,
+  "additional_official_index_page": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/?trk=public_post_comment-text",
+  "retrieval": "Complete search-rendered issuer card included exact S&P 500 heading, Price Return, numeric level, EST date and post-close time; independent issuer index page matched. Direct text extraction omitted dynamic card.",
+  "fred_history": {
+    "source": "https://fred.stlouisfed.org/data/SP500",
+    "observation_count": 199,
+    "first_date": "2026-03-05",
+    "last_date": "2026-12-16",
+    "calendar": "XNYS expected sessions from GitHub Actions run 50252145505, job 154991384892; FRED dates match exactly, no missing/extra rows. Yahoo values not used.",
+    "calculated_200_session_stats": {
+      "count": 200,
+      "first": "2026-03-05",
+      "last": "2026-12-17",
+      "close": 7196.6,
+      "sma200": 7377.0614,
+      "sma50": 7448.3032,
+      "high60": 7818.93,
+      "below_sma50_three": true,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "limitations": [
+    "Provider card timestamp corresponds to 2026-12-18 07:53 JST, not the scheduled 07:50 JST. Retrospective evidence, not evidence of on-time availability."
+  ]
+}
