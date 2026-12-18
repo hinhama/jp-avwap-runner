@@ -223,3 +223,19 @@ def publication_plan(receipt, latest, existing_history):
         require(latest==receipt,"history_exists_without_matching_latest")
     return dict(write_latest=latest!=receipt,create_history=existing_history is None,
                 history_path="data/credit_gate/history/"+receipt["decision_session"]+".json")
+
+if __name__=="__main__":
+    import argparse
+    import json
+    from pathlib import Path
+    parser=argparse.ArgumentParser(description="Validate reviewed inputs; never write production JSON")
+    parser.add_argument("--input",required=True,help="Local reviewed input JSON (not production state)")
+    args=parser.parse_args()
+    try:
+        p=json.loads(Path(args.input).read_text(encoding="utf-8"))
+        exact_keys(p,("session","observed_at","market","review","history"),"review_pack")
+        result=prepare(**p)
+        print(json.dumps(dict(status="VERIFIED",**result),ensure_ascii=False,allow_nan=False))
+    except Exception as exc:
+        print(json.dumps(dict(status="HOLD",reason=type(exc).__name__+":"+str(exc)),ensure_ascii=False))
+        raise SystemExit(2)
