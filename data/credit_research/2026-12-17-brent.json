@@ -1,5 +1,5 @@
 {
-  "kind": "BRENT_SETTLEMENT_EVIDENCE_ONLY",
+  "kind": "BRENT_VERIFIED_SETTLEMENT_INPUT_EVIDENCE",
   "session": "2026-12-17",
   "instrument": "ICE Brent Crude Futures",
   "delivery_month": "2027-02",
@@ -9,7 +9,7 @@
   "comparison_settlement": 90.18,
   "calendar_date_distance": 7,
   "return_between_observations": -0.005766245287203486,
-  "review": "DATED_SAME_CONTRACT_SETTLEMENT_CORROBORATED_BY_NEWS_NOT_EXCHANGE_FILE",
+  "review": "DTN_REUTERS_DATED_SETTLEMENT_USER_APPROVED",
   "sources": [
     {
       "url": "https://www.dtnpf.com/agriculture/web/AG/news/world-policy/article/2026/12/17/oil-jumps-4-rallying-2nd-day-row",
@@ -29,7 +29,71 @@
     }
   ],
   "limitations": [
-    "Not an exchange settlement file; does not substitute for formal evidence or verify full ICE session calendar."
+    "User-approved independently reviewed news settlement values, NOT ICE exchange-file verification.",
+    "Reuters confirms the benchmark Brent futures settlement and date; delivery month is explicitly identified by DTN. The identical DTN delivery month applies on both comparison dates.",
+    "Evidence was reviewed retrospectively after 07:50 JST; it does not assert that the morning task successfully acquired these values."
   ],
-  "formal_grade": null
+  "formal_grade": null,
+  "reviewed_at": "2026-12-18T19:09:03.089+09:00",
+  "calendar_source": "https://www.ice.com/publicdocs/Trading_Schedule.pdf",
+  "calendar_sessions": [
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17"
+  ],
+  "expiry_date": "2026-12-30",
+  "expiry_source": "https://www.ice.com/products/219/brent-crude-futures/expiry",
+  "observations": [
+    {
+      "session": "2026-12-10",
+      "delivery_month": "2027-02",
+      "DTN": {
+        "publisher": "DTN",
+        "source": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/10/wti-slips-rallying-dollar-offsets",
+        "observation_date": "2026-12-10",
+        "instrument": "ICE Brent Crude Futures",
+        "delivery_month": "2027-02",
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 90.18
+      },
+      "Reuters": {
+        "publisher": "Reuters",
+        "source": "https://www.reuters.com/business/energy/oil-drifts-down-supply-outlook-stronger-dollar-2026-12-10/",
+        "observation_date": "2026-12-10",
+        "instrument": "Brent crude futures benchmark",
+        "delivery_month": null,
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 90.18
+      }
+    },
+    {
+      "session": "2026-12-17",
+      "delivery_month": "2027-02",
+      "DTN": {
+        "publisher": "DTN",
+        "source": "https://www.dtnpf.com/agriculture/web/AG/news/world-policy/article/2026/12/17/oil-jumps-4-rallying-2nd-day-row",
+        "observation_date": "2026-12-17",
+        "instrument": "ICE Brent Crude Futures",
+        "delivery_month": "2027-02",
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 89.66
+      },
+      "Reuters": {
+        "publisher": "Reuters",
+        "source": "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/",
+        "observation_date": "2026-12-17",
+        "instrument": "Brent crude futures benchmark",
+        "delivery_month": null,
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 89.66
+      }
+    }
+  ]
 }

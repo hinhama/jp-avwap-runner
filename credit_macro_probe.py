@@ -1,7 +1,7 @@
 """Read-only primary macro source diagnostics; never write a credit grade."""
 import argparse
 import csv
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from io import StringIO
 import json
 import math
@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import fmean
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import exchange_calendars as xc
@@ -21,11 +22,24 @@ from lxml import html
 
 US=ZoneInfo("America/New_York")
 JP=ZoneInfo("Asia/Tokyo")
+LONDON=ZoneInfo("Europe/London")
 BOJ="https://www.stat-search.boj.or.jp/ssi/mtshtml/fm08_d_1_en.html"
 BOJ_PDF="https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx{day}.pdf"
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start}&coed={end}"
 FRED_SP500_TABLE="https://fred.stlouisfed.org/data/SP500"
 TREASURY="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
+ICE_BRENT_SPEC="https://www.ice.com/products/219"
+ICE_BRENT_CALENDAR="https://www.ice.com/publicdocs/Trading_Schedule.pdf"
+ICE_BRENT_EXPIRIES="https://www.ice.com/products/219/brent-crude-futures/expiry"
+BRENT_REVIEW="DTN_REUTERS_DATED_SETTLEMENT_USER_APPROVED"
+# ICE Futures Europe Oil, Utilities & Agricultural trading schedule (December
+# 2026 edition), 2026/27 tables and product exceptions. Only complete exchange
+# closures are excluded, not US equity/bond or UK bank holidays when Brent trades.
+# Explicit bounded coverage; no extrapolation beyond the reviewed schedules.
+ICE_BRENT_CALENDAR_START=date(2026,1,1)
+ICE_BRENT_CALENDAR_END=date(2027,12,31)
+ICE_BRENT_CLOSED=frozenset(date.fromisoformat(d) for d in (
+    "2026-01-01","2026-04-03","2026-12-25","2027-01-01","2027-03-26"))
 MAX_BYTES=9_000_000
 CBOE_SPX="https://www.cboe.com/data/quotes/SPX/metrics"
 SPDJI="https://www.spglobal.com/spdji/en//index-family/equity/us-equity/"
@@ -390,6 +404,130 @@ def yahoo_sp500_research(days):
     result["production_eligible"]=False
     return result
 
+def brent_sessions(day):
+    """Prior six ICE Brent trading sessions, independently of XNYS/SIFMA."""
+    if not ICE_BRENT_CALENDAR_START<=day<=ICE_BRENT_CALENDAR_END:
+        raise ValueError("ice_brent_calendar_out_of_coverage")
+    days=[]
+    while len(days)<6:
+        if day<ICE_BRENT_CALENDAR_START:
+            raise ValueError("ice_brent_calendar_out_of_coverage")
+        if day.weekday()<5 and day not in ICE_BRENT_CLOSED:
+            days.append(day.isoformat())
+        day-=timedelta(days=1)
+    return days[::-1]
+
+def dated_brent_evidence(directory,session):
+    if datetime.strptime(session,"%Y-%m-%d").date().isoformat()!=session:
+        raise ValueError("noncanonical_brent_session")
+    p=Path(directory)/f"{session}-brent.json"
+    try:
+        evidence=json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    if not isinstance(evidence,dict) or evidence.get("session")!=session:
+        raise ValueError("brent_evidence_session_mismatch")
+    return evidence
+
+def brent_source_url(value,publisher,session):
+    if not isinstance(value,str):
+        return False
+    u=urlparse(value)
+    if u.scheme!="https" or u.username or u.password or u.port not in (None,443):
+        return False
+    if publisher=="DTN":
+        return u.hostname in ("dtnpf.com","www.dtnpf.com") and "/"+session.replace("-","/")+"/" in u.path
+    if publisher=="Reuters":
+        # Only a direct dated Reuters article is accepted by this validator.
+        # A repost or a Reuters-like title is not automatically an independent source.
+        return u.hostname in ("reuters.com","www.reuters.com") and session in u.path
+    return False
+
+def reviewed_brent_window(days,evidence,now):
+    """Validate independently reviewed same-contract DTN+Reuters settlement facts.
+
+    The caller must have read the actual articles; this validates the dated
+    structured evidence, not the truth of unreviewed metadata or a live quote.
+    It never writes or authorizes a formal credit gate.
+    """
+    base={"source":"DTN + Reuters (reviewed daily settlement reports)",
+          "expected_observation_date":days[-1],"last_observation_date":None}
+    if evidence is None or evidence.get("review")!=BRENT_REVIEW:
+        return base|{"status":"NO_APPROVED_BRENT_DATED_EVIDENCE",
+                     "reason":"Dated, reviewed two-source settlement evidence unavailable"}
+    if (len(days)!=6 or days!=brent_sessions(date.fromisoformat(days[-1])) or
+            evidence.get("session")!=days[-1] or
+            evidence.get("comparison_session")!=days[0] or
+            evidence.get("instrument")!="ICE Brent Crude Futures" or
+            evidence.get("unit")!="USD/bbl" or
+            evidence.get("calendar_source")!=ICE_BRENT_CALENDAR or
+            evidence.get("calendar_sessions")!=days):
+        raise ValueError("brent_session_calendar_or_instrument_mismatch")
+    try:
+        recorded=datetime.fromisoformat(evidence["reviewed_at"])
+    except (KeyError,ValueError,TypeError) as ex:
+        raise ValueError("brent_review_time_unconfirmed") from ex
+    if (recorded.tzinfo is None or recorded>now or
+            recorded.astimezone(LONDON).date()<date.fromisoformat(days[-1]) or
+            (recorded.astimezone(LONDON).date()==date.fromisoformat(days[-1])
+             and (recorded.astimezone(LONDON).hour,recorded.astimezone(LONDON).minute)<(19,30))):
+        raise ValueError("brent_review_time_unconfirmed")
+    month=evidence.get("delivery_month","")
+    if not isinstance(month,str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])",month):
+        raise ValueError("brent_delivery_month_unconfirmed")
+    try:
+        expiry=date.fromisoformat(evidence["expiry_date"])
+        delivery=date.fromisoformat(month+"-01")
+    except (KeyError,TypeError,ValueError) as ex:
+        raise ValueError("brent_expiry_unconfirmed") from ex
+    if (evidence.get("expiry_source")!=ICE_BRENT_EXPIRIES or expiry<date.fromisoformat(days[-1]) or
+            (delivery.year-expiry.year)*12+delivery.month-expiry.month!=2):
+        raise ValueError("brent_expiry_unconfirmed")
+    obs=evidence.get("observations")
+    if not isinstance(obs,list) or len(obs)!=2:
+        raise ValueError("brent_pair_missing")
+    prices=[]
+    source_records=[]
+    from decimal import Decimal
+    for target,entry in zip((days[0],days[-1]),obs):
+        if (not isinstance(entry,dict) or entry.get("session")!=target or
+                entry.get("delivery_month")!=month):
+            raise ValueError("brent_pair_date_or_month_mismatch")
+        quote={}
+        links={}
+        for name in ("DTN","Reuters"):
+            q=entry.get(name)
+            if (not isinstance(q,dict) or q.get("publisher")!=name or
+                    not brent_source_url(q.get("source"),name,target) or
+                    q.get("observation_date")!=target or q.get("unit")!="USD/bbl" or
+                    q.get("quote_type")!="DAILY_SETTLEMENT" or
+                    q.get("instrument")!=("ICE Brent Crude Futures" if name=="DTN" else "Brent crude futures benchmark") or
+                    (name=="DTN" and q.get("delivery_month")!=month) or
+                    (name=="Reuters" and q.get("delivery_month") not in (None,month))):
+                raise ValueError("brent_source_identity_or_settlement_unconfirmed")
+            v=q.get("settlement")
+            if type(v) not in (int,float) or positive(v) is None:
+                raise ValueError("brent_settlement_invalid")
+            val=Decimal(str(v))
+            if val*100!=(val*100).to_integral_value():
+                raise ValueError("brent_settlement_precision_invalid")
+            quote[name]=val
+            links[name]=q["source"]
+        if quote["DTN"]!=quote["Reuters"]:
+            raise ValueError("brent_dtn_reuters_settlement_disagreement")
+        prices.append(quote["DTN"])
+        source_records.append({"observation_date":target,"delivery_month":month,
+                               "settlement":float(quote["DTN"]),**links})
+    return base|{"status":"EXACT_WINDOW_AVAILABLE","last_observation_date":days[-1],
+                 "last_published_value":float(prices[1]),"comparison_date":days[0],
+                 "comparison_value":float(prices[0]),"return_5_sessions":float(prices[1]/prices[0]-1),
+                 "instrument":"ICE Brent Crude Futures","delivery_month":month,"unit":"USD/bbl",
+                 "source_kind":"DTN_REUTERS_DATED_SETTLEMENT","source_records":source_records,
+                 "calendar_sessions":days,"calendar_source":ICE_BRENT_CALENDAR,
+                 "expiry_date":evidence["expiry_date"],"expiry_source":ICE_BRENT_EXPIRIES,
+                 "reviewed_at":evidence["reviewed_at"],"exchange_file_verified":False,
+                 "scope":"DIAGNOSTIC_INPUT_CANDIDATE_ONLY_NO_FORMAL_GATE"}
+
 def forced_c_diagnostic(report):
     """A confirmed trigger suffices to block; absence of one is not an A/B grade."""
     def exact(name):
@@ -403,10 +541,13 @@ def forced_c_diagnostic(report):
     bond=exact("us10y_treasury")
     sp=exact("sp500")
     fx=exact("boj_usdjpy")
-    # The spot price and news-only evidence are not exchange settlement.
+    brent=exact("brent_futures")
+    if brent.get("source_kind")!="DTN_REUTERS_DATED_SETTLEMENT":
+        brent={}
+    # EIA spot and unreviewed news are never used as futures settlements.
     spclose=positive(sp.get("close"))
     sma=positive(sp.get("sma200"))
-    flags={"brent":None,
+    flags={"brent":compare(brent.get("last_published_value"),110,gt),
            "us10y":compare(bond.get("last_published_value"),5.50,gt),
            "sp500":spclose<sma if spclose is not None and sma is not None and sp.get("observations")==200 else None,
            "boj_usdjpy":compare(fx.get("return_5_sessions"),-.05,le)}
@@ -495,13 +636,26 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
     if not bond:
         report["us10y_treasury"]={"status":"CALENDAR_UNAVAILABLE","reason":bond_error,
                                   "source":TREASURY,"expected_observation_date":None}
+    # Product-specific ICE calendar. Use the last London date after the
+    # regular settlement window (conservative 20:30 cutoff).
+    london=now.astimezone(LONDON)
+    cut_brent=london.date()-timedelta(days=int((london.hour,london.minute)<(20,30)))
+    brent=[]
+    try:
+        brent=brent_sessions(cut_brent)
+        ev=dated_brent_evidence(sp_evidence_directory,brent[-1]) if sp_evidence_directory is not None else None
+        report["brent_futures"]=reviewed_brent_window(brent,ev,now)
+    except Exception as ex:
+        report["brent_futures"]={"status":"SOURCE_OR_CALENDAR_UNAVAILABLE",
+            "expected_observation_date":brent[-1] if brent else None,
+            "reason":type(ex).__name__+":"+str(ex)[:140]}
     if report["sp500"]["status"]!="EXACT_WINDOW_AVAILABLE":
         try:
             report["sp500_yahoo_research"]=yahoo_sp500_research(sp)
         except Exception as ex:
             report["sp500_yahoo_research"]={"status":"SOURCE_UNAVAILABLE","reason":type(ex).__name__+":"+str(ex)[:140],"production_eligible":False}
     return dict(kind="CREDIT_INPUT_PROBE_ONLY",observed_at=local.isoformat(),sources=report,forced_c_diagnostic=forced_c_diagnostic(report),
-                limitations=["Brent is EIA spot, not any futures contract. Do not substitute instruments.",
+                limitations=["Brent spot is reference-only; verified dual-report futures settlement evidence is separate from exchange originals.",
                              "Missing dates are not forward-filled. Treasury uses an independent SIFMAUS session window; mismatches are held for review.",
                              "No scoring, hysteresis, formal gate, receipt publication, or order action."])
 

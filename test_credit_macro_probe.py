@@ -257,3 +257,105 @@ class ProbeTest(unittest.TestCase):
         with patch("credit_macro_probe.fetch",side_effect=TimeoutError()):
             with self.assertRaises(FredTransportUnavailable):
                 retrieve_sp500_window("csv",days,None,now)
+
+    def reviewed_brent_fixture(self):
+        from datetime import date
+        from pathlib import Path
+        from credit_macro_probe import brent_sessions,dated_brent_evidence
+        days=brent_sessions(date(2026,12,17))
+        evidence=dated_brent_evidence(Path(__file__).resolve().parent/"data/credit_research",days[-1])
+        now=datetime.fromisoformat("2026-12-18T23:00:00+09:00")
+        return days,evidence,now
+
+    def test_reviewed_brent_actual_two_source_pair_and_score(self):
+        from credit_macro_probe import reviewed_brent_window,forced_c_diagnostic
+        from credit_gate_v1 import assess
+        days,ev,now=self.reviewed_brent_fixture()
+        r=reviewed_brent_window(days,ev,now)
+        self.assertEqual(r["status"],"EXACT_WINDOW_AVAILABLE")
+        self.assertEqual(r["calendar_sessions"],["2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17"])
+        self.assertEqual(r["last_published_value"],89.66)
+        self.assertEqual(r["comparison_value"],90.18)
+        self.assertEqual(r["delivery_month"],"2027-02")
+        self.assertAlmostEqual(r["return_5_sessions"],89.66/90.18-1)
+        self.assertFalse(r["exchange_file_verified"])
+        self.assertFalse(forced_c_diagnostic({"brent_futures":r})["flags"]["brent"])
+        a=assess(brent=r["last_published_value"],brent_5ago=r["comparison_value"])
+        self.assertEqual(a["points"]["brent"],0)
+        self.assertFalse(a["input_eligible"])
+
+    def test_brent_calendar_independent_and_bounded(self):
+        from datetime import date
+        from credit_macro_probe import brent_sessions
+        self.assertIn("2026-12-28",brent_sessions(date(2026,12,28)))
+        self.assertNotIn("2026-12-25",brent_sessions(date(2026,12,28)))
+        self.assertIn("2026-11-26",brent_sessions(date(2026,11,27)))
+        self.assertNotIn("2027-01-01",brent_sessions(date(2027,1,4)))
+        with self.assertRaisesRegex(ValueError,"out_of_coverage"):
+            brent_sessions(date(2028,1,3))
+
+    def test_reviewed_brent_rejects_month_date_calendar_and_expiry_mismatch(self):
+        from copy import deepcopy
+        from credit_macro_probe import reviewed_brent_window
+        days,ev,now=self.reviewed_brent_fixture()
+        for key,val in (("comparison_session","2026-12-11"),
+                        ("session","2026-12-16"),
+                        ("calendar_sessions",days[1:])):
+            bad=deepcopy(ev);bad[key]=val
+            with self.assertRaisesRegex(ValueError,"session_calendar"):
+                reviewed_brent_window(days,bad,now)
+        bad=deepcopy(ev);bad["observations"][0]["delivery_month"]="2027-01"
+        with self.assertRaisesRegex(ValueError,"date_or_month"):
+            reviewed_brent_window(days,bad,now)
+        bad=deepcopy(ev);bad["expiry_date"]="2026-12-16"
+        with self.assertRaisesRegex(ValueError,"expiry"):
+            reviewed_brent_window(days,bad,now)
+
+    def test_reviewed_brent_rejects_mismatch_intraday_and_one_source(self):
+        from copy import deepcopy
+        from credit_macro_probe import reviewed_brent_window
+        days,ev,now=self.reviewed_brent_fixture()
+        bad=deepcopy(ev);bad["observations"][0]["Reuters"]["settlement"]=90.19
+        with self.assertRaisesRegex(ValueError,"disagreement"):
+            reviewed_brent_window(days,bad,now)
+        bad=deepcopy(ev);bad["observations"][1]["DTN"]["quote_type"]="LAST"
+        with self.assertRaisesRegex(ValueError,"settlement_unconfirmed"):
+            reviewed_brent_window(days,bad,now)
+        bad=deepcopy(ev);bad["observations"][1].pop("Reuters")
+        with self.assertRaisesRegex(ValueError,"settlement_unconfirmed"):
+            reviewed_brent_window(days,bad,now)
+        bad=deepcopy(ev);bad["observations"][1]["Reuters"]["source"]=ev["observations"][1]["DTN"]["source"]
+        with self.assertRaisesRegex(ValueError,"settlement_unconfirmed"):
+            reviewed_brent_window(days,bad,now)
+
+    def test_reviewed_brent_future_review_stale_file_and_unapproved_evidence(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        import json
+        from credit_macro_probe import reviewed_brent_window,dated_brent_evidence
+        days,ev,now=self.reviewed_brent_fixture()
+        with self.assertRaisesRegex(ValueError,"review_time"):
+            reviewed_brent_window(days,ev,datetime.fromisoformat("2026-12-18T07:50:00+09:00"))
+        self.assertEqual(reviewed_brent_window(days,ev|{"review":"RESEARCH_ONLY"},now)["status"],"NO_APPROVED_BRENT_DATED_EVIDENCE")
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            (p/"2026-12-17-brent.json").write_text(json.dumps(ev),encoding="utf-8")
+            self.assertIsNone(dated_brent_evidence(p,"2026-12-18"))
+            (p/"2026-12-18-brent.json").write_text(json.dumps(ev),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"session_mismatch"):
+                dated_brent_evidence(p,"2026-12-18")
+
+    def test_reviewed_brent_forced_c_boundary_and_spot_exclusion(self):
+        from copy import deepcopy
+        from credit_macro_probe import reviewed_brent_window,forced_c_diagnostic
+        days,ev,now=self.reviewed_brent_fixture()
+        for val,expected in ((110,False),(110.01,True)):
+            e=deepcopy(ev)
+            for src in ("DTN","Reuters"):
+                e["observations"][1][src]["settlement"]=val
+            r=reviewed_brent_window(days,e,now)
+            d=forced_c_diagnostic({"brent_futures":r})
+            self.assertEqual(d["flags"]["brent"],expected)
+            self.assertFalse(d["credit_authorization"])
+        self.assertIsNone(forced_c_diagnostic({"brent_spot_only":{"status":"EXACT_WINDOW_AVAILABLE","last_published_value":150}})["flags"]["brent"])
+        self.assertIsNone(forced_c_diagnostic({"brent_futures":{"status":"EXACT_WINDOW_AVAILABLE","last_published_value":150}})["flags"]["brent"])
