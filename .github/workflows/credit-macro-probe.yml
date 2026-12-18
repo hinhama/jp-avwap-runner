@@ -8,6 +8,7 @@ on:
     paths:
       - data/credit_research/**
       - credit_macro_probe.py
+      - credit_gate_v1.py
       - test_credit_macro_probe.py
       - .github/workflows/credit-macro-probe.yml
 permissions:
@@ -29,6 +30,7 @@ jobs:
       - run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y poppler-utils)
       - run: pip install exchange-calendars pandas lxml yfinance
       - run: python -m unittest -v test_credit_macro_probe
+      - run: python credit_gate_v1.py -v
       - run: python credit_macro_probe.py --output report/credit_macro_sources.json --sp500-evidence-dir data/credit_research
       - uses: actions/upload-artifact@v5
         with:
