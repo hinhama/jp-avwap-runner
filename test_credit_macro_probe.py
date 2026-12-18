@@ -166,3 +166,94 @@ class ProbeTest(unittest.TestCase):
             a=treasury_window(bad,days)
             self.assertEqual(a["status"],"EXPECTED_WINDOW_UNAVAILABLE")
             self.assertNotIn("change_5_bp",a["v1_observation_candidate"])
+
+    def reviewed_fred_fixture(self):
+        import json
+        from pathlib import Path
+        from datetime import date
+        from credit_macro_probe import sessions
+        path=Path(__file__).resolve().parent/"data/credit_research/2026-12-17-sp500.json"
+        evidence=json.loads(path.read_text(encoding="utf-8"))
+        days=sessions("XNYS",date(2026,12,17),200)
+        now=datetime.fromisoformat("2026-12-18T19:00:00+09:00")
+        return days,evidence,now
+
+    def test_reviewed_fred_snapshot_actual_200_sessions_transport_failure(self):
+        from unittest.mock import patch
+        from credit_macro_probe import retrieve_sp500_window, forced_c_diagnostic
+        days,ev,now=self.reviewed_fred_fixture()
+        with patch("credit_macro_probe.fetch",side_effect=TimeoutError()):
+            rows,proof=retrieve_sp500_window("csv",days,ev,now)
+        actual=audit(rows,days,"sp500")
+        self.assertEqual(actual["status"],"EXACT_WINDOW_AVAILABLE")
+        self.assertEqual(actual["observations"],200)
+        self.assertEqual(actual["close"],7196.60)
+        self.assertAlmostEqual(actual["sma200"],7377.0614,places=4)
+        self.assertEqual(proof["history_endpoint"],"FRED_REVIEWED_SNAPSHOT")
+        self.assertEqual(proof["reviewed_fred_snapshot"]["sessions_added"],199)
+        self.assertEqual(proof["latest_close_provenance"]["status"],"FINAL_SESSION_FROM_INDEX_PROVIDER")
+        self.assertTrue(forced_c_diagnostic({"sp500":actual})["forced_c"])
+        self.assertFalse(forced_c_diagnostic({"sp500":actual})["credit_authorization"])
+
+    def test_reviewed_fred_snapshot_rejects_future_stale_and_source_mismatch(self):
+        from copy import deepcopy
+        from credit_macro_probe import apply_reviewed_fred_history
+        days,ev,now=self.reviewed_fred_fixture()
+        # This record is retrospective, not available at the 07:50 JST run.
+        morning=datetime.fromisoformat("2026-12-18T07:50:00+09:00")
+        with self.assertRaisesRegex(ValueError,"timestamp"):
+            apply_reviewed_fred_history({},days,ev,morning)
+        bad=deepcopy(ev);bad["session"]="2026-12-16"
+        with self.assertRaisesRegex(ValueError,"identity_or_session"):
+            apply_reviewed_fred_history({},days,bad,now)
+        bad=deepcopy(ev);bad["fred_history"]["source"]="https://example.com/not-fred"
+        with self.assertRaisesRegex(ValueError,"identity_or_session"):
+            apply_reviewed_fred_history({},days,bad,now)
+
+    def test_reviewed_fred_snapshot_rejects_missing_duplicate_and_bad_close(self):
+        from copy import deepcopy
+        from credit_macro_probe import apply_reviewed_fred_history
+        days,ev,now=self.reviewed_fred_fixture()
+        bad=deepcopy(ev);bad["fred_history"]["observations"].pop(0)
+        with self.assertRaisesRegex(ValueError,"calendar_mismatch"):
+            apply_reviewed_fred_history({},days,bad,now)
+        bad=deepcopy(ev);bad["fred_history"]["observations"][1][0]=days[0]
+        with self.assertRaisesRegex(ValueError,"calendar_mismatch"):
+            apply_reviewed_fred_history({},days,bad,now)
+        for invalid in (None,True,-1,"6830.71"):
+            bad=deepcopy(ev);bad["fred_history"]["observations"][0][1]=invalid
+            with self.assertRaisesRegex(ValueError,"invalid_close"):
+                apply_reviewed_fred_history({},days,bad,now)
+
+    def test_reviewed_fred_snapshot_requires_matching_live_overlaps(self):
+        from unittest.mock import patch
+        from credit_macro_probe import retrieve_sp500_window,apply_reviewed_fred_history
+        days,ev,now=self.reviewed_fred_fixture()
+        good=ev["fred_history"]["observations"][0][1]
+        rows,proof=apply_reviewed_fred_history({days[0]:good},days,ev,now)
+        self.assertEqual(proof["live_overlap"],1)
+        self.assertEqual(proof["sessions_added"],198)
+        with self.assertRaisesRegex(ValueError,"live_snapshot_disagreement"):
+            apply_reviewed_fred_history({days[0]:good+1},days,ev,now)
+        with self.assertRaisesRegex(ValueError,"live_calendar_disagreement"):
+            apply_reviewed_fred_history({"2026-03-07":7000},days,ev,now)
+        with patch("credit_macro_probe.retrieve_fred_sp500",return_value=({days[-1]:7000},{})):
+            with self.assertRaisesRegex(ValueError,"provider_disagreement"):
+                retrieve_sp500_window("csv",days,ev,now)
+
+    def test_reviewed_fred_snapshot_does_not_hide_source_integrity_failure(self):
+        from unittest.mock import patch
+        from credit_macro_probe import retrieve_sp500_window,FredTransportUnavailable
+        days,ev,now=self.reviewed_fred_fixture()
+        with patch("credit_macro_probe.fetch",side_effect=[ValueError("invalid schema"),TimeoutError()]):
+            with self.assertRaisesRegex(ValueError,"fred_csv_and_table_unavailable"):
+                retrieve_sp500_window("csv",days,ev,now)
+        # A partially valid response followed by a malformed second endpoint
+        # must not be upgraded through the archive.
+        partial="observation_date,SP500\n"+days[0]+","+str(ev["fred_history"]["observations"][0][1])+"\n"
+        with patch("credit_macro_probe.fetch",side_effect=[partial,"<html>wrong series</html>"]):
+            with self.assertRaisesRegex(ValueError,"source_integrity_error"):
+                retrieve_sp500_window("csv",days,ev,now)
+        with patch("credit_macro_probe.fetch",side_effect=TimeoutError()):
+            with self.assertRaises(FredTransportUnavailable):
+                retrieve_sp500_window("csv",days,None,now)

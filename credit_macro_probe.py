@@ -100,6 +100,12 @@ def parse_fred_sp500_table(raw):
         raise ValueError("empty_fred_close_table")
     return rows
 
+class FredTransportUnavailable(ValueError):
+    """Both official endpoints failed without yielding any valid observations."""
+    def __init__(self,errors):
+        self.errors=errors
+        super().__init__("fred_csv_and_table_unavailable: "+str(errors))
+
 def retrieve_fred_sp500(csv_url,dates):
     """Use the exact same S&P series through a second official FRED endpoint."""
     errors={}
@@ -116,6 +122,10 @@ def retrieve_fred_sp500(csv_url,dates):
         errors["table"]=type(ex).__name__+":"+str(ex)[:110]
         if rows:
             return rows,{"history_endpoint":"FRED_CSV","history_source":csv_url,"endpoint_errors":errors}
+        # A malformed response or source-identity conflict is not a network
+        # outage. Do not let reviewed snapshots hide those failures.
+        if len(errors)==2 and not any(v.startswith("ValueError:") for v in errors.values()):
+            raise FredTransportUnavailable(errors) from ex
         raise ValueError("fred_csv_and_table_unavailable: "+str(errors)) from ex
     if any(rows.get(d) is not None and table.get(d) is not None and
            not math.isclose(rows[d],table[d],rel_tol=0,abs_tol=.005) for d in dates):
@@ -127,6 +137,77 @@ def retrieve_fred_sp500(csv_url,dates):
     return final,{"history_endpoint":"FRED_CSV_AND_TABLE" if rows and additions else "FRED_CSV" if rows else "FRED_TABLE",
                   "history_source":FRED_SP500_TABLE if not rows or additions else csv_url,
                   "fred_table_sessions_added":len(additions),"endpoint_errors":errors}
+
+def apply_reviewed_fred_history(rows,days,evidence,now,endpoint_errors=None):
+    """Reconcile a reviewed FRED 199-session snapshot for exactly today's target.
+
+    The manually reviewed official-source archive is an auditable transport
+    fallback, not a new source or a previous day's result. The 200th close must
+    still come from the exact official provider card (or a live FRED print).
+    """
+    hist=(evidence or {}).get("fred_history") or {}
+    if "observations" not in hist:
+        return rows,{"status":"NO_REVIEWED_FRED_SNAPSHOT"}
+    if (len(days)!=200 or days!=sorted(set(days)) or
+            evidence.get("session")!=days[-1] or
+            evidence.get("source")!=SPDJI or
+            evidence.get("instrument")!="S&P 500 USD Price Return" or
+            evidence.get("review")!="INDEX_PROVIDER_PAGE_RECONCILED" or
+            hist.get("source")!=FRED_SP500_TABLE or
+            hist.get("review")!="FRED_TABLE_199_XNYS_SESSION_MATCH_REVIEWED"):
+        raise ValueError("fred_snapshot_identity_or_session_unconfirmed")
+    try:
+        recorded=datetime.fromisoformat(hist["recorded_at"].replace("Z","+00:00"))
+        source_stamp=datetime.fromisoformat(evidence["source_timestamp"])
+    except (KeyError,TypeError,ValueError,AttributeError) as ex:
+        raise ValueError("fred_snapshot_timestamp_unconfirmed") from ex
+    if (recorded.tzinfo is None or source_stamp.tzinfo is None or
+            recorded>now or recorded<source_stamp or
+            not re.fullmatch(r"[0-9a-f]{40}",str(hist.get("recorded_in_commit","")))):
+        raise ValueError("fred_snapshot_timestamp_unconfirmed")
+    obs=hist["observations"]
+    if (not isinstance(obs,list) or len(obs)!=199 or hist.get("observation_count")!=199 or
+            any(not isinstance(x,list) or len(x)!=2 for x in obs) or
+            [x[0] for x in obs]!=days[:-1] or
+            hist.get("first_date")!=days[0] or hist.get("last_date")!=days[-2]):
+        raise ValueError("fred_snapshot_calendar_mismatch")
+    saved={}
+    for day,v in obs:
+        if type(v) not in (int,float) or positive(v) is None:
+            raise ValueError("fred_snapshot_invalid_close")
+        saved[day]=float(v)
+    if any(rows.get(d) is not None and
+           not math.isclose(rows[d],v,rel_tol=0,abs_tol=.005) for d,v in saved.items()):
+        raise ValueError("fred_live_snapshot_disagreement")
+    # A published close on a date that is not in the expected exchange calendar
+    # is a provenance conflict inside the reviewed window, never silently ignored.
+    if any(days[0]<=d<=days[-1] and d not in days and v is not None for d,v in rows.items()):
+        raise ValueError("fred_live_calendar_disagreement")
+    additions=[d for d in days[:-1] if rows.get(d) is None]
+    if additions and any(str(v).startswith("ValueError:") for v in (endpoint_errors or {}).values()):
+        raise ValueError("fred_snapshot_cannot_mask_source_integrity_error")
+    result=rows|{d:saved[d] for d in additions}
+    return result,{"status":"REVIEWED_FRED_SNAPSHOT_USED" if additions else "REVIEWED_FRED_SNAPSHOT_MATCHES_LIVE",
+                   "source":FRED_SP500_TABLE,"session":days[-1],"recorded_at":hist["recorded_at"],
+                   "recorded_in_commit":hist["recorded_in_commit"],"observations_verified":199,
+                   "sessions_added":len(additions),"live_overlap":199-len(additions),
+                   "scope":"DIAGNOSTIC_ONLY_NOT_FORMAL_GATE"}
+
+def retrieve_sp500_window(url,days,evidence,now):
+    """Prefer live FRED sources and accept a reviewed archive only on exact dates."""
+    try:
+        rows,proof=retrieve_fred_sp500(url,days)
+    except FredTransportUnavailable as ex:
+        rows={}
+        proof={"history_endpoint":"FRED_TRANSPORT_UNAVAILABLE","endpoint_errors":ex.errors}
+    rows,snapshot=apply_reviewed_fred_history(rows,days,evidence,now,proof.get("endpoint_errors"))
+    if snapshot.get("sessions_added",0):
+        proof["history_endpoint"]="FRED_REVIEWED_SNAPSHOT_WITH_LIVE_OVERLAP" if snapshot["live_overlap"] else "FRED_REVIEWED_SNAPSHOT"
+        proof["history_source"]=FRED_SP500_TABLE
+    if not rows and proof.get("history_endpoint")=="FRED_TRANSPORT_UNAVAILABLE":
+        raise FredTransportUnavailable(proof["endpoint_errors"])
+    rows,latest=add_confirmed_sp_close(rows,days,evidence,now)
+    return rows,proof|{"reviewed_fred_snapshot":snapshot,"latest_close_provenance":latest}
 
 def parse_boj(raw):
     # Require the table containing the exact 17:00 series code; the neighboring
@@ -385,9 +466,9 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
                 result=audit(rows,dates[-6:],name)|dict(daily_pdf_sources=used,unavailable_fallbacks=errors,
                              v1_window_21=audit(rows,dates,name))
             elif name=="sp500":
-                rows,history_provenance=retrieve_fred_sp500(url,dates)
-                rows,close_provenance=add_confirmed_sp_close(rows,dates,sp_close_evidence,now)
-                result=audit(rows,dates,name)|history_provenance|{"latest_close_provenance":close_provenance}
+                rows,history_provenance=retrieve_sp500_window(url,dates,sp_close_evidence,now)
+                close_provenance=history_provenance["latest_close_provenance"]
+                result=audit(rows,dates,name)|history_provenance
                 if (result["status"]=="EXACT_WINDOW_AVAILABLE" and
                         close_provenance.get("needs_official_close_for_production")):
                     result["status"]="RESEARCH_WINDOW_AVAILABLE_OFFICIAL_CLOSE_UNCONFIRMED"
