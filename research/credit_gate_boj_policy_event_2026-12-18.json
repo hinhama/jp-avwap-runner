@@ -1,0 +1,27 @@
+{
+  "kind": "BOJ_POLICY_EVENT_EVIDENCE_ONLY",
+  "event_date": "2026-12-18",
+  "reviewed_at": "2026-12-18T19:11:55.044+09:00",
+  "policy_rate_after_pct": 1.5,
+  "change_bp": 25,
+  "effective_date": "2026-12-21",
+  "votes_for": 7,
+  "votes_against": 2,
+  "official_source": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+  "official_english": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+  "expectations": {
+    "review": "Reuters pre-decision reporting indicated the increase was widely expected",
+    "source": "https://www.investing.com/news/economy-news/bank-of-japan-to-raise-rates-to-31year-high-signal-more-hikes-5093498"
+  },
+  "market_context": {
+    "source": "https://www.reuters.com/markets/asia/yen-pares-advance-nikkei-futures-extend-gains-slightly-after-boj-rate-hike-2026-12-18/",
+    "review": "Reuters reported an expected hike and measured forward guidance; intraday market response is context only, not the BOJ 17:00 FX series."
+  },
+  "limitations": [
+    "The 12/18 decision was after the scheduled morning review, never use it to retroactively score that run.",
+    "The next decision session requires a fresh as-of review of official announcements, intervention and market conditions; this record cannot itself establish policy or no carry unwind.",
+    "No grade, FX score, or formal receipt."
+  ],
+  "policy": null,
+  "carry_unwind": null
+}
