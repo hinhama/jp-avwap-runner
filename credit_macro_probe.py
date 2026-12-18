@@ -198,9 +198,14 @@ def audit(rows,days,kind):
         x=[rows[k] for k in days]
         if kind=="sp500":
             out.update(sma200=fmean(x),window_start=days[0],observations=len(x),close=x[-1])
-        if kind=="boj_usdjpy":
-            out.update(return_5_sessions=x[-1]/x[0]-1,comparison_date=days[0],comparison_value=x[0],
+            if len(x)==200:
+                out.update(v1_sessions=days,v1_closes=x,sma50=fmean(x[-50:]),high60=max(x[-60:]),
+                           below_sma50_three=all(x[-k]<fmean(x[-(49+k):len(x)-k+1]) for k in (1,2,3)))
+        if kind=="boj_usdjpy" and len(x)>=6:
+            out.update(return_5_sessions=x[-1]/x[-6]-1,comparison_date=days[-6],comparison_value=x[-6],
                        quote_basis="BOJ Tokyo market USD/JPY 17:00 JST mid")
+            if len(x)==21:
+                out.update(return_20_sessions=x[-1]/x[0]-1,comparison_20_date=days[0],comparison_20_value=x[0],v1_sessions=days)
     return out
 
 def add_confirmed_sp_close(rows,days,evidence,now):
@@ -307,7 +312,7 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
     cut_us=eastern.date()-timedelta(days=int((eastern.hour,eastern.minute)<(16,30)))
     cut_jp=local.date()-timedelta(days=int((local.hour,local.minute)<(17,0)))
     sp=sessions("XNYS",cut_us,200)
-    jp=sessions("XTKS",cut_jp,6)
+    jp=sessions("XTKS",cut_jp,21)
     if sp_evidence_directory is not None:
         sp_close_evidence=dated_sp_evidence(sp_evidence_directory,sp[-1])
     urls={
@@ -341,7 +346,8 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
                             errors[d]=error
                         else:
                             rows[d],used[d]=pair
-                result=audit(rows,dates,name)|dict(daily_pdf_sources=used,unavailable_fallbacks=errors)
+                result=audit(rows,dates[-6:],name)|dict(daily_pdf_sources=used,unavailable_fallbacks=errors,
+                             v1_window_21=audit(rows,dates,name))
             elif name=="sp500":
                 rows,history_provenance=retrieve_fred_sp500(url,dates)
                 rows,close_provenance=add_confirmed_sp_close(rows,dates,sp_close_evidence,now)
@@ -353,6 +359,18 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
                 body=fetch(url)
                 rows=parse_csv(body,"10 Yr",True) if name=="us10y_treasury" else parse_csv(body,key)
                 result=audit(rows,dates,name)
+                if name=="us10y_treasury":
+                    # Treasury observation dates, not NYSE assumptions; verify bond
+                    # business calendar independently before formal use.
+                    if datetime.strptime(dates[-1],"%Y-%m-%d").month==1:
+                        prior_url=TREASURY.format(year=datetime.strptime(dates[-1],"%Y-%m-%d").year-1)
+                        try: rows=parse_csv(fetch(prior_url),"10 Yr",True)|rows
+                        except Exception: pass
+                    observed=sorted(k for k,v in rows.items() if k<=dates[-1] and v is not None)[-6:]
+                    if len(observed)==6 and observed[-1]==dates[-1]:
+                        result["v1_observation_candidate"]={"dates":observed,"values":[rows[k] for k in observed],
+                            "change_5_bp":(rows[observed[-1]]-rows[observed[0]])*100,
+                            "status":"VERIFY_TREASURY_SESSION_CALENDAR_BEFORE_FORMAL"}
         except Exception as ex:
             result=dict(status="SOURCE_UNAVAILABLE",reason=type(ex).__name__+":"+str(ex)[:140],
                         expected_observation_date=dates[-1])
