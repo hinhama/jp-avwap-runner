@@ -1,7 +1,7 @@
 """Read-only health check for the published screening pipeline."""
 import argparse
 import json
-from datetime import datetime, date, timedelta
+from datetime import datetime, date, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -132,9 +132,38 @@ def render(report):
              "This check does not change screening or order permissions.", "",
              "| Check | Status | Severity | Observed session |",
              "|---|---|---|---|"]
+    if "scheduler_delay_minutes" in report:
+        lines[4:4] = ["Scheduled slot: " + report["audit_slot_jst"] +
+                      "; checked: " + report["checked_at_jst"] +
+                      "; scheduler delay: " + str(report["scheduler_delay_minutes"]) + " min", ""]
     lines += ["| {name} | {state} | {severity} | {observed} |".format(
         **(row | {"observed": row["observed"] or "—"})) for row in report["checks"]]
     return "\n".join(lines) + "\n"
+
+
+def audit_slot(now, schedule_created_at=None):
+    """Scheduled checks use their original morning slot; manual checks stay live."""
+    jst = ZoneInfo("Asia/Tokyo")
+    if schedule_created_at is None:
+        return now.astimezone(jst)
+    created = schedule_created_at.astimezone(jst)
+    slot = datetime.combine(created.date(), time(10, 25), jst)
+    while slot > created or slot.weekday() >= 5:
+        slot -= timedelta(days=1)
+    return slot
+
+
+def audit_at(root, now, schedule_created_at=None):
+    slot = audit_slot(now, schedule_created_at)
+    expected = expected_session(slot)
+    decision = xc.get_calendar("XTKS").next_session(expected).date().isoformat()
+    cutoff = (slot.date() - timedelta(days=1)).isoformat()
+    report = audit(root, expected, decision, cutoff)
+    report["audit_slot_jst"] = slot.isoformat()
+    report["checked_at_jst"] = now.astimezone(ZoneInfo("Asia/Tokyo")).isoformat()
+    if schedule_created_at is not None:
+        report["scheduler_delay_minutes"] = int((schedule_created_at - slot).total_seconds() // 60)
+    return report
 
 
 def main():
@@ -143,14 +172,14 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--now", type=datetime.fromisoformat)
+    parser.add_argument("--schedule-created-at", type=datetime.fromisoformat)
     args = parser.parse_args()
     now = args.now or datetime.now(ZoneInfo("Asia/Tokyo"))
     if now.tzinfo is None:
         parser.error("--now must include a timezone offset")
-    expected = expected_session(now)
-    decision = xc.get_calendar("XTKS").next_session(expected).date().isoformat()
-    cutoff = (now.astimezone(ZoneInfo('Asia/Tokyo')).date() - timedelta(days=1)).isoformat()
-    report = audit(args.root, expected, decision, cutoff)
+    if args.schedule_created_at is not None and args.schedule_created_at.utcoffset() is None:
+        parser.error("--schedule-created-at must include a timezone offset")
+    report = audit_at(args.root, now, args.schedule_created_at)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     summary = render(report)

@@ -16,6 +16,7 @@ on:
       - .github/workflows/screening-health.yml
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: screening-pipeline-health
   cancel-in-progress: false
@@ -36,7 +37,16 @@ jobs:
       # Run regression tests on pushes; evaluate live freshness only at the audit entry point.
       - name: Audit the published reports
         if: github.event_name != 'push'
-        run: python screening_health.py --output report/health.json --summary "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')
+            args+=(--schedule-created-at "$created")
+          fi
+          python screening_health.py --output report/health.json --summary "$GITHUB_STEP_SUMMARY" "${args[@]}"
       - uses: actions/upload-artifact@v5
         if: always() && github.event_name != 'push'
         with:

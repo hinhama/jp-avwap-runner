@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from datetime import datetime
 
-from screening_health import CORE, audit, expected_session
+from screening_health import CORE, audit, audit_at, expected_session
 
 EXPECTED, DECISION = "2026-12-08", "2026-12-09"
 
@@ -125,6 +125,25 @@ class ScreeningHealthTest(unittest.TestCase):
     def test_monday_morning_uses_friday_prices(self):
         self.assertEqual(expected_session(datetime.fromisoformat("2026-12-07T10:25:00+09:00")),
                          "2026-12-04")
+
+    def test_delayed_monday_schedule_uses_same_price_and_decision_sessions(self):
+        early = datetime.fromisoformat("2026-12-21T01:25:00+00:00")
+        late = datetime.fromisoformat("2026-12-21T07:25:33+00:00")
+        for stamp in (early, late):
+            report = audit_at(self.root, stamp, stamp)
+            self.assertEqual(report["expected_session"], "2026-12-18")
+            self.assertEqual(report["decision_session"], "2026-12-21")
+            self.assertEqual(report["expected_forward_cutoff"], "2026-12-20")
+        self.assertEqual(report["scheduler_delay_minutes"], 360)
+        self.assertEqual(audit_at(self.root, late)["expected_session"], "2026-12-21")
+
+    def test_delayed_schedule_still_fails_for_actually_stale_data(self):
+        late = datetime.fromisoformat("2026-12-09T16:25:00+09:00")
+        self.assertEqual(audit_at(self.root, late, late)["state"], "OK")
+        self.write("multi_screen/latest.json", {"version": "MULTI_SCREEN_V1", "asof": "2026-12-07"})
+        report = audit_at(self.root, late, late)
+        self.assertEqual(report["state"], "ERROR")
+        self.assertTrue(any(c["state"] == "STALE" and c["severity"] == "error" for c in report["checks"]))
 
 
 if __name__ == "__main__":
