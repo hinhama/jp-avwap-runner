@@ -6,17 +6,16 @@
   "signal_count": 4243,
   "status_counts": {
     "closed": 653,
-    "pending": 1065,
-    "open": 2519,
-    "data_error": 6
+    "pending": 1066,
+    "open": 2524
   },
   "groups": {
     "ALL": {
       "signals": 4243,
       "closed": 653,
       "expired": 0,
-      "pending": 1065,
-      "open": 2519,
+      "pending": 1066,
+      "open": 2524,
       "win_rate": 0.23889739663093415,
       "expectancy": -0.014666202449604152,
       "profit_factor": 0.6435613106428062,
@@ -27,9 +26,8 @@
       ],
       "status_counts": {
         "closed": 653,
-        "pending": 1065,
-        "open": 2519,
-        "data_error": 6
+        "pending": 1066,
+        "open": 2524
       },
       "quality": "EXPLORATORY"
     },
@@ -91,8 +89,8 @@
       "signals": 140,
       "closed": 32,
       "expired": 0,
-      "pending": 34,
-      "open": 68,
+      "pending": 35,
+      "open": 73,
       "win_rate": 0.3125,
       "expectancy": -0.010685937002422572,
       "profit_factor": 0.7413291060961429,
@@ -103,9 +101,8 @@
       ],
       "status_counts": {
         "closed": 32,
-        "pending": 34,
-        "open": 68,
-        "data_error": 6
+        "pending": 35,
+        "open": 73
       },
       "quality": "INSUFFICIENT_SAMPLE"
     },
@@ -326,8 +323,8 @@
       "signals": 3844,
       "closed": 596,
       "expired": 0,
-      "pending": 965,
-      "open": 2277,
+      "pending": 966,
+      "open": 2282,
       "win_rate": 0.22986577181208054,
       "expectancy": -0.01644845447622593,
       "profit_factor": 0.6053472923121898,
@@ -338,9 +335,8 @@
       ],
       "status_counts": {
         "closed": 596,
-        "pending": 965,
-        "open": 2277,
-        "data_error": 6
+        "pending": 966,
+        "open": 2282
       },
       "quality": "EXPLORATORY"
     },
@@ -386,8 +382,8 @@
       "signals": 215,
       "closed": 46,
       "expired": 0,
-      "pending": 51,
-      "open": 112,
+      "pending": 52,
+      "open": 117,
       "win_rate": 0.2826086956521739,
       "expectancy": -0.01390506024758728,
       "profit_factor": 0.6657494682614911,
@@ -398,9 +394,8 @@
       ],
       "status_counts": {
         "closed": 46,
-        "pending": 51,
-        "open": 112,
-        "data_error": 6
+        "pending": 52,
+        "open": 117
       },
       "quality": "EXPLORATORY"
     },
@@ -524,8 +519,8 @@
       "signals": 3700,
       "closed": 653,
       "expired": 0,
-      "pending": 522,
-      "open": 2519,
+      "pending": 523,
+      "open": 2524,
       "win_rate": 0.23889739663093415,
       "expectancy": -0.014666202449604152,
       "profit_factor": 0.6435613106428062,
@@ -536,9 +531,8 @@
       ],
       "status_counts": {
         "closed": 653,
-        "open": 2519,
-        "pending": 522,
-        "data_error": 6
+        "open": 2524,
+        "pending": 523
       },
       "quality": "EXPLORATORY"
     },
@@ -615,8 +609,8 @@
       "signals": 3353,
       "closed": 596,
       "expired": 0,
-      "pending": 474,
-      "open": 2277,
+      "pending": 475,
+      "open": 2282,
       "win_rate": 0.22986577181208054,
       "expectancy": -0.01644845447622593,
       "profit_factor": 0.6053472923121898,
@@ -627,9 +621,8 @@
       ],
       "status_counts": {
         "closed": 596,
-        "open": 2277,
-        "pending": 474,
-        "data_error": 6
+        "open": 2282,
+        "pending": 475
       },
       "quality": "EXPLORATORY"
     },
@@ -28964,8 +28957,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-09:1801",
@@ -28983,8 +28975,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-10:1801",
@@ -29002,8 +28993,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-11:1801",
@@ -29021,8 +29011,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-15:1801",
@@ -29040,8 +29029,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-17:1801",
@@ -29059,8 +29047,7 @@
         "AnalystHunter"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "pending"
     },
     {
       "id": "2026-12-08:1810",
