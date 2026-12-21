@@ -1,12 +1,12 @@
 {
-  "run_id": "50485010941",
-  "sha": "82228c7d456ffce8aaa83de66ea588fba857f53a",
-  "event": "workflow_dispatch",
-  "recorded_at": "2026-12-19T12:08:15.504578+00:00",
+  "run_id": "50905458058",
+  "sha": "893093e092e5625ae8c2521a09c1a79465a79c0f",
+  "event": "schedule",
+  "recorded_at": "2026-12-21T21:44:21.183919+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "success",
+  "publish": "failure",
   "summary": {
     "asof": "2026-12-18",
     "quality": "DIAGNOSTIC_ONLY",
@@ -141,8 +141,8 @@
         ]
       }
     },
-    "tdnet_run_id": "50449089021",
-    "tdnet_event_verified": 222,
+    "tdnet_run_id": "50893664722",
+    "tdnet_event_verified": 184,
     "avwap_history_usable": 2763,
     "avwap_position_usable": 3611,
     "relative_strength_usable": 3361,
@@ -178,7 +178,7 @@
       "WATCH_AVWAP": 40
     },
     "kabuoji_usable": 2509,
-    "kabuoji_fujiko_overlap": 1,
+    "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
     "fujiko_operational_usable": 3619,
     "fujiko_operational_counts": {
@@ -193,11 +193,10 @@
     "fujiko_operational_timing": {
       "WATCH_A": 184,
       "WATCH_SETUP": 211,
-      "WATCH_FRESHNESS": 5,
-      "REVIEW_ENTRY": 10
+      "WATCH_FRESHNESS": 15
     },
     "fujiko_usable": 3620,
-    "fujiko_fresh": 51,
+    "fujiko_fresh": 0,
     "fujiko_watch": 60,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
