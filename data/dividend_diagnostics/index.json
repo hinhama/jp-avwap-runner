@@ -1,19 +1,19 @@
 {
-  "asof": "2026-12-18",
+  "asof": "2026-12-21",
   "quality": "DIAGNOSTIC_ONLY",
   "universe": 3689,
   "attempted": 3689,
-  "usable": 3575,
-  "unavailable": 114,
-  "watch_count": 1549,
+  "usable": 3578,
+  "unavailable": 111,
+  "watch_count": 1517,
   "official_pass_count": null,
   "forecast_usable": 0,
   "verified_evidence_rows": 0,
   "basis": "historical distributions incl possible special dividends; no forecast or CF validation",
   "coverage": "FULL_ATTEMPT",
   "failure_reasons": {
-    "no complete annual yield window": 51,
     "stale close": 6,
+    "no complete annual yield window": 48,
     "short price history": 57
   },
   "provider_outage": false,
@@ -27,23 +27,23 @@
   },
   "candidate_source_errors": {},
   "candidate_join_counts": {
-    "tdnet_documents": 3018,
+    "tdnet_documents": 2743,
     "annual_documents": 2097,
     "annual_candidate": 2097,
-    "forecast_conflict": 13,
+    "forecast_conflict": 7,
     "component_candidates": 34,
-    "forecast_total_dps_candidate": 1520
+    "forecast_total_dps_candidate": 1320
   },
   "readiness": {
     "official_pass_count": null,
     "review_required": 3689,
     "observed_counts": {
-      "price_history": 3575,
-      "tdnet_document": 3018,
+      "price_history": 3578,
+      "tdnet_document": 2743,
       "annual_report": 2097,
-      "total_forecast": 1520,
+      "total_forecast": 1320,
       "cashflow_candidate": 1264,
-      "policy_candidate": 960
+      "policy_candidate": 938
     },
     "missing_counts": {
       "aligned_avwap": 3689,
@@ -53,15 +53,15 @@
       "verified_dividend_safety": 3689,
       "verified_latest_ordinary_dps": 3689,
       "verified_ordinary_yield_history": 3689,
-      "resolve_forecast_conflict": 13,
-      "valid_price_history": 114
+      "resolve_forecast_conflict": 7,
+      "valid_price_history": 111
     },
-    "three_source_overlap": 1904
+    "three_source_overlap": 1750
   },
-  "history_saved": 3575,
+  "history_saved": 3578,
   "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
   "observed_batch_last_dates": {
-    "2026-12-18": 3683,
+    "2026-12-21": 3683,
     "2026-12-15": 1,
     "2026-12-10": 3,
     "2026-12-16": 1,
@@ -78,7 +78,7 @@
     "raw_recent_relative_range 2026-11-30": 1
   },
   "history_sources": {
-    "batch_explicit_range": 3575,
-    "unavailable": 114
+    "batch_explicit_range": 3578,
+    "unavailable": 111
   }
 }
