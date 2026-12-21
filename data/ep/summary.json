@@ -8,15 +8,15 @@
     "saved": 0
   },
   "status": {
-    "ok": 2510,
+    "ok": 2509,
     "unavailable": 479,
-    "proxy_shares": 260,
+    "proxy_shares": 261,
     "excluded_financial": 170,
     "special_capital": 125,
     "short_history": 96,
     "partial_cf": 56
   },
   "asof": [
-    "2026-12-18"
+    "2026-12-21"
   ]
 }
