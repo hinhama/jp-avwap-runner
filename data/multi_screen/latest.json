@@ -28,8 +28,9 @@
       "note": "Stored same-session aligned target observations only; absence is unknown."
     },
     "dividend_operational": {
-      "state": "UNAVAILABLE",
-      "reason": "dividend operational snapshot mismatch"
+      "state": "READY",
+      "asof": "2026-12-21",
+      "rows": 11
     }
   },
   "universe": 3689,
