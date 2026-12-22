@@ -1,12 +1,12 @@
 {
-  "run_id": "50948970726",
-  "sha": "832caafb1989aba108fd1e94fc8e2358d51dde69",
+  "run_id": "51166304099",
+  "sha": "6c34ccd1ef49e9c68331cc3af32575f51af1a90a",
   "event": "schedule",
-  "recorded_at": "2026-12-22T02:00:33.855550+00:00",
+  "recorded_at": "2026-12-22T20:55:39.907735+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "success",
+  "publish": "failure",
   "summary": {
     "asof": "2026-12-21",
     "quality": "DIAGNOSTIC_ONLY",
@@ -14,7 +14,7 @@
     "attempted": 3689,
     "usable": 3578,
     "unavailable": 111,
-    "watch_count": 1517,
+    "watch_count": 1516,
     "official_pass_count": null,
     "forecast_usable": 0,
     "verified_evidence_rows": 0,
@@ -39,23 +39,23 @@
     },
     "candidate_source_errors": {},
     "candidate_join_counts": {
-      "tdnet_documents": 2743,
+      "tdnet_documents": 2863,
       "annual_documents": 2097,
       "annual_candidate": 2097,
-      "forecast_conflict": 7,
-      "component_candidates": 34,
-      "forecast_total_dps_candidate": 1320
+      "forecast_conflict": 8,
+      "component_candidates": 35,
+      "forecast_total_dps_candidate": 1192
     },
     "readiness": {
       "official_pass_count": null,
       "review_required": 3689,
       "observed_counts": {
         "price_history": 3578,
-        "tdnet_document": 2743,
+        "tdnet_document": 2863,
         "annual_report": 2097,
-        "total_forecast": 1320,
+        "total_forecast": 1192,
         "cashflow_candidate": 1264,
-        "policy_candidate": 938
+        "policy_candidate": 920
       },
       "missing_counts": {
         "aligned_avwap": 3405,
@@ -64,10 +64,10 @@
         "verified_dividend_safety": 3689,
         "verified_latest_ordinary_dps": 3689,
         "verified_ordinary_yield_history": 3689,
-        "resolve_forecast_conflict": 7,
+        "resolve_forecast_conflict": 8,
         "valid_price_history": 111
       },
-      "three_source_overlap": 1750
+      "three_source_overlap": 1881
     },
     "history_saved": 3578,
     "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
