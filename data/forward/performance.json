@@ -7,8 +7,8 @@
   "status_counts": {
     "closed": 779,
     "pending": 529,
-    "open": 3456,
-    "data_error": 8
+    "open": 3462,
+    "data_error": 2
   },
   "groups": {
     "ALL": {
@@ -16,7 +16,7 @@
       "closed": 779,
       "expired": 0,
       "pending": 529,
-      "open": 3456,
+      "open": 3462,
       "win_rate": 0.2991014120667522,
       "expectancy": -0.005093535007352077,
       "profit_factor": 0.8651456918314122,
@@ -28,8 +28,8 @@
       "status_counts": {
         "closed": 779,
         "pending": 529,
-        "open": 3456,
-        "data_error": 8
+        "open": 3462,
+        "data_error": 2
       },
       "quality": "EXPLORATORY"
     },
@@ -212,7 +212,7 @@
       "closed": 531,
       "expired": 0,
       "pending": 363,
-      "open": 2352,
+      "open": 2358,
       "win_rate": 0.23728813559322035,
       "expectancy": -0.01403370845444032,
       "profit_factor": 0.6556768327957696,
@@ -224,8 +224,8 @@
       "status_counts": {
         "closed": 531,
         "pending": 363,
-        "open": 2352,
-        "data_error": 8
+        "open": 2358,
+        "data_error": 2
       },
       "quality": "EXPLORATORY"
     },
@@ -324,7 +324,7 @@
       "closed": 716,
       "expired": 0,
       "pending": 481,
-      "open": 3120,
+      "open": 3126,
       "win_rate": 0.2946927374301676,
       "expectancy": -0.006217352840905522,
       "profit_factor": 0.8365713212196134,
@@ -336,8 +336,8 @@
       "status_counts": {
         "closed": 716,
         "pending": 481,
-        "open": 3120,
-        "data_error": 8
+        "open": 3126,
+        "data_error": 2
       },
       "quality": "EXPLORATORY"
     },
@@ -425,7 +425,7 @@
       "closed": 585,
       "expired": 0,
       "pending": 403,
-      "open": 2592,
+      "open": 2598,
       "win_rate": 0.24273504273504273,
       "expectancy": -0.012614308887527575,
       "profit_factor": 0.6879731193724095,
@@ -437,8 +437,8 @@
       "status_counts": {
         "closed": 585,
         "pending": 403,
-        "open": 2592,
-        "data_error": 8
+        "open": 2598,
+        "data_error": 2
       },
       "quality": "EXPLORATORY"
     },
@@ -527,7 +527,7 @@
       "closed": 772,
       "expired": 0,
       "pending": 0,
-      "open": 2921,
+      "open": 2927,
       "win_rate": 0.3018134715025907,
       "expectancy": -0.004668217319594906,
       "profit_factor": 0.8759825884397051,
@@ -538,8 +538,8 @@
       ],
       "status_counts": {
         "closed": 772,
-        "open": 2921,
-        "data_error": 7
+        "open": 2927,
+        "data_error": 1
       },
       "quality": "EXPLORATORY"
     },
@@ -628,7 +628,7 @@
       "closed": 710,
       "expired": 0,
       "pending": 0,
-      "open": 2636,
+      "open": 2642,
       "win_rate": 0.2971830985915493,
       "expectancy": -0.005830457231110362,
       "profit_factor": 0.8462645954335791,
@@ -639,8 +639,8 @@
       ],
       "status_counts": {
         "closed": 710,
-        "open": 2636,
-        "data_error": 7
+        "open": 2642,
+        "data_error": 1
       },
       "quality": "EXPLORATORY"
     },
@@ -31474,7 +31474,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-18:1433",
@@ -31492,7 +31493,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-08:1518",
@@ -35158,8 +35160,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-09:2002",
@@ -35177,8 +35178,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-10:2002",
@@ -35196,8 +35196,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-11:2002",
@@ -35215,8 +35214,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-15:2002",
@@ -35234,8 +35232,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-16:2002",
@@ -35253,8 +35250,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-17:2002",
@@ -35272,8 +35268,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-18:2002",
@@ -35291,8 +35286,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-08:2004",
