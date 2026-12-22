@@ -32,12 +32,18 @@ jobs:
           python-version: '3.11'
       - run: pip install exchange-calendars
       - run: python -m unittest -v test_credit_risk_daily
+      - id: prerequisites
+        name: Wait for matching source session
+        run: python screening_stage_guard.py credit
       - run: python credit_risk_daily.py --output data/credit_risk/latest.json
+        if: steps.prerequisites.outputs.ready == 'true'
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: credit-risk
           path: data/credit_risk/latest.json
       - name: Publish risk review
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions

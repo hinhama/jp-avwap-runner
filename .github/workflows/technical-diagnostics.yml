@@ -50,6 +50,8 @@ on:
       - test_pattern_scorecard.py
       - technical_market_diagnostics.py
       - test_technical_market_diagnostics.py
+      - screening_stage_guard.py
+      - test_screening_stage_guard.py
       - .github/workflows/technical-diagnostics.yml
 permissions:
   contents: write
@@ -71,7 +73,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_close_momentum test_nikkei_history test_shared_price_history test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum test_financial_shared test_kabuoji_quality
+        run: python -m unittest -v test_close_momentum test_nikkei_history test_shared_price_history test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum test_financial_shared test_kabuoji_quality test_screening_stage_guard
       - id: universe
         name: Pin AVWAP universe revision
         run: |
@@ -81,8 +83,11 @@ jobs:
           base=https://raw.githubusercontent.com/hinhama/jp-avwap-data/$rev/data
           curl -fsSL --retry 3 "$base/avwap_index.json" -o avwap_index.json
           curl -fsSL --retry 3 "$base/avwap_market_latest.csv" -o universe.csv
+      - id: prerequisites
+        name: Check same-session AVWAP, financial and TDnet publications
+        run: python screening_stage_guard.py technical --avwap avwap_index.json
       - name: Verify financial snapshot after EP completion
-        if: github.event_name == 'workflow_run'
+        if: steps.prerequisites.outputs.ready == 'true' && github.event_name == 'workflow_run'
         run: |
           python - <<'PY'
           import json
@@ -93,6 +98,7 @@ jobs:
           print('Financial snapshot:',fin['asof'],len(load('data/shared_financial',fin['asof'])))
           PY
       - name: Retrieve latest successful AVWAP shard histories
+        if: steps.prerequisites.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -102,6 +108,7 @@ jobs:
             gh run download "$run" --pattern 'market-result-*' --dir shared_price_artifacts || echo 'Shared history unavailable; direct retrieval fallback'
           fi
       - name: Retrieve Nikkei probe history
+        if: steps.prerequisites.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -112,17 +119,18 @@ jobs:
           fi
       - id: collector
         name: Run diagnostics
+        if: steps.prerequisites.outputs.ready == 'true'
         env:
           LIMIT: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[full-technical-repair]') && '40' || github.event.inputs.limit || '0' }}
         run: python technical_market_diagnostics.py universe.csv avwap_index.json technical_results --limit "$LIMIT"
       - uses: actions/upload-artifact@v5
-        if: always()
+        if: always() && steps.prerequisites.outputs.ready == 'true'
         with:
           name: technical-market-diagnostics
           path: technical_results/
       - id: publish
         name: Publish full diagnostic snapshot only
-        if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[full-technical-repair]'))
+        if: steps.prerequisites.outputs.ready == 'true' && github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[full-technical-repair]'))
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -161,7 +169,7 @@ jobs:
           done
           exit 1
       - name: Record execution receipt
-        if: always() && github.ref == 'refs/heads/main'
+        if: always() && (steps.prerequisites.outputs.ready == 'true' || steps.prerequisites.outcome == 'failure' || steps.tests.outcome == 'failure' || steps.universe.outcome == 'failure') && github.ref == 'refs/heads/main'
         env:
           TESTS: ${{ steps.tests.outcome }}
           UNIVERSE: ${{ steps.universe.outcome }}

@@ -30,7 +30,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest -v test_candidate_avwap_audit
+      - id: prerequisites
+        name: Wait for matching source session
+        run: python screening_stage_guard.py audit
       - name: Calculate and publish consistent evidence
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions
@@ -55,6 +59,7 @@ jobs:
           done
           exit 1
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: candidate-avwap-audit
           path: data/candidate_avwap_audit/latest.json

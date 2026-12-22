@@ -43,4 +43,16 @@ class ForwardTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"pass count mismatch"):
                 run_cycle("unused",now)
             advance.assert_not_called()
+    def test_old_multi_waits_without_freezing_previous_day(self):
+        now=datetime(2026,12,11,6,49,tzinfo=ZoneInfo("Asia/Tokyo"))
+        with TemporaryDirectory() as root:
+            p=Path(root)/"multi_screen/latest.json"
+            p.parent.mkdir(parents=True)
+            p.write_text(json.dumps(dict(asof="2026-12-09",regime="B")))
+            prior={"signal_count":2,"status_counts":{"pending":2},"results":[]}
+            with patch("operational_forward.forward",return_value=prior):
+                x=run_cycle(root,now)
+            self.assertEqual(x["capture_status"]["status"],"DEFERRED_SOURCE")
+            self.assertFalse((Path(root)/"forward/snapshots/2026-12-10.json").exists())
+
 if __name__=="__main__": unittest.main()

@@ -77,7 +77,7 @@ def collect(root, asof):
             status("EP", "UNAVAILABLE", reason=str(e))
     else:
         status("EP", "STALE_OR_INCOMPLETE")
-    if valid("dividend") and tech:
+    if valid("dividend") and statuses["technical"]["state"] == "READY":
         try:
             idx = read(root, "dividend_diagnostics/index.json")
             # Published dividend parts contain watch rows only, 50 per part.
@@ -232,12 +232,19 @@ def main():
     p.add_argument("--root", default="data")
     p.add_argument("--asof")
     p.add_argument("--output", required=True)
+    p.add_argument("--require-complete", action="store_true", help="Reject incomplete production aggregate")
     a = p.parse_args()
     result = collect(a.root, a.asof or expected_session(datetime.now(JST)))
     path = Path(a.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k not in ("rows","top10")}, ensure_ascii=False))
+    if a.require_complete:
+        states = {k: v["state"] for k, v in result["sources"].items()}
+        required = dict(technical="READY", EP="READY", dividend="READY",
+                        dividend_operational="READY", analyst="PARTIAL_HISTORY")
+        if states != required:
+            raise SystemExit("incomplete source evidence; do not publish")
     if result["sources"]["technical"]["state"] != "READY":
         raise SystemExit("technical snapshot unavailable; do not publish")
 

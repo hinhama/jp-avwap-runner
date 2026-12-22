@@ -13,6 +13,8 @@ on:
       - multi_screen_daily.py
       - analyst_operational.py
       - test_multi_screen_daily.py
+      - screening_stage_guard.py
+      - test_screening_stage_guard.py
       - .github/workflows/multi-screen-daily.yml
 permissions:
   contents: write
@@ -39,14 +41,20 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install exchange-calendars
-      - run: python -m unittest -v test_multi_screen_daily test_screening_readiness_manifest
-      - run: python multi_screen_daily.py --output overlap/latest.json
+      - run: python -m unittest -v test_multi_screen_daily test_screening_readiness_manifest test_screening_stage_guard
+      - id: prerequisites
+        name: Check all same-session source publications
+        run: python screening_stage_guard.py multi
+      - run: python multi_screen_daily.py --require-complete --output overlap/latest.json
+        if: steps.prerequisites.outputs.ready == 'true'
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: multi-screen-daily
           path: overlap/latest.json
           retention-days: 90
       - name: Publish evidence, never trading permission
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions

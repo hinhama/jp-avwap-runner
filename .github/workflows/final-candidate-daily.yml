@@ -31,12 +31,18 @@ jobs:
           python-version: '3.11'
       - run: pip install exchange-calendars
       - run: python -m unittest -v test_final_candidate_daily
+      - id: prerequisites
+        name: Wait for matching source session
+        run: python screening_stage_guard.py final
       - run: python final_candidate_daily.py --output final/latest.json
+        if: steps.prerequisites.outputs.ready == 'true'
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: final-candidate-daily
           path: final/latest.json
       - name: Publish review candidates
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions

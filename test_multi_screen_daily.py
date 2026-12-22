@@ -135,5 +135,17 @@ class MultiScreenTest(unittest.TestCase):
         r=self.run_collect()
         self.assertEqual(r["sources"]["technical"]["state"],"UNAVAILABLE")
         self.assertFalse(r["buy_permission"])
+    def test_zero_technical_watch_is_not_missing_dividend_source(self):
+        self.put("technical_diagnostics/index.json",dict(parts=[],universe=3,usable=3,watch_count=0))
+        self.sources["dividend"]["valid"]=True
+        self.put("dividend_diagnostics/index.json",dict(watch_count=0))
+        self.put("dividend_operational/latest.json",dict(asof=DAY,rule_version="HIGH_DIVIDEND_PROXY_V1",
+            quality="FULL_UNIVERSE_CANDIDATE_PROXY",universe=3,attempted=3,official_pass_count=None,
+            counts={"FAIL":3},operational_pass_count=0,candidates=[]))
+        r=self.run_collect()
+        self.assertEqual(r["sources"]["technical"]["state"],"READY")
+        self.assertEqual(r["sources"]["dividend"]["state"],"READY")
+        self.assertEqual(r["sources"]["dividend_operational"]["state"],"READY")
+
 if __name__ == "__main__":
     unittest.main()

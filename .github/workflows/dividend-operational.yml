@@ -11,6 +11,8 @@ on:
     paths:
       - dividend_operational.py
       - test_dividend_operational.py
+      - screening_stage_guard.py
+      - test_screening_stage_guard.py
       - .github/workflows/dividend-operational.yml
 permissions:
   contents: write
@@ -37,8 +39,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas exchange-calendars
-      - run: python -m unittest -v test_dividend_operational
+      - run: python -m unittest -v test_dividend_operational test_screening_stage_guard
+      - id: prerequisites
+        name: Check same-session technical, financial and dividend publications
+        run: python screening_stage_guard.py dividend
       - name: Retrieve published full dividend artifact
+        if: steps.prerequisites.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -63,12 +69,15 @@ jobs:
           )
           gh run download "$run" --name dividend-history-diagnostics --dir dividend_full
       - run: python dividend_operational.py --full dividend_full --output dividend_proxy/latest.json
+        if: steps.prerequisites.outputs.ready == 'true'
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: high-dividend-operational
           path: dividend_proxy/latest.json
           retention-days: 90
       - name: Publish operational proxy only
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions

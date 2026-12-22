@@ -32,7 +32,11 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - run: python -m unittest -v test_execution_review test_final_candidate_daily
+      - id: prerequisites
+        name: Wait for matching source session
+        run: python screening_stage_guard.py execution
       - name: Publish review
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions
@@ -63,6 +67,7 @@ jobs:
           echo 'Could not publish a consistent input/output revision' >&2
           exit 1
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: execution-review
           path: data/execution_review/latest.json

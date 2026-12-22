@@ -35,7 +35,12 @@ def capture(root,now):
         old=read(target)
         if old["asof"]!=asof or old["version"]!=VERSION: raise ValueError("existing cohort mismatch")
         return old
-    m=read(root/"multi_screen/latest.json")
+    try:
+        m=read(root/"multi_screen/latest.json")
+    except FileNotFoundError as exc:
+        raise CaptureDeferred("waiting for multi-screen publication") from exc
+    if date.fromisoformat(m["asof"]) < date.fromisoformat(asof):
+        raise CaptureDeferred("waiting for same-session multi-screen publication")
     if m["asof"]!=asof or m["regime"] not in ("A","B","C"):
         raise ValueError("stale or missing market regime")
     for k in ("technical","EP"):
@@ -46,6 +51,8 @@ def capture(root,now):
     tech=read(root/"technical_diagnostics/index.json")
     ep=read(root/"ep_formal/daily_index.json")
     div=read(root/"dividend_operational/latest.json")
+    if any(date.fromisoformat(x["asof"]) < date.fromisoformat(asof) for x in (tech,ep,div)):
+        raise CaptureDeferred("waiting for same-session supporting inputs")
     if any(x["asof"]!=asof for x in (tech,ep,div)): raise ValueError("source date mismatch")
     if tech["coverage"]!="FULL_ATTEMPT" or tech["attempted"]!=tech["universe"] or tech.get("provider_outage"):
         raise ValueError("incomplete technical scan")
