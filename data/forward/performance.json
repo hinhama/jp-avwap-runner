@@ -33806,8 +33806,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-09:1941",
@@ -33825,8 +33824,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-10:1941",
@@ -33844,8 +33842,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-11:1941",
@@ -33863,8 +33860,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-15:1941",
@@ -33882,8 +33878,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-16:1941",
@@ -33901,8 +33896,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-17:1941",
@@ -33920,8 +33914,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-18:1941",
@@ -33939,8 +33932,7 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "data_error",
-      "reason": "missing split metadata"
+      "status": "open"
     },
     {
       "id": "2026-12-08:1942",
@@ -35166,7 +35158,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-09:2002",
@@ -35184,7 +35177,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-10:2002",
@@ -35202,7 +35196,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-11:2002",
@@ -35220,7 +35215,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-15:2002",
@@ -35238,7 +35234,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-16:2002",
@@ -35256,7 +35253,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-17:2002",
@@ -35274,7 +35272,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-18:2002",
@@ -35292,7 +35291,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-08:2004",
