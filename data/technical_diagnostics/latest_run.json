@@ -1,12 +1,12 @@
 {
-  "run_id": "50931732269",
-  "sha": "f4fb06978bd489e2fb60ed9cc3b7ab4d5b134ab4",
-  "event": "workflow_dispatch",
-  "recorded_at": "2026-12-22T00:15:13.974012+00:00",
+  "run_id": "51154791100",
+  "sha": "aeb7ed0c5fe7187e36bd2ab348145d9ba9daee2c",
+  "event": "schedule",
+  "recorded_at": "2026-12-22T20:03:28.263425+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "success",
+  "publish": "failure",
   "summary": {
     "asof": "2026-12-21",
     "quality": "DIAGNOSTIC_ONLY",
@@ -25,43 +25,42 @@
     },
     "market": {
       "asof": "2026-12-21",
-      "close": 61438.76,
+      "close": 61438.76171875,
       "ma": {
-        "5": 59583.678,
-        "25": 59235.17399999999,
-        "75": 62895.87346666665,
-        "200": 62640.01914999999
+        "5": 59583.67890625,
+        "25": 59235.17390625,
+        "75": 62895.873385416664,
+        "200": 62640.01904296875
       },
       "slope5": {
-        "5": 0.008424547133118354,
-        "25": -0.003047644188727716,
-        "75": -0.00679358387364426,
-        "200": 0.0008449667797623128
+        "5": 0.008424584871513652,
+        "25": -0.003047640418234576,
+        "75": -0.006793581856510134,
+        "200": 0.000844967293426313
       },
       "raw_grade": "B",
-      "prior20_high": 61609.9,
-      "prior20_low": 56436.65,
+      "prior20_high": 61609.8984375,
+      "prior20_low": 56436.6484375,
       "official_grade": null,
       "quality": "PRICE_ONLY_NO_HYSTERESIS",
-      "history_request": "FRED_NIKKEI225_CLOSE_ONLY",
+      "history_request": "period_2y",
       "momentum": {
-        "rsi14": 55.871176722374976,
-        "macd": -290.7471385595418,
-        "macd_signal": -624.7167294205789,
-        "macd_hist": 333.9695908610371,
+        "rsi14": 55.87118380650917,
+        "macd": -290.7468503881464,
+        "macd_signal": -624.7167027481875,
+        "macd_hist": 333.96985236004105,
         "divergence": {
           "long": {
-            "rsi": null,
-            "macd": null
+            "rsi": false,
+            "macd": false
           },
           "short": {
-            "rsi": null,
-            "macd": null
+            "rsi": false,
+            "macd": false
           }
         },
-        "quality": "CLOSE_ONLY",
-        "decision": "diagnostic_only",
-        "ohlc_unavailable_reason": "\"['High', 'Low'] not in index\""
+        "quality": "OHLC",
+        "decision": "diagnostic_only"
       },
       "hysteresis": {
         "asof": "2026-12-21",
@@ -142,8 +141,8 @@
         ]
       }
     },
-    "tdnet_run_id": "50916066626",
-    "tdnet_event_verified": 186,
+    "tdnet_run_id": "51137346191",
+    "tdnet_event_verified": 153,
     "avwap_history_usable": 2301,
     "avwap_position_usable": 3569,
     "relative_strength_usable": 3638,
@@ -189,11 +188,10 @@
     "fujiko_operational_timing": {
       "WATCH_A": 187,
       "WATCH_SETUP": 210,
-      "WATCH_FRESHNESS": 2,
-      "REVIEW_ENTRY": 4
+      "WATCH_FRESHNESS": 6
     },
     "fujiko_usable": 3626,
-    "fujiko_fresh": 33,
+    "fujiko_fresh": 0,
     "fujiko_watch": 38,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
