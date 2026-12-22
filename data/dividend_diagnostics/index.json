@@ -14,12 +14,15 @@
   "failure_reasons": {
     "stale close": 6,
     "no complete annual yield window": 48,
-    "short price history": 57
+    "short price history": 55,
+    "missing price/distribution fields": 2
   },
   "provider_outage": false,
-  "market_overlay_error": "technical snapshot stale or incomplete",
+  "market_overlay_error": null,
   "market_overlay_counts": {
-    "HOLD_MISSING_REGIME": 3689
+    "HOLD_MISSING_AVWAP": 3405,
+    "DEFER_NEW_BUY_WEAK_AVWAP": 178,
+    "WATCH_CONFIRMATION_REQUIRED": 106
   },
   "candidate_source_coverage": {
     "tdnet": "FULL_ELIGIBLE_ATTEMPT",
@@ -46,9 +49,8 @@
       "policy_candidate": 938
     },
     "missing_counts": {
-      "aligned_avwap": 3689,
+      "aligned_avwap": 3405,
       "formal_rule_and_market_gate_validation": 3689,
-      "same_session_regime": 3689,
       "verified_current_company_disclosure": 3689,
       "verified_dividend_safety": 3689,
       "verified_latest_ordinary_dps": 3689,
@@ -61,7 +63,7 @@
   "history_saved": 3578,
   "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
   "observed_batch_last_dates": {
-    "2026-12-21": 3683,
+    "2026-12-21": 3681,
     "2026-12-15": 1,
     "2026-12-10": 3,
     "2026-12-16": 1,
