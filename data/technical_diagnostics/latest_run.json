@@ -1,12 +1,12 @@
 {
-  "run_id": "51264449154",
-  "sha": "131432a2b2a3bc6952c8b9d2697b8c119942810c",
-  "event": "workflow_dispatch",
-  "recorded_at": "2026-12-23T06:24:35.723486+00:00",
+  "run_id": "51420412653",
+  "sha": "488bcd09a0a71715f20ed6037ec3f33fa973540e",
+  "event": "schedule",
+  "recorded_at": "2026-12-23T19:40:34.604702+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "success",
+  "publish": "failure",
   "summary": {
     "asof": "2026-12-22",
     "quality": "DIAGNOSTIC_ONLY",
@@ -45,10 +45,10 @@
       "quality": "PRICE_ONLY_NO_HYSTERESIS",
       "history_request": "same_session_probe_artifact",
       "momentum": {
-        "rsi14": 54.03446642457861,
-        "macd": -159.26399204201152,
-        "macd_signal": -531.626181900702,
-        "macd_hist": 372.3621898586905,
+        "rsi14": 54.03446642184414,
+        "macd": -159.26399218902225,
+        "macd_signal": -531.6261821168965,
+        "macd_hist": 372.3621899278743,
         "divergence": {
           "long": {
             "rsi": null,
@@ -142,8 +142,8 @@
         ]
       }
     },
-    "tdnet_run_id": "51233201151",
-    "tdnet_event_verified": 189,
+    "tdnet_run_id": "51406835270",
+    "tdnet_event_verified": 188,
     "avwap_history_usable": 2729,
     "avwap_position_usable": 3616,
     "relative_strength_usable": 3355,
@@ -193,11 +193,11 @@
     },
     "fujiko_operational_timing": {
       "WATCH_A": 191,
-      "REVIEW_ENTRY": 14,
+      "WATCH_FRESHNESS": 14,
       "WATCH_SETUP": 236
     },
     "fujiko_usable": 3620,
-    "fujiko_fresh": 44,
+    "fujiko_fresh": 0,
     "fujiko_watch": 46,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
