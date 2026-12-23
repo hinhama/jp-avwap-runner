@@ -1,24 +1,24 @@
 {
-  "asof": "2026-12-22",
+  "asof": "2026-12-23",
   "quality": "NOTIFICATION_RESEARCH_READINESS_ONLY",
   "sources": {
     "technical": {
-      "asof": "2026-12-21",
+      "asof": "2026-12-22",
       "universe": 3689,
       "valid": false
     },
     "dividend": {
       "asof": "2026-12-22",
       "universe": 3689,
-      "valid": true
+      "valid": false
     },
     "financial": {
-      "asof": "2026-12-21",
+      "asof": "2026-12-22",
       "universe": 3689,
       "valid": false
     },
     "analyst": {
-      "asof": "2026-12-21",
+      "asof": "2026-12-22",
       "universe": 3689,
       "valid": false
     }
