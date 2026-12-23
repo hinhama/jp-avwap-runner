@@ -1,5 +1,4 @@
 name: JPX AVWAP full-market daily
-run-name: JPX AVWAP full-market daily | scope=${{ github.event_name == 'workflow_dispatch' && inputs.limit || '0' }}
 
 on:
   schedule:
