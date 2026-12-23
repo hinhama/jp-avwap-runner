@@ -6,7 +6,7 @@ on:
     - cron: '23,53 0-3 * * 2-6'
   push:
     branches: [main]
-    paths: [daily_pipeline_recovery.py, test_daily_pipeline_recovery.py, .github/workflows/daily-pipeline-recovery.yml]
+    paths: [daily_pipeline_recovery.py, test_daily_pipeline_recovery.py, avwap_retry_policy.py, test_avwap_retry_policy.py, .github/workflows/daily-pipeline-recovery.yml]
   workflow_run:
     workflows:
       - JPX AVWAP full-market daily
@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install exchange-calendars
-      - run: python -m unittest -v test_daily_pipeline_recovery test_publish_avwap_chunks
+      - run: python -m unittest -v test_daily_pipeline_recovery test_avwap_retry_policy test_publish_avwap_chunks
       - name: Recover and validate daily publications
         env:
           GH_TOKEN: ${{ github.token }}

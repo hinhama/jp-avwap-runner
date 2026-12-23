@@ -1,9 +1,10 @@
 """Recover a missed daily chain without changing signal or freshness rules."""
-import csv,io,json,subprocess,os,hashlib
+import base64,csv,io,json,subprocess,os,hashlib
 from datetime import datetime,time
 from pathlib import Path
 from urllib.request import urlopen
 from screening_readiness_manifest import expected_session,JST
+from avwap_retry_policy import retry_candidate,reusable_failed_run
 
 def cmd(*args):
     return subprocess.check_output(args,text=True,stderr=None).strip()
@@ -77,7 +78,7 @@ def portfolio_ok(day):
     x=read("forward_portfolio/latest.json");f=read("forward/performance.json")
     return forward_ok(day) and x.get("cohorts")==f.get("cohorts") and x.get("price_cutoff")==f.get("price_cutoff") and x.get("version")=="OPERATIONAL_PORTFOLIO_V1"
 def runs(workflow):
-    return json.loads(cmd("gh","run","list","--workflow",workflow,"--branch","main","--limit","30","--json","databaseId,status,conclusion,createdAt,event"))
+    return json.loads(cmd("gh","run","list","--workflow",workflow,"--branch","main","--limit","30","--json","databaseId,status,conclusion,createdAt,event,displayTitle"))
 def dispatch(workflow,inputs):
     subprocess.run(["gh","workflow","run",workflow,"--ref","main",*inputs],check=True)
     print("Dispatched",workflow,flush=True)
@@ -94,13 +95,43 @@ def check_stage(workflow,ready,day,inputs=()):
         dispatch(workflow,inputs);action="DISPATCHED"
     print(workflow,action,flush=True)
     return action=="READY"
+def inspect_avwap_retry(run_id):
+    repo=os.environ["GITHUB_REPOSITORY"]
+    root=f"repos/{repo}"
+    detail=json.loads(cmd("gh","api",f"{root}/actions/runs/{run_id}"))
+    jobs=json.loads(cmd("gh","api",f"{root}/actions/runs/{run_id}/jobs?per_page=100"))["jobs"]
+    source=json.loads(cmd("gh","api",f"{root}/contents/.github/workflows/market_avwap.yml?ref={detail['head_sha']}"))
+    workflow=base64.b64decode(source["content"]).decode("utf-8")
+    return reusable_failed_run(detail,jobs,workflow)
+def check_market_stage(day):
+    workflow="market_avwap.yml"
+    history=runs(workflow)
+    action=launch_decision(history,False,day)
+    if action!="DISPATCH":
+        print(workflow,action,flush=True);return False
+    candidate=retry_candidate(history,day)
+    if candidate is not None:
+        try: compatible=inspect_avwap_retry(candidate)
+        except (subprocess.CalledProcessError,KeyError,ValueError,OSError):
+            compatible=False
+        if compatible:
+            # GitHub reruns unsuccessful jobs and their dependents on fresh
+            # runners. Successful shards from the same run remain available.
+            # The original merge/publication date and 95% gates still apply.
+            subprocess.run(["gh","run","rerun",str(candidate),"--failed"],check=True)
+            print(workflow,"FAILED_JOBS_RERUN",candidate,flush=True)
+            return False
+    # Older workflows, pilot runs and non-reusable failures need a new run.
+    dispatch(workflow,("-f","limit=0"))
+    print(workflow,"DISPATCHED",flush=True)
+    return False
 def tick(day):
     """One bounded reconciliation pass; no long wait or reliance on event-chain depth."""
     sync()
     public=public_state(day)
     print("Public AVWAP",public,day,flush=True)
     if public!="READY":
-        if public=="MISSING":check_stage("market_avwap.yml",False,day,("-f","limit=0"))
+        if public=="MISSING":check_market_stage(day)
         return False
     # Independent producers may run concurrently. Dependent stages only see published current inputs.
     td=check_stage("tdnet-verify-full.yml",td_ok(day),day)

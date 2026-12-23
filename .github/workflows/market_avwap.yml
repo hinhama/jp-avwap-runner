@@ -1,4 +1,5 @@
 name: JPX AVWAP full-market daily
+run-name: JPX AVWAP full-market daily | scope=${{ github.event_name == 'workflow_dispatch' && inputs.limit || '0' }}
 
 on:
   schedule:
@@ -130,6 +131,8 @@ jobs:
         with:
           name: market-result-${{ matrix.shard }}
           path: market_results/shard_${{ matrix.shard }}/
+          # selective-recovery-v1: replace only the rerun shard's old artifact.
+          overwrite: true
           if-no-files-found: warn
           retention-days: 3
 
@@ -201,6 +204,7 @@ jobs:
         with:
           name: JPX-AVWAP-market-results
           path: market_merged/
+          overwrite: true
           retention-days: 14
 
   publish:
