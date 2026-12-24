@@ -1,18 +1,162 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-24",
-  "observed_at": "2026-12-25T08:13:46.284337+09:00",
+  "observed_at": "2026-12-25T08:52:40.251409+09:00",
   "regime": "B",
-  "attempted": 0,
-  "raw_usable": 0,
+  "attempted": 2,
+  "raw_usable": 2,
   "raw_plan_count": 0,
-  "raw_intake_counts": {},
+  "raw_intake_counts": {
+    "BATCH": 2
+  },
   "raw_retry_attempted": 0,
-  "earnings_counts": {},
-  "timing_counts": {},
-  "top5": [],
+  "earnings_counts": {
+    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 2
+  },
+  "timing_counts": {
+    "WATCH_RAW_PRICE": 2
+  },
+  "top5": [
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "rank_score": 34,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1235.5,
+      "raw_features": {
+        "close": 1235.5,
+        "atr14": 28.285714285714285,
+        "prior10_low": 1209.5,
+        "prior20_high": 1292.0,
+        "ma": {
+          "25": 1236.18
+        },
+        "turnover20": 1804355025.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 32
+      },
+      "timing": "WATCH_RAW_PRICE",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "rank_score": 34,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1516.5,
+      "raw_features": {
+        "close": 1516.5,
+        "atr14": 31.321428571428573,
+        "prior10_low": 1484.0,
+        "prior20_high": 1582.5,
+        "ma": {
+          "25": 1510.02
+        },
+        "turnover20": 1377797377.5,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 26
+      },
+      "timing": "WATCH_RAW_PRICE",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    }
+  ],
   "planned_top5": [],
-  "rows": [],
+  "rows": [
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "rank_score": 34,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1235.5,
+      "raw_features": {
+        "close": 1235.5,
+        "atr14": 28.285714285714285,
+        "prior10_low": 1209.5,
+        "prior20_high": 1292.0,
+        "ma": {
+          "25": 1236.18
+        },
+        "turnover20": 1804355025.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "support_or_overheat",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 32
+      },
+      "timing": "WATCH_RAW_PRICE",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "rank_score": 34,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1516.5,
+      "raw_features": {
+        "close": 1516.5,
+        "atr14": 31.321428571428573,
+        "prior10_low": 1484.0,
+        "prior20_high": 1582.5,
+        "ma": {
+          "25": 1510.02
+        },
+        "turnover20": 1377797377.5,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-03"
+        ],
+        "sessions_to_earliest": 26
+      },
+      "timing": "WATCH_RAW_PRICE",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    }
+  ],
   "buy_permission": false,
   "limitations": [
     "Raw OHLC vendor-aligned, not broker-confirmed prices or tick-rounded orders.",
