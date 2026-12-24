@@ -1,24 +1,24 @@
 {
-  "asof": "2026-12-22",
-  "expected_asof": "2026-12-22",
+  "asof": "2026-12-23",
+  "expected_asof": "2026-12-23",
   "fresh": true,
   "rule_version": "EP_HUNTER_V1",
   "quality": "DAILY_ANNUAL_SCREEN_AND_FORMAL_STATUS",
   "coverage": "FULL_UNIVERSE_ATTEMPT",
   "operational_rule_version": "EP_HUNTER_V2_ANNUAL",
   "operational_counts": {
-    "FAIL": 2394,
-    "NOT_EVALUABLE": 1012,
-    "PASS": 113,
+    "FAIL": 2393,
+    "NOT_EVALUABLE": 1011,
+    "PASS": 115,
     "EXCLUDED_FINANCIAL": 170
   },
   "operational_grade_counts": {
-    "S": 37,
-    "A": 76
+    "S": 38,
+    "A": 77
   },
-  "operational_confirmed_pass_count": 113,
-  "operational_not_evaluable": 1012,
-  "operational_evaluated": 2507,
+  "operational_confirmed_pass_count": 115,
+  "operational_not_evaluable": 1011,
+  "operational_evaluated": 2508,
   "operational_excluded": 170,
   "annual_source_holds": {
     "ANNUAL_SOURCE_PERIOD_BEHIND": 1
@@ -27,13 +27,13 @@
   "attempted": 3689,
   "market_regime": "B",
   "annual_counts": {
-    "FAIL": 2394,
-    "NOT_EVALUABLE": 1012,
-    "PASS": 113,
+    "FAIL": 2393,
+    "NOT_EVALUABLE": 1011,
+    "PASS": 115,
     "EXCLUDED_FINANCIAL": 170
   },
   "annual_model": "3 annual EP periods; fixed tax30%, WACC6%/8%; CF3 positive via original base_pass; annual-only numerical grade",
-  "annual_candidates": 113,
+  "annual_candidates": 115,
   "strict_counts": {
     "NOT_EVALUABLE": 3689
   },
