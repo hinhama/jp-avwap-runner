@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-24",
   "regime": "B",
-  "input_count": 36,
-  "watch_count": 32,
+  "input_count": 39,
+  "watch_count": 35,
   "exclusions": {
     "overheat": 3,
     "missing_features": 1
@@ -151,11 +151,11 @@
       "price_verified": false
     },
     {
-      "code": "1961",
-      "name": "三機工業",
+      "code": "1860",
+      "name": "戸田建設",
       "methods": [
-        "EP",
-        "Fujiko4"
+        "Fujiko4",
+        "HighDividend"
       ],
       "operational_count": 2,
       "status": "WATCH",
@@ -169,10 +169,10 @@
         "avwap": 4,
         "plan": 0
       },
-      "close": 2865.0,
-      "turnover20": 1422525705.0,
-      "relative_strength20": 0.13569188896986528,
-      "rsi14": 64.8532744958843,
+      "close": 1550.5,
+      "turnover20": 1181852320.0,
+      "relative_strength20": 0.05888335433296743,
+      "rsi14": 65.26616748845747,
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
@@ -320,6 +320,38 @@
         "basis": "ATR_and_structural_support_proxy"
       },
       "plan_blocker": null,
+      "timing": "WATCH_AVWAP",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "1860",
+      "name": "戸田建設",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 54,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1550.5,
+      "turnover20": 1181852320.0,
+      "relative_strength20": 0.05888335433296743,
+      "rsi14": 65.26616748845747,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
       "timing": "WATCH_AVWAP",
       "price_basis": "AVWAP_ADJUSTED_RESEARCH",
       "price_verified": false
@@ -869,6 +901,38 @@
       "price_verified": false
     },
     {
+      "code": "4246",
+      "name": "ダイキョーニシカワ",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 38,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 10,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1069.0,
+      "turnover20": 172940020.0,
+      "relative_strength20": 0.02325210592925342,
+      "rsi14": 69.0563799279627,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
       "code": "6071",
       "name": "ＩＢＪ",
       "methods": [
@@ -1147,6 +1211,38 @@
       "turnover20": 414076025.0,
       "relative_strength20": -0.0011904043433426104,
       "rsi14": 57.2208356465581,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "3817",
+      "name": "ＳＲＡホールディングス",
+      "methods": [
+        "Fujiko4",
+        "HighDividend"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 28,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 0,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 5160.0,
+      "turnover20": 119786025.0,
+      "relative_strength20": -0.0020947985922243895,
+      "rsi14": 65.87927652561234,
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
