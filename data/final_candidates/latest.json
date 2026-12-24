@@ -2,14 +2,145 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-24",
   "regime": "B",
-  "input_count": 1,
-  "watch_count": 0,
+  "input_count": 4,
+  "watch_count": 2,
   "exclusions": {
-    "overheat": 1
+    "overheat": 1,
+    "missing_features": 1
   },
   "review_ready_count": 0,
-  "top5": [],
-  "rows": [],
+  "top5": [
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 34,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 0,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1235.5,
+      "turnover20": 1804355025.0,
+      "relative_strength20": -0.07059231423253676,
+      "rsi14": 52.00706544023684,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 34,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 0,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1516.5,
+      "turnover20": 1377797377.5,
+      "relative_strength20": -0.035509946275581794,
+      "rsi14": 49.68674771207648,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    }
+  ],
+  "rows": [
+    {
+      "code": "2264",
+      "name": "森永乳業",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 34,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 0,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1235.5,
+      "turnover20": 1804355025.0,
+      "relative_strength20": -0.07059231423253676,
+      "rsi14": 52.00706544023684,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "support_or_overheat",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    },
+    {
+      "code": "3941",
+      "name": "レンゴー",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 34,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 0,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1516.5,
+      "turnover20": 1377797377.5,
+      "relative_strength20": -0.035509946275581794,
+      "rsi14": 49.68674771207648,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "AVWAP_ADJUSTED_RESEARCH",
+      "price_verified": false
+    }
+  ],
   "excluded": [
     {
       "code": "3628",
@@ -23,6 +154,19 @@
       "score": null,
       "buy_permission": false,
       "reason": "overheat"
+    },
+    {
+      "code": "642A",
+      "name": "キューデンホールディングス",
+      "methods": [
+        "AnalystHunter",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "EXCLUDED",
+      "score": null,
+      "buy_permission": false,
+      "reason": "missing_features"
     }
   ],
   "buy_permission": false,
