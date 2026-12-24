@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '25 22 * * 0-4'
+    # 06:37 JST backup; after the conservative US close cutoff even in winter.
+    - cron: '37 21 * * 0-4'
   push:
     branches: [main]
     paths:

@@ -670,6 +670,7 @@ def main():
     report=collect(datetime.now(JP),evidence,a.sp500_evidence_dir)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+    print("Macro probe metadata",json.dumps({"kind":report["kind"],"observed_at":report["observed_at"]},allow_nan=False))
     for k,v in report["sources"].items():
         print("Macro probe",k,json.dumps(v,allow_nan=False))
     print("Forced C diagnostic",json.dumps(report["forced_c_diagnostic"],allow_nan=False))

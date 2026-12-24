@@ -9,8 +9,13 @@ on:
       - 'research/bottom_hunter_v1.py'
   schedule:
     - cron: '15 22 * * 0-4'
+    # 05:37 JST backup: only strictly prior JP/US sessions enter the diagnostic.
+    - cron: '37 20 * * 0-4'
 permissions:
   contents: read
+concurrency:
+  group: bottom-hunter-daily
+  cancel-in-progress: false
 jobs:
   diagnostic:
     runs-on: ubuntu-latest
@@ -33,3 +38,5 @@ jobs:
         with:
           name: bottom-hunter-daily
           path: bottom_hunter_daily.json
+          if-no-files-found: error
+          retention-days: 14
