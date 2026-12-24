@@ -28,8 +28,9 @@
       "note": "Stored same-session aligned target observations only; absence is unknown."
     },
     "dividend_operational": {
-      "state": "UNAVAILABLE",
-      "reason": "dividend operational snapshot mismatch"
+      "state": "READY",
+      "asof": "2026-12-24",
+      "rows": 11
     }
   },
   "universe": 3689,
@@ -437,12 +438,12 @@
       }
     ]
   },
-  "overlap_count": 381,
+  "overlap_count": 382,
   "method_counts": {
     "EP": 81,
-    "Fujiko4": 177,
+    "Fujiko4": 178,
     "Pattern-0": 215,
-    "HighDividend": 288,
+    "HighDividend": 289,
     "AnalystHunter": 24,
     "2W": 10
   },
@@ -1567,6 +1568,38 @@
       "buy_permission": false
     },
     {
+      "code": "1860",
+      "name": "戸田建設",
+      "close": 1550.5,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "WATCH_SETUP",
+          "rsr_proxy": 72.49861802100608
+        },
+        "HighDividend": {
+          "tier": "OPERATIONAL",
+          "label": "START_PROXY",
+          "forecast_total_yield": 0.038697194453402126,
+          "entry_start": 1613.211413400965,
+          "entry_strong": 1440.930967602902,
+          "timing": "WATCH_AVWAP",
+          "nopat_payout_proxy": 0.41632679578151055,
+          "fcf_coverage_proxy": 3.0676357669205525
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.05888335433296743,
+      "turnover20": 1181852320.0,
+      "buy_permission": false
+    },
+    {
       "code": "6071",
       "name": "ＩＢＪ",
       "close": 928.0,
@@ -1651,6 +1684,38 @@
       "buy_permission": false
     },
     {
+      "code": "4246",
+      "name": "ダイキョーニシカワ",
+      "close": 1069.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "WATCH_A",
+          "rsr_proxy": 85.24046434494196
+        },
+        "HighDividend": {
+          "tier": "OPERATIONAL",
+          "label": "START_PROXY",
+          "forecast_total_yield": 0.05425631431244153,
+          "entry_start": 1095.5758600866416,
+          "entry_strong": 976.2961410993867,
+          "timing": "WATCH_AVWAP",
+          "nopat_payout_proxy": 0.41144228760025936,
+          "fcf_coverage_proxy": 2.772945098447755
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.02325210592925342,
+      "turnover20": 172940020.0,
+      "buy_permission": false
+    },
+    {
       "code": "8060",
       "name": "キヤノンマーケティングジャパン",
       "close": 4463.0,
@@ -1732,6 +1797,38 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.0011904043433426104,
       "turnover20": 414076025.0,
+      "buy_permission": false
+    },
+    {
+      "code": "3817",
+      "name": "ＳＲＡホールディングス",
+      "close": 5160.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "A",
+          "sepa_count": 7,
+          "timing": "WATCH_A",
+          "rsr_proxy": 77.28026533996683
+        },
+        "HighDividend": {
+          "tier": "OPERATIONAL",
+          "label": "START_PROXY",
+          "forecast_total_yield": 0.04263565891472868,
+          "entry_start": 5287.280579439553,
+          "entry_strong": 4731.523022432113,
+          "timing": "WATCH_AVWAP",
+          "nopat_payout_proxy": 0.4574200814346357,
+          "fcf_coverage_proxy": 1.6738636363636363
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 2,
+      "research_count": 0,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.0020947985922243895,
+      "turnover20": 119786025.0,
       "buy_permission": false
     },
     {
@@ -3503,33 +3600,6 @@
       "buy_permission": false
     },
     {
-      "code": "1860",
-      "name": "戸田建設",
-      "close": 1550.5,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "WATCH_SETUP",
-          "rsr_proxy": 72.49861802100608
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.04385682038052241
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.05888335433296743,
-      "turnover20": 1181852320.0,
-      "buy_permission": false
-    },
-    {
       "code": "1812",
       "name": "鹿島建設",
       "close": 5068.0,
@@ -4067,33 +4137,6 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.023382801222340044,
       "turnover20": 274542800.0,
-      "buy_permission": false
-    },
-    {
-      "code": "4246",
-      "name": "ダイキョーニシカワ",
-      "close": 1069.0,
-      "evidence": {
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "A",
-          "sepa_count": 7,
-          "timing": "WATCH_A",
-          "rsr_proxy": 85.24046434494196
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.057998129092609915
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 1,
-      "research_count": 1,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.02325210592925342,
-      "turnover20": 172940020.0,
       "buy_permission": false
     },
     {
@@ -4978,6 +5021,42 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.034986232783553395,
       "turnover20": 180313670.0,
+      "buy_permission": false
+    },
+    {
+      "code": "9247",
+      "name": "ＴＲＥホールディングス",
+      "close": 1353.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.718446601941748
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "OPERATIONAL",
+          "label": "STRONG_PROXY",
+          "forecast_total_yield": 0.03695491500369549,
+          "entry_start": 1698.3927796409207,
+          "entry_strong": 1435.0,
+          "timing": "WATCH_AVWAP",
+          "nopat_payout_proxy": 0.142364686394771,
+          "fcf_coverage_proxy": 5.371069182389937
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.037177471335762435,
+      "turnover20": 349547605.0,
       "buy_permission": false
     },
     {
@@ -8812,37 +8891,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.036863301513056834,
       "turnover20": 124833755.0,
-      "buy_permission": false
-    },
-    {
-      "code": "9247",
-      "name": "ＴＲＥホールディングス",
-      "close": 1353.0,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 2.718446601941748
-            }
-          ]
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.04065040650406504
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.037177471335762435,
-      "turnover20": 349547605.0,
       "buy_permission": false
     },
     {
