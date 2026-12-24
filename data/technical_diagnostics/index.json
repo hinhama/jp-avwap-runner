@@ -6,7 +6,7 @@
   "shared_price_usable": 3564,
   "usable": 3637,
   "unavailable": 52,
-  "watch_count": 2523,
+  "watch_count": 2529,
   "categories": {
     "breakout_watch": 118,
     "compression_watch": 1198,
@@ -133,28 +133,38 @@
       ]
     }
   },
-  "tdnet_run_id": "51640525455",
-  "tdnet_event_verified": 0,
+  "tdnet_run_id": "51680306506",
+  "tdnet_event_verified": 213,
   "avwap_history_usable": 2665,
   "avwap_position_usable": 3565,
   "relative_strength_usable": 3355,
   "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
   "two_week_operational_counts": {
-    "NOT_EVALUABLE": 3689
+    "FAIL": 2136,
+    "NOT_EVALUABLE": 1372,
+    "WATCH": 181
   },
   "two_week_operational_grades": {},
   "two_week_operational_timing": {},
   "two_week_usable": 3618,
   "two_week_watch": 19,
-  "financial_rows": 0,
-  "financial_error": "stale or unsupported financial data",
+  "financial_rows": 3689,
+  "financial_error": null,
   "kabuoji_operational_version": "KABUOJI_PROXY_V1",
   "kabuoji_operational_counts": {
-    "NOT_EVALUABLE": 3689
+    "FAIL": 2356,
+    "NOT_EVALUABLE": 1168,
+    "EXCLUDED": 122,
+    "PASS": 43
   },
-  "kabuoji_operational_grades": {},
-  "kabuoji_operational_timing": {},
-  "kabuoji_usable": 0,
+  "kabuoji_operational_grades": {
+    "S_PROXY": 10,
+    "A_PROXY": 33
+  },
+  "kabuoji_operational_timing": {
+    "WATCH_AVWAP": 43
+  },
+  "kabuoji_usable": 2506,
   "kabuoji_fujiko_overlap": 0,
   "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
   "fujiko_operational_usable": 3618,
@@ -170,11 +180,10 @@
   "fujiko_operational_timing": {
     "WATCH_A": 195,
     "WATCH_SETUP": 247,
-    "REVIEW_ENTRY": 10,
-    "WATCH_FRESHNESS": 1
+    "WATCH_FRESHNESS": 11
   },
   "fujiko_usable": 3618,
-  "fujiko_fresh": 87,
+  "fujiko_fresh": 0,
   "fujiko_watch": 88,
   "pattern_operational_version": "PATTERN_0_APPROX_V1",
   "pattern_operational_counts": {
