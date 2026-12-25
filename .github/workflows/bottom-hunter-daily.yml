@@ -7,6 +7,8 @@ on:
       - 'research/bottom_hunter_daily.py'
       - 'research/bottom_hunter_data.py'
       - 'research/bottom_hunter_v1.py'
+      - 'research/bottom_hunter_source.py'
+      - 'research/test_bottom_hunter_source.py'
   schedule:
     - cron: '15 22 * * 0-4'
     # 05:37 JST backup: only strictly prior JP/US sessions enter the diagnostic.
@@ -26,10 +28,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas numpy yfinance exchange-calendars
+      - run: python -m unittest discover -s research -p test_bottom_hunter_source.py
       - run: |
           set -o pipefail
           for attempt in 1 2 3; do
-            python research/bottom_hunter_data.py
+            python research/bottom_hunter_data.py --daily
             python research/bottom_hunter_daily.py | tee bottom_hunter_daily.json
             if python -c "import json,sys; sys.exit(json.load(open('bottom_hunter_daily.json'))['status']!='fresh')"; then break; fi
             if [ "$attempt" != 3 ]; then sleep 30; fi

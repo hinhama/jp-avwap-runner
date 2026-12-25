@@ -3,10 +3,12 @@ US holiday repeats are not counted as fresh observations in US indicators.
 No proxy for JPX breadth or turnover; missing fields remain NaN.
 """
 import argparse
+import json
 import pandas as pd
 import numpy as np
 import yfinance as yf
 from bottom_hunter_v1 import score
+from bottom_hunter_source import normalize_ohlc, repair_session, valid_ohlc
 
 def download(ticker,start,end):
     # Explicit exclusive end avoids provider default-date ambiguity.
@@ -21,13 +23,52 @@ def download(ticker,start,end):
     print('Daily source',ticker,'requested_end',end,'last_row',str(x.index[-1].date()),'incomplete_rows',int(invalid.sum()),'last_valid',str(x.loc[~invalid].index[-1].date()) if (~invalid).any() else None)
     return x
 
+def recover_nikkei(primary):
+    import exchange_calendars as xc
+    day = pd.Timestamp.now(tz="Asia/Tokyo").tz_localize(None).normalize()
+    sessions = xc.get_calendar("XTKS").sessions_in_range(
+        day - pd.Timedelta(days=30), day - pd.Timedelta(days=1))
+    target = pd.Timestamp(sessions[-1].date())
+    primary = normalize_ohlc(primary)
+    attempts = []
+    method = "download"
+    if target not in primary.index or not valid_ohlc(primary).loc[target]:
+        for label, kwargs in [
+            ("history_explicit", dict(start=str((target-pd.Timedelta(days=20)).date()),
+                                      end=str((target+pd.Timedelta(days=1)).date()))),
+            ("history_1mo", dict(period="1mo")),
+        ]:
+            try:
+                candidate = yf.Ticker("^N225").history(
+                    **kwargs, auto_adjust=False, timeout=25, repair=False)
+                primary, reason = repair_session(primary, candidate, target)
+            except Exception as exc:
+                reason = "fetch_or_validation_error:" + type(exc).__name__
+            attempts.append({"method": label, "result": reason})
+            if reason == "fallback_complete":
+                method = label
+                break
+    complete = target in primary.index and bool(valid_ohlc(primary).loc[target])
+    # Do not allow an incoherent OHLC row to enter the daily indicator calculations.
+    primary.loc[~valid_ohlc(primary), ["Open", "High", "Low", "Close"]] = np.nan
+    evidence = {"target": str(target.date()), "complete": complete,
+                "method": method if complete else None, "attempts": attempts}
+    with open("bottom_hunter_source.json", "w") as f:
+        json.dump(evidence, f)
+    print("Nikkei daily source", json.dumps(evidence))
+    return primary
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--start',default='2007-01-01')
     p.add_argument('--end',default=None)
     p.add_argument('--breadth',help='Optional verified JPX daily CSV: date,advancers,decliners,turnover,advance25,decline25')
+    p.add_argument('--daily', action='store_true', help='Repair only the latest prior Japanese session')
     a=p.parse_args()
+    if a.daily and a.end is not None: p.error('--daily does not support a historical --end')
     jp=download('^N225',a.start,a.end)
+    if a.daily: jp=recover_nikkei(jp)
     sp=download('^GSPC',a.start,a.end)
     vx=download('^VIX',a.start,a.end)
     d=jp[['Open','High','Low','Close']].rename(columns=str.lower).rename_axis('date').reset_index()
