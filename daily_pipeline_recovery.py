@@ -41,6 +41,22 @@ def public_state(day):
         return "UNKNOWN"
 def full(x,day):
     return x.get("asof")==day and x.get("coverage")=="FULL_ATTEMPT" and x.get("universe",0)>=3000 and x.get("attempted")==x.get("universe") and x.get("usable",0)>0 and not x.get("provider_outage",True)
+def screening_input_ok(day):
+    index = read("screening_input/index.json")
+    counts = index.get("counts") or {}
+    total = counts.get("total", 0)
+    current = counts.get("current", 0)
+    return (
+        index.get("asof") == day
+        and index.get("quality") == "INPUT_ONLY"
+        and index.get("official_pass_count", "missing") is None
+        and total >= 3000
+        and 0 < current <= total
+        and current + counts.get("unusable", -1) == total
+        and index.get("candidate_count") == counts.get("above_y_s")
+        and isinstance(index.get("candidate_count"), int)
+        and 0 <= index["candidate_count"] <= current
+    )
 def td_ok(day):
     x=read("tdnet/index.json");counts=x.get("price_date_counts",{})
     return counts.get(day,0)>=3000 and counts.get(day,0)>=.95*sum(counts.values()) and bool(x.get("run_id"))
@@ -134,6 +150,7 @@ def tick(day):
         if public=="MISSING":check_market_stage(day)
         return False
     # Independent producers may run concurrently. Dependent stages only see published current inputs.
+    input_ready=check_stage("screening-input.yml",screening_input_ok(day),day)
     td=check_stage("tdnet-verify-full.yml",td_ok(day),day)
     ep=check_stage("ep-v10-daily.yml",ep_ok(day),day)
     analyst=check_stage("analyst-diagnostics.yml",analyst_ok(day),day,("-f","limit=0"))
@@ -143,7 +160,7 @@ def tick(day):
     div_proxy=div and check_stage("dividend-operational.yml",div_proxy_ok(day),day)
     if not all((td,ep,analyst,ep_daily,tech,div,div_proxy)):return False
     readiness=read("screening_readiness/latest.json")
-    check_stage("screening-readiness.yml",readiness.get("asof")==day and all(v.get("valid") for v in readiness.get("sources",{}).values()) and len(readiness.get("sources",{}))==4,day)
+    readiness_ok=check_stage("screening-readiness.yml",readiness.get("asof")==day and all(v.get("valid") for v in readiness.get("sources",{}).values()) and len(readiness.get("sources",{}))==4,day)
     if not check_stage("multi-screen-daily.yml",multi_ok(day),day):return False
     final=check_stage("final-candidate-daily.yml",final_ok(day),day)
     forward=check_stage("operational-forward.yml",forward_ok(day),day)
@@ -152,7 +169,7 @@ def tick(day):
     audit=check_stage("candidate-avwap-audit.yml",candidate_match("candidate_avwap_audit/latest.json",day,"attempted"),day)
     execution=check_stage("execution-review.yml",candidate_match("execution_review/latest.json",day,"attempted"),day)
     credit=execution and check_stage("credit-risk-daily.yml",candidate_match("credit_risk/latest.json",day,"attempted"),day)
-    return all((audit,execution,credit,portfolio))
+    return all((input_ready,readiness_ok,audit,execution,credit,portfolio))
 def main():
     day=expected_session(datetime.now(JST))
     complete=tick(day)
