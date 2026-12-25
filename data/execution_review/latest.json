@@ -1,22 +1,22 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-24",
-  "observed_at": "2026-12-25T08:56:32.413010+09:00",
+  "observed_at": "2026-12-25T10:33:12.992749+09:00",
   "regime": "B",
-  "attempted": 32,
-  "raw_usable": 32,
+  "attempted": 35,
+  "raw_usable": 35,
   "raw_plan_count": 1,
   "raw_intake_counts": {
-    "BATCH": 32
+    "BATCH": 35
   },
   "raw_retry_attempted": 0,
   "earnings_counts": {
-    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 14,
-    "UNKNOWN": 17,
+    "VENDOR_DATE_OUTSIDE_10_SESSIONS": 15,
+    "UNKNOWN": 19,
     "NEAR_EARNINGS": 1
   },
   "timing_counts": {
-    "WATCH_RAW_PRICE": 31,
+    "WATCH_RAW_PRICE": 34,
     "WATCH_EARNINGS": 1
   },
   "top5": [
@@ -163,30 +163,32 @@
       "raw_intake": "BATCH"
     },
     {
-      "code": "1961",
-      "name": "三機工業",
+      "code": "1860",
+      "name": "戸田建設",
       "rank_score": 54,
       "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 2865.0,
+      "raw_close": 1550.5,
       "raw_features": {
-        "close": 2865.0,
-        "atr14": 98.64285714285714,
-        "prior10_low": 2538.0,
-        "prior20_high": 2905.0,
+        "close": 1550.5,
+        "atr14": 32.535714285714285,
+        "prior10_low": 1440.0,
+        "prior20_high": 1562.0,
         "ma": {
-          "25": 2623.88
+          "25": 1459.06
         },
-        "turnover20": 1422525705.0,
+        "turnover20": 1181852320.0,
         "price_basis": "VENDOR_RAW_OHLC",
         "dividend_events_35_sessions": 0
       },
       "raw_levels": null,
       "plan_blocker": "risk_width",
       "earnings": {
-        "status": "UNKNOWN",
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
         "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [],
-        "sessions_to_earliest": null
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 32
       },
       "timing": "WATCH_RAW_PRICE",
       "buy_permission": false,
@@ -379,6 +381,40 @@
         "sessions_to_earliest": null
       },
       "timing": "WATCH_EARNINGS",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    },
+    {
+      "code": "1860",
+      "name": "戸田建設",
+      "rank_score": 54,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1550.5,
+      "raw_features": {
+        "close": 1550.5,
+        "atr14": 32.535714285714285,
+        "prior10_low": 1440.0,
+        "prior20_high": 1562.0,
+        "ma": {
+          "25": 1459.06
+        },
+        "turnover20": 1181852320.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "VENDOR_DATE_OUTSIDE_10_SESSIONS",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [
+          "2027-02-12"
+        ],
+        "sessions_to_earliest": 32
+      },
+      "timing": "WATCH_RAW_PRICE",
       "buy_permission": false,
       "broker_price_verified": false,
       "official_earnings_verified": false,
@@ -947,6 +983,38 @@
       "raw_intake": "BATCH"
     },
     {
+      "code": "4246",
+      "name": "ダイキョーニシカワ",
+      "rank_score": 38,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 1069.0,
+      "raw_features": {
+        "close": 1069.0,
+        "atr14": 13.785714285714286,
+        "prior10_low": 994.0,
+        "prior20_high": 1053.0,
+        "ma": {
+          "25": 1011.72
+        },
+        "turnover20": 172940020.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "risk_width",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "WATCH_RAW_PRICE",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    },
+    {
       "code": "6071",
       "name": "ＩＢＪ",
       "rank_score": 38,
@@ -1227,6 +1295,38 @@
           "25": 3505.8
         },
         "turnover20": 414076025.0,
+        "price_basis": "VENDOR_RAW_OHLC",
+        "dividend_events_35_sessions": 0
+      },
+      "raw_levels": null,
+      "plan_blocker": "overhead_resistance",
+      "earnings": {
+        "status": "UNKNOWN",
+        "source": "Yahoo Finance calendar; not primary IR",
+        "dates": [],
+        "sessions_to_earliest": null
+      },
+      "timing": "WATCH_RAW_PRICE",
+      "buy_permission": false,
+      "broker_price_verified": false,
+      "official_earnings_verified": false,
+      "raw_intake": "BATCH"
+    },
+    {
+      "code": "3817",
+      "name": "ＳＲＡホールディングス",
+      "rank_score": 28,
+      "raw_price_status": "VENDOR_RAW_ALIGNED",
+      "raw_close": 5160.0,
+      "raw_features": {
+        "close": 5160.0,
+        "atr14": 66.07142857142857,
+        "prior10_low": 4975.0,
+        "prior20_high": 5200.0,
+        "ma": {
+          "25": 4982.8
+        },
+        "turnover20": 119786025.0,
         "price_basis": "VENDOR_RAW_OHLC",
         "dividend_events_35_sessions": 0
       },
