@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta
 from io import StringIO
 import json
 import math
+import os
 import re
 import subprocess
 import unicodedata
@@ -13,7 +14,7 @@ from pathlib import Path
 from statistics import fmean
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlencode
 from zoneinfo import ZoneInfo
 
 import exchange_calendars as xc
@@ -27,6 +28,7 @@ BOJ="https://www.stat-search.boj.or.jp/ssi/mtshtml/fm08_d_1_en.html"
 BOJ_PDF="https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx{day}.pdf"
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start}&coed={end}"
 FRED_SP500_TABLE="https://fred.stlouisfed.org/data/SP500"
+FRED_API="https://api.stlouisfed.org/fred/series"
 TREASURY="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
 ICE_BRENT_SPEC="https://www.ice.com/products/219"
 ICE_BRENT_CALENDAR="https://www.ice.com/publicdocs/Trading_Schedule.pdf"
@@ -207,6 +209,79 @@ def apply_reviewed_fred_history(rows,days,evidence,now,endpoint_errors=None):
                    "sessions_added":len(additions),"live_overlap":199-len(additions),
                    "scope":"DIAGNOSTIC_ONLY_NOT_FORMAL_GATE"}
 
+def fred_api_sp500(days,key):
+    """Optional official API, enabled only with a registered key. Never log the key."""
+    if not re.fullmatch(r"[a-z0-9]{32}",key):
+        raise ValueError("fred_api_key_format_invalid")
+    params={"series_id":"SP500","api_key":key,"file_type":"json"}
+    def read(endpoint,extra=None):
+        try:
+            raw=fetch(endpoint+"?"+urlencode(params|(extra or {})))
+        except OSError as ex:
+            # Exception details may include the query string and credential.
+            raise OSError("fred_api_transport_"+type(ex).__name__) from None
+        except ValueError:
+            raise ValueError("fred_api_response_invalid") from None
+        try:
+            return json.loads(raw)
+        except (TypeError,ValueError):
+            raise ValueError("fred_api_response_invalid") from None
+    meta=read(FRED_API)
+    matches=meta.get("seriess") if isinstance(meta,dict) else None
+    expected={"id":"SP500","title":"S&P 500","frequency":"Daily, Close","units":"Index",
+              "seasonal_adjustment":"Not Seasonally Adjusted"}
+    if (not isinstance(matches,list) or len(matches)!=1 or not isinstance(matches[0],dict) or
+            any(matches[0].get(k)!=v for k,v in expected.items())):
+        raise ValueError("fred_api_series_identity_unconfirmed")
+    data=read(FRED_API+"/observations",{"observation_start":days[0],"observation_end":days[-1],
+                                       "units":"lin","limit":1000,"sort_order":"asc"})
+    obs=data.get("observations") if isinstance(data,dict) else None
+    if (not isinstance(obs,list) or data.get("count")!=len(obs) or data.get("offset")!=0 or
+            data.get("units")!="lin"):
+        raise ValueError("fred_api_observations_unconfirmed")
+    rows={}
+    for item in obs:
+        if not isinstance(item,dict):
+            raise ValueError("fred_api_row_invalid")
+        d=item.get("date")
+        if (not isinstance(d,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",d) or
+                not days[0]<=d<=days[-1] or d in rows):
+            raise ValueError("fred_api_date_invalid_or_duplicate")
+        try:
+            date.fromisoformat(d)
+        except ValueError:
+            raise ValueError("fred_api_date_invalid_or_duplicate") from None
+        v=positive(item.get("value"))
+        if item.get("value")!="." and v is None:
+            raise ValueError("fred_api_close_invalid")
+        if d not in days and v is not None:
+            raise ValueError("fred_api_calendar_disagreement")
+        rows[d]=v
+    return rows
+
+
+def add_fred_api_fallback(rows,days,proof,key):
+    if not key or all(rows.get(d) is not None for d in days):
+        return rows,proof
+    errors=proof.get("endpoint_errors",{})
+    if any(str(v).startswith("ValueError:") for v in errors.values()):
+        raise ValueError("fred_api_cannot_mask_source_integrity_error")
+    try:
+        api=fred_api_sp500(days,key)
+    except OSError:
+        return rows,proof|{"fred_api_status":"TRANSPORT_UNAVAILABLE"}
+    if any(rows.get(d) is not None and api.get(d) is not None and
+           not math.isclose(rows[d],api[d],rel_tol=0,abs_tol=.005) for d in days):
+        raise ValueError("fred_api_live_disagreement")
+    additions={d:api[d] for d in days if rows.get(d) is None and api.get(d) is not None}
+    if additions:
+        overlap=sum(rows.get(d) is not None and api.get(d) is not None for d in days)
+        proof=proof|{"history_endpoint":"FRED_API_WITH_LIVE_DATA" if any(rows.get(d) is not None for d in days) else "FRED_API",
+                     "history_source":FRED_API+"/observations","fred_api_sessions_added":len(additions),
+                     "fred_api_live_overlap":overlap}
+    return rows|additions,proof|{"fred_api_status":"OBSERVATIONS_RECONCILED"}
+
+
 def retrieve_sp500_window(url,days,evidence,now):
     """Prefer live FRED sources and accept a reviewed archive only on exact dates."""
     try:
@@ -214,6 +289,7 @@ def retrieve_sp500_window(url,days,evidence,now):
     except FredTransportUnavailable as ex:
         rows={}
         proof={"history_endpoint":"FRED_TRANSPORT_UNAVAILABLE","endpoint_errors":ex.errors}
+    rows,proof=add_fred_api_fallback(rows,days,proof,os.getenv("FRED_API_KEY",""))
     rows,snapshot=apply_reviewed_fred_history(rows,days,evidence,now,proof.get("endpoint_errors"))
     if snapshot.get("sessions_added",0):
         proof["history_endpoint"]="FRED_REVIEWED_SNAPSHOT_WITH_LIVE_OVERLAP" if snapshot["live_overlap"] else "FRED_REVIEWED_SNAPSHOT"
@@ -280,6 +356,23 @@ def sessions(calendar,day,count):
     c=xc.get_calendar(calendar)
     last=c.date_to_session(day.isoformat(),direction="previous")
     return [str(x.date()) for x in c.sessions[c.sessions.get_loc(last)-count+1:c.sessions.get_loc(last)+1]]
+
+def xnys_post_close(session,delay_minutes=30):
+    """Actual NYSE session close, including exchange-calendar early closes."""
+    cal=xc.get_calendar("XNYS")
+    close=cal.session_close(pd.Timestamp(session))
+    return close.to_pydatetime()+timedelta(minutes=delay_minutes)
+
+
+def completed_xnys_date(now):
+    """Use the latest session whose close plus 30 minutes has elapsed."""
+    day=now.astimezone(US).date()
+    cal=xc.get_calendar("XNYS")
+    last=cal.date_to_session(day.isoformat(),direction="previous")
+    if now>=xnys_post_close(str(last.date())):
+        return last.date()
+    return cal.previous_session(last).date()
+
 
 def treasury_sessions(day):
     """Independent US fixed-income calendar; never infer sessions from available rows."""
@@ -351,7 +444,7 @@ def add_confirmed_sp_close(rows,days,evidence,now):
     e=stamp.astimezone(US)
     # Require a dated post-close provider observation rather than an
     # intraday print, futures quote, or a stale quote shown on the page.
-    if stamp>now or e.date().isoformat()!=days[-1] or (e.hour,e.minute)<((16,0) if research else (16,30)):
+    if stamp>now or e.date().isoformat()!=days[-1] or stamp<xnys_post_close(days[-1],0 if research else 30):
         raise ValueError("sp_close_timestamp_unconfirmed")
     price=positive(evidence.get("close"))
     if price is None:
@@ -561,7 +654,7 @@ def collect(now,sp_close_evidence=None,sp_evidence_directory=None):
     # Avoid today's potentially incomplete close before 16:30 local time.
     cut_us=eastern.date()-timedelta(days=int((eastern.hour,eastern.minute)<(16,30)))
     cut_jp=local.date()-timedelta(days=int((local.hour,local.minute)<(17,0)))
-    sp=sessions("XNYS",cut_us,200)
+    sp=sessions("XNYS",completed_xnys_date(now),200)
     jp=sessions("XTKS",cut_jp,21)
     if sp_evidence_directory is not None:
         sp_close_evidence=dated_sp_evidence(sp_evidence_directory,sp[-1])

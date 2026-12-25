@@ -45,6 +45,54 @@ class ProbeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"timestamp"):
             add_confirmed_sp_close({days[0]:7257.08},days,ev|{"source_timestamp":"2026-12-09T13:05:00-05:00"},now)
 
+    def test_early_close_provider_timestamp(self):
+        from credit_macro_probe import completed_xnys_date
+        now=datetime.fromisoformat("2026-12-24T13:40:00-05:00")
+        days=["2026-12-23","2026-12-24"]
+        ev=dict(session=days[-1],source=SPDJI,instrument="S&P 500 USD Price Return",
+                review="INDEX_PROVIDER_PAGE_RECONCILED",
+                source_timestamp="2026-12-24T13:35:00-05:00",close=100.5)
+        self.assertEqual(str(completed_xnys_date(now)),days[-1])
+        self.assertEqual(str(completed_xnys_date(datetime.fromisoformat("2026-12-24T13:29:59-05:00"))),days[0])
+        _,proof=add_confirmed_sp_close({days[0]:100},days,ev,now)
+        self.assertEqual(proof["status"],"FINAL_SESSION_FROM_INDEX_PROVIDER")
+        with self.assertRaisesRegex(ValueError,"timestamp"):
+            add_confirmed_sp_close({days[0]:100},days,ev|{"source_timestamp":"2026-12-24T13:29:59-05:00"},now)
+
+    def test_fred_api_same_series_and_missing_values(self):
+        from credit_macro_probe import fred_api_sp500, add_fred_api_fallback
+        from unittest.mock import patch
+        import json
+        key="a"*32
+        days=["2026-12-23","2026-12-24"]
+        meta={"seriess":[{"id":"SP500","title":"S&P 500","frequency":"Daily, Close",
+                          "units":"Index","seasonal_adjustment":"Not Seasonally Adjusted"}]}
+        observations={"units":"lin","count":2,"offset":0,"observations":[
+            {"date":days[0],"value":"100.5"},{"date":days[1],"value":"."}]}
+        def both(payload=observations, metadata=meta):
+            return [json.dumps(metadata),json.dumps(payload)]
+        with patch("credit_macro_probe.fetch",side_effect=both()):
+            self.assertEqual(fred_api_sp500(days,key),{days[0]:100.5,days[1]:None})
+        with patch("credit_macro_probe.fetch",side_effect=both()):
+            rows,proof=add_fred_api_fallback({},days,{"history_endpoint":"FRED_TRANSPORT_UNAVAILABLE"},key)
+            self.assertEqual(rows,{days[0]:100.5})
+            self.assertEqual(proof["history_endpoint"],"FRED_API")
+            self.assertNotIn(key,json.dumps(proof))
+        with patch("credit_macro_probe.fetch",side_effect=both()):
+            with self.assertRaisesRegex(ValueError,"disagreement"):
+                add_fred_api_fallback({days[0]:99.0},days+["2026-12-25"],{},key)
+        bad=observations|{"observations":[observations["observations"][0]]*2}
+        with patch("credit_macro_probe.fetch",side_effect=both(bad)):
+            with self.assertRaisesRegex(ValueError,"duplicate"):
+                fred_api_sp500(days,key)
+        with patch("credit_macro_probe.fetch",side_effect=both(metadata={"seriess":[{"id":"OTHER"}]})):
+            with self.assertRaisesRegex(ValueError,"identity"):
+                fred_api_sp500(days,key)
+        with patch("credit_macro_probe.fetch",side_effect=OSError("private "+key)):
+            with self.assertRaises(OSError) as exc:
+                fred_api_sp500(days,key)
+            self.assertNotIn(key,str(exc.exception))
+
     def test_sp500_lookup_does_not_reuse_prior_day(self):
         import json
         from pathlib import Path
