@@ -70,7 +70,7 @@
       "research_observations": {
         "usable": 3618,
         "watch": 88,
-        "fresh": 87
+        "fresh": 0
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -86,7 +86,7 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 0,
+        "usable": 2506,
         "overlap": 0
       },
       "formal_status": "NOT_EVALUABLE",
