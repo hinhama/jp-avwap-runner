@@ -6,7 +6,7 @@
     "technical": {
       "state": "READY",
       "asof": "2026-12-24",
-      "rows": 2523,
+      "rows": 2529,
       "scope": "PUBLISHED_WATCH_ROWS",
       "universe": 3689,
       "note": "Non-watch technical rows are not stored; missing prices and overlays remain unknown."
@@ -444,6 +444,7 @@
     "Fujiko4": 178,
     "Pattern-0": 215,
     "HighDividend": 289,
+    "Kabu-oji": 15,
     "AnalystHunter": 24,
     "2W": 10
   },
@@ -542,6 +543,14 @@
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
           "rsr_proxy": 84.74295190713102
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -691,6 +700,14 @@
           "timing": "WATCH_SETUP",
           "rsr_proxy": 93.89165284687672
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
+        },
         "AnalystHunter": {
           "tier": "RESEARCH",
           "label": "BASIC_GATE",
@@ -770,6 +787,14 @@
               "rr": 2.2786943409615033
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 48,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -798,6 +823,14 @@
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
           "rsr_proxy": 96.54505251520177
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 53,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -911,6 +944,14 @@
           "timing": "WATCH_SETUP",
           "rsr_proxy": 84.74295190713102
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
+        },
         "HighDividend": {
           "tier": "RESEARCH",
           "label": "TRAILING_YIELD_WATCH",
@@ -1059,6 +1100,14 @@
           "timing": "WATCH_SETUP",
           "rsr_proxy": 93.89165284687672
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
+        },
         "AnalystHunter": {
           "tier": "RESEARCH",
           "label": "BASIC_GATE",
@@ -1138,6 +1187,14 @@
               "rr": 2.2786943409615033
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 48,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -1166,6 +1223,14 @@
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
           "rsr_proxy": 96.54505251520177
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 53,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1732,6 +1797,14 @@
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
           "rsr_proxy": 91.68048645660586
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 56,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -1904,6 +1977,14 @@
           "sepa_count": 7,
           "timing": "WATCH_A",
           "rsr_proxy": 83.38861249309011
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 56,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -2021,6 +2102,14 @@
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
           "rsr_proxy": 97.40187949143173
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 47,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -2508,6 +2597,14 @@
               "rr": 3.00648967551622
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 52,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3064,6 +3161,14 @@
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
           "rsr_proxy": 88.47429519071311
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 45,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3902,7 +4007,7 @@
           "tier": "OPERATIONAL",
           "label": "ACE",
           "sepa_count": 8,
-          "timing": "REVIEW_ENTRY",
+          "timing": "WATCH_FRESHNESS",
           "rsr_proxy": 89.35876174682144
         },
         "HighDividend": {
@@ -4357,7 +4462,7 @@
           "tier": "OPERATIONAL",
           "label": "ACE",
           "sepa_count": 8,
-          "timing": "REVIEW_ENTRY",
+          "timing": "WATCH_FRESHNESS",
           "rsr_proxy": 94.25096738529575
         },
         "HighDividend": {
@@ -5152,6 +5257,14 @@
               "rr": 3.411216414875979
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 48,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -5218,6 +5331,14 @@
               "rr": 2.39966555183947
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 46,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -5865,6 +5986,14 @@
           "ep_ev": 0.05080572232557419,
           "roic": 0.435454984850296
         },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
+        },
         "HighDividend": {
           "tier": "RESEARCH",
           "label": "TRAILING_YIELD_WATCH",
@@ -6072,6 +6201,14 @@
               "rr": 3.072322143127918
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 45,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -6138,6 +6275,14 @@
               "rr": 4.979811574697162
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "S_PROXY",
+          "score": 54,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         }
       },
       "formal_count": 0,
@@ -7133,7 +7278,7 @@
           "tier": "RESEARCH",
           "label": "ACE_PROXY",
           "rsr_proxy": 75.17965726920951,
-          "freshness": "FRESH"
+          "freshness": "UNKNOWN"
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7615,7 +7760,7 @@
           "tier": "RESEARCH",
           "label": "ACE_PROXY",
           "rsr_proxy": 89.41404090657822,
-          "freshness": "FRESH"
+          "freshness": "UNKNOWN"
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -8387,7 +8532,7 @@
           "tier": "RESEARCH",
           "label": "ACE_PROXY",
           "rsr_proxy": 83.25041459369817,
-          "freshness": "FRESH"
+          "freshness": "UNKNOWN"
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -10650,6 +10795,14 @@
               "rr": 2.873900293255137
             }
           ]
+        },
+        "Kabu-oji": {
+          "tier": "OPERATIONAL",
+          "label": "A_PROXY",
+          "score": 50,
+          "score_max": 60,
+          "timing": "WATCH_AVWAP",
+          "counted": false
         },
         "HighDividend": {
           "tier": "RESEARCH",
