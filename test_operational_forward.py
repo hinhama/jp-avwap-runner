@@ -1,5 +1,5 @@
 import unittest
-from operational_forward import trial,group_report,run_cycle,CaptureDeferred
+from operational_forward import trial,group_report,run_cycle,CaptureDeferred,capture
 from unittest.mock import patch
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -37,6 +37,27 @@ class ForwardTests(unittest.TestCase):
             self.assertEqual(x["signal_count"],2)
             self.assertFalse((Path(root)/"forward/snapshots/2026-12-10.json").exists())
             self.assertEqual(json.loads((Path(root)/"forward/performance.json").read_text()),x)
+    def test_ep_refresh_defers_capture_but_keeps_integrity_failures(self):
+        now=datetime(2026,12,25,9,0,tzinfo=ZoneInfo("Asia/Tokyo"))
+        with TemporaryDirectory() as root:
+            p=Path(root)/"multi_screen/latest.json"
+            p.parent.mkdir(parents=True)
+            doc={"asof":"2026-12-24","regime":"B","sources":{"technical":{"state":"READY"}}}
+            for source in ({"state":"STALE_OR_INCOMPLETE"},
+                           {"state":"UNAVAILABLE","reason":"EP stale or incomplete"}):
+                doc["sources"]["EP"]=source
+                p.write_text(json.dumps(doc))
+                with patch("operational_forward.expected_session",return_value=doc["asof"]):
+                    with self.assertRaisesRegex(CaptureDeferred,"missing EP"):
+                        capture(root,now)
+                self.assertFalse((Path(root)/"forward/snapshots/2026-12-24.json").exists())
+            doc["sources"]["EP"]={"state":"UNAVAILABLE","reason":"EP candidate count or grade mismatch"}
+            p.write_text(json.dumps(doc))
+            with patch("operational_forward.expected_session",return_value=doc["asof"]):
+                with self.assertRaises(ValueError) as exc:
+                    capture(root,now)
+            self.assertNotIsInstance(exc.exception,CaptureDeferred)
+
     def test_integrity_error_still_fails_closed(self):
         now=datetime(2026,12,11,6,49,tzinfo=ZoneInfo("Asia/Tokyo"))
         with patch("operational_forward.capture",side_effect=ValueError("pass count mismatch")), patch("operational_forward.forward") as advance:

@@ -39,7 +39,16 @@ def capture(root,now):
     if m["asof"]!=asof or m["regime"] not in ("A","B","C"):
         raise ValueError("stale or missing market regime")
     for k in ("technical","EP"):
-        if m["sources"][k]["state"]!="READY": raise ValueError("missing "+k)
+        source=m["sources"][k]
+        if source["state"]=="READY":
+            continue
+        # Multi-screen may publish before the daily EP refresh. A known
+        # freshness/coverage hold is not a validated new cohort, but must
+        # not prevent tracking existing immutable cohorts.
+        if k=="EP" and (source["state"]=="STALE_OR_INCOMPLETE" or
+                (source["state"]=="UNAVAILABLE" and source.get("reason")=="EP stale or incomplete")):
+            raise CaptureDeferred("missing EP: upstream snapshot not ready")
+        raise ValueError("missing "+k)
     if m["sources"]["dividend_operational"]["state"]!="READY":
         raise CaptureDeferred("missing dividend_operational")
     if m["sources"]["analyst"]["state"]!="PARTIAL_HISTORY": raise ValueError("analyst snapshot unavailable")
