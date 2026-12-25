@@ -35,17 +35,27 @@ jobs:
           set -euo pipefail
           git config user.name github-actions
           git config user.email github-actions@github.com
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5 6; do
             git fetch origin main
             git reset --hard origin/main
             rev=$(git ls-remote https://github.com/hinhama/jp-avwap-data.git refs/heads/main | cut -f1)
-            python candidate_avwap_audit.py --public-sha "$rev" --output data/candidate_avwap_audit/latest.json
+            if python candidate_avwap_audit.py --public-sha "$rev" --output data/candidate_avwap_audit/latest.json; then
+              :
+            else
+              rc=$?
+              if [ "$rc" -ne 75 ]; then exit "$rc"; fi
+              echo "Inputs are not yet a coherent snapshot (attempt $i/6); retrying with fresh main and public revision."
+              if [ "$i" != 6 ]; then sleep 20; fi
+              continue
+            fi
             git add data/candidate_avwap_audit/latest.json
             git fetch origin main
             if ! git diff --quiet HEAD origin/main -- data/final_candidates data/multi_screen data/technical_diagnostics data/tdnet candidate_avwap_audit.py; then
+              sleep 5
               continue
             fi
             if [ "$rev" != "$(git ls-remote https://github.com/hinhama/jp-avwap-data.git refs/heads/main | cut -f1)" ]; then
+              sleep 5
               continue
             fi
             git diff --cached --quiet && exit 0
@@ -53,6 +63,7 @@ jobs:
             git rebase origin/main && git push origin HEAD:main && exit 0
             git rebase --abort || true
           done
+          echo 'No coherent candidate AVWAP snapshot after retries; no evidence published.' >&2
           exit 1
       - uses: actions/upload-artifact@v5
         with:
