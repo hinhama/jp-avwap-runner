@@ -2,7 +2,7 @@
   "version": "OPERATIONAL_PORTFOLIO_V1",
   "asof": "2026-12-25",
   "price_cutoff": "2026-12-24",
-  "cohorts": 10,
+  "cohorts": 11,
   "sessions": 12,
   "codes_requested": 37,
   "errors": {},
@@ -38,7 +38,7 @@
         "duplicate_skipped": 48,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
@@ -246,7 +246,7 @@
         "duplicate_skipped": 48,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 3,
       "curve": [
         {
@@ -453,7 +453,7 @@
         "position_limit_skipped": 12,
         "duplicate_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 4,
       "curve": [
         {
@@ -583,7 +583,7 @@
         "position_limit_skipped": 12,
         "duplicate_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 4,
       "curve": [
         {
@@ -714,7 +714,7 @@
         "duplicate_skipped": 36,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 4,
       "curve": [
         {
@@ -911,7 +911,7 @@
         "duplicate_skipped": 36,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 4,
       "curve": [
         {
@@ -1107,7 +1107,7 @@
         "position_limit_skipped": 12,
         "duplicate_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 6,
       "curve": [
         {
@@ -1214,7 +1214,7 @@
         "position_limit_skipped": 12,
         "duplicate_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 6,
       "curve": [
         {
@@ -1322,7 +1322,7 @@
         "duplicate_skipped": 36,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 4,
       "curve": [
         {
@@ -1519,7 +1519,7 @@
         "duplicate_skipped": 36,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 4,
       "curve": [
         {
@@ -1715,7 +1715,7 @@
         "position_limit_skipped": 12,
         "duplicate_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 6,
       "curve": [
         {
@@ -1822,7 +1822,7 @@
         "position_limit_skipped": 12,
         "duplicate_skipped": 2
       },
-      "pending_signals": 10,
+      "pending_signals": 20,
       "open_positions": 6,
       "curve": [
         {
