@@ -1,9 +1,9 @@
 {
-  "run_id": "51665062217",
-  "attempt": "2",
-  "sha": "847a70f9ec8bfbe226fe5693f6fee56e1aa45cfb",
+  "run_id": "51846479187",
+  "attempt": "1",
+  "sha": "c6ef7982c3ded20d8620233d276859c164b7ea2d",
   "event": "schedule",
-  "recorded_at": "2026-12-24T23:51:20.371319+00:00",
+  "recorded_at": "2026-12-25T21:42:11.822529+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -14,22 +14,22 @@
     "eligible": 3600,
     "attempted": 3600,
     "history_codes": 981,
-    "history_observations": 12827,
-    "usable": 1686,
-    "basic_gate": 29,
+    "history_observations": 13083,
+    "usable": 3600,
+    "basic_gate": 103,
     "official_pass_count": null,
     "field_coverage": {
-      "analyst_count": 424,
-      "consensus_5_bullish": 232,
-      "target_mean": 424,
+      "analyst_count": 965,
+      "consensus_5_bullish": 557,
+      "target_mean": 398,
       "target_revision_1m": 0,
       "target_revision_3m": 0,
-      "eps_revision_1m": 634,
-      "upgrades": 0,
-      "downgrades": 0
+      "eps_revision_1m": 1375,
+      "upgrades": 3,
+      "downgrades": 3
     },
-    "split_evidence_usable": 420,
-    "consensus_usable": 230,
+    "split_evidence_usable": 397,
+    "consensus_usable": 552,
     "coverage": "ELIGIBLE_ATTEMPT"
   }
 }
