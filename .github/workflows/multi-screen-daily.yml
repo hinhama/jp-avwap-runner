@@ -9,6 +9,7 @@ on:
     - cron: '45 15 * * 1-5'
     - cron: '15 22 * * 0-4'
   push:
+    branches: [main]
     paths:
       - multi_screen_daily.py
       - analyst_operational.py
@@ -25,12 +26,7 @@ jobs:
   aggregate:
     # EP annual-list updates also refresh this aggregate; dividend pilots still cannot trigger it.
     if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_repository.full_name == github.repository &&
-       (github.event.workflow_run.name != 'Dividend history diagnostics' ||
-        github.event.workflow_run.event != 'push' ||
-        contains(github.event.workflow_run.head_commit.message, '[full-dividend-join]')))
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.name != 'Dividend history diagnostics' || github.event.workflow_run.event != 'push' || contains(github.event.workflow_run.head_commit.message, '[full-dividend-join]'))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

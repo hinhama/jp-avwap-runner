@@ -94,41 +94,55 @@ def operational(row,fin,asof,regime):
     except (KeyError,TypeError,ValueError,ZeroDivisionError,OverflowError) as exc:
         return dict(out,reason="invalid_input:"+str(exc)[:100])
 
-def build(root,full,asof):
+def build(root,full,asof,technical_full):
     from financial_shared_reader import load
     from screening_readiness_manifest import build as readiness
     root=Path(root); full=Path(full)
     idx=json.loads((full/"index.json").read_text())
     published=json.loads((root/"dividend_diagnostics/index.json").read_text())
     rows=json.loads((full/"all.json").read_text())
+    receipt=json.loads((root/"dividend_diagnostics/published_run.json").read_text())
     if (idx!=published or idx.get("asof")!=asof or idx.get("coverage")!="FULL_ATTEMPT"
         or idx.get("provider_outage") is not False or idx.get("official_pass_count") is not None
         or idx.get("attempted")!=idx.get("universe") or len(rows)!=idx.get("universe")
         or len({r["code"] for r in rows})!=len(rows)
         or sum(r.get("status")=="ok" for r in rows)!=idx.get("usable")):
         raise ValueError("stale, partial or mismatched dividend snapshot")
+    if (receipt.get("collector")!="success" or receipt.get("publish")!="success"
+        or not receipt.get("run_id") or receipt.get("summary")!=published):
+        raise ValueError("dividend publication receipt mismatch")
     fin=load(root/"shared_financial",asof)
     if set(fin)!={r["code"] for r in rows}: raise ValueError("financial universe mismatch")
     ready=readiness(root,asof)
     if not all(ready["sources"][k]["valid"] for k in ("dividend","technical","financial")):
         raise ValueError("required source not ready")
     regime=ready["research_regime"]
+    from dividend_market_overlay import load_published, assess
+    tech_run,market,technical=load_published(root/"technical_diagnostics",technical_full,asof,set(fin))
+    # Recompute from the exact published full technical evidence, not the early collector overlay.
+    if regime not in ("A","B","C") or market.get("hysteresis",{}).get("research_grade")!=regime:
+        raise ValueError("technical regime disagrees with readiness")
+    rows=[dict(r,market_overlay=assess(technical[r["code"]],market,asof)) for r in rows]
+    overlay=Counter(r["market_overlay"]["timing_research"] for r in rows)
+    if sum(overlay.values())!=idx["universe"] or overlay.get("HOLD_MISSING_REGIME",0) or any(
+        r["market_overlay"]["regime"]!=regime for r in rows):
+        raise ValueError("same-session dividend timing overlay unavailable")
     results=[dict(code=r["code"],name=r.get("name"),close=r.get("close"),
                   **operational(r,fin.get(r["code"]),asof,regime)) for r in rows]
     passes=sorted([r for r in results if r["status"]=="PASS"],
                   key=lambda r:(r["grade"]!="STRONG_PROXY",-r["forecast_total_yield"],r["code"]))
     return dict(rule_version=VERSION,asof=asof,quality="FULL_UNIVERSE_CANDIDATE_PROXY",
-                universe=len(rows),attempted=len(rows),counts=dict(Counter(r["status"] for r in results)),
+                universe=len(rows),attempted=len(rows),dividend_source_run_id=str(receipt["run_id"]),counts=dict(Counter(r["status"] for r in results)),
                 reasons=dict(Counter(r.get("reason","pass") for r in results)),
                 grades=dict(Counter(r["grade"] for r in passes)),timing=dict(Counter(r["timing"] for r in passes)),
-                regime=regime,operational_pass_count=len(passes),official_pass_count=None,buy_permission=False,
+                regime=regime,technical_run_id=tech_run,market_overlay_source="MATCHING_FULL_TECHNICAL_PUBLICATION",operational_pass_count=len(passes),official_pass_count=None,buy_permission=False,
                 candidates=passes)
 
 if __name__=="__main__":
     from screening_readiness_manifest import expected_session,JST
     p=argparse.ArgumentParser();p.add_argument("--root",default="data");p.add_argument("--full",required=True)
-    p.add_argument("--output",required=True);p.add_argument("--asof");a=p.parse_args()
-    x=build(a.root,a.full,a.asof or expected_session(datetime.now(JST)))
+    p.add_argument("--technical-full",required=True);p.add_argument("--output",required=True);p.add_argument("--asof");a=p.parse_args()
+    x=build(a.root,a.full,a.asof or expected_session(datetime.now(JST)),a.technical_full)
     path=Path(a.output);path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in x.items() if k!="candidates"},ensure_ascii=False))

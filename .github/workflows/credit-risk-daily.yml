@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: '10 23 * * 0-4'
   push:
+    branches: [main]
     paths:
       - credit_risk_daily.py
       - test_credit_risk_daily.py
@@ -20,7 +21,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   evaluate:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

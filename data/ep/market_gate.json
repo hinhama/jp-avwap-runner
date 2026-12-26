@@ -1,34 +1,34 @@
 {
   "grade": "B",
-  "asof": "2026-12-21",
+  "asof": "2026-12-25",
   "attempts": [
     {
       "method": "history",
-      "rows": 483,
-      "last": "2026-12-18"
+      "rows": 484,
+      "last": "2026-12-24"
     },
     {
       "method": "download",
-      "rows": 483,
-      "last": "2026-12-18"
+      "rows": 484,
+      "last": "2026-12-24"
     },
     {
       "method": "fred",
-      "rows": 484,
-      "last": "2026-12-21"
+      "rows": 485,
+      "last": "2026-12-25"
     }
   ],
   "raw_grade": "B",
-  "close": 61438.76,
+  "close": 60245.04,
   "ma": {
-    "5": 59583.678,
-    "25": 59235.17399999999,
-    "75": 62895.87346666665,
-    "200": 62640.01914999999
+    "5": 60701.884,
+    "25": 59438.3628,
+    "75": 62642.583733333326,
+    "200": 62690.672699999996
   },
-  "ma25_rising": false,
+  "ma25_rising": true,
   "reason": "daily MA gate with 2/3 session confirmation",
   "source": "FRED NIKKEI225",
-  "expected_asof": "2026-12-21",
+  "expected_asof": "2026-12-25",
   "fresh": true
 }

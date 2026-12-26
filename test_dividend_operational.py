@@ -1,5 +1,8 @@
 import unittest
-from dividend_operational import operational
+import json,tempfile,types,sys
+from pathlib import Path
+from unittest.mock import patch
+from dividend_operational import operational,build
 DAY="2026-12-08"
 class DividendOperationalTest(unittest.TestCase):
     def inputs(self):
@@ -44,4 +47,44 @@ class DividendOperationalTest(unittest.TestCase):
         self.assertEqual(operational(row,fin,DAY,"B")["reason"],"three_year_yield_history_missing")
         fin["close"]=820
         self.assertEqual(operational(row,fin,DAY,"B")["reason"],"invalid_or_unaligned_price")
+    def test_build_refreshes_early_overlay_without_changing_candidate_gate(self):
+        from dividend_operational import build
+        row,fin=self.inputs()
+        row.update(code="1301",name="fixture",market_overlay={"timing_research":"HOLD_MISSING_REGIME"})
+        idx=dict(asof=DAY,coverage="FULL_ATTEMPT",provider_outage=False,official_pass_count=None,attempted=1,universe=1,usable=1)
+        tech_idx=dict(asof=DAY,coverage="FULL_ATTEMPT",attempted=1,universe=1,usable=1,
+                      market=dict(hysteresis=dict(asof=DAY,research_grade="B")))
+        tech_row=dict(code="1301",status="ok",avwap=dict(grade_diagnostics=dict(research_grade="A",e_verified=True)))
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);full=root/"dividend_full";tech=root/"technical_full"
+            for path in (full,tech,root/"dividend_diagnostics",root/"technical_diagnostics"):
+                path.mkdir()
+            for path in (full,root/"dividend_diagnostics"):
+                (path/"index.json").write_text(json.dumps(idx))
+            (full/"all.json").write_text(json.dumps([row]))
+            receipt=root/"dividend_diagnostics/published_run.json"
+            receipt.write_text(json.dumps(dict(run_id="999",collector="success",publish="success",summary=idx)))
+            for path in (tech,root/"technical_diagnostics"):
+                (path/"index.json").write_text(json.dumps(tech_idx))
+            (tech/"all.json").write_text(json.dumps([tech_row]))
+            (root/"technical_diagnostics/published_run.json").write_text(json.dumps(dict(run_id="123",collector="success",publish="success",summary=tech_idx)))
+            ready=dict(sources={key:{"valid":True} for key in ("dividend","technical","financial")},research_regime="B")
+            with patch.dict(sys.modules,{"financial_shared_reader":types.SimpleNamespace(load=lambda *args:{"1301":fin}),
+                                        "screening_readiness_manifest":types.SimpleNamespace(build=lambda *args:ready)}):
+                result=build(root,full,DAY,tech)
+                self.assertEqual(result["operational_pass_count"],1)
+                self.assertEqual(result["timing"],{"REVIEW_PRIMARY_EVIDENCE":1})
+                self.assertEqual(result["technical_run_id"],"123")
+                self.assertEqual(result["dividend_source_run_id"],"999")
+                self.assertIsNone(result["official_pass_count"])
+                self.assertFalse(result["buy_permission"])
+                (tech/"all.json").write_text(json.dumps([dict(code="1301",status="ok")]))
+                result=build(root,full,DAY,tech)
+                self.assertEqual(result["timing"],{"WATCH_AVWAP":1})
+                self.assertEqual(result["operational_pass_count"],1)
+                self.assertFalse(result["buy_permission"])
+                receipt.write_text(json.dumps(dict(run_id="999",collector="success",publish="failure",summary=idx)))
+                with self.assertRaisesRegex(ValueError,"receipt mismatch"):
+                    build(root,full,DAY,tech)
+
 if __name__=="__main__": unittest.main()

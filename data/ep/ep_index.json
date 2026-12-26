@@ -1,10 +1,10 @@
 {
-  "asof": "2026-12-21",
+  "asof": "2026-12-25",
   "grade": "B",
-  "watch_count": 39,
+  "watch_count": 47,
   "quality_status": "WATCH_ONLY_GATE_VERIFIED",
   "official_pass_count": 0,
-  "run_id": "50916072842",
+  "run_id": "51863636611",
   "paths": [
     "data/ep/summary.json",
     "data/ep/market_gate.json",

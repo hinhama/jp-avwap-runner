@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from multi_screen_daily import collect, keyed
+from multi_screen_daily import collect, keyed, publication_ready
 
 DAY = "2026-12-08"
 class MultiScreenTest(unittest.TestCase):
@@ -102,17 +102,43 @@ class MultiScreenTest(unittest.TestCase):
             rr=self.run_collect()
             self.assertEqual(rr["rows"][0]["evidence"]["AnalystHunter"]["tier"],"RESEARCH")
             a.clear();a.update(old)
+    def bind_receipts(self, n):
+        tech=json.loads((self.root/"technical_diagnostics/index.json").read_text())
+        tech.update(asof=DAY,coverage="FULL_ATTEMPT",attempted=3)
+        self.put("technical_diagnostics/index.json",tech)
+        self.put("technical_diagnostics/published_run.json",dict(run_id="1000",collector="success",publish="success",summary=tech))
+        self.put("dividend_diagnostics/published_run.json",dict(run_id="999",collector="success",publish="success",summary=dict(watch_count=n)))
     def test_dividend_operational_not_double_counted(self):
         self.sources["dividend"]["valid"]=True
         self.put("dividend_diagnostics/index.json",dict(watch_count=1))
+        self.bind_receipts(1)
         self.put("dividend_diagnostics/part-000.json",[dict(code="1234",watch=True,status="ok",trailing_yield=.04)])
         self.put("dividend_operational/latest.json",dict(asof=DAY,rule_version="HIGH_DIVIDEND_PROXY_V1",
             quality="FULL_UNIVERSE_CANDIDATE_PROXY",universe=3,attempted=3,official_pass_count=None,
-            counts={"PASS":1,"FAIL":2},operational_pass_count=1,candidates=[dict(code="1234",status="PASS",grade="START_PROXY")]))
+            counts={"PASS":1,"FAIL":2},operational_pass_count=1,regime="C",dividend_source_run_id="999",technical_run_id="1000",market_overlay_source="MATCHING_FULL_TECHNICAL_PUBLICATION",buy_permission=False,candidates=[dict(code="1234",status="PASS",grade="START_PROXY")]))
         x=self.run_collect()
         row=x["rows"][0]
         self.assertEqual(row["evidence"]["HighDividend"]["tier"],"OPERATIONAL")
         self.assertEqual((row["operational_count"],row["overlap_count"]),(2,5))
+        self.assertTrue(publication_ready(x))
+        dx=json.loads((self.root/"dividend_operational/latest.json").read_text())
+        dx["dividend_source_run_id"]="998"
+        self.put("dividend_operational/latest.json",dx)
+        x=self.run_collect()
+        self.assertEqual(x["sources"]["dividend_operational"]["state"],"UNAVAILABLE")
+        self.assertFalse(publication_ready(x))
+    def test_publication_gate(self):
+        result=dict(asof=DAY,regime="B",sources={k:dict(asof=DAY,state="READY")
+            for k in ("technical","EP","dividend","dividend_operational")})
+        result["sources"]["analyst"]=dict(asof=DAY,state="PARTIAL_HISTORY")
+        self.assertTrue(publication_ready(result))
+        for k in result["sources"]:
+            with self.subTest(source=k):
+                src=result["sources"][k]
+                old=src["asof"];src["asof"]="2026-12-07"
+                self.assertFalse(publication_ready(result));src["asof"]=old
+        result["regime"]=None
+        self.assertFalse(publication_ready(result))
     def test_stale_analyst(self):
         self.sources["analyst"]["valid"]=False
         row=self.run_collect()["rows"][0]
@@ -139,9 +165,10 @@ class MultiScreenTest(unittest.TestCase):
         self.put("technical_diagnostics/index.json",dict(parts=[],universe=3,usable=3,watch_count=0))
         self.sources["dividend"]["valid"]=True
         self.put("dividend_diagnostics/index.json",dict(watch_count=0))
+        self.bind_receipts(0)
         self.put("dividend_operational/latest.json",dict(asof=DAY,rule_version="HIGH_DIVIDEND_PROXY_V1",
             quality="FULL_UNIVERSE_CANDIDATE_PROXY",universe=3,attempted=3,official_pass_count=None,
-            counts={"FAIL":3},operational_pass_count=0,candidates=[]))
+            counts={"FAIL":3},operational_pass_count=0,regime="C",dividend_source_run_id="999",technical_run_id="1000",market_overlay_source="MATCHING_FULL_TECHNICAL_PUBLICATION",buy_permission=False,candidates=[]))
         r=self.run_collect()
         self.assertEqual(r["sources"]["technical"]["state"],"READY")
         self.assertEqual(r["sources"]["dividend"]["state"],"READY")

@@ -1,17 +1,17 @@
 {
   "quality": "EXPERIMENTAL",
   "price_dates": [
-    "2026-12-21"
+    "2026-12-25"
   ],
   "universe": 3696,
-  "clean_ep": 2509,
-  "complete_cases": 2504,
+  "clean_ep": 2507,
+  "complete_cases": 2502,
   "coverage": {
-    "gross_profit_assets": 2504,
-    "operating_income_assets_proxy": 2509,
-    "book_to_market": 2509,
-    "ebit_ev": 2509,
-    "ep_ev": 2509
+    "gross_profit_assets": 2502,
+    "operating_income_assets_proxy": 2507,
+    "book_to_market": 2507,
+    "ebit_ev": 2507,
+    "ep_ev": 2507
   },
   "basis": "clean annual EP subset; not historical point-in-time; correlations are cross-sectional, not predictive"
 }

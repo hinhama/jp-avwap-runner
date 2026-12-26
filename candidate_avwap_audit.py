@@ -1,12 +1,41 @@
 """Pinned public AVWAP and private TDnet cross-check for final watch candidates.
 No official anchor certification or buy permission.
 """
-import argparse,csv,hashlib,json,math,re
+import argparse,csv,hashlib,json,math,re,sys
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.error import HTTPError,URLError
+from http.client import IncompleteRead
+from time import sleep
 from io import StringIO
 
 VERSION="CANDIDATE_AVWAP_AUDIT_V1"
+
+class SnapshotNotReady(ValueError):
+    """Independently published inputs are temporarily out of sync."""
+
+TRANSIENT_HTTP={408,429,500,502,503,504}
+
+def fetch_public(public_sha,path,attempts=3):
+    """Retry transient transport errors for the same immutable public object."""
+    url="https://raw.githubusercontent.com/hinhama/jp-avwap-data/"+public_sha+"/"+path
+    for attempt in range(attempts):
+        try:
+            with urlopen(url,timeout=30) as f:
+                return f.read().decode("utf-8-sig")
+        except HTTPError as exc:
+            if exc.code not in TRANSIENT_HTTP:
+                raise
+            failure=exc
+        except (URLError,TimeoutError,ConnectionError,IncompleteRead) as exc:
+            failure=exc
+        if attempt+1<attempts:
+            sleep(2**attempt)
+    # The workflow retries a fresh coherent snapshot using its bounded
+    # EX_TEMPFAIL protocol; schema/count errors remain hard failures.
+    raise SnapshotNotReady("public transport temporarily unavailable: "+path+
+                           " ("+type(failure).__name__+")") from failure
+
 def read(p):return json.loads(Path(p).read_text(encoding="utf-8"))
 def csv_rows(body):
     rows=list(csv.DictReader(StringIO(body.lstrip("\ufeff"))))
@@ -57,14 +86,14 @@ def collect(root,public_sha,fetch):
     root=Path(root);f=read(root/"final_candidates/latest.json");m=read(root/"multi_screen/latest.json")
     asof=f["asof"]
     if m["asof"]!=asof or m["regime"]!=f["regime"] or f["input_count"]!=sum(r["operational_count"]>=2 for r in m["rows"]):
-        raise ValueError("final/multi mismatch")
+        raise SnapshotNotReady("final/multi mismatch")
     candidates=f["rows"];codes=[r["code"] for r in candidates]
     if len(codes)!=f["watch_count"] or len(set(codes))!=len(codes):raise ValueError("candidate count mismatch")
     idx=json.loads(fetch("data/avwap_index.json"))
-    if idx["price_date"]!=asof:raise ValueError("public AVWAP session mismatch")
+    if idx["price_date"]!=asof:raise SnapshotNotReady("public AVWAP session mismatch")
     if sum(v["count"] for v in idx["chunks"].values())!=idx["total_rows"]:raise ValueError("public index count mismatch")
     tech=read(root/"technical_diagnostics/index.json");tdidx=read(root/"tdnet/index.json")
-    if tech["asof"]!=asof or tech.get("tdnet_run_id")!=tdidx["run_id"]:raise ValueError("technical/TDnet run mismatch")
+    if tech["asof"]!=asof or tech.get("tdnet_run_id")!=tdidx["run_id"]:raise SnapshotNotReady("technical/TDnet run mismatch")
     td=csv_rows((root/"tdnet/avwap_verification.csv").read_text(encoding="utf-8-sig"))
     if len(td)!=idx["total_rows"]:raise ValueError("TDnet universe count mismatch")
     tr={}
@@ -92,9 +121,14 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--public-sha",required=True);p.add_argument("--output",required=True);p.add_argument("--root",default="data");a=p.parse_args()
     if not re.fullmatch("[0-9a-f]{40}",a.public_sha):raise ValueError("invalid public revision")
     def fetch(path):
-        with urlopen("https://raw.githubusercontent.com/hinhama/jp-avwap-data/"+a.public_sha+"/"+path,timeout=30) as f:
-            return f.read().decode("utf-8-sig")
-    x=collect(a.root,a.public_sha,fetch)
+        return fetch_public(a.public_sha,path)
+    try:
+        x=collect(a.root,a.public_sha,fetch)
+    except SnapshotNotReady as ex:
+        # EX_TEMPFAIL: caller may fetch a new immutable snapshot and retry.
+        # Never publish stale or mismatched evidence.
+        print("SNAPSHOT_NOT_READY: "+str(ex),file=sys.stderr)
+        sys.exit(75)
     p=Path(a.output);p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in x.items() if k!="rows"},ensure_ascii=False))

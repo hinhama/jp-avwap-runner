@@ -13,6 +13,7 @@ on:
   schedule:
     - cron: '15 13 * * 1-5'
   push:
+    branches: [main]
     paths:
       - shared_price_history.py
       - test_shared_price_history.py
@@ -61,7 +62,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -134,7 +136,8 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json
+          import json,os
+          from pathlib import Path
           import pandas as pd
           import exchange_calendars as xc
           x=json.load(open('technical_results/index.json'))
@@ -145,6 +148,8 @@ jobs:
           assert x['asof']==expected and x['coverage']=='FULL_ATTEMPT'
           assert x['attempted']==x['universe'] and x['usable']>0
           assert x['official_pass_count'] is None
+          receipt=dict(run_id=os.environ['GITHUB_RUN_ID'],sha=os.environ['GITHUB_SHA'],collector='success',publish='success',summary=x)
+          Path('technical_published_run.json').write_text(json.dumps(receipt,indent=2))
           PY
           tmp=$(mktemp -d)
           for retry in 1 2 3 4 5; do
@@ -154,6 +159,7 @@ jobs:
             mkdir -p "$dest"
             rm -f "$dest"/part-*.json
             cp technical_results/index.json technical_results/phase_state.json "$dest/"
+            cp technical_published_run.json "$dest/published_run.json"
             find technical_results -name 'part-*.json' -exec cp {} "$dest/" \;
             (
               set -e

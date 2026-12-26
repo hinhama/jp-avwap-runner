@@ -85,7 +85,7 @@ def check(root, stage, session, avwap=None):
     current("dividend_diagnostics/published_run.json", nested="summary")
     if stage == "multi":
         current("ep_formal/daily_index.json")
-        current("dividend_operational/latest.json")
+        proxy = current("dividend_operational/latest.json")
         current("analyst/latest_run.json", nested="summary")
     if pending:
         return pending
@@ -95,6 +95,10 @@ def check(root, stage, session, avwap=None):
     names = ("technical", "financial", "dividend", "analyst") if stage == "multi" else ("technical", "financial", "dividend")
     if not all(readiness["sources"][k]["valid"] for k in names):
         raise ValueError("same-session prerequisite invalid: " + ", ".join(k for k in names if not readiness["sources"][k]["valid"]))
+    if stage == "multi":
+        from dividend_market_overlay import proxy_publication_pending
+        if proxy_publication_pending(root, proxy, session, fin["universe"], readiness["research_regime"]):
+            return ["dividend operational refresh after source publication"]
     return []
 
 

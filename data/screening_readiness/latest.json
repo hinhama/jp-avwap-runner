@@ -1,24 +1,24 @@
 {
-  "asof": "2026-12-21",
+  "asof": "2026-12-25",
   "quality": "NOTIFICATION_RESEARCH_READINESS_ONLY",
   "sources": {
     "technical": {
-      "asof": "2026-12-21",
+      "asof": "2026-12-25",
       "universe": 3689,
       "valid": true
     },
     "dividend": {
-      "asof": "2026-12-21",
+      "asof": "2026-12-25",
       "universe": 3689,
       "valid": true
     },
     "financial": {
-      "asof": "2026-12-21",
+      "asof": "2026-12-25",
       "universe": 3689,
       "valid": true
     },
     "analyst": {
-      "asof": "2026-12-21",
+      "asof": "2026-12-25",
       "universe": 3689,
       "valid": true
     }
@@ -32,8 +32,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3638,
-        "p5_research": 114
+        "usable": 3637,
+        "p5_research": 70
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -50,8 +50,8 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 3626,
-        "watch": 5
+        "usable": 3621,
+        "watch": 11
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -68,9 +68,9 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3626,
-        "watch": 38,
-        "fresh": 33
+        "usable": 3621,
+        "watch": 112,
+        "fresh": 61
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -86,8 +86,8 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 2508,
-        "overlap": 0
+        "usable": 2506,
+        "overlap": 1
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -103,7 +103,7 @@
         "financial"
       ],
       "research_observations": {
-        "annual_proxy_ok": 2508
+        "annual_proxy_ok": 2506
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -120,8 +120,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3578,
-        "watch": 1517,
+        "usable": 3577,
+        "watch": 1412,
         "verified_evidence": 0
       },
       "formal_status": "NOT_EVALUABLE",
@@ -138,9 +138,9 @@
         "analyst"
       ],
       "research_observations": {
-        "eligible": 3607,
-        "basic_gate": 107,
-        "consensus_usable": 599,
+        "eligible": 3664,
+        "basic_gate": 76,
+        "consensus_usable": 422,
         "revision_1m": 0,
         "revision_3m": 0
       },

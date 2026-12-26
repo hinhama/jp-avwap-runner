@@ -49,10 +49,26 @@ class GuardTests(unittest.TestCase):
         self.put("dividend_diagnostics/published_run.json",dict(summary={"asof":DAY}))
         self.assertEqual(check(self.root,"multi",DAY),["ep_formal/daily_index.json","dividend_operational/latest.json","analyst/latest_run.json"])
         self.put("ep_formal/daily_index.json",dict(asof=DAY))
-        self.put("dividend_operational/latest.json",dict(asof=DAY))
+        self.put("shared_financial/index.json",dict(asof=DAY,universe=3))
+        tech=dict(asof=DAY,coverage="FULL_ATTEMPT",attempted=3,universe=3,usable=3)
+        self.put("technical_diagnostics/index.json",tech)
+        self.put("technical_diagnostics/published_run.json",dict(run_id="1000",collector="success",publish="success",summary=tech))
+        self.put("dividend_diagnostics/published_run.json",dict(run_id="999",collector="success",publish="success",summary={"asof":DAY}))
+        proxy=dict(asof=DAY,rule_version="HIGH_DIVIDEND_PROXY_V1",quality="FULL_UNIVERSE_CANDIDATE_PROXY",universe=3,attempted=3,official_pass_count=None,buy_permission=False,counts={"PASS":1,"FAIL":2},operational_pass_count=1,candidates=[dict(code="1234",status="PASS",grade="START_PROXY")],regime="B",dividend_source_run_id="998",technical_run_id="1000",market_overlay_source="MATCHING_FULL_TECHNICAL_PUBLICATION")
+        self.put("dividend_operational/latest.json",proxy)
         self.put("analyst/latest_run.json",dict(summary={"asof":DAY}))
-        with patch("screening_stage_guard.has_publication",return_value=True),patch("screening_stage_guard.build",return_value={"sources":{k:{"valid":True} for k in ("financial","technical","dividend","analyst")}}):
+        with patch("screening_stage_guard.has_publication",return_value=True),patch("screening_stage_guard.build",return_value={"research_regime":"B","sources":{k:{"valid":True} for k in ("financial","technical","dividend","analyst")}}):
+            self.assertEqual(check(self.root,"multi",DAY),["dividend operational refresh after source publication"])
+            proxy["dividend_source_run_id"]="999"
+            self.put("dividend_operational/latest.json",proxy)
             self.assertEqual(check(self.root,"multi",DAY),[])
+            proxy["technical_run_id"]="997"
+            self.put("dividend_operational/latest.json",proxy)
+            self.assertEqual(check(self.root,"multi",DAY),["dividend operational refresh after source publication"])
+            proxy["counts"]={"PASS":1}
+            self.put("dividend_operational/latest.json",proxy)
+            with self.assertRaisesRegex(ValueError,"corrupt"):
+                check(self.root,"multi",DAY)
         with patch("screening_stage_guard.has_publication",return_value=False):
             with self.assertRaisesRegex(ValueError,"receipt"):check(self.root,"multi",DAY)
 

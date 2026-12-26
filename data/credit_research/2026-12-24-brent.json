@@ -1,0 +1,99 @@
+{
+  "kind": "BRENT_VERIFIED_SETTLEMENT_INPUT_EVIDENCE",
+  "session": "2026-12-24",
+  "instrument": "ICE Brent Crude Futures",
+  "delivery_month": "2027-02",
+  "unit": "USD/bbl",
+  "settlement": 90.8,
+  "comparison_session": "2026-12-17",
+  "comparison_settlement": 89.66,
+  "calendar_date_distance": 7,
+  "return_between_observations": 0.012714699977693478,
+  "review": "DTN_REUTERS_DATED_SETTLEMENT_USER_APPROVED",
+  "sources": [
+    {
+      "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/24/oil-ends-christmas-week-lower-amid",
+      "role": "2026-12-24 ICE February settlement"
+    },
+    {
+      "url": "https://www.reuters.com/business/energy/oil-prices-drop-supply-fears-recede-after-trump-rules-out-immediate-iran-action-2026-12-24/",
+      "role": "2026-12-24 Reuters settlement corroboration"
+    },
+    {
+      "url": "https://www.dtnpf.com/agriculture/web/AG/news/world-policy/article/2026/12/17/oil-jumps-4-rallying-2nd-day-row",
+      "role": "2026-12-17 ICE February settlement"
+    },
+    {
+      "url": "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/",
+      "role": "2026-12-17 Reuters settlement corroboration"
+    }
+  ],
+  "limitations": [
+    "User-approved independently reviewed news settlement values, NOT ICE exchange-file verification.",
+    "Reuters confirms the benchmark Brent futures settlement and date; delivery month is explicitly identified by DTN. The identical DTN delivery month applies on both comparison dates.",
+    "Evidence was reviewed retrospectively after 07:50 JST; it does not assert that the morning task successfully acquired these values."
+  ],
+  "formal_grade": null,
+  "reviewed_at": "2026-12-25T10:06:07+09:00",
+  "calendar_source": "https://www.ice.com/publicdocs/Trading_Schedule.pdf",
+  "calendar_sessions": [
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+  ],
+  "expiry_date": "2026-12-30",
+  "expiry_source": "https://www.ice.com/products/219/brent-crude-futures/expiry",
+  "observations": [
+    {
+      "session": "2026-12-17",
+      "delivery_month": "2027-02",
+      "DTN": {
+        "publisher": "DTN",
+        "source": "https://www.dtnpf.com/agriculture/web/AG/news/world-policy/article/2026/12/17/oil-jumps-4-rallying-2nd-day-row",
+        "observation_date": "2026-12-17",
+        "instrument": "ICE Brent Crude Futures",
+        "delivery_month": "2027-02",
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 89.66
+      },
+      "Reuters": {
+        "publisher": "Reuters",
+        "source": "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/",
+        "observation_date": "2026-12-17",
+        "instrument": "Brent crude futures benchmark",
+        "delivery_month": null,
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 89.66
+      }
+    },
+    {
+      "session": "2026-12-24",
+      "delivery_month": "2027-02",
+      "DTN": {
+        "publisher": "DTN",
+        "source": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/24/oil-ends-christmas-week-lower-amid",
+        "observation_date": "2026-12-24",
+        "instrument": "ICE Brent Crude Futures",
+        "delivery_month": "2027-02",
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 90.8
+      },
+      "Reuters": {
+        "publisher": "Reuters",
+        "source": "https://www.reuters.com/business/energy/oil-prices-drop-supply-fears-recede-after-trump-rules-out-immediate-iran-action-2026-12-24/",
+        "observation_date": "2026-12-24",
+        "instrument": "Brent crude futures benchmark",
+        "delivery_month": null,
+        "quote_type": "DAILY_SETTLEMENT",
+        "unit": "USD/bbl",
+        "settlement": 90.8
+      }
+    }
+  ]
+}

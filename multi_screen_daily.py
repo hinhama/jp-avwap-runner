@@ -107,15 +107,14 @@ def collect(root, asof):
     if statuses.get("dividend",{}).get("state")=="READY":
         try:
             dx=read(root,"dividend_operational/latest.json")
-            if not (dx.get("asof")==asof and dx.get("rule_version")=="HIGH_DIVIDEND_PROXY_V1"
-                    and dx.get("quality")=="FULL_UNIVERSE_CANDIDATE_PROXY" and dx.get("universe")==universe==dx.get("attempted")
-                    and dx.get("official_pass_count") is None and sum(dx["counts"].values())==universe):
-                raise ValueError("dividend operational snapshot mismatch")
+            from dividend_market_overlay import proxy_publication_pending
+            if proxy_publication_pending(root,dx,asof,universe,readiness["research_regime"]):
+                raise ValueError("dividend operational publication refresh pending")
             divop=keyed(dx["candidates"])
             if len(divop)!=dx["operational_pass_count"] or len(divop)!=dx["counts"].get("PASS",0) or any(
                     r.get("status")!="PASS" or r.get("grade") not in ("START_PROXY","STRONG_PROXY") for r in divop.values()):
                 raise ValueError("dividend operational count mismatch")
-            status("dividend_operational","READY",asof=asof,rows=len(divop))
+            status("dividend_operational","READY",asof=asof,rows=len(divop),technical_run_id=dx["technical_run_id"],dividend_source_run_id=dx["dividend_source_run_id"])
         except (OSError,ValueError,KeyError,TypeError) as e:
             divop={}
             status("dividend_operational","UNAVAILABLE",reason=str(e))
@@ -227,6 +226,17 @@ def collect(root, asof):
                        "AVWAP is an overlay, not counted. Kabu-oji dependent overlap is not counted.",
                        "Rank is descriptive evidence priority, not a validated trading strategy."])
 
+def publication_ready(result):
+    """Partial evidence remains diagnostic; it must not replace the daily aggregate."""
+    sources = result.get("sources") or {}
+    expected = {"technical":"READY", "EP":"READY", "dividend":"READY",
+                "dividend_operational":"READY", "analyst":"PARTIAL_HISTORY"}
+    asof = result.get("asof")
+    return (isinstance(asof,str)
+            and result.get("regime") in ("A","B","C")
+            and all(sources.get(k,{}).get("state")==state
+                    and sources[k].get("asof")==asof for k,state in expected.items()))
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--root", default="data")
@@ -239,14 +249,8 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k not in ("rows","top10")}, ensure_ascii=False))
-    if a.require_complete:
-        states = {k: v["state"] for k, v in result["sources"].items()}
-        required = dict(technical="READY", EP="READY", dividend="READY",
-                        dividend_operational="READY", analyst="PARTIAL_HISTORY")
-        if states != required:
-            raise SystemExit("incomplete source evidence; do not publish")
-    if result["sources"]["technical"]["state"] != "READY":
-        raise SystemExit("technical snapshot unavailable; do not publish")
+    if not publication_ready(result):
+        raise SystemExit("required same-session evidence unavailable; do not publish daily aggregate")
 
 if __name__ == "__main__":
     main()

@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '25 22 * * 0-4'
+    # 06:37 JST backup; after the conservative US close cutoff even in winter.
+    - cron: '37 21 * * 0-4'
   push:
     branches: [main]
     paths:
@@ -35,6 +37,9 @@ jobs:
       - run: python credit_gate_v1.py -v
       - run: python -m unittest -v test_credit_gate_v1_receipt
       - run: python credit_macro_probe.py --output report/credit_macro_sources.json --sp500-evidence-dir data/credit_research
+        # Optional personal FRED application API key: never enable this path on a public repository.
+        env:
+          FRED_API_KEY: ${{ github.event.repository.private && secrets.FRED_API_KEY || '' }}
       - uses: actions/upload-artifact@v5
         with:
           name: credit-macro-sources
