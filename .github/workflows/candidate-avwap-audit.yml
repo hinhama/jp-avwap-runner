@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: '5 22 * * 0-4'
   push:
+    branches: [main]
     paths:
       - candidate_avwap_audit.py
       - test_candidate_avwap_audit.py
@@ -19,7 +20,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -29,8 +31,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_candidate_avwap_audit
+      - run: pip install exchange-calendars
+      - run: python -m unittest -v test_candidate_avwap_audit test_screening_stage_guard
+      - id: prerequisites
+        name: Wait for matching source session
+        run: python screening_stage_guard.py audit
       - name: Calculate and publish consistent evidence
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions
@@ -66,6 +73,7 @@ jobs:
           echo 'No coherent candidate AVWAP snapshot after retries; no evidence published.' >&2
           exit 1
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: candidate-avwap-audit
           path: data/candidate_avwap_audit/latest.json

@@ -1,0 +1,34 @@
+name: Screening branch validation (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'screening_stage_guard.py'
+      - 'test_screening_stage_guard.py'
+      - 'dividend_operational.py'
+      - 'test_dividend_operational.py'
+      - 'dividend_market_overlay.py'
+      - 'test_dividend_market_overlay.py'
+      - 'multi_screen_daily.py'
+      - 'test_multi_screen_daily.py'
+      - 'daily_pipeline_recovery.py'
+      - 'test_daily_pipeline_recovery.py'
+      - 'operational_forward.py'
+      - 'test_operational_forward.py'
+      - '.github/workflows/**'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas exchange-calendars
+      - run: python -m unittest -v test_screening_stage_guard test_dividend_operational test_dividend_market_overlay test_multi_screen_daily test_screening_readiness_manifest test_operational_forward test_candidate_avwap_audit test_daily_pipeline_recovery

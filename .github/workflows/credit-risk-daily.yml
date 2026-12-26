@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: '10 23 * * 0-4'
   push:
+    branches: [main]
     paths:
       - credit_risk_daily.py
       - test_credit_risk_daily.py
@@ -20,7 +21,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   evaluate:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,12 +34,18 @@ jobs:
           python-version: '3.11'
       - run: pip install exchange-calendars
       - run: python -m unittest -v test_credit_risk_daily
+      - id: prerequisites
+        name: Wait for matching source session
+        run: python screening_stage_guard.py credit
       - run: python credit_risk_daily.py --output data/credit_risk/latest.json
+        if: steps.prerequisites.outputs.ready == 'true'
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: credit-risk
           path: data/credit_risk/latest.json
       - name: Publish risk review
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions

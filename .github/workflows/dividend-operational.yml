@@ -2,15 +2,20 @@ name: High dividend operational proxy
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['Dividend history diagnostics']
+    workflows: ['Dividend history diagnostics', 'Technical market diagnostics']
     types: [completed]
     branches: [main]
   schedule:
     - cron: '30 21 * * 0-4'
   push:
+    branches: [main]
     paths:
       - dividend_operational.py
+      - dividend_market_overlay.py
+      - test_dividend_market_overlay.py
       - test_dividend_operational.py
+      - screening_stage_guard.py
+      - test_screening_stage_guard.py
       - .github/workflows/dividend-operational.yml
 permissions:
   contents: write
@@ -22,11 +27,7 @@ jobs:
   evaluate:
     # Push-triggered history runs are pilots unless the producer was explicitly told to publish a full scan.
     if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_repository.full_name == github.repository &&
-       (github.event.workflow_run.event != 'push' ||
-        contains(github.event.workflow_run.head_commit.message, '[full-dividend-join]')))
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event != 'push' || (contains(github.event.workflow_run.head_commit.message, '[full-dividend-join]') || contains(github.event.workflow_run.head_commit.message, '[full-technical-repair]')))))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -37,8 +38,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas exchange-calendars
-      - run: python -m unittest -v test_dividend_operational
+      - run: python -m unittest -v test_dividend_operational test_dividend_market_overlay test_screening_stage_guard
+      - id: prerequisites
+        name: Check same-session technical, financial and dividend publications
+        run: python screening_stage_guard.py dividend
       - name: Retrieve published full dividend artifact
+        if: steps.prerequisites.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -62,13 +67,30 @@ jobs:
           PY
           )
           gh run download "$run" --name dividend-history-diagnostics --dir dividend_full
-      - run: python dividend_operational.py --full dividend_full --output dividend_proxy/latest.json
+      - name: Retrieve exact published technical artifact
+        if: steps.prerequisites.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(python - <<'PY2'
+          from datetime import datetime
+          from dividend_market_overlay import published_run
+          from screening_readiness_manifest import expected_session,JST
+          print(published_run('data/technical_diagnostics',expected_session(datetime.now(JST)))[0])
+          PY2
+          )
+          gh run download "$run" --name technical-market-diagnostics --dir technical_full
+      - run: python dividend_operational.py --full dividend_full --technical-full technical_full --output dividend_proxy/latest.json
+        if: steps.prerequisites.outputs.ready == 'true'
       - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
         with:
           name: high-dividend-operational
           path: dividend_proxy/latest.json
           retention-days: 90
       - name: Publish operational proxy only
+        if: steps.prerequisites.outputs.ready == 'true'
         run: |
           set -euo pipefail
           git config user.name github-actions

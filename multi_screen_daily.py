@@ -77,7 +77,7 @@ def collect(root, asof):
             status("EP", "UNAVAILABLE", reason=str(e))
     else:
         status("EP", "STALE_OR_INCOMPLETE")
-    if valid("dividend") and tech:
+    if valid("dividend") and statuses["technical"]["state"] == "READY":
         try:
             idx = read(root, "dividend_diagnostics/index.json")
             # Published dividend parts contain watch rows only, 50 per part.
@@ -107,20 +107,14 @@ def collect(root, asof):
     if statuses.get("dividend",{}).get("state")=="READY":
         try:
             dx=read(root,"dividend_operational/latest.json")
-            receipt=read(root,"dividend_diagnostics/published_run.json")
-            if not (dx.get("asof")==asof and dx.get("rule_version")=="HIGH_DIVIDEND_PROXY_V1"
-                    and dx.get("quality")=="FULL_UNIVERSE_CANDIDATE_PROXY" and dx.get("universe")==universe==dx.get("attempted")
-                    and dx.get("official_pass_count") is None and sum(dx["counts"].values())==universe
-                    and dx.get("regime")==readiness["research_regime"]
-                    and receipt.get("summary")==read(root,"dividend_diagnostics/index.json")
-                    and receipt.get("collector")==receipt.get("publish")=="success"
-                    and bool(receipt.get("run_id")) and dx.get("dividend_source_run_id")==str(receipt["run_id"])):
-                raise ValueError("dividend operational snapshot mismatch")
+            from dividend_market_overlay import proxy_publication_pending
+            if proxy_publication_pending(root,dx,asof,universe,readiness["research_regime"]):
+                raise ValueError("dividend operational publication refresh pending")
             divop=keyed(dx["candidates"])
             if len(divop)!=dx["operational_pass_count"] or len(divop)!=dx["counts"].get("PASS",0) or any(
                     r.get("status")!="PASS" or r.get("grade") not in ("START_PROXY","STRONG_PROXY") for r in divop.values()):
                 raise ValueError("dividend operational count mismatch")
-            status("dividend_operational","READY",asof=asof,rows=len(divop))
+            status("dividend_operational","READY",asof=asof,rows=len(divop),technical_run_id=dx["technical_run_id"],dividend_source_run_id=dx["dividend_source_run_id"])
         except (OSError,ValueError,KeyError,TypeError) as e:
             divop={}
             status("dividend_operational","UNAVAILABLE",reason=str(e))
@@ -248,6 +242,7 @@ def main():
     p.add_argument("--root", default="data")
     p.add_argument("--asof")
     p.add_argument("--output", required=True)
+    p.add_argument("--require-complete", action="store_true", help="Reject incomplete production aggregate")
     a = p.parse_args()
     result = collect(a.root, a.asof or expected_session(datetime.now(JST)))
     path = Path(a.output)

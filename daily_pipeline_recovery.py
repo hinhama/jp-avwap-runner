@@ -88,31 +88,28 @@ def tech_ok(day):
             and market_grade(x,day) is not None)
 def div_ok(day):
     x=read("dividend_diagnostics/index.json");p=read("dividend_diagnostics/published_run.json")
-    overlay=x.get("market_overlay_counts") or {}
-    # A full history scan may finish before the same-session technical scan.
-    # Its prices remain valid, but all-missing/stale timing evidence must be refreshed
-    # after technical publication before operational dividend evaluation.
+    # The full history publication is independently valid even when its early
+    # overlay is stale. The proxy will rebuild timing from the exact technical artifact.
     return (full(x,day) and p.get("summary")==x and p.get("collector")==p.get("publish")=="success"
-            and bool(p.get("run_id"))
-            and x.get("market_overlay_error") is None
-            and sum(overlay.values())==x["universe"] and overlay.get("HOLD_MISSING_REGIME",0)==0
-            and market_grade(read("technical_diagnostics/index.json"),day) is not None)
+            and bool(p.get("run_id")) and market_grade(read("technical_diagnostics/index.json"),day) is not None)
 def analyst_ok(day):
     x=read("analyst/latest_run.json");s=x.get("summary") or {}
     return x.get("collector")=="success" and s.get("asof")==day and s.get("coverage")=="ELIGIBLE_ATTEMPT" and s.get("eligible")==s.get("attempted") and s.get("consensus_usable",0)>0
 def div_proxy_ok(day):
-    x=read("dividend_operational/latest.json");counts=x.get("counts") or {}
+    from dividend_market_overlay import proxy_binding_pending
+    x=read("dividend_operational/latest.json")
     receipt=read("dividend_diagnostics/published_run.json")
-    grade=market_grade(read("technical_diagnostics/index.json"),day)
-    return (x.get("asof")==day and x.get("rule_version")=="HIGH_DIVIDEND_PROXY_V1"
-            and x.get("quality")=="FULL_UNIVERSE_CANDIDATE_PROXY"
-            and x.get("attempted")==x.get("universe") and x.get("universe",0)>=3000
-            and grade is not None and x.get("regime")==grade
-            and bool(receipt.get("run_id")) and x.get("dividend_source_run_id")==str(receipt["run_id"])
-            and sum(counts.values())==x["universe"]
-            and x.get("operational_pass_count")==counts.get("PASS",0)==len(x.get("candidates",[]))
-            and x.get("official_pass_count","missing") is None
-            and x.get("buy_permission") is False)
+    index=read("dividend_diagnostics/index.json")
+    tech=read("technical_diagnostics/index.json")
+    tr=read("technical_diagnostics/published_run.json") or read("technical_diagnostics/latest_run.json") or {}
+    f=read("shared_financial/index.json")
+    if not (full(tech,day) and tr.get("collector")==tr.get("publish")=="success"
+            and tr.get("summary")==tech and bool(tr.get("run_id")) and f.get("universe",0)>=3000):
+        return False
+    try:
+        return not proxy_binding_pending(x,receipt,index,tr["run_id"],day,f["universe"],market_grade(tech,day))
+    except (ValueError,TypeError,KeyError):
+        return False
 def readiness_ok(day):
     x=read("screening_readiness/latest.json");sources=x.get("sources") or {}
     return (x.get("asof")==day and x.get("research_regime") in ("A","B","C")
@@ -120,7 +117,12 @@ def readiness_ok(day):
             and all(v.get("valid") is True and v.get("asof")==day for v in sources.values()))
 def multi_ok(day):
     x=read("multi_screen/latest.json");s=x.get("sources",{})
-    return x.get("asof")==day and all(s.get(k,{}).get("state")=="READY" and s[k].get("asof")==day for k in ("technical","EP","dividend","dividend_operational")) and s.get("analyst",{}).get("state")=="PARTIAL_HISTORY" and s["analyst"].get("asof")==day and x.get("regime") in ("A","B","C")
+    p=read("dividend_operational/latest.json")
+    o=s.get("dividend_operational",{})
+    return (bool(p.get("technical_run_id")) and bool(p.get("dividend_source_run_id"))
+            and o.get("technical_run_id")==p.get("technical_run_id")
+            and o.get("dividend_source_run_id")==p.get("dividend_source_run_id")
+            and x.get("asof")==day and all(s.get(k,{}).get("state")=="READY" and s[k].get("asof")==day for k in ("technical","EP","dividend","dividend_operational")) and s.get("analyst",{}).get("state")=="PARTIAL_HISTORY" and s["analyst"].get("asof")==day and x.get("regime") in ("A","B","C"))
 def final_ok(day):
     x=read("final_candidates/latest.json");m=read("multi_screen/latest.json")
     return x.get("asof")==day and m.get("asof")==day and x.get("regime")==m.get("regime") and x.get("input_count")==sum(r.get("operational_count",0)>=2 for r in m.get("rows",[])) and x.get("watch_count")==len(x.get("rows",[]))

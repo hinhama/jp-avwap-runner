@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from daily_pipeline_recovery import launch_decision,tick,check_market_stage,check_stage,tech_ok,div_ok,div_proxy_ok,readiness_ok
+from daily_pipeline_recovery import launch_decision,tick,check_market_stage,check_stage,tech_ok,div_ok,div_proxy_ok,readiness_ok,multi_ok
 from avwap_retry_policy import FULL_RUN_TITLE
 class RecoveryTests(unittest.TestCase):
     day="2026-12-11"
@@ -48,10 +48,10 @@ class RecoveryTests(unittest.TestCase):
         receipt=dict(run_id="102",collector="success",publish="success",summary=dividend)
         proxy=dict(asof=self.day,rule_version="HIGH_DIVIDEND_PROXY_V1",quality="FULL_UNIVERSE_CANDIDATE_PROXY",
             universe=n,attempted=n,counts={"NOT_EVALUABLE":n-1,"PASS":1},regime="B",
-            operational_pass_count=1,dividend_source_run_id="102",candidates=[{"code":"1234"}],official_pass_count=None,buy_permission=False)
+            operational_pass_count=1,dividend_source_run_id="102",technical_run_id="103",market_overlay_source="MATCHING_FULL_TECHNICAL_PUBLICATION",candidates=[{"code":"1234","status":"PASS","grade":"START_PROXY"}],official_pass_count=None,buy_permission=False)
         readiness=dict(asof=self.day,research_regime="B",sources={
             k:{"asof":self.day,"valid":True} for k in ("technical","dividend","financial","analyst")})
-        return {"technical_diagnostics/index.json":tech,"shared_financial/index.json":financial,
+        return {"technical_diagnostics/index.json":tech,"technical_diagnostics/published_run.json":dict(run_id="103",collector="success",publish="success",summary=tech),"shared_financial/index.json":financial,
                 "tdnet/index.json":{"run_id":"101"},"dividend_diagnostics/index.json":dividend,
                 "dividend_diagnostics/published_run.json":receipt,"dividend_operational/latest.json":proxy,
                 "screening_readiness/latest.json":readiness}
@@ -72,6 +72,8 @@ class RecoveryTests(unittest.TestCase):
             # but every row lacks a matching market regime.
             d["dividend_diagnostics/index.json"]["market_overlay_counts"]={"HOLD_MISSING_REGIME":3689}
             d["dividend_diagnostics/index.json"]["market_overlay_error"]="technical snapshot stale or incomplete"
+            self.assertTrue(div_ok(self.day))  # rebuild overlay in proxy, not history
+            d["dividend_diagnostics/published_run.json"]["publish"]="failure"
             self.assertFalse(div_ok(self.day))
     def test_proxy_requires_matching_regime_and_counts(self):
         d=self.snapshots()
@@ -83,8 +85,23 @@ class RecoveryTests(unittest.TestCase):
             d["dividend_operational/latest.json"]["dividend_source_run_id"]="101"
             self.assertFalse(div_proxy_ok(self.day))
             d["dividend_operational/latest.json"]["dividend_source_run_id"]="102"
+            d["dividend_operational/latest.json"]["technical_run_id"]="101"
+            self.assertFalse(div_proxy_ok(self.day))
+            d["dividend_operational/latest.json"]["technical_run_id"]="103"
+            self.assertTrue(div_proxy_ok(self.day))
             d["dividend_operational/latest.json"]["counts"]["PASS"]=2
             self.assertFalse(div_proxy_ok(self.day))
+    def test_aggregate_requires_current_proxy_publication(self):
+        d=self.snapshots()
+        src={k:dict(asof=self.day,state="READY") for k in ("technical","EP","dividend","dividend_operational")}
+        src["analyst"]=dict(asof=self.day,state="PARTIAL_HISTORY")
+        d["multi_screen/latest.json"]=dict(asof=self.day,regime="B",sources=src)
+        with patch("daily_pipeline_recovery.read",side_effect=d.get):
+            self.assertFalse(multi_ok(self.day))
+            src["dividend_operational"].update(technical_run_id="103",dividend_source_run_id="102")
+            self.assertTrue(multi_ok(self.day))
+            d["dividend_operational/latest.json"]["technical_run_id"]="104"
+            self.assertFalse(multi_ok(self.day))
     def test_readiness_requires_all_current_sources_and_market(self):
         d=self.snapshots()
         with patch("daily_pipeline_recovery.read",side_effect=d.get):
