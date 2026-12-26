@@ -41,6 +41,8 @@
     "WATCH_AVWAP": 10
   },
   "regime": "B",
+  "technical_run_id": "51883031060",
+  "market_overlay_source": "MATCHING_FULL_TECHNICAL_PUBLICATION",
   "operational_pass_count": 10,
   "official_pass_count": null,
   "buy_permission": false,
