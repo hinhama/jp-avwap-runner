@@ -97,12 +97,12 @@ class RecoveryTests(unittest.TestCase):
             runs.assert_not_called();dispatch.assert_not_called()
     def test_waits_for_readiness_before_aggregate(self):
         from contextlib import ExitStack
-        names=("screening_input_ok","td_ok","ep_ok","analyst_ok","ep_daily_ok","tech_ok","div_ok","div_proxy_ok","readiness_ok")
+        names=("screening_input_ok","td_ok","ep_ok","analyst_ok","ep_daily_ok","tech_ok","div_ok","div_proxy_ok","readiness_ok","multi_ok")
         with ExitStack() as stack:
             stack.enter_context(patch("daily_pipeline_recovery.sync"))
             stack.enter_context(patch("daily_pipeline_recovery.public_state",return_value="READY"))
             for name in names:
-                stack.enter_context(patch("daily_pipeline_recovery."+name,return_value=name!="readiness_ok"))
+                stack.enter_context(patch("daily_pipeline_recovery."+name,return_value=name not in ("readiness_ok","multi_ok")))
             run=stack.enter_context(patch("daily_pipeline_recovery.check_stage",side_effect=lambda workflow,ready,day,inputs=():ready))
             self.assertFalse(tick(self.day))
             workflows=[c.args[0] for c in run.call_args_list]
@@ -123,4 +123,38 @@ class RecoveryTests(unittest.TestCase):
             self.assertTrue(workflows["technical-diagnostics.yml"])
             self.assertNotIn("dividend-operational.yml",workflows)
             self.assertNotIn("multi-screen-daily.yml",workflows)
+    def test_existing_current_aggregate_unblocks_downstream_while_readiness_refreshes(self):
+        from contextlib import ExitStack
+        names=("screening_input_ok","td_ok","ep_ok","analyst_ok","ep_daily_ok","tech_ok","div_ok",
+               "div_proxy_ok","readiness_ok","multi_ok","final_ok","forward_ok","portfolio_ok")
+        with ExitStack() as stack:
+            stack.enter_context(patch("daily_pipeline_recovery.sync"))
+            stack.enter_context(patch("daily_pipeline_recovery.public_state",return_value="READY"))
+            for name in names:
+                stack.enter_context(patch("daily_pipeline_recovery."+name,return_value=name not in ("readiness_ok","portfolio_ok")))
+            stack.enter_context(patch("daily_pipeline_recovery.candidate_match",return_value=False))
+            run=stack.enter_context(patch("daily_pipeline_recovery.check_stage",side_effect=lambda workflow,ready,day,inputs=():ready))
+            self.assertFalse(tick(self.day))
+            workflows={c.args[0]:c.args[1] for c in run.call_args_list}
+            self.assertFalse(workflows["screening-readiness.yml"])
+            self.assertTrue(workflows["multi-screen-daily.yml"])
+            self.assertTrue(workflows["final-candidate-daily.yml"])
+            self.assertFalse(workflows["operational-portfolio.yml"])
+            self.assertFalse(workflows["candidate-avwap-audit.yml"])
+            self.assertFalse(workflows["execution-review.yml"])
+            self.assertNotIn("credit-risk-daily.yml",workflows)
+    def test_completion_requires_readiness_and_all_downstream_outputs(self):
+        from contextlib import ExitStack
+        names=("screening_input_ok","td_ok","ep_ok","analyst_ok","ep_daily_ok","tech_ok","div_ok",
+               "div_proxy_ok","readiness_ok","multi_ok","final_ok","forward_ok","portfolio_ok")
+        with ExitStack() as stack:
+            stack.enter_context(patch("daily_pipeline_recovery.sync"))
+            stack.enter_context(patch("daily_pipeline_recovery.public_state",return_value="READY"))
+            for name in names:
+                stack.enter_context(patch("daily_pipeline_recovery."+name,return_value=True))
+            match=stack.enter_context(patch("daily_pipeline_recovery.candidate_match",return_value=True))
+            run=stack.enter_context(patch("daily_pipeline_recovery.check_stage",side_effect=lambda workflow,ready,day,inputs=():ready))
+            self.assertTrue(tick(self.day))
+            self.assertEqual(match.call_count,3)
+            self.assertTrue(all(c.args[1] for c in run.call_args_list))
 if __name__=="__main__":unittest.main()

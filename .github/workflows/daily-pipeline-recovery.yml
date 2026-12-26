@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '23,53 10-23 * * 1-5'
     - cron: '23,53 0-3 * * 2-6'
+    # Bounded weekend safety net for delayed Friday publications.
+    - cron: '23 5,11 * * 6,0'
   push:
     branches: [main]
     paths: [daily_pipeline_recovery.py, test_daily_pipeline_recovery.py, avwap_retry_policy.py, test_avwap_retry_policy.py, credit_diagnostic_recovery.py, test_credit_diagnostic_recovery.py, .github/workflows/daily-pipeline-recovery.yml]
@@ -13,6 +15,20 @@ on:
       - TDnet full-market verification
       - EP v13 daily
       - Analyst market diagnostics
+      # Resume after each independently dispatched downstream publication.
+      # Scheduled reconciliation remains the fallback for workflow_run depth limits.
+      - EP Hunter daily status
+      - Technical market diagnostics
+      - Dividend history diagnostics
+      - High dividend operational proxy
+      - Screening notification readiness
+      - Multi-screen daily evidence
+      - Final candidate daily
+      - Operational forward validation
+      - Operational portfolio validation
+      - Candidate AVWAP evidence audit
+      - Execution price and earnings review
+      - Credit and account risk review
     types: [completed]
     branches: [main]
 permissions:

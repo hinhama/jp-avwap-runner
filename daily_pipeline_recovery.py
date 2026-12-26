@@ -205,8 +205,13 @@ def tick(day):
     # Readiness and dividend operational evaluation can refresh in parallel.
     # Do not spend aggregate retries while either prerequisite is stale.
     ready=check_stage("screening-readiness.yml",readiness_ok(day),day)
-    if not all((div_proxy,ready)):return False
-    if not check_stage("multi-screen-daily.yml",multi_ok(day),day):return False
+    if not div_proxy:return False
+    # A validated aggregate may already have been published by its own
+    # workflow_run trigger. Refresh notification readiness independently;
+    # never hold back the audit/execution/portfolio chain in that case.
+    multi_ready=multi_ok(day)
+    if not ready and not multi_ready:return False
+    if not check_stage("multi-screen-daily.yml",multi_ready,day):return False
     final=check_stage("final-candidate-daily.yml",final_ok(day),day)
     forward=check_stage("operational-forward.yml",forward_ok(day),day)
     portfolio=forward and check_stage("operational-portfolio.yml",portfolio_ok(day),day)
