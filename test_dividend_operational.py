@@ -47,6 +47,24 @@ class DividendOperationalTest(unittest.TestCase):
         self.assertEqual(operational(row,fin,DAY,"B")["reason"],"three_year_yield_history_missing")
         fin["close"]=820
         self.assertEqual(operational(row,fin,DAY,"B")["reason"],"invalid_or_unaligned_price")
+    def test_missing_dates_are_not_evaluation_errors_or_passes(self):
+        for field,expected in (("latest_observed_tdnet","tdnet_disclosure_missing"),("fiscal_end_candidate","latest_current_forecast_missing")):
+            for absent in (None,""):
+                row,fin=self.inputs();row["evidence_candidates"][field]=absent
+                x=operational(row,fin,DAY,"B")
+                self.assertEqual((x["status"],x["reason"]),("NOT_EVALUABLE",expected))
+                self.assertIn(field,x["missing_date_fields"])
+                self.assertFalse(x["buy_permission"])
+        row,fin=self.inputs();del row["evidence_candidates"]["annual_candidate"]
+        x=operational(row,fin,DAY,"B")
+        self.assertEqual(x["reason"],"annual_filing_candidate_missing")
+        self.assertEqual(x["missing_date_fields"],["annual_period_end","annual_submitted_jst"])
+    def test_malformed_dates_and_sources_fail_closed(self):
+        row,fin=self.inputs();row["evidence_candidates"]["fiscal_end_candidate"]="bad"
+        x=operational(row,fin,DAY,"B")
+        self.assertEqual((x["status"],x["reason"],x["invalid_date_field"]),("NOT_EVALUABLE","malformed_evidence_date","fiscal_end_candidate"))
+        row["evidence_candidates"]=42
+        self.assertEqual(operational(row,fin,DAY,"B")["reason"],"malformed_dividend_source")
     def test_build_refreshes_early_overlay_without_changing_candidate_gate(self):
         from dividend_operational import build
         row,fin=self.inputs()
@@ -71,7 +89,11 @@ class DividendOperationalTest(unittest.TestCase):
             ready=dict(sources={key:{"valid":True} for key in ("dividend","technical","financial")},research_regime="B")
             with patch.dict(sys.modules,{"financial_shared_reader":types.SimpleNamespace(load=lambda *args:{"1301":fin}),
                                         "screening_readiness_manifest":types.SimpleNamespace(build=lambda *args:ready)}):
-                result=build(root,full,DAY,tech)
+                diagnostics={}
+                result=build(root,full,DAY,tech,diagnostics)
+                self.assertEqual(diagnostics["rows"],[{"code":"1301","status":"PASS"}])
+                self.assertEqual(diagnostics["technical_run_id"],"123")
+                self.assertEqual(diagnostics["dividend_source_run_id"],"999")
                 self.assertEqual(result["operational_pass_count"],1)
                 self.assertEqual(result["timing"],{"REVIEW_PRIMARY_EVIDENCE":1})
                 self.assertEqual(result["technical_run_id"],"123")
