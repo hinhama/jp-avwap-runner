@@ -1,0 +1,59 @@
+name: EDINET missing filing month recovery
+on:
+  workflow_dispatch:
+  schedule:
+    # One missing completed source month at most per JST day.
+    - cron: '20 1 * * *'
+  workflow_run:
+    workflows: ['EDINET dividend rolling archive']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - edinet_month_plan.py
+      - test_edinet_month_plan.py
+      - .github/workflows/edinet-month-recovery.yml
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: edinet-month-recovery
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_edinet_month_plan
+      - name: Verify archive and plan bounded original-source acquisition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive=$(gh run list --workflow edinet-dividend-archive.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$archive"
+          gh run download "$archive" --name edinet-rolling-index --dir approved_archive
+          gh run list --workflow edinet-history-pilot.yml --branch main --limit 100 --json displayTitle,event,status,conclusion,createdAt > history_runs.json
+          gh run list --workflow edinet-dividend-archive.yml --branch main --limit 10 --json status > archive_runs.json
+          python edinet_month_plan.py --archive approved_archive/dividend_index.json --runs history_runs.json --archive-runs archive_runs.json --output plan.json
+          echo "Rolling archive run $archive" >> "$GITHUB_STEP_SUMMARY"
+          cat plan.json >> "$GITHUB_STEP_SUMMARY"
+          month=$(jq -r '.month // empty' plan.json)
+          if [ -n "$month" ]; then
+            gh workflow run edinet-history-pilot.yml --ref main -f month="$month" -f limit=0
+          fi
+      - uses: actions/upload-artifact@v5
+        with:
+          name: edinet-month-recovery-plan
+          path: plan.json
+          if-no-files-found: error
+          retention-days: 90
