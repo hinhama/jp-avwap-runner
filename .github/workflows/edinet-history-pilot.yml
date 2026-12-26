@@ -1,4 +1,5 @@
 name: EDINET history pilot
+run-name: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.month != '' && github.event.inputs.limit == '0' && format('EDINET full month {0}', github.event.inputs.month) || github.event.head_commit.message || github.event_name }}
 on:
   workflow_dispatch:
     inputs:
@@ -13,6 +14,7 @@ on:
   schedule:
     - cron: '0 3 3 * *'
   push:
+    branches: [main]
     paths:
       - edinet_history.py
       - edinet_history_facts.py
