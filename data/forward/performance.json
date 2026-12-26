@@ -7,8 +7,8 @@
   "status_counts": {
     "closed": 2464,
     "pending": 1130,
-    "open": 2844,
-    "data_error": 9
+    "open": 2838,
+    "data_error": 15
   },
   "groups": {
     "ALL": {
@@ -16,7 +16,7 @@
       "closed": 2464,
       "expired": 0,
       "pending": 1130,
-      "open": 2844,
+      "open": 2838,
       "win_rate": 0.5028409090909091,
       "expectancy": 0.009022348153122164,
       "profit_factor": 1.4810727863421655,
@@ -28,8 +28,8 @@
       "status_counts": {
         "closed": 2464,
         "pending": 1130,
-        "open": 2844,
-        "data_error": 9
+        "open": 2838,
+        "data_error": 15
       },
       "quality": "EXPLORATORY"
     },
@@ -225,7 +225,7 @@
       "closed": 1687,
       "expired": 0,
       "pending": 828,
-      "open": 1949,
+      "open": 1943,
       "win_rate": 0.46650859513930054,
       "expectancy": 0.00452212596866935,
       "profit_factor": 1.225432417983973,
@@ -237,8 +237,8 @@
       "status_counts": {
         "closed": 1687,
         "pending": 828,
-        "open": 1949,
-        "data_error": 9
+        "open": 1943,
+        "data_error": 15
       },
       "quality": "EXPLORATORY"
     },
@@ -346,7 +346,7 @@
       "closed": 2244,
       "expired": 0,
       "pending": 1032,
-      "open": 2565,
+      "open": 2559,
       "win_rate": 0.49732620320855614,
       "expectancy": 0.008166540842874047,
       "profit_factor": 1.426535304884456,
@@ -358,8 +358,8 @@
       "status_counts": {
         "closed": 2244,
         "pending": 1032,
-        "open": 2565,
-        "data_error": 9
+        "open": 2559,
+        "data_error": 15
       },
       "quality": "EXPLORATORY"
     },
@@ -452,7 +452,7 @@
       "closed": 1851,
       "expired": 0,
       "pending": 905,
-      "open": 2159,
+      "open": 2153,
       "win_rate": 0.4743381955699622,
       "expectancy": 0.005538798434063996,
       "profit_factor": 1.281479227697152,
@@ -464,8 +464,8 @@
       "status_counts": {
         "closed": 1851,
         "pending": 905,
-        "open": 2159,
-        "data_error": 9
+        "open": 2153,
+        "data_error": 15
       },
       "quality": "EXPLORATORY"
     },
@@ -537,7 +537,7 @@
       "closed": 110,
       "expired": 0,
       "pending": 1130,
-      "open": 1505,
+      "open": 1502,
       "win_rate": 0.2909090909090909,
       "expectancy": -0.008730388862595024,
       "profit_factor": 0.7698127361416863,
@@ -549,8 +549,8 @@
       "status_counts": {
         "closed": 110,
         "pending": 1130,
-        "open": 1505,
-        "data_error": 2
+        "open": 1502,
+        "data_error": 5
       },
       "quality": "EXPLORATORY"
     },
@@ -559,7 +559,7 @@
       "closed": 2354,
       "expired": 0,
       "pending": 0,
-      "open": 1339,
+      "open": 1336,
       "win_rate": 0.5127442650807137,
       "expectancy": 0.00985191530338932,
       "profit_factor": 1.5516584580396315,
@@ -570,8 +570,8 @@
       ],
       "status_counts": {
         "closed": 2354,
-        "open": 1339,
-        "data_error": 7
+        "open": 1336,
+        "data_error": 10
       },
       "quality": "EXPLORATORY"
     },
@@ -601,7 +601,7 @@
       "closed": 103,
       "expired": 0,
       "pending": 1032,
-      "open": 1360,
+      "open": 1357,
       "win_rate": 0.2912621359223301,
       "expectancy": -0.009115223418224306,
       "profit_factor": 0.7595193859206939,
@@ -613,8 +613,8 @@
       "status_counts": {
         "closed": 103,
         "pending": 1032,
-        "open": 1360,
-        "data_error": 2
+        "open": 1357,
+        "data_error": 5
       },
       "quality": "EXPLORATORY"
     },
@@ -664,7 +664,7 @@
       "closed": 2141,
       "expired": 0,
       "pending": 0,
-      "open": 1205,
+      "open": 1202,
       "win_rate": 0.507239607659972,
       "expectancy": 0.008997938189391153,
       "profit_factor": 1.493204999661948,
@@ -675,8 +675,8 @@
       ],
       "status_counts": {
         "closed": 2141,
-        "open": 1205,
-        "data_error": 7
+        "open": 1202,
+        "data_error": 10
       },
       "quality": "EXPLORATORY"
     },
@@ -89459,7 +89459,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-16:1941",
@@ -89477,7 +89478,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-17:1941",
@@ -89495,7 +89497,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-18:1941",
@@ -89513,7 +89516,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-21:1941",
@@ -89531,7 +89535,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-23:1941",
@@ -89549,7 +89554,8 @@
         "Fujiko4"
       ],
       "independent_count": 1,
-      "status": "open"
+      "status": "data_error",
+      "reason": "missing split metadata"
     },
     {
       "id": "2026-12-16:1942",
