@@ -13,13 +13,13 @@
     "PASS": 10
   },
   "reasons": {
-    "invalid_input:'fiscal_end_candidate'": 1212,
+    "latest_current_forecast_missing": 1212,
     "same_session_financial_missing": 773,
-    "invalid_input:fromisoformat: argument must be str": 308,
+    "tdnet_disclosure_missing": 308,
     "annual_financial_incomplete": 296,
     "capex_fact_ambiguity": 71,
     "cashflow_fact_ambiguity": 75,
-    "invalid_input:'period_end'": 252,
+    "annual_filing_candidate_missing": 252,
     "special_sector": 122,
     "annual_safety_or_liquidity": 127,
     "special_dividend_review": 155,
