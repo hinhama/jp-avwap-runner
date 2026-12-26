@@ -75,7 +75,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - id: tests
-        run: python -m unittest -v test_close_momentum test_nikkei_history test_shared_price_history test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum test_financial_shared test_kabuoji_quality test_screening_stage_guard
+        run: python -m unittest -v test_close_momentum test_nikkei_history test_shared_price_history test_technical_market_diagnostics test_pattern_scorecard test_pattern_evidence test_regime_hysteresis test_avwap_history_diagnostics test_avwap_grade_diagnostics test_tdnet_evidence test_pattern_geometry test_pattern_completion test_fujiko_phase_history test_fujiko_momentum test_financial_shared test_kabuoji_quality test_screening_stage_guard test_dividend_market_overlay
       - id: universe
         name: Pin AVWAP universe revision
         run: |
@@ -198,12 +198,15 @@ jobs:
             git fetch origin main
             git worktree add --detach "$tmp/repo" origin/main
             mkdir -p "$tmp/repo/data/technical_diagnostics"
+            # Preserve the legacy exact full receipt before replacing latest execution metadata.
+            python -c 'import sys; from dividend_market_overlay import preserve_legacy_publication; preserve_legacy_publication(sys.argv[1])' "$tmp/repo/data/technical_diagnostics"
             cp technical_receipt.json "$tmp/repo/data/technical_diagnostics/latest_run.json"
             (
               cd "$tmp/repo"
               git config user.name 'github-actions[bot]'
               git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
               git add data/technical_diagnostics/latest_run.json
+              if [ -f data/technical_diagnostics/published_run.json ]; then git add data/technical_diagnostics/published_run.json; fi
               git diff --cached --quiet || git commit -m 'Record technical diagnostic execution receipt'
               git push origin HEAD:main
             ) && exit 0
