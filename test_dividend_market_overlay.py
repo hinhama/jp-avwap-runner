@@ -66,3 +66,22 @@ class PublishedOverlayTests(unittest.TestCase):
             for dest in (p,f):(dest/'index.json').write_text(json.dumps(idx))
             receipt['summary']=idx;(p/'published_run.json').write_text(json.dumps(receipt))
             with self.assertRaises(ValueError):load_published(p,f,day,{'1301'})
+
+    def test_legacy_survives_pilot_execution_receipt(self):
+        from dividend_market_overlay import preserve_legacy_publication,published_run
+        with tempfile.TemporaryDirectory() as d:
+            p,f,day,idx,row,receipt=self.fixture(d)
+            (p/'published_run.json').rename(p/'latest_run.json')
+            self.assertTrue(preserve_legacy_publication(p))
+            (p/'latest_run.json').write_text(json.dumps(dict(run_id='999',collector='success',publish='skipped')))
+            self.assertFalse(preserve_legacy_publication(p))
+            self.assertEqual(published_run(p,day)[0],receipt['run_id'])
+    def test_preserve_never_promotes_pilot_or_mismatched_receipt(self):
+        from dividend_market_overlay import preserve_legacy_publication
+        with tempfile.TemporaryDirectory() as d:
+            p,f,day,idx,row,receipt=self.fixture(d)
+            (p/'published_run.json').unlink()
+            for bad in (dict(receipt,publish='skipped'),dict(receipt,summary=dict(idx,usable=0))):
+                (p/'latest_run.json').write_text(json.dumps(bad))
+                self.assertFalse(preserve_legacy_publication(p))
+                self.assertFalse((p/'published_run.json').exists())

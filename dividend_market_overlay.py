@@ -57,6 +57,22 @@ def published_run(root, asof):
     return run,index
 
 
+def preserve_legacy_publication(root):
+    """Keep an exact legacy full receipt before an execution receipt replaces it."""
+    root=Path(root)
+    target=root/'published_run.json'
+    if target.exists() or not (root/'index.json').exists() or not (root/'latest_run.json').exists():
+        return False
+    index=json.loads((root/'index.json').read_text())
+    try:
+        published_run(root,index['asof'])
+    except (KeyError,ValueError):
+        # Never promote a missed, pilot, mismatched, or malformed receipt.
+        return False
+    target.write_bytes((root/'latest_run.json').read_bytes())
+    return True
+
+
 def load_published(root, full, asof, universe_codes):
     """Bind the full artifact to the published exact-session index and universe."""
     run,index=published_run(root,asof)
