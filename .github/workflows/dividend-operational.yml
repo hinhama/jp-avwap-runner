@@ -81,7 +81,7 @@ jobs:
           PY2
           )
           gh run download "$run" --name technical-market-diagnostics --dir technical_full
-      - run: python dividend_operational.py --full dividend_full --technical-full technical_full --output dividend_proxy/latest.json
+      - run: python dividend_operational.py --full dividend_full --technical-full technical_full --output dividend_proxy/latest.json --diagnostics-output dividend_proxy/input_diagnostics.json
         if: steps.prerequisites.outputs.ready == 'true'
       - uses: actions/upload-artifact@v5
         if: steps.prerequisites.outputs.ready == 'true'
@@ -89,6 +89,13 @@ jobs:
           name: high-dividend-operational
           path: dividend_proxy/latest.json
           retention-days: 90
+      - uses: actions/upload-artifact@v5
+        if: steps.prerequisites.outputs.ready == 'true'
+        with:
+          name: high-dividend-input-diagnostics
+          path: dividend_proxy/input_diagnostics.json
+          retention-days: 90
+          if-no-files-found: error
       - name: Publish operational proxy only
         if: steps.prerequisites.outputs.ready == 'true'
         run: |

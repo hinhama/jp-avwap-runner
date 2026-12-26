@@ -21,20 +21,37 @@ def operational(row,fin,asof,regime):
         return dict(out,status="EXCLUDED",reason="special_sector")
     if fin.get("status")!="ok": return dict(out,reason="annual_financial_incomplete")
     c=row.get("evidence_candidates") or {}
+    if not isinstance(c,dict): return dict(out,reason="malformed_dividend_source")
     a=c.get("annual_candidate") or {}
+    if not isinstance(a,dict): return dict(out,reason="malformed_annual_candidate")
     cf=a.get("cashflow") or {}
+    if not isinstance(cf,dict): return dict(out,reason="malformed_cashflow_candidate")
     if c.get("quality")!="CANDIDATE_ONLY" or c.get("forecast_conflict") is not False or c.get("invalid_records")!=0:
         return dict(out,reason="missing_or_conflicting_source")
     if "special" in (c.get("policy_kinds") or []) or c.get("component_candidates"):
         return dict(out,status="WATCH",reason="special_dividend_review")
     if "policy_change" in (c.get("policy_kinds") or []):
         return dict(out,status="WATCH",reason="policy_change_review")
+    # Distinguish absent evidence from malformed dates without accepting an older forecast.
+    date_inputs=(("latest_observed_tdnet",c.get("latest_observed_tdnet"),date.fromisoformat),
+                 ("fiscal_end_candidate",c.get("fiscal_end_candidate"),date.fromisoformat),
+                 ("annual_period_end",a.get("period_end"),date.fromisoformat),
+                 ("annual_submitted_jst",a.get("submitted_jst"),lambda x:datetime.fromisoformat(x).date()))
+    missing=[name for name,value,_ in date_inputs if value is None or value==""]
+    if missing:
+        reason=("tdnet_disclosure_missing" if "latest_observed_tdnet" in missing else
+                "latest_current_forecast_missing" if "fiscal_end_candidate" in missing else
+                "annual_filing_candidate_missing")
+        return dict(out,reason=reason,missing_date_fields=missing)
+    parsed=[]
+    for name,value,parser in date_inputs:
+        try:
+            parsed.append(parser(value))
+        except (TypeError,ValueError):
+            return dict(out,reason="malformed_evidence_date",invalid_date_field=name)
+    disclosed,fiscal,annual,submitted=parsed
     try:
         day=date.fromisoformat(asof)
-        disclosed=date.fromisoformat(c["latest_observed_tdnet"])
-        fiscal=date.fromisoformat(c["fiscal_end_candidate"])
-        annual=date.fromisoformat(a["period_end"])
-        submitted=datetime.fromisoformat(a["submitted_jst"]).date()
         if not (0<=(day-disclosed).days<=180 and day<=fiscal and 0<=(day-annual).days<=550
                 and annual<=submitted<=day and annual.isoformat()==fin.get("financial_date")):
             return dict(out,reason="dated_evidence_mismatch")
@@ -94,7 +111,7 @@ def operational(row,fin,asof,regime):
     except (KeyError,TypeError,ValueError,ZeroDivisionError,OverflowError) as exc:
         return dict(out,reason="invalid_input:"+str(exc)[:100])
 
-def build(root,full,asof,technical_full):
+def build(root,full,asof,technical_full,diagnostics=None):
     from financial_shared_reader import load
     from screening_readiness_manifest import build as readiness
     root=Path(root); full=Path(full)
@@ -129,6 +146,9 @@ def build(root,full,asof,technical_full):
         raise ValueError("same-session dividend timing overlay unavailable")
     results=[dict(code=r["code"],name=r.get("name"),close=r.get("close"),
                   **operational(r,fin.get(r["code"]),asof,regime)) for r in rows]
+    if diagnostics is not None:
+        diagnostics.update(asof=asof,universe=len(rows),technical_run_id=tech_run,dividend_source_run_id=str(receipt["run_id"]),
+                           rows=[{k:r[k] for k in ("code","status","reason","missing_date_fields","invalid_date_field") if k in r} for r in results])
     passes=sorted([r for r in results if r["status"]=="PASS"],
                   key=lambda r:(r["grade"]!="STRONG_PROXY",-r["forecast_total_yield"],r["code"]))
     return dict(rule_version=VERSION,asof=asof,quality="FULL_UNIVERSE_CANDIDATE_PROXY",
@@ -141,8 +161,12 @@ def build(root,full,asof,technical_full):
 if __name__=="__main__":
     from screening_readiness_manifest import expected_session,JST
     p=argparse.ArgumentParser();p.add_argument("--root",default="data");p.add_argument("--full",required=True)
-    p.add_argument("--technical-full",required=True);p.add_argument("--output",required=True);p.add_argument("--asof");a=p.parse_args()
-    x=build(a.root,a.full,a.asof or expected_session(datetime.now(JST)),a.technical_full)
+    p.add_argument("--technical-full",required=True);p.add_argument("--output",required=True);p.add_argument("--diagnostics-output");p.add_argument("--asof");a=p.parse_args()
+    diagnostics={} if a.diagnostics_output else None
+    x=build(a.root,a.full,a.asof or expected_session(datetime.now(JST)),a.technical_full,diagnostics)
+    if diagnostics is not None:
+        dest=Path(a.diagnostics_output);dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     path=Path(a.output);path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in x.items() if k!="candidates"},ensure_ascii=False))
