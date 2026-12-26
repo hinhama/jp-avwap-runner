@@ -1,6 +1,6 @@
 {
-  "run_id": "51865195380",
-  "sha": "fe95e1c3eafd48e95abcf81aa0a3cd8c27abfdb4",
+  "run_id": "51884019868",
+  "sha": "ff2388b281fe8b35f6ff4970662581d6064aa583",
   "collector": "success",
   "publish": "success",
   "summary": {
@@ -22,9 +22,11 @@
       "short price history": 56
     },
     "provider_outage": false,
-    "market_overlay_error": "technical snapshot stale or incomplete",
+    "market_overlay_error": null,
     "market_overlay_counts": {
-      "HOLD_MISSING_REGIME": 3689
+      "HOLD_MISSING_AVWAP": 3035,
+      "DEFER_NEW_BUY_WEAK_AVWAP": 296,
+      "WATCH_CONFIRMATION_REQUIRED": 358
     },
     "candidate_source_coverage": {
       "tdnet": "FULL_ELIGIBLE_ATTEMPT",
@@ -51,9 +53,8 @@
         "policy_candidate": 921
       },
       "missing_counts": {
-        "aligned_avwap": 3689,
+        "aligned_avwap": 3035,
         "formal_rule_and_market_gate_validation": 3689,
-        "same_session_regime": 3689,
         "verified_current_company_disclosure": 3689,
         "verified_dividend_safety": 3689,
         "verified_latest_ordinary_dps": 3689,
