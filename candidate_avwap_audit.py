@@ -4,12 +4,37 @@ No official anchor certification or buy permission.
 import argparse,csv,hashlib,json,math,re,sys
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.error import HTTPError,URLError
+from http.client import IncompleteRead
+from time import sleep
 from io import StringIO
 
 VERSION="CANDIDATE_AVWAP_AUDIT_V1"
 
 class SnapshotNotReady(ValueError):
     """Independently published inputs are temporarily out of sync."""
+
+TRANSIENT_HTTP={408,429,500,502,503,504}
+
+def fetch_public(public_sha,path,attempts=3):
+    """Retry transient transport errors for the same immutable public object."""
+    url="https://raw.githubusercontent.com/hinhama/jp-avwap-data/"+public_sha+"/"+path
+    for attempt in range(attempts):
+        try:
+            with urlopen(url,timeout=30) as f:
+                return f.read().decode("utf-8-sig")
+        except HTTPError as exc:
+            if exc.code not in TRANSIENT_HTTP:
+                raise
+            failure=exc
+        except (URLError,TimeoutError,ConnectionError,IncompleteRead) as exc:
+            failure=exc
+        if attempt+1<attempts:
+            sleep(2**attempt)
+    # The workflow retries a fresh coherent snapshot using its bounded
+    # EX_TEMPFAIL protocol; schema/count errors remain hard failures.
+    raise SnapshotNotReady("public transport temporarily unavailable: "+path+
+                           " ("+type(failure).__name__+")") from failure
 
 def read(p):return json.loads(Path(p).read_text(encoding="utf-8"))
 def csv_rows(body):
@@ -96,8 +121,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--public-sha",required=True);p.add_argument("--output",required=True);p.add_argument("--root",default="data");a=p.parse_args()
     if not re.fullmatch("[0-9a-f]{40}",a.public_sha):raise ValueError("invalid public revision")
     def fetch(path):
-        with urlopen("https://raw.githubusercontent.com/hinhama/jp-avwap-data/"+a.public_sha+"/"+path,timeout=30) as f:
-            return f.read().decode("utf-8-sig")
+        return fetch_public(a.public_sha,path)
     try:
         x=collect(a.root,a.public_sha,fetch)
     except SnapshotNotReady as ex:

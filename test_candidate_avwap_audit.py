@@ -1,5 +1,8 @@
 import unittest
-from candidate_avwap_audit import row_audit,csv_rows,collect,SnapshotNotReady
+from candidate_avwap_audit import row_audit,csv_rows,collect,SnapshotNotReady,fetch_public
+from unittest.mock import patch
+from urllib.error import HTTPError,URLError
+from io import BytesIO
 import json
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -46,5 +49,24 @@ class AuditTests(unittest.TestCase):
             with self.assertRaises(ValueError) as exc:
                 collect(root,"a"*40,lambda _:json.dumps(idx|{"total_rows":2}))
             self.assertNotIsInstance(exc.exception,SnapshotNotReady)
+
+    def test_transient_public_transport_retries_same_revision(self):
+        url="https://raw.githubusercontent.com/hinhama/jp-avwap-data/"+"a"*40+"/data/avwap_index.json"
+        with patch("candidate_avwap_audit.urlopen",side_effect=[
+            HTTPError(url,503,"Backend.max_conn reached",{},None),URLError("temporary connection"),BytesIO(b"{}")]) as open_url,patch("candidate_avwap_audit.sleep") as pause:
+            self.assertEqual(fetch_public("a"*40,"data/avwap_index.json"),"{}")
+            self.assertEqual([x.args[0] for x in open_url.call_args_list],[url]*3)
+            self.assertEqual([x.args[0] for x in pause.call_args_list],[1,2])
+    def test_exhausted_transport_is_retryable_not_publishable(self):
+        with patch("candidate_avwap_audit.urlopen",side_effect=HTTPError("url",503,"overloaded",{},None)) as open_url,patch("candidate_avwap_audit.sleep"):
+            with self.assertRaisesRegex(SnapshotNotReady,"public transport temporarily unavailable"):
+                fetch_public("a"*40,"data/chunks/12.csv")
+            self.assertEqual(open_url.call_count,3)
+    def test_missing_public_object_is_hard_failure(self):
+        with patch("candidate_avwap_audit.urlopen",side_effect=HTTPError("url",404,"missing",{},None)) as open_url,patch("candidate_avwap_audit.sleep") as pause:
+            with self.assertRaises(HTTPError):
+                fetch_public("a"*40,"data/chunks/12.csv")
+            self.assertEqual(open_url.call_count,1)
+            pause.assert_not_called()
 
 if __name__=="__main__":unittest.main()
