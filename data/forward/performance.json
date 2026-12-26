@@ -18,7 +18,7 @@
       "pending": 1130,
       "open": 2844,
       "win_rate": 0.5028409090909091,
-      "expectancy": 0.009022348153122162,
+      "expectancy": 0.009022348153122164,
       "profit_factor": 1.4810727863421655,
       "distinct_closed_codes": 602,
       "win_rate_wilson95": [
@@ -69,8 +69,8 @@
         1
       ],
       "status_counts": {
-        "pending": 1,
         "closed": 1,
+        "pending": 1,
         "open": 2
       },
       "quality": "INSUFFICIENT_SAMPLE"
@@ -348,7 +348,7 @@
       "pending": 1032,
       "open": 2565,
       "win_rate": 0.49732620320855614,
-      "expectancy": 0.008166540842874048,
+      "expectancy": 0.008166540842874047,
       "profit_factor": 1.426535304884456,
       "distinct_closed_codes": 571,
       "win_rate_wilson95": [
@@ -666,7 +666,7 @@
       "pending": 0,
       "open": 1205,
       "win_rate": 0.507239607659972,
-      "expectancy": 0.008997938189391154,
+      "expectancy": 0.008997938189391153,
       "profit_factor": 1.493204999661948,
       "distinct_closed_codes": 563,
       "win_rate_wilson95": [
@@ -43032,6 +43032,32 @@
       "exit_date": "2026-12-25",
       "reason": "time",
       "net_return": 0.05267963770546791
+    },
+    {
+      "id": "2026-12-11:1898",
+      "signal_date": "2026-12-12",
+      "source_session": "2026-12-11",
+      "regime": "C",
+      "code": "1898",
+      "evidence": {
+        "2W": {
+          "grade": "A+",
+          "rule_version": "TWO_WEEK_DAILY_PROXY_V1"
+        }
+      },
+      "methods": [
+        "2W"
+      ],
+      "independent_count": 1,
+      "financing_cost": 0,
+      "calendar_days": 12,
+      "status": "closed",
+      "entry": 1498.0,
+      "exit": 1559.0,
+      "entry_date": "2026-12-14",
+      "exit_date": "2026-12-25",
+      "reason": "time",
+      "net_return": 0.03872096128170899
     },
     {
       "id": "2026-12-11:1926",
@@ -88818,32 +88844,6 @@
       ],
       "independent_count": 1,
       "status": "open"
-    },
-    {
-      "id": "2026-12-11:1898",
-      "signal_date": "2026-12-12",
-      "source_session": "2026-12-11",
-      "regime": "C",
-      "code": "1898",
-      "evidence": {
-        "2W": {
-          "grade": "A+",
-          "rule_version": "TWO_WEEK_DAILY_PROXY_V1"
-        }
-      },
-      "methods": [
-        "2W"
-      ],
-      "independent_count": 1,
-      "financing_cost": 0,
-      "calendar_days": 12,
-      "status": "closed",
-      "entry": 1498.0,
-      "exit": 1559.0,
-      "entry_date": "2026-12-14",
-      "exit_date": "2026-12-25",
-      "reason": "time",
-      "net_return": 0.03872096128170899
     },
     {
       "id": "2026-12-15:1898",
