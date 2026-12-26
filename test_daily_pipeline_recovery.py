@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from daily_pipeline_recovery import launch_decision,tick,check_market_stage
+from daily_pipeline_recovery import launch_decision,tick,check_market_stage,check_stage,tech_ok,div_ok,div_proxy_ok,readiness_ok
 from avwap_retry_policy import FULL_RUN_TITLE
 class RecoveryTests(unittest.TestCase):
     day="2026-12-11"
@@ -37,4 +37,90 @@ class RecoveryTests(unittest.TestCase):
     def test_market_active_does_not_retry_or_dispatch(self):
         with patch("daily_pipeline_recovery.runs",return_value=[dict(status="in_progress")]),patch("daily_pipeline_recovery.inspect_avwap_retry") as inspect,patch("daily_pipeline_recovery.dispatch") as dispatch:
             self.assertFalse(check_market_stage(self.day));inspect.assert_not_called();dispatch.assert_not_called()
+    def snapshots(self):
+        n=3689
+        tech=dict(asof=self.day,quality="DIAGNOSTIC_ONLY",coverage="FULL_ATTEMPT",universe=n,
+            attempted=n,usable=3600,unavailable=89,provider_outage=False,official_pass_count=None,
+            financial_rows=n,financial_error=None,tdnet_run_id="101",
+            market={"hysteresis":{"asof":self.day,"research_grade":"B"}})
+        financial=dict(asof=self.day,quality="ANNUAL_PROXY_ONLY",universe=n,statuses={"ok":2500,"unavailable":1189},official_pass_count=None)
+        dividend=dict(tech,market_overlay_counts={"WATCH_CONFIRMATION_REQUIRED":n},market_overlay_error=None)
+        receipt=dict(run_id="102",collector="success",publish="success",summary=dividend)
+        proxy=dict(asof=self.day,rule_version="HIGH_DIVIDEND_PROXY_V1",quality="FULL_UNIVERSE_CANDIDATE_PROXY",
+            universe=n,attempted=n,counts={"NOT_EVALUABLE":n-1,"PASS":1},regime="B",
+            operational_pass_count=1,dividend_source_run_id="102",candidates=[{"code":"1234"}],official_pass_count=None,buy_permission=False)
+        readiness=dict(asof=self.day,research_regime="B",sources={
+            k:{"asof":self.day,"valid":True} for k in ("technical","dividend","financial","analyst")})
+        return {"technical_diagnostics/index.json":tech,"shared_financial/index.json":financial,
+                "tdnet/index.json":{"run_id":"101"},"dividend_diagnostics/index.json":dividend,
+                "dividend_diagnostics/published_run.json":receipt,"dividend_operational/latest.json":proxy,
+                "screening_readiness/latest.json":readiness}
+    def test_technical_requires_current_financial_and_market(self):
+        d=self.snapshots()
+        with patch("daily_pipeline_recovery.read",side_effect=d.get):
+            self.assertTrue(tech_ok(self.day))
+            d["technical_diagnostics/index.json"]["financial_rows"]=0
+            self.assertFalse(tech_ok(self.day))
+            d["technical_diagnostics/index.json"]["financial_rows"]=3689
+            d["technical_diagnostics/index.json"]["market"]["hysteresis"]["asof"]="2026-12-10"
+            self.assertFalse(tech_ok(self.day))
+    def test_current_dividend_with_stale_technical_overlay_retried(self):
+        d=self.snapshots()
+        with patch("daily_pipeline_recovery.read",side_effect=d.get):
+            self.assertTrue(div_ok(self.day))
+            # The observed production failure: valid same-day history/receipt,
+            # but every row lacks a matching market regime.
+            d["dividend_diagnostics/index.json"]["market_overlay_counts"]={"HOLD_MISSING_REGIME":3689}
+            d["dividend_diagnostics/index.json"]["market_overlay_error"]="technical snapshot stale or incomplete"
+            self.assertFalse(div_ok(self.day))
+    def test_proxy_requires_matching_regime_and_counts(self):
+        d=self.snapshots()
+        with patch("daily_pipeline_recovery.read",side_effect=d.get):
+            self.assertTrue(div_proxy_ok(self.day))
+            d["dividend_operational/latest.json"]["regime"]="C"
+            self.assertFalse(div_proxy_ok(self.day))
+            d["dividend_operational/latest.json"]["regime"]="B"
+            d["dividend_operational/latest.json"]["dividend_source_run_id"]="101"
+            self.assertFalse(div_proxy_ok(self.day))
+            d["dividend_operational/latest.json"]["dividend_source_run_id"]="102"
+            d["dividend_operational/latest.json"]["counts"]["PASS"]=2
+            self.assertFalse(div_proxy_ok(self.day))
+    def test_readiness_requires_all_current_sources_and_market(self):
+        d=self.snapshots()
+        with patch("daily_pipeline_recovery.read",side_effect=d.get):
+            self.assertTrue(readiness_ok(self.day))
+            d["screening_readiness/latest.json"]["sources"]["technical"]["asof"]="2026-12-10"
+            self.assertFalse(readiness_ok(self.day))
+    def test_valid_stage_no_workflow_api_or_dispatch(self):
+        with patch("daily_pipeline_recovery.runs") as runs,patch("daily_pipeline_recovery.dispatch") as dispatch:
+            self.assertTrue(check_stage("technical-diagnostics.yml",True,self.day))
+            runs.assert_not_called();dispatch.assert_not_called()
+    def test_waits_for_readiness_before_aggregate(self):
+        from contextlib import ExitStack
+        names=("screening_input_ok","td_ok","ep_ok","analyst_ok","ep_daily_ok","tech_ok","div_ok","div_proxy_ok","readiness_ok")
+        with ExitStack() as stack:
+            stack.enter_context(patch("daily_pipeline_recovery.sync"))
+            stack.enter_context(patch("daily_pipeline_recovery.public_state",return_value="READY"))
+            for name in names:
+                stack.enter_context(patch("daily_pipeline_recovery."+name,return_value=name!="readiness_ok"))
+            run=stack.enter_context(patch("daily_pipeline_recovery.check_stage",side_effect=lambda workflow,ready,day,inputs=():ready))
+            self.assertFalse(tick(self.day))
+            workflows=[c.args[0] for c in run.call_args_list]
+            self.assertIn("screening-readiness.yml",workflows)
+            self.assertNotIn("multi-screen-daily.yml",workflows)
+    def test_stale_overlay_blocks_proxy_but_not_independent_ready_stages(self):
+        from contextlib import ExitStack
+        names=("screening_input_ok","td_ok","ep_ok","analyst_ok","ep_daily_ok","tech_ok","div_ok")
+        with ExitStack() as stack:
+            stack.enter_context(patch("daily_pipeline_recovery.sync"))
+            stack.enter_context(patch("daily_pipeline_recovery.public_state",return_value="READY"))
+            for name in names:
+                stack.enter_context(patch("daily_pipeline_recovery."+name,return_value=name!="div_ok"))
+            run=stack.enter_context(patch("daily_pipeline_recovery.check_stage",side_effect=lambda workflow,ready,day,inputs=():ready))
+            self.assertFalse(tick(self.day))
+            workflows={c.args[0]:c.args[1] for c in run.call_args_list}
+            self.assertFalse(workflows["dividend-history.yml"])
+            self.assertTrue(workflows["technical-diagnostics.yml"])
+            self.assertNotIn("dividend-operational.yml",workflows)
+            self.assertNotIn("multi-screen-daily.yml",workflows)
 if __name__=="__main__":unittest.main()

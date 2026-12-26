@@ -40,7 +40,12 @@ def public_state(day):
         print("Public evidence check unavailable:",type(e).__name__,flush=True)
         return "UNKNOWN"
 def full(x,day):
-    return x.get("asof")==day and x.get("coverage")=="FULL_ATTEMPT" and x.get("universe",0)>=3000 and x.get("attempted")==x.get("universe") and x.get("usable",0)>0 and not x.get("provider_outage",True)
+    return (x.get("asof")==day and x.get("quality")=="DIAGNOSTIC_ONLY"
+            and x.get("coverage")=="FULL_ATTEMPT" and x.get("universe",0)>=3000
+            and x.get("attempted")==x.get("universe") and x.get("usable",0)>0
+            and x.get("usable",0)+x.get("unavailable",-1)==x.get("universe")
+            and x.get("provider_outage") is False
+            and x.get("official_pass_count","missing") is None)
 def screening_input_ok(day):
     index = read("screening_input/index.json")
     counts = index.get("counts") or {}
@@ -60,27 +65,62 @@ def screening_input_ok(day):
 def td_ok(day):
     x=read("tdnet/index.json");counts=x.get("price_date_counts",{})
     return counts.get(day,0)>=3000 and counts.get(day,0)>=.95*sum(counts.values()) and bool(x.get("run_id"))
+def financial_ok(f,day):
+    return (f.get("asof")==day and f.get("quality")=="ANNUAL_PROXY_ONLY"
+            and f.get("universe",0)>=3000 and sum(f.get("statuses",{}).values())==f["universe"]
+            and f.get("official_pass_count","missing") is None)
 def ep_ok(day):
     x=read("ep/ep_index.json");f=read("shared_financial/index.json")
-    return x.get("asof")==day and f.get("asof")==day and f.get("universe",0)>=3000 and bool(x.get("run_id"))
+    return x.get("asof")==day and financial_ok(f,day) and bool(x.get("run_id"))
 def ep_daily_ok(day):
     x=read("ep_formal/daily_index.json")
     return x.get("asof")==day and x.get("fresh") is True and x.get("operational_rule_version")=="EP_HUNTER_V2_ANNUAL" and x.get("coverage")=="FULL_UNIVERSE_ATTEMPT" and x.get("attempted")==x.get("universe") and x.get("universe",0)>=3000
+def market_grade(x,day):
+    m=x.get("market",{}).get("hysteresis",{})
+    return m.get("research_grade") if m.get("asof")==day and m.get("research_grade") in ("A","B","C") else None
 def tech_ok(day):
     x=read("technical_diagnostics/index.json")
-    return full(x,day) and x.get("tdnet_run_id")==read("tdnet/index.json").get("run_id")
+    f=read("shared_financial/index.json");td=read("tdnet/index.json")
+    return (full(x,day) and financial_ok(f,day)
+            and x.get("financial_rows")==x["universe"]==f["universe"]
+            and x.get("financial_error") is None
+            and bool(td.get("run_id")) and x.get("tdnet_run_id")==td["run_id"]
+            and market_grade(x,day) is not None)
 def div_ok(day):
     x=read("dividend_diagnostics/index.json");p=read("dividend_diagnostics/published_run.json")
-    return full(x,day) and p.get("summary")==x and p.get("collector")==p.get("publish")=="success"
+    overlay=x.get("market_overlay_counts") or {}
+    # A full history scan may finish before the same-session technical scan.
+    # Its prices remain valid, but all-missing/stale timing evidence must be refreshed
+    # after technical publication before operational dividend evaluation.
+    return (full(x,day) and p.get("summary")==x and p.get("collector")==p.get("publish")=="success"
+            and bool(p.get("run_id"))
+            and x.get("market_overlay_error") is None
+            and sum(overlay.values())==x["universe"] and overlay.get("HOLD_MISSING_REGIME",0)==0
+            and market_grade(read("technical_diagnostics/index.json"),day) is not None)
 def analyst_ok(day):
     x=read("analyst/latest_run.json");s=x.get("summary") or {}
     return x.get("collector")=="success" and s.get("asof")==day and s.get("coverage")=="ELIGIBLE_ATTEMPT" and s.get("eligible")==s.get("attempted") and s.get("consensus_usable",0)>0
 def div_proxy_ok(day):
-    x=read("dividend_operational/latest.json")
-    return x.get("asof")==day and x.get("attempted")==x.get("universe") and x.get("universe",0)>=3000
+    x=read("dividend_operational/latest.json");counts=x.get("counts") or {}
+    receipt=read("dividend_diagnostics/published_run.json")
+    grade=market_grade(read("technical_diagnostics/index.json"),day)
+    return (x.get("asof")==day and x.get("rule_version")=="HIGH_DIVIDEND_PROXY_V1"
+            and x.get("quality")=="FULL_UNIVERSE_CANDIDATE_PROXY"
+            and x.get("attempted")==x.get("universe") and x.get("universe",0)>=3000
+            and grade is not None and x.get("regime")==grade
+            and bool(receipt.get("run_id")) and x.get("dividend_source_run_id")==str(receipt["run_id"])
+            and sum(counts.values())==x["universe"]
+            and x.get("operational_pass_count")==counts.get("PASS",0)==len(x.get("candidates",[]))
+            and x.get("official_pass_count","missing") is None
+            and x.get("buy_permission") is False)
+def readiness_ok(day):
+    x=read("screening_readiness/latest.json");sources=x.get("sources") or {}
+    return (x.get("asof")==day and x.get("research_regime") in ("A","B","C")
+            and set(sources)=={"technical","dividend","financial","analyst"}
+            and all(v.get("valid") is True and v.get("asof")==day for v in sources.values()))
 def multi_ok(day):
     x=read("multi_screen/latest.json");s=x.get("sources",{})
-    return x.get("asof")==day and all(s.get(k,{}).get("state")=="READY" for k in ("technical","EP","dividend","dividend_operational")) and s.get("analyst",{}).get("state")=="PARTIAL_HISTORY" and x.get("regime") in ("A","B","C")
+    return x.get("asof")==day and all(s.get(k,{}).get("state")=="READY" and s[k].get("asof")==day for k in ("technical","EP","dividend","dividend_operational")) and s.get("analyst",{}).get("state")=="PARTIAL_HISTORY" and s["analyst"].get("asof")==day and x.get("regime") in ("A","B","C")
 def final_ok(day):
     x=read("final_candidates/latest.json");m=read("multi_screen/latest.json")
     return x.get("asof")==day and m.get("asof")==day and x.get("regime")==m.get("regime") and x.get("input_count")==sum(r.get("operational_count",0)>=2 for r in m.get("rows",[])) and x.get("watch_count")==len(x.get("rows",[]))
@@ -106,7 +146,10 @@ def launch_decision(history,ready,day):
     attempts=sum(v.get("event")=="workflow_dispatch" and datetime.fromisoformat(v["createdAt"])>=cutoff for v in history)
     return "RETRY_LIMIT" if attempts>=2 else "DISPATCH"
 def check_stage(workflow,ready,day,inputs=()):
-    action=launch_decision(runs(workflow),ready,day)
+    if ready:
+        print(workflow,"READY",flush=True)
+        return True
+    action=launch_decision(runs(workflow),False,day)
     if action=="DISPATCH":
         dispatch(workflow,inputs);action="DISPATCHED"
     print(workflow,action,flush=True)
@@ -158,9 +201,11 @@ def tick(day):
     tech=td and ep and check_stage("technical-diagnostics.yml",tech_ok(day),day,("-f","limit=0"))
     div=tech and check_stage("dividend-history.yml",div_ok(day),day,("-f","limit=0"))
     div_proxy=div and check_stage("dividend-operational.yml",div_proxy_ok(day),day)
-    if not all((td,ep,analyst,ep_daily,tech,div,div_proxy)):return False
-    readiness=read("screening_readiness/latest.json")
-    readiness_ok=check_stage("screening-readiness.yml",readiness.get("asof")==day and all(v.get("valid") for v in readiness.get("sources",{}).values()) and len(readiness.get("sources",{}))==4,day)
+    if not all((td,ep,analyst,ep_daily,tech,div)):return False
+    # Readiness and dividend operational evaluation can refresh in parallel.
+    # Do not spend aggregate retries while either prerequisite is stale.
+    ready=check_stage("screening-readiness.yml",readiness_ok(day),day)
+    if not all((div_proxy,ready)):return False
     if not check_stage("multi-screen-daily.yml",multi_ok(day),day):return False
     final=check_stage("final-candidate-daily.yml",final_ok(day),day)
     forward=check_stage("operational-forward.yml",forward_ok(day),day)
@@ -169,7 +214,7 @@ def tick(day):
     audit=check_stage("candidate-avwap-audit.yml",candidate_match("candidate_avwap_audit/latest.json",day,"attempted"),day)
     execution=check_stage("execution-review.yml",candidate_match("execution_review/latest.json",day,"attempted"),day)
     credit=execution and check_stage("credit-risk-daily.yml",candidate_match("credit_risk/latest.json",day,"attempted"),day)
-    return all((input_ready,readiness_ok,audit,execution,credit,portfolio))
+    return all((input_ready,ready,audit,execution,credit,portfolio))
 def main():
     day=expected_session(datetime.now(JST))
     complete=tick(day)

@@ -1,5 +1,7 @@
-import unittest
-from dividend_operational import operational
+import unittest,json,tempfile
+from pathlib import Path
+from unittest.mock import patch
+from dividend_operational import operational,build
 DAY="2026-12-08"
 class DividendOperationalTest(unittest.TestCase):
     def inputs(self):
@@ -44,4 +46,29 @@ class DividendOperationalTest(unittest.TestCase):
         self.assertEqual(operational(row,fin,DAY,"B")["reason"],"three_year_yield_history_missing")
         fin["close"]=820
         self.assertEqual(operational(row,fin,DAY,"B")["reason"],"invalid_or_unaligned_price")
+    def test_build_requires_fresh_overlay_and_binds_publication(self):
+        row,fin=self.inputs();row["code"]="1234"
+        idx=dict(asof=DAY,coverage="FULL_ATTEMPT",provider_outage=False,official_pass_count=None,
+                 attempted=1,universe=1,usable=1,market_overlay_error="technical snapshot stale or incomplete",
+                 market_overlay_counts={"HOLD_MISSING_REGIME":1})
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);full=root/"full";full.mkdir()
+            dest=root/"dividend_diagnostics";dest.mkdir()
+            def publish():
+                for p in (full/"index.json",dest/"index.json"):
+                    p.write_text(json.dumps(idx))
+                (dest/"published_run.json").write_text(json.dumps(dict(collector="success",publish="success",run_id="999",summary=idx)))
+            (full/"all.json").write_text(json.dumps([row]));publish()
+            with self.assertRaisesRegex(ValueError,"timing overlay missing"):
+                build(root,full,DAY)
+            idx.update(market_overlay_error=None,market_overlay_counts={"PRIORITY_RESEARCH_ONLY":1})
+            publish()
+            ready={"sources":{k:{"valid":True} for k in ("dividend","technical","financial")},"research_regime":"B"}
+            with patch("financial_shared_reader.load",return_value={"1234":fin}),patch("screening_readiness_manifest.build",return_value=ready):
+                result=build(root,full,DAY)
+                self.assertEqual(result["dividend_source_run_id"],"999")
+                self.assertEqual(result["operational_pass_count"],1)
+                ready["research_regime"]="C"
+                with self.assertRaisesRegex(ValueError,"regime differs"):
+                    build(root,full,DAY)
 if __name__=="__main__": unittest.main()
