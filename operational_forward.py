@@ -17,6 +17,8 @@ TECH={
     "2W":("two_week_operational","TWO_WEEK_DAILY_PROXY_V1"),
     "Kabu-oji":("kabuoji_operational","KABUOJI_PROXY_V1")}
 DEPENDENT={"Kabu-oji"}
+PRICE_FIELDS=("Open","High","Low","Close","Stock Splits")
+MAX_PRICE_RETRIES=24
 
 class CaptureDeferred(ValueError):
     """A known unavailable source blocks new immutable cohorts, not existing outcomes."""
@@ -147,6 +149,58 @@ def group_report(rows):
         out[k]=x
     return out
 
+def normalized_price_frame(raw):
+    """Canonical unadjusted daily observations; missing fields stay unknown."""
+    import pandas as pd
+    frame=raw.copy()
+    if isinstance(frame.columns,pd.MultiIndex) or frame.columns.has_duplicates:
+        raise ValueError("ambiguous price columns")
+    ix=pd.DatetimeIndex(frame.index)
+    if ix.tz is not None: ix=ix.tz_convert("Asia/Tokyo").tz_localize(None)
+    frame.index=ix.normalize()
+    if frame.index.has_duplicates: raise ValueError("duplicate price dates")
+    return frame.reindex(columns=list(PRICE_FIELDS)).apply(pd.to_numeric,errors="coerce").astype(float).sort_index()
+
+def complete_price_rows(frame):
+    """Require coherent positive OHLC and explicit finite split metadata."""
+    import numpy as np
+    import pandas as pd
+    price=frame[list(PRICE_FIELDS[:4])]
+    return (pd.Series(np.isfinite(frame.to_numpy(dtype=float)).all(axis=1),index=frame.index)
+            & price.gt(0).all(axis=1)
+            & price.High.ge(price[["Open","Low","Close"]].max(axis=1))
+            & price.Low.le(price[["Open","High","Close"]].min(axis=1))
+            & frame["Stock Splits"].ge(0))
+
+def missing_price_sessions(frame,days):
+    import pandas as pd
+    valid=complete_price_rows(frame)
+    return [d for d in days if not bool(valid.get(pd.Timestamp(d),False))]
+
+def repair_price_sessions(primary,retry,days):
+    """Copy only complete same-session rows; reject conflicts with existing data."""
+    import pandas as pd
+    primary=normalized_price_frame(primary)
+    retry=normalized_price_frame(retry)
+    wanted=pd.DatetimeIndex(pd.to_datetime(days))
+    overlap=primary.index.intersection(retry.index).intersection(wanted)
+    for d in overlap:
+        for k in PRICE_FIELDS:
+            a,b=primary.at[d,k],retry.at[d,k]
+            if math.isfinite(a) and math.isfinite(b):
+                tol=0 if k=="Stock Splits" else .005
+                if not math.isclose(a,b,rel_tol=0,abs_tol=tol):
+                    raise ValueError("retry price/split disagreement")
+    valid=complete_price_rows(retry)
+    added=0
+    for day in missing_price_sessions(primary,days):
+        d=pd.Timestamp(day)
+        if bool(valid.get(d,False)):
+            # Never synthesize one bar by mixing fields from different responses.
+            primary.loc[d,list(PRICE_FIELDS)]=retry.loc[d,list(PRICE_FIELDS)]
+            added+=1
+    return primary.sort_index(),added
+
 def forward(root,now):
     import pandas as pd
     import yfinance as yf
@@ -163,16 +217,22 @@ def forward(root,now):
             signals.append(dict(id=c["asof"]+":"+x["code"],signal_date=c["signal_date"],
                 source_session=c["asof"],regime=c["regime"],**x))
     if len({s["id"] for s in signals})!=len(signals): raise ValueError("duplicate signal")
-    results=[];active=defaultdict(list)
+    results=[];active=defaultdict(list);required={}
     for s in signals:
         if s["id"] in frozen:
             v=frozen[s["id"]]
             if any(v.get(k)!=val for k,val in s.items()): raise ValueError("frozen signal mutated")
             results.append(v)
-        elif s["signal_date"]>=cutoff:
-            results.append(dict(s,status="pending"))
-        else: active[s["code"]].append(s)
+        else:
+            dates=([str(x.date()) for x in cal.sessions_in_range(s["signal_date"],cutoff)
+                    if str(x.date())>s["signal_date"]][:10] if s["signal_date"]<cutoff else [])
+            if not dates:
+                results.append(dict(s,status="pending"))
+            else:
+                required[s["id"]]=dates
+                active[s["code"]].append(s)
     codes=sorted(active)
+    recovery=dict(attempted=0,recovered_sessions=0,failed=0,budget_exhausted=0)
     for i in range(0,len(codes),40):
         batch=codes[i:i+40]
         start=min(s["signal_date"] for c in batch for s in active[c])
@@ -182,22 +242,39 @@ def forward(root,now):
         except Exception: h=pd.DataFrame()
         for code in batch:
             try:
-                f=h[code+".T"] if isinstance(h.columns,pd.MultiIndex) else h if len(batch)==1 else pd.DataFrame()
-                f=f.dropna(subset=["Open","High","Low","Close"])
-                if "Stock Splits" not in f: raise ValueError("missing split metadata")
-                ix=pd.DatetimeIndex(f.index)
-                if ix.tz is not None: ix=ix.tz_convert("Asia/Tokyo").tz_localize(None)
-                f.index=ix.normalize()
-                if f.index.has_duplicates: raise ValueError("duplicate price dates")
+                if isinstance(h.columns,pd.MultiIndex):
+                    raw=h[code+".T"] if code+".T" in h.columns.get_level_values(0) else pd.DataFrame()
+                else:
+                    raw=h if len(batch)==1 else pd.DataFrame()
+                f=normalized_price_frame(raw)
+                days=sorted({d for s in active[code] for d in required[s["id"]]})
+                if missing_price_sessions(f,days):
+                    if recovery["attempted"]<MAX_PRICE_RETRIES:
+                        recovery["attempted"]+=1
+                        try:
+                            retry=yf.Ticker(code+".T").history(
+                                start=min(s["signal_date"] for s in active[code]),
+                                end=day.isoformat(),auto_adjust=False,actions=True,
+                                repair=False,timeout=15)
+                        except Exception:
+                            recovery["failed"]+=1
+                        else:
+                            try:
+                                f,added=repair_price_sessions(f,retry,days)
+                            except ValueError:
+                                recovery["failed"]+=1
+                                raise
+                            recovery["recovered_sessions"]+=added
+                            if not added: recovery["failed"]+=1
+                    else:
+                        recovery["budget_exhausted"]+=1
+                valid=complete_price_rows(f)
                 for s in active[code]:
-                    dates=[str(x.date()) for x in cal.sessions_in_range(s["signal_date"],cutoff)
-                           if str(x.date())>s["signal_date"]][:10]
-                    if not dates:
-                        results.append(dict(s,status="pending"));continue
-                    if not all(pd.Timestamp(d) in f.index for d in dates):
-                        results.append(dict(s,status="data_error",reason="missing_sessions"));continue
+                    dates=required[s["id"]]
+                    if any(not bool(valid.get(pd.Timestamp(d),False)) for d in dates):
+                        results.append(dict(s,status="data_error",reason="missing_or_invalid_sessions"));continue
                     segment=f.loc[[pd.Timestamp(d) for d in dates]]
-                    if not segment["Stock Splits"].map(math.isfinite).all() or (segment["Stock Splits"]!=0).any():
+                    if (segment["Stock Splits"]!=0).any():
                         results.append(dict(s,status="quarantined_split"));continue
                     bars=[dict(date=str(t.date()),open=float(r.Open),high=float(r.High),low=float(r.Low),close=float(r.Close)) for t,r in segment.iterrows()]
                     results.append(dict(s,**trial(s,bars)))
@@ -207,7 +284,7 @@ def forward(root,now):
                 results.extend(dict(s,status="data_error",reason=str(e)[:160]) for s in active[code])
     x=dict(version=VERSION,asof=day.isoformat(),price_cutoff=cutoff,cohorts=len(cohorts),
            signal_count=len(signals),status_counts=dict(Counter(r["status"] for r in results)),
-           groups=group_report(results),results=results,
+           groups=group_report(results),results=results,price_recovery=recovery,
            limitations=["Prospective only; next calendar day or later session, 20bps price-return comparison.",
             "Daily cohorts can overlap and are correlated; not portfolio NAV or independent samples.",
             "Analyst coverage is partial; Kabu-oji excluded from independent overlap count.",
@@ -231,4 +308,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--root",default="data");a=p.parse_args()
     x=run_cycle(a.root,datetime.now(JST))
     print(json.dumps(dict(capture_status=x["capture_status"],signals=x["signal_count"],
-        status_counts=x["status_counts"]),ensure_ascii=False))
+        status_counts=x["status_counts"],price_recovery=x.get("price_recovery")),ensure_ascii=False))
