@@ -1,0 +1,62 @@
+name: TDnet dividend parser validation (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'dividend_table_parser.py'
+      - 'test_dividend_table_parser.py'
+      - '.github/workflows/tdnet-dividend-parser-validation.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_dividend_table_parser
+      - name: Compare exact archived PDF excerpts without fetching sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(gh run list --workflow dividend-tdnet-candidates.yml --branch main --status success --limit 30 --json databaseId,event | jq -r '[.[] | select(.event=="schedule" or .event=="workflow_dispatch")][0].databaseId // empty')
+          test -n "$run"
+          gh run download "$run" --name dividend-tdnet-candidates --dir approved_tdnet
+          python - <<'PY'
+          import json
+          from dividend_table_parser import parse
+          from collections import Counter
+          from pathlib import Path
+          index=json.loads(Path('approved_tdnet/index.json').read_text())
+          records=json.loads(Path('approved_tdnet/candidates.json').read_text())
+          assert index['coverage']=='FULL_ELIGIBLE_ATTEMPT' and len(records)==index['attempted']
+          counts=Counter()
+          samples=[]
+          for r in records:
+              pages=r.get('pages') or []
+              if not pages: continue
+              for page,old in zip(pages,r.get('total_dps_candidates') or [],strict=True):
+                  counts['pages_replayed']+=1
+                  new=parse(page['text'])
+                  before=old.get('forecast_total_dps')
+                  after=new.get('forecast_total_dps')
+                  if before is None and after is not None:
+                      counts['added']+=1
+                      if len(samples)<15: samples.append((r['code'],r['disclosure_date'],page['page'],new))
+                  elif before is not None and after is None: counts['rejected']+=1
+                  elif before is not None and any(old.get(k)!=new.get(k) for k in ('forecast_total_dps','prior_total_dps','fiscal_year','fiscal_month')): counts['changed']+=1
+                  elif before is not None: counts['unchanged']+=1
+                  assert new['verified'] is False and new['quality']=='CANDIDATE_ONLY'
+          print('Read-only archive comparison',dict(counts))
+          print('Added candidate samples',samples)
+          assert counts['pages_replayed']>0
+          assert counts['changed']==0
+          PY

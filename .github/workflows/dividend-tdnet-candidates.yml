@@ -9,6 +9,7 @@ on:
   schedule:
     - cron: '30 14 * * 1-5'
   push:
+    branches: [main]
     paths:
       - dividend_tdnet_candidates.py
       - dividend_table_parser.py
@@ -23,6 +24,7 @@ permissions:
   actions: read
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
