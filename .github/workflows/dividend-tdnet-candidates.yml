@@ -9,6 +9,7 @@ on:
   schedule:
     - cron: '30 14 * * 1-5'
   push:
+    branches: [main]
     paths:
       - dividend_tdnet_candidates.py
       - dividend_table_parser.py
@@ -17,12 +18,14 @@ on:
       - test_dividend_component_candidates.py
       - test_dividend_policy_candidates.py
       - test_dividend_table_parser.py
+      - test_dividend_tdnet_cache.py
       - .github/workflows/dividend-tdnet-candidates.yml
 permissions:
   contents: read
   actions: read
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -31,7 +34,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pymupdf
-      - run: python -m unittest -v test_dividend_table_parser test_dividend_policy_candidates test_dividend_component_candidates
+      - run: python -m unittest -v test_dividend_table_parser test_dividend_policy_candidates test_dividend_component_candidates test_dividend_tdnet_cache
       - name: Retrieve prior full candidate index for exact-hash reuse
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,6 +43,7 @@ jobs:
           run=$(gh run list --workflow dividend-tdnet-candidates.yml --branch main --status success --limit 30 --json databaseId,event,displayTitle | jq -r '[.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Start verified TDnet all-document evidence acquisition")))][0].databaseId // empty')
           if [ -n "$run" ]; then
             gh run download "$run" --name dividend-tdnet-index --dir previous_tdnet_index || echo 'Prior index unavailable; fresh acquisition'
+            gh run download "$run" --name dividend-tdnet-candidates --dir previous_tdnet_candidates || echo 'Prior source excerpts unavailable; exact-hash cache still available'
           fi
       - run: python dividend_tdnet_candidates.py --limit "$LIMIT"
         env:
