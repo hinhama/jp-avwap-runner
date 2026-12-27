@@ -8,6 +8,7 @@ from pathlib import Path
 JST=timezone(timedelta(hours=9))
 TITLE=re.compile(r"^EDINET full month (\d{4}-\d{2})$")
 MONTH=re.compile(r"^\d{4}-(?:0[1-9]|1[0-2])$")
+ARCHIVE_TITLE=re.compile(r"^EDINET archive recovery (\d{4}-\d{2}) (\d+)$")
 ACTIVE={"queued","in_progress","waiting","pending","requested"}
 
 def months_before(day):
@@ -36,6 +37,7 @@ def plan(archive,runs,archive_runs,now):
         result["state"]="ACTIVE"
         return result
     attempts={}
+    daily_limit=False
     for r in runs:
         match=TITLE.fullmatch(r.get("displayTitle") or "")
         if not match or r.get("event")!="workflow_dispatch":continue
@@ -43,14 +45,31 @@ def plan(archive,runs,archive_runs,now):
         attempts.setdefault(match.group(1),[]).append(r)
         # Keep the number of new source acquisitions at one per JST calendar day.
         if stamp.date()>=day:
-            result["state"]="DAILY_LIMIT"
-            return result
+            daily_limit=True
+    # A successful source can be orphaned when a workflow_run chain stops.
+    # Rebuild from that immutable artifact, never collect it again.
     for month in missing:
-        if month==needed[0] and day.day<5:continue  # normal monthly collection on the 3rd
-        rs=attempts.get(month,[])
-        if any(r.get("conclusion")=="success" for r in rs):
-            result["blocked"].append({"month":month,"reason":"successful_collection_not_in_archive"})
+        successful=[r for r in attempts.get(month,[]) if r.get("conclusion")=="success"]
+        if not successful:continue
+        source=max(successful,key=lambda r:r["createdAt"])
+        run=str(source.get("databaseId",""))
+        if not run.isdecimal() or int(run)<=0:
+            result["blocked"].append({"month":month,"reason":"missing_successful_source_run_id"})
             continue
+        repairs=[r for r in archive_runs if r.get("event")=="workflow_dispatch"
+                 and (m:=ARCHIVE_TITLE.fullmatch(r.get("displayTitle") or "")) and m.groups()==(month,run)]
+        if any(r.get("conclusion")=="success" for r in repairs) or len(repairs)>=2:
+            result["blocked"].append({"month":month,"reason":"archive_rebuild_unconfirmed"})
+            continue
+        result.update(month=month,state="REBUILD_ARCHIVE",source_run=run)
+        return result
+    if daily_limit:
+        result["state"]="DAILY_LIMIT"
+        return result
+    for month in missing:
+        if month==needed[0] and day.day<5:continue
+        rs=attempts.get(month,[])
+        if any(r.get("conclusion")=="success" for r in rs):continue
         if len(rs)>=2:
             result["blocked"].append({"month":month,"reason":"retry_limit"})
             continue

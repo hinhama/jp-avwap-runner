@@ -42,14 +42,18 @@ jobs:
           archive=$(gh run list --workflow edinet-dividend-archive.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
           test -n "$archive"
           gh run download "$archive" --name edinet-rolling-index --dir approved_archive
-          gh run list --workflow edinet-history-pilot.yml --branch main --limit 100 --json displayTitle,event,status,conclusion,createdAt > history_runs.json
-          gh run list --workflow edinet-dividend-archive.yml --branch main --limit 10 --json status > archive_runs.json
+          gh run list --workflow edinet-history-pilot.yml --branch main --limit 100 --json databaseId,displayTitle,event,status,conclusion,createdAt > history_runs.json
+          gh run list --workflow edinet-dividend-archive.yml --branch main --limit 100 --json displayTitle,event,status,conclusion > archive_runs.json
           python edinet_month_plan.py --archive approved_archive/dividend_index.json --runs history_runs.json --archive-runs archive_runs.json --output plan.json
           echo "Rolling archive run $archive" >> "$GITHUB_STEP_SUMMARY"
           cat plan.json >> "$GITHUB_STEP_SUMMARY"
           month=$(jq -r '.month // empty' plan.json)
-          if [ -n "$month" ]; then
+          state=$(jq -r '.state' plan.json)
+          if [ "$state" = ACQUIRE ]; then
             gh workflow run edinet-history-pilot.yml --ref main -f month="$month" -f limit=0
+          elif [ "$state" = REBUILD_ARCHIVE ]; then
+            source_run=$(jq -r '.source_run' plan.json)
+            gh workflow run edinet-dividend-archive.yml --ref main -f recovery_month="$month" -f source_run="$source_run"
           fi
       - uses: actions/upload-artifact@v5
         with:
