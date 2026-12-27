@@ -5,6 +5,8 @@ on:
     paths:
       - 'dividend_table_parser.py'
       - 'test_dividend_table_parser.py'
+      - 'dividend_tdnet_candidates.py'
+      - 'test_dividend_tdnet_cache.py'
       - '.github/workflows/tdnet-dividend-parser-validation.yml'
 permissions:
   contents: read
@@ -21,7 +23,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_dividend_table_parser
+      - run: pip install pymupdf
+      - run: python -m unittest -v test_dividend_table_parser test_dividend_tdnet_cache
       - name: Compare exact archived PDF excerpts without fetching sources
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,6 +36,7 @@ jobs:
           python - <<'PY'
           import json
           from dividend_table_parser import parse
+          from dividend_tdnet_candidates import cache_records, migrate_excerpt_cache, extractor_fingerprint
           from collections import Counter
           from pathlib import Path
           index=json.loads(Path('approved_tdnet/index.json').read_text())
@@ -59,4 +63,8 @@ jobs:
           print('Added candidate samples',samples)
           assert counts['pages_replayed']>0
           assert counts['changed']==0
+          fingerprint=extractor_fingerprint()
+          cache=cache_records('approved_tdnet',fingerprint)
+          replay=migrate_excerpt_cache('approved_tdnet',cache,fingerprint)
+          print('Exact-document migration',len(cache),'cached;',len(replay),'replayed')
           PY
