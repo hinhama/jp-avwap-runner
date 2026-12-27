@@ -1,11 +1,22 @@
 name: EDINET dividend rolling archive
+run-name: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.recovery_month != '' && format('EDINET archive recovery {0} {1}',github.event.inputs.recovery_month,github.event.inputs.source_run) || 'EDINET dividend rolling archive' }}
 on:
   workflow_dispatch:
+    inputs:
+      recovery_month:
+        description: 'Missing completed month from an existing successful source run'
+        required: false
+        default: ''
+      source_run:
+        description: 'Exact successful full month run ID'
+        required: false
+        default: ''
   workflow_run:
     workflows: ['EDINET history pilot']
     types: [completed]
     branches: [main]
   push:
+    branches: [main]
     paths:
       - edinet_dividend_archive.py
       - test_edinet_dividend_archive.py
@@ -18,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archive:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -33,6 +44,8 @@ jobs:
       - name: Retrieve prior archive and full monthly indices
         env:
           GH_TOKEN: ${{ github.token }}
+          RECOVERY_MONTH: ${{ github.event.inputs.recovery_month }}
+          RECOVERY_RUN: ${{ github.event.inputs.source_run }}
         run: |
           set -euo pipefail
           mkdir -p sources
@@ -45,6 +58,12 @@ jobs:
             gh run download "$run" --name edinet-dividend-index --dir "sources/$run" || { rm -rf "sources/$run"; continue; }
             if ! jq -e '.source_coverage=="FULL_ELIGIBLE_ATTEMPT"' "sources/$run/dividend_index.json" >/dev/null; then rm -rf "sources/$run"; fi
           done
+          if [ -n "$RECOVERY_MONTH$RECOVERY_RUN" ]; then
+            [[ "$RECOVERY_MONTH" =~ ^[0-9]{4}-[0-9]{2}$ && "$RECOVERY_RUN" =~ ^[0-9]+$ ]]
+            test -d "sources/$RECOVERY_RUN"
+            jq -e '.source_coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==.indexed and .rejected==0' "sources/$RECOVERY_RUN/dividend_index.json" >/dev/null
+            jq -e --arg month "$RECOVERY_MONTH" '[.[][] | .submitted_jst[:7]] | unique == [$month]' "sources/$RECOVERY_RUN/dividend_by_code.json" >/dev/null
+          fi
           roots=()
           for dir in sources/prior-*; do
             [ -d "$dir" ] && roots+=("$dir")
@@ -62,6 +81,9 @@ jobs:
             roots+=("reindex_source")
           fi
           python edinet_dividend_archive.py "${roots[@]}" --output rolling_edinet
+          if [ -n "$RECOVERY_MONTH" ]; then
+            jq -e --arg month "$RECOVERY_MONTH" '.filing_months | index($month) != null' rolling_edinet/dividend_index.json >/dev/null
+          fi
       - uses: actions/upload-artifact@v5
         with:
           name: edinet-rolling-index
