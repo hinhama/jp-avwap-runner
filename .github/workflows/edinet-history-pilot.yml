@@ -36,6 +36,9 @@ permissions:
   contents: read
 jobs:
   pilot:
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      archive_month: ${{ steps.handoff.outputs.month }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -141,3 +144,32 @@ jobs:
             edinet_history/dividend_index.json
             edinet_history/dividend_by_code.json
           if-no-files-found: error
+      - name: Validate full source month for archive handoff
+        id: handoff
+        run: |
+          set -euo pipefail
+          month=${EDINET_START:0:7}
+          if jq -e '.source_coverage=="FULL_ELIGIBLE_ATTEMPT" and .attempted==.indexed and .rejected==0 and .indexed>0' edinet_history/dividend_index.json >/dev/null; then
+            jq -e --arg month "$month" '[.[][] | .submitted_jst[:7]] | unique == [$month]' edinet_history/dividend_by_code.json >/dev/null
+            echo "month=$month" >> "$GITHUB_OUTPUT"
+          fi
+  publish-archive:
+    # Explicit workflow_dispatch is independent of workflow_run chain depth.
+    # Source remains successful if handoff fails; bounded planner repairs it.
+    needs: pilot
+    if: github.ref == 'refs/heads/main' && needs.pilot.outputs.archive_month != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Request archive from the immutable source run
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ needs.pilot.outputs.archive_month }}
+        run: |
+          set -euo pipefail
+          [[ "$MONTH" =~ ^[0-9]{4}-[0-9]{2}$ && "$GITHUB_RUN_ID" =~ ^[0-9]+$ ]]
+          gh workflow run edinet-dividend-archive.yml --repo "$GITHUB_REPOSITORY" --ref main -f recovery_month="$MONTH" -f source_run="$GITHUB_RUN_ID"

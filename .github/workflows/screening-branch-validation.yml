@@ -34,3 +34,16 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas exchange-calendars
       - run: python -m unittest -v test_screening_stage_guard test_dividend_operational test_dividend_market_overlay test_multi_screen_daily test_screening_readiness_manifest test_operational_forward test_candidate_avwap_audit test_daily_pipeline_recovery test_edinet_month_plan
+      - run: pip install pyyaml
+      - name: Validate EDINET workflow shell blocks
+        run: |
+          python - <<'PY'
+          import yaml,subprocess
+          from pathlib import Path
+          for filename in ('edinet-history-pilot.yml','edinet-dividend-archive.yml','edinet-month-recovery.yml'):
+              config=yaml.safe_load((Path('.github/workflows')/filename).read_text())
+              for job in config['jobs'].values():
+                  for step in job['steps']:
+                      if 'run' in step:
+                          subprocess.run(['bash','-n'],input=step['run'],text=True,check=True)
+          PY

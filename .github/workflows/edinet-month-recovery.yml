@@ -4,6 +4,9 @@ on:
   schedule:
     # One missing completed source month at most per JST day.
     - cron: '20 1 * * *'
+    # GitHub schedules can be delayed or dropped; a bounded second check
+    # retries only absent archive handoffs, never a second monthly acquisition.
+    - cron: '43 3 * * *'
   workflow_run:
     workflows: ['EDINET dividend rolling archive']
     types: [completed]
