@@ -11,10 +11,6 @@ on:
         description: 'Exact successful full month run ID'
         required: false
         default: ''
-  workflow_run:
-    workflows: ['EDINET history pilot']
-    types: [completed]
-    branches: [main]
   push:
     branches: [main]
     paths:
@@ -29,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archive:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -49,6 +45,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p sources
+          # The acquisition dispatches before its job exits. Wait for the exact
+          # source's successful completion before it can enter the archive.
+          if [ -n "$RECOVERY_MONTH$RECOVERY_RUN" ]; then
+            [[ "$RECOVERY_MONTH" =~ ^[0-9]{4}-[0-9]{2}$ && "$RECOVERY_RUN" =~ ^[0-9]+$ ]]
+            expected=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/edinet-history-pilot.yml" --jq .id)
+            [[ "$expected" =~ ^[0-9]+$ ]]
+            for i in $(seq 1 30); do
+              source=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RECOVERY_RUN")
+              jq -e --arg repo "$GITHUB_REPOSITORY" --argjson workflow "$expected" '.workflow_id==$workflow and .head_branch=="main" and .head_repository.full_name==$repo' <<< "$source" >/dev/null
+              if [ "$(jq -r .status <<< "$source")" = completed ]; then
+                jq -e '.conclusion=="success"' <<< "$source" >/dev/null
+                break
+              fi
+              sleep 5
+            done
+            jq -e '.status=="completed" and .conclusion=="success"' <<< "$source" >/dev/null
+          fi
           prior=$(gh run list --workflow edinet-dividend-archive.yml --status success --branch main --limit 1 --json databaseId --jq '.[0].databaseId')
           if [ -n "$prior" ]; then
             gh run download "$prior" --name edinet-rolling-index --dir "sources/prior-$prior" || rm -rf "sources/prior-$prior"
