@@ -1,5 +1,7 @@
 import unittest
-from datetime import datetime, time
+import re
+from pathlib import Path
+from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 from credit_diagnostic_recovery import decision
 
@@ -31,6 +33,33 @@ class CreditRecoveryTests(unittest.TestCase):
 
     def test_failed_schedule_recoverable(self):
         self.assertEqual(decision([result("2026-12-24T21:40:00Z", conclusion="failure")], NOW, EARLY), "DISPATCH")
+
+    def test_recovery_cron_covers_each_japanese_weekday(self):
+        # The schedule is UTC; especially check Sunday UTC -> Monday JST.
+        workflow=(Path(__file__).resolve().parent/".github/workflows/daily-pipeline-recovery.yml").read_text()
+        crons=re.findall(r"cron: '([^']+)'",workflow)
+        def field_matches(field,n):
+            for segment in field.split(","):
+                if segment=="*": return True
+                if "-" in segment:
+                    a,b=map(int,segment.split("-"))
+                    if a<=n<=b: return True
+                elif int(segment)==n: return True
+            return False
+        for offset in range(5):
+            day=datetime(2026,12,28,tzinfo=JST)+timedelta(days=offset)
+            scheduled=[]
+            for minutes in range(5*60+30,7*60+30):
+                local=day+timedelta(minutes=minutes)
+                utc=local.astimezone(timezone.utc)
+                for cron in crons:
+                    minute,hour,dom,month,dow=cron.split()
+                    if (field_matches(minute,utc.minute) and field_matches(hour,utc.hour)
+                            and field_matches(dom,utc.day) and field_matches(month,utc.month)
+                            and field_matches(dow,(utc.weekday()+1)%7)):
+                        scheduled.append(local.time())
+            self.assertTrue(any(time(5,30)<=t<time(6,31) for t in scheduled),str(day))
+            self.assertTrue(any(time(6,31)<=t<time(7,30) for t in scheduled),str(day))
 
     def test_before_after_and_weekend(self):
         for dt in [NOW.replace(hour=6, minute=15), NOW.replace(hour=7, minute=30), NOW.replace(day=26)]:
