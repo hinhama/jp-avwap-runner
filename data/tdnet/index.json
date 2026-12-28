@@ -1,30 +1,27 @@
 {
-  "asof_jst": "2026-12-29T07:39:30.313315+09:00",
-  "run_id": "52393143572",
+  "asof_jst": "2026-12-29T08:59:36.133025+09:00",
+  "run_id": "52406438451",
   "counts": {
-    "E2": 2907,
+    "E2": 2910,
     "E3": 467,
     "E1_EVENT": 261
   },
   "avwap_counts": {
-    "UNMATCHED": 126,
-    "E2": 2855,
-    "E3": 463,
-    "E1_EVENT": 245
+    "UNMATCHED": 77,
+    "E2": 2890,
+    "E3": 465,
+    "E1_EVENT": 257
   },
   "ep_counts": {
-    "E2": 41,
-    "E3": 2,
-    "E1_EVENT": 3,
-    "UNMATCHED": 1
+    "UNMATCHED": 47
   },
   "price_dates": [
     "",
-    "2026-12-25"
+    "2026-12-28"
   ],
   "price_date_counts": {
-    "2026-12-25": 3664,
-    "": 25
+    "2026-12-28": 3665,
+    "": 24
   },
   "ep_source_present": true,
   "official_errors": {},
