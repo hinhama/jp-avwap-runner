@@ -5,9 +5,7 @@
   "cohorts": 12,
   "sessions": 13,
   "codes_requested": 38,
-  "errors": {
-    "1941": "'Stock Splits'"
-  },
+  "errors": {},
   "policy": {
     "initial_yen": 10000000,
     "max_positions": 10,
