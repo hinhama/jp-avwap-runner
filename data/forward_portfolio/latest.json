@@ -1,11 +1,13 @@
 {
   "version": "OPERATIONAL_PORTFOLIO_V1",
-  "asof": "2026-12-28",
-  "price_cutoff": "2026-12-27",
+  "asof": "2026-12-29",
+  "price_cutoff": "2026-12-28",
   "cohorts": 12,
-  "sessions": 13,
-  "codes_requested": 38,
-  "errors": {},
+  "sessions": 14,
+  "codes_requested": 42,
+  "errors": {
+    "1721": "'Stock Splits'"
+  },
   "policy": {
     "initial_yen": 10000000,
     "max_positions": 10,
@@ -21,802 +23,26 @@
   },
   "results": {
     "single:all_regimes:cash": {
-      "status": "INSUFFICIENT_SAMPLE",
-      "initial": 10000000,
-      "final_nav": 10335470.82,
-      "return_pct": 3.3547082000000117,
-      "max_drawdown_pct": 0.9255307489205111,
-      "closed": 12,
-      "win_rate": 0.75,
-      "profit_factor": 4.858498137163051,
-      "financing_cost": 0.0,
-      "gross_cap": 1.0,
-      "annual_financing_rate": 0.0,
-      "counts": {
-        "entered": 15,
-        "position_limit_skipped": 33,
-        "duplicate_skipped": 50,
-        "cash_or_lot_skipped": 2
-      },
-      "pending_signals": 20,
-      "open_positions": 3,
-      "curve": [
-        {
-          "date": "2026-12-09",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 10000304.6,
-          "cash": 7602204.6,
-          "gross": 2398100.0,
-          "positions": 3
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 9968108.5,
-          "cash": 4903408.5,
-          "gross": 5064700.0,
-          "positions": 6
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 9993211.9,
-          "cash": 2504411.9000000004,
-          "gross": 7488800.0,
-          "positions": 9
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 9946916.225000001,
-          "cash": 3374216.2250000006,
-          "gross": 6572700.0,
-          "positions": 8
-        },
-        {
-          "date": "2026-12-16",
-          "nav": 9967038.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8171900.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-17",
-          "nav": 10091638.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8296500.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-18",
-          "nav": 10096638.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8301500.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-21",
-          "nav": 10248838.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8453700.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-22",
-          "nav": 10351035.575000001,
-          "cash": 2747335.5750000007,
-          "gross": 7603700.0,
-          "positions": 9
-        },
-        {
-          "date": "2026-12-23",
-          "nav": 10421900.095,
-          "cash": 5261500.095000001,
-          "gross": 5160400.0,
-          "positions": 6
-        },
-        {
-          "date": "2026-12-24",
-          "nav": 10432022.395,
-          "cash": 8036422.3950000005,
-          "gross": 2395600.0,
-          "positions": 3
-        },
-        {
-          "date": "2026-12-25",
-          "nav": 10335470.82,
-          "cash": 7792270.820000001,
-          "gross": 2543200.0,
-          "positions": 3
-        }
-      ],
-      "trades": [
-        {
-          "id": "2026-12-08:1723",
-          "code": "1723",
-          "entry_date": "2026-12-10",
-          "exit_date": "2026-12-15",
-          "shares": 500,
-          "entry": 1833.0,
-          "exit": 1741.35,
-          "reason": "stop",
-          "net_pnl": -47612.17499999993
-        },
-        {
-          "id": "2026-12-15:1723",
-          "code": "1723",
-          "entry_date": "2026-12-16",
-          "exit_date": "2026-12-22",
-          "shares": 500,
-          "entry": 1733.0,
-          "exit": 1906.3000000000002,
-          "reason": "target",
-          "net_pnl": 84830.35000000021
-        },
-        {
-          "id": "2026-12-08:1518",
-          "code": "1518",
-          "entry_date": "2026-12-10",
-          "exit_date": "2026-12-23",
-          "shares": 400,
-          "entry": 2297.0,
-          "exit": 2526.7000000000003,
-          "reason": "target",
-          "net_pnl": 89950.52000000014
-        },
-        {
-          "id": "2026-12-08:1721",
-          "code": "1721",
-          "entry_date": "2026-12-10",
-          "exit_date": "2026-12-23",
-          "shares": 100,
-          "entry": 5601.0,
-          "exit": 5748.0,
-          "reason": "time",
-          "net_pnl": 13565.099999999977
-        },
-        {
-          "id": "2026-12-10:1930",
-          "code": "1930",
-          "entry_date": "2026-12-14",
-          "exit_date": "2026-12-23",
-          "shares": 600,
-          "entry": 1589.0,
-          "exit": 1749.0,
-          "reason": "target_gap",
-          "net_pnl": 93997.20000000007
-        },
-        {
-          "id": "2026-12-15:141A",
-          "code": "141A",
-          "entry_date": "2026-12-16",
-          "exit_date": "2026-12-23",
-          "shares": 200,
-          "entry": 3555.0,
-          "exit": 3910.5000000000005,
-          "reason": "target",
-          "net_pnl": 69606.90000000026
-        },
-        {
-          "id": "2026-12-09:1762",
-          "code": "1762",
-          "entry_date": "2026-12-11",
-          "exit_date": "2026-12-24",
-          "shares": 200,
-          "entry": 4345.0,
-          "exit": 4460.0,
-          "reason": "time",
-          "net_pnl": 21239.000000000116
-        },
-        {
-          "id": "2026-12-09:1853",
-          "code": "1853",
-          "entry_date": "2026-12-11",
-          "exit_date": "2026-12-24",
-          "shares": 1700,
-          "entry": 563.0,
-          "exit": 562.0,
-          "reason": "time",
-          "net_pnl": -3612.4999999998836
-        },
-        {
-          "id": "2026-12-09:1860",
-          "code": "1860",
-          "entry_date": "2026-12-11",
-          "exit_date": "2026-12-24",
-          "shares": 600,
-          "entry": 1450.0,
-          "exit": 1550.5,
-          "reason": "time",
-          "net_pnl": 58499.70000000007
-        },
-        {
-          "id": "2026-12-10:1939",
-          "code": "1939",
-          "entry_date": "2026-12-14",
-          "exit_date": "2026-12-25",
-          "shares": 300,
-          "entry": 2524.0,
-          "exit": 2637.0,
-          "reason": "time",
-          "net_pnl": 32351.70000000007
-        },
-        {
-          "id": "2026-12-10:1975",
-          "code": "1975",
-          "entry_date": "2026-12-14",
-          "exit_date": "2026-12-25",
-          "shares": 200,
-          "entry": 3430.0,
-          "exit": 3495.0,
-          "reason": "time",
-          "net_pnl": 11615.000000000116
-        },
-        {
-          "id": "2026-12-21:153A",
-          "code": "153A",
-          "entry_date": "2026-12-23",
-          "exit_date": "2026-12-25",
-          "shares": 300,
-          "entry": 2995.0,
-          "exit": 2845.25,
-          "reason": "stop",
-          "net_pnl": -46677.07499999984
-        }
-      ]
+      "status": "DATA_BLOCKED",
+      "reason": "missing bar 1721 2026-12-10"
     },
     "single:all_regimes:credit_proxy": {
-      "status": "INSUFFICIENT_SAMPLE",
-      "initial": 10000000,
-      "final_nav": 10335470.82,
-      "return_pct": 3.3547082000000117,
-      "max_drawdown_pct": 0.9255307489205111,
-      "closed": 12,
-      "win_rate": 0.75,
-      "profit_factor": 4.858498137163051,
-      "financing_cost": 0.0,
-      "gross_cap": 1.5,
-      "annual_financing_rate": 0.03,
-      "counts": {
-        "entered": 15,
-        "position_limit_skipped": 33,
-        "duplicate_skipped": 50,
-        "cash_or_lot_skipped": 2
-      },
-      "pending_signals": 20,
-      "open_positions": 3,
-      "curve": [
-        {
-          "date": "2026-12-09",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 10000304.6,
-          "cash": 7602204.6,
-          "gross": 2398100.0,
-          "positions": 3
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 9968108.5,
-          "cash": 4903408.5,
-          "gross": 5064700.0,
-          "positions": 6
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 9993211.9,
-          "cash": 2504411.9000000004,
-          "gross": 7488800.0,
-          "positions": 9
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 9946916.225000001,
-          "cash": 3374216.2250000006,
-          "gross": 6572700.0,
-          "positions": 8
-        },
-        {
-          "date": "2026-12-16",
-          "nav": 9967038.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8171900.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-17",
-          "nav": 10091638.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8296500.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-18",
-          "nav": 10096638.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8301500.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-21",
-          "nav": 10248838.725000001,
-          "cash": 1795138.7250000006,
-          "gross": 8453700.0,
-          "positions": 10
-        },
-        {
-          "date": "2026-12-22",
-          "nav": 10351035.575000001,
-          "cash": 2747335.5750000007,
-          "gross": 7603700.0,
-          "positions": 9
-        },
-        {
-          "date": "2026-12-23",
-          "nav": 10421900.095,
-          "cash": 5261500.095000001,
-          "gross": 5160400.0,
-          "positions": 6
-        },
-        {
-          "date": "2026-12-24",
-          "nav": 10432022.395,
-          "cash": 8036422.3950000005,
-          "gross": 2395600.0,
-          "positions": 3
-        },
-        {
-          "date": "2026-12-25",
-          "nav": 10335470.82,
-          "cash": 7792270.820000001,
-          "gross": 2543200.0,
-          "positions": 3
-        }
-      ],
-      "trades": [
-        {
-          "id": "2026-12-08:1723",
-          "code": "1723",
-          "entry_date": "2026-12-10",
-          "exit_date": "2026-12-15",
-          "shares": 500,
-          "entry": 1833.0,
-          "exit": 1741.35,
-          "reason": "stop",
-          "net_pnl": -47612.17499999993
-        },
-        {
-          "id": "2026-12-15:1723",
-          "code": "1723",
-          "entry_date": "2026-12-16",
-          "exit_date": "2026-12-22",
-          "shares": 500,
-          "entry": 1733.0,
-          "exit": 1906.3000000000002,
-          "reason": "target",
-          "net_pnl": 84830.35000000021
-        },
-        {
-          "id": "2026-12-08:1518",
-          "code": "1518",
-          "entry_date": "2026-12-10",
-          "exit_date": "2026-12-23",
-          "shares": 400,
-          "entry": 2297.0,
-          "exit": 2526.7000000000003,
-          "reason": "target",
-          "net_pnl": 89950.52000000014
-        },
-        {
-          "id": "2026-12-08:1721",
-          "code": "1721",
-          "entry_date": "2026-12-10",
-          "exit_date": "2026-12-23",
-          "shares": 100,
-          "entry": 5601.0,
-          "exit": 5748.0,
-          "reason": "time",
-          "net_pnl": 13565.099999999977
-        },
-        {
-          "id": "2026-12-10:1930",
-          "code": "1930",
-          "entry_date": "2026-12-14",
-          "exit_date": "2026-12-23",
-          "shares": 600,
-          "entry": 1589.0,
-          "exit": 1749.0,
-          "reason": "target_gap",
-          "net_pnl": 93997.20000000007
-        },
-        {
-          "id": "2026-12-15:141A",
-          "code": "141A",
-          "entry_date": "2026-12-16",
-          "exit_date": "2026-12-23",
-          "shares": 200,
-          "entry": 3555.0,
-          "exit": 3910.5000000000005,
-          "reason": "target",
-          "net_pnl": 69606.90000000026
-        },
-        {
-          "id": "2026-12-09:1762",
-          "code": "1762",
-          "entry_date": "2026-12-11",
-          "exit_date": "2026-12-24",
-          "shares": 200,
-          "entry": 4345.0,
-          "exit": 4460.0,
-          "reason": "time",
-          "net_pnl": 21239.000000000116
-        },
-        {
-          "id": "2026-12-09:1853",
-          "code": "1853",
-          "entry_date": "2026-12-11",
-          "exit_date": "2026-12-24",
-          "shares": 1700,
-          "entry": 563.0,
-          "exit": 562.0,
-          "reason": "time",
-          "net_pnl": -3612.4999999998836
-        },
-        {
-          "id": "2026-12-09:1860",
-          "code": "1860",
-          "entry_date": "2026-12-11",
-          "exit_date": "2026-12-24",
-          "shares": 600,
-          "entry": 1450.0,
-          "exit": 1550.5,
-          "reason": "time",
-          "net_pnl": 58499.70000000007
-        },
-        {
-          "id": "2026-12-10:1939",
-          "code": "1939",
-          "entry_date": "2026-12-14",
-          "exit_date": "2026-12-25",
-          "shares": 300,
-          "entry": 2524.0,
-          "exit": 2637.0,
-          "reason": "time",
-          "net_pnl": 32351.70000000007
-        },
-        {
-          "id": "2026-12-10:1975",
-          "code": "1975",
-          "entry_date": "2026-12-14",
-          "exit_date": "2026-12-25",
-          "shares": 200,
-          "entry": 3430.0,
-          "exit": 3495.0,
-          "reason": "time",
-          "net_pnl": 11615.000000000116
-        },
-        {
-          "id": "2026-12-21:153A",
-          "code": "153A",
-          "entry_date": "2026-12-23",
-          "exit_date": "2026-12-25",
-          "shares": 300,
-          "entry": 2995.0,
-          "exit": 2845.25,
-          "reason": "stop",
-          "net_pnl": -46677.07499999984
-        }
-      ]
+      "status": "DATA_BLOCKED",
+      "reason": "missing bar 1721 2026-12-10"
     },
     "single:AB:cash": {
-      "status": "INSUFFICIENT_SAMPLE",
-      "initial": 10000000,
-      "final_nav": 10076834.515,
-      "return_pct": 0.768345150000016,
-      "max_drawdown_pct": 0.835097672424745,
-      "closed": 3,
-      "win_rate": 0.6666666666666666,
-      "profit_factor": 3.731465392807946,
-      "financing_cost": 0.0,
-      "gross_cap": 1.0,
-      "annual_financing_rate": 0.0,
-      "counts": {
-        "entered": 9,
-        "position_limit_skipped": 16,
-        "duplicate_skipped": 5
-      },
-      "pending_signals": 20,
-      "open_positions": 6,
-      "curve": [
-        {
-          "date": "2026-12-09",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-16",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-17",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-18",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-21",
-          "nav": 10097873.9,
-          "cash": 7471373.9,
-          "gross": 2626500.0,
-          "positions": 3
-        },
-        {
-          "date": "2026-12-22",
-          "nav": 10116078.450000001,
-          "cash": 8415878.450000001,
-          "gross": 1700200.0,
-          "positions": 2
-        },
-        {
-          "date": "2026-12-23",
-          "nav": 10160894.590000002,
-          "cash": 6991694.590000002,
-          "gross": 3169200.0,
-          "positions": 4
-        },
-        {
-          "date": "2026-12-24",
-          "nav": 10161694.590000002,
-          "cash": 6991694.590000002,
-          "gross": 3170000.0,
-          "positions": 4
-        },
-        {
-          "date": "2026-12-25",
-          "nav": 10076834.515,
-          "cash": 5660734.5150000015,
-          "gross": 4416100.0,
-          "positions": 6
-        }
-      ],
-      "trades": [
-        {
-          "id": "2026-12-18:153A",
-          "code": "153A",
-          "entry_date": "2026-12-21",
-          "exit_date": "2026-12-22",
-          "shares": 300,
-          "entry": 2865.0,
-          "exit": 3151.5000000000005,
-          "reason": "target",
-          "net_pnl": 84145.05000000028
-        },
-        {
-          "id": "2026-12-18:1518",
-          "code": "1518",
-          "entry_date": "2026-12-21",
-          "exit_date": "2026-12-23",
-          "shares": 400,
-          "entry": 2299.0,
-          "exit": 2528.9,
-          "reason": "target",
-          "net_pnl": 90028.84000000008
-        },
-        {
-          "id": "2026-12-21:153A",
-          "code": "153A",
-          "entry_date": "2026-12-23",
-          "exit_date": "2026-12-25",
-          "shares": 300,
-          "entry": 2995.0,
-          "exit": 2845.25,
-          "reason": "stop",
-          "net_pnl": -46677.07499999984
-        }
-      ]
+      "status": "DATA_BLOCKED",
+      "reason": "missing bar 1721 2026-12-23"
     },
     "single:AB:credit_proxy": {
-      "status": "INSUFFICIENT_SAMPLE",
-      "initial": 10000000,
-      "final_nav": 10076834.515,
-      "return_pct": 0.768345150000016,
-      "max_drawdown_pct": 0.835097672424745,
-      "closed": 3,
-      "win_rate": 0.6666666666666666,
-      "profit_factor": 3.731465392807946,
-      "financing_cost": 0.0,
-      "gross_cap": 1.5,
-      "annual_financing_rate": 0.03,
-      "counts": {
-        "entered": 9,
-        "position_limit_skipped": 16,
-        "duplicate_skipped": 5
-      },
-      "pending_signals": 20,
-      "open_positions": 6,
-      "curve": [
-        {
-          "date": "2026-12-09",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-16",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-17",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-18",
-          "nav": 10000000.0,
-          "cash": 10000000.0,
-          "gross": 0,
-          "positions": 0
-        },
-        {
-          "date": "2026-12-21",
-          "nav": 10097873.9,
-          "cash": 7471373.9,
-          "gross": 2626500.0,
-          "positions": 3
-        },
-        {
-          "date": "2026-12-22",
-          "nav": 10116078.450000001,
-          "cash": 8415878.450000001,
-          "gross": 1700200.0,
-          "positions": 2
-        },
-        {
-          "date": "2026-12-23",
-          "nav": 10160894.590000002,
-          "cash": 6991694.590000002,
-          "gross": 3169200.0,
-          "positions": 4
-        },
-        {
-          "date": "2026-12-24",
-          "nav": 10161694.590000002,
-          "cash": 6991694.590000002,
-          "gross": 3170000.0,
-          "positions": 4
-        },
-        {
-          "date": "2026-12-25",
-          "nav": 10076834.515,
-          "cash": 5660734.5150000015,
-          "gross": 4416100.0,
-          "positions": 6
-        }
-      ],
-      "trades": [
-        {
-          "id": "2026-12-18:153A",
-          "code": "153A",
-          "entry_date": "2026-12-21",
-          "exit_date": "2026-12-22",
-          "shares": 300,
-          "entry": 2865.0,
-          "exit": 3151.5000000000005,
-          "reason": "target",
-          "net_pnl": 84145.05000000028
-        },
-        {
-          "id": "2026-12-18:1518",
-          "code": "1518",
-          "entry_date": "2026-12-21",
-          "exit_date": "2026-12-23",
-          "shares": 400,
-          "entry": 2299.0,
-          "exit": 2528.9,
-          "reason": "target",
-          "net_pnl": 90028.84000000008
-        },
-        {
-          "id": "2026-12-21:153A",
-          "code": "153A",
-          "entry_date": "2026-12-23",
-          "exit_date": "2026-12-25",
-          "shares": 300,
-          "entry": 2995.0,
-          "exit": 2845.25,
-          "reason": "stop",
-          "net_pnl": -46677.07499999984
-        }
-      ]
+      "status": "DATA_BLOCKED",
+      "reason": "missing bar 1721 2026-12-23"
     },
     "multi:all_regimes:cash": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10062790.105,
-      "return_pct": 0.6279010500000126,
+      "final_nav": 10072827.705000002,
+      "return_pct": 0.7282770500000257,
       "max_drawdown_pct": 1.608455281020782,
       "closed": 9,
       "win_rate": 0.4444444444444444,
@@ -825,13 +51,13 @@
       "gross_cap": 1.0,
       "annual_financing_rate": 0.0,
       "counts": {
-        "entered": 15,
-        "position_limit_skipped": 44,
-        "duplicate_skipped": 39,
+        "entered": 18,
+        "position_limit_skipped": 53,
+        "duplicate_skipped": 47,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 20,
-      "open_positions": 6,
+      "pending_signals": 0,
+      "open_positions": 9,
       "curve": [
         {
           "date": "2026-12-09",
@@ -923,6 +149,13 @@
           "cash": 4656990.105,
           "gross": 5405800.0,
           "positions": 6
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10072827.705000002,
+          "cash": 1991927.705000001,
+          "gross": 8080900.0,
+          "positions": 9
         }
       ],
       "trades": [
@@ -1030,8 +263,8 @@
     "multi:all_regimes:credit_proxy": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10062790.105,
-      "return_pct": 0.6279010500000126,
+      "final_nav": 10072827.705000002,
+      "return_pct": 0.7282770500000257,
       "max_drawdown_pct": 1.608455281020782,
       "closed": 9,
       "win_rate": 0.4444444444444444,
@@ -1040,13 +273,13 @@
       "gross_cap": 1.5,
       "annual_financing_rate": 0.03,
       "counts": {
-        "entered": 15,
-        "position_limit_skipped": 44,
-        "duplicate_skipped": 39,
+        "entered": 18,
+        "position_limit_skipped": 53,
+        "duplicate_skipped": 47,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 20,
-      "open_positions": 6,
+      "pending_signals": 0,
+      "open_positions": 9,
       "curve": [
         {
           "date": "2026-12-09",
@@ -1138,6 +371,13 @@
           "cash": 4656990.105,
           "gross": 5405800.0,
           "positions": 6
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10072827.705000002,
+          "cash": 1991927.705000001,
+          "gross": 8080900.0,
+          "positions": 9
         }
       ],
       "trades": [
@@ -1245,8 +485,8 @@
     "multi:AB:cash": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10021335.05,
-      "return_pct": 0.213350499999998,
+      "final_nav": 10066162.55,
+      "return_pct": 0.6616255000000182,
       "max_drawdown_pct": 0.333493706739485,
       "closed": 0,
       "win_rate": null,
@@ -1255,12 +495,12 @@
       "gross_cap": 1.0,
       "annual_financing_rate": 0.0,
       "counts": {
-        "entered": 9,
-        "position_limit_skipped": 14,
-        "duplicate_skipped": 7
+        "entered": 10,
+        "position_limit_skipped": 22,
+        "duplicate_skipped": 18
       },
-      "pending_signals": 20,
-      "open_positions": 9,
+      "pending_signals": 0,
+      "open_positions": 10,
       "curve": [
         {
           "date": "2026-12-09",
@@ -1352,6 +592,13 @@
           "cash": 1876935.0500000003,
           "gross": 8144400.0,
           "positions": 9
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10066162.55,
+          "cash": 1003562.5500000004,
+          "gross": 9062600.0,
+          "positions": 10
         }
       ],
       "trades": []
@@ -1359,8 +606,8 @@
     "multi:AB:credit_proxy": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10021335.05,
-      "return_pct": 0.213350499999998,
+      "final_nav": 10066162.55,
+      "return_pct": 0.6616255000000182,
       "max_drawdown_pct": 0.333493706739485,
       "closed": 0,
       "win_rate": null,
@@ -1369,12 +616,12 @@
       "gross_cap": 1.5,
       "annual_financing_rate": 0.03,
       "counts": {
-        "entered": 9,
-        "position_limit_skipped": 14,
-        "duplicate_skipped": 7
+        "entered": 10,
+        "position_limit_skipped": 22,
+        "duplicate_skipped": 18
       },
-      "pending_signals": 20,
-      "open_positions": 9,
+      "pending_signals": 0,
+      "open_positions": 10,
       "curve": [
         {
           "date": "2026-12-09",
@@ -1466,6 +713,13 @@
           "cash": 1876935.0500000003,
           "gross": 8144400.0,
           "positions": 9
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10066162.55,
+          "cash": 1003562.5500000004,
+          "gross": 9062600.0,
+          "positions": 10
         }
       ],
       "trades": []
@@ -1473,8 +727,8 @@
     "all:all_regimes:cash": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10062790.105,
-      "return_pct": 0.6279010500000126,
+      "final_nav": 10072827.705000002,
+      "return_pct": 0.7282770500000257,
       "max_drawdown_pct": 1.608455281020782,
       "closed": 9,
       "win_rate": 0.4444444444444444,
@@ -1483,13 +737,13 @@
       "gross_cap": 1.0,
       "annual_financing_rate": 0.0,
       "counts": {
-        "entered": 15,
-        "position_limit_skipped": 44,
-        "duplicate_skipped": 39,
+        "entered": 18,
+        "position_limit_skipped": 53,
+        "duplicate_skipped": 47,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 20,
-      "open_positions": 6,
+      "pending_signals": 0,
+      "open_positions": 9,
       "curve": [
         {
           "date": "2026-12-09",
@@ -1581,6 +835,13 @@
           "cash": 4656990.105,
           "gross": 5405800.0,
           "positions": 6
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10072827.705000002,
+          "cash": 1991927.705000001,
+          "gross": 8080900.0,
+          "positions": 9
         }
       ],
       "trades": [
@@ -1688,8 +949,8 @@
     "all:all_regimes:credit_proxy": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10062790.105,
-      "return_pct": 0.6279010500000126,
+      "final_nav": 10072827.705000002,
+      "return_pct": 0.7282770500000257,
       "max_drawdown_pct": 1.608455281020782,
       "closed": 9,
       "win_rate": 0.4444444444444444,
@@ -1698,13 +959,13 @@
       "gross_cap": 1.5,
       "annual_financing_rate": 0.03,
       "counts": {
-        "entered": 15,
-        "position_limit_skipped": 44,
-        "duplicate_skipped": 39,
+        "entered": 18,
+        "position_limit_skipped": 53,
+        "duplicate_skipped": 47,
         "cash_or_lot_skipped": 2
       },
-      "pending_signals": 20,
-      "open_positions": 6,
+      "pending_signals": 0,
+      "open_positions": 9,
       "curve": [
         {
           "date": "2026-12-09",
@@ -1796,6 +1057,13 @@
           "cash": 4656990.105,
           "gross": 5405800.0,
           "positions": 6
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10072827.705000002,
+          "cash": 1991927.705000001,
+          "gross": 8080900.0,
+          "positions": 9
         }
       ],
       "trades": [
@@ -1903,8 +1171,8 @@
     "all:AB:cash": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10021335.05,
-      "return_pct": 0.213350499999998,
+      "final_nav": 10066162.55,
+      "return_pct": 0.6616255000000182,
       "max_drawdown_pct": 0.333493706739485,
       "closed": 0,
       "win_rate": null,
@@ -1913,12 +1181,12 @@
       "gross_cap": 1.0,
       "annual_financing_rate": 0.0,
       "counts": {
-        "entered": 9,
-        "position_limit_skipped": 14,
-        "duplicate_skipped": 7
+        "entered": 10,
+        "position_limit_skipped": 22,
+        "duplicate_skipped": 18
       },
-      "pending_signals": 20,
-      "open_positions": 9,
+      "pending_signals": 0,
+      "open_positions": 10,
       "curve": [
         {
           "date": "2026-12-09",
@@ -2010,6 +1278,13 @@
           "cash": 1876935.0500000003,
           "gross": 8144400.0,
           "positions": 9
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10066162.55,
+          "cash": 1003562.5500000004,
+          "gross": 9062600.0,
+          "positions": 10
         }
       ],
       "trades": []
@@ -2017,8 +1292,8 @@
     "all:AB:credit_proxy": {
       "status": "INSUFFICIENT_SAMPLE",
       "initial": 10000000,
-      "final_nav": 10021335.05,
-      "return_pct": 0.213350499999998,
+      "final_nav": 10066162.55,
+      "return_pct": 0.6616255000000182,
       "max_drawdown_pct": 0.333493706739485,
       "closed": 0,
       "win_rate": null,
@@ -2027,12 +1302,12 @@
       "gross_cap": 1.5,
       "annual_financing_rate": 0.03,
       "counts": {
-        "entered": 9,
-        "position_limit_skipped": 14,
-        "duplicate_skipped": 7
+        "entered": 10,
+        "position_limit_skipped": 22,
+        "duplicate_skipped": 18
       },
-      "pending_signals": 20,
-      "open_positions": 9,
+      "pending_signals": 0,
+      "open_positions": 10,
       "curve": [
         {
           "date": "2026-12-09",
@@ -2124,6 +1399,13 @@
           "cash": 1876935.0500000003,
           "gross": 8144400.0,
           "positions": 9
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 10066162.55,
+          "cash": 1003562.5500000004,
+          "gross": 9062600.0,
+          "positions": 10
         }
       ],
       "trades": []
