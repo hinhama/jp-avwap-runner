@@ -1,0 +1,35 @@
+name: Annual source lag audit (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - audit_annual_source_lag.py
+      - test_audit_annual_source_lag.py
+      - .github/workflows/annual-source-lag-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance
+      - run: python -m unittest -v test_audit_annual_source_lag
+      - name: Fetch only the exact published EDINET annual filing and inspect fresh vendor periods
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python audit_annual_source_lag.py --code 4751 --doc-id S100ZP41 --filing-date 2026-12-18 --period 2026-09-30 --output report/annual-source-lag.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: annual-source-lag-audit
+          path: report/annual-source-lag.json
+          if-no-files-found: error
+          retention-days: 30
