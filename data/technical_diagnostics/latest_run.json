@@ -1,80 +1,74 @@
 {
-  "run_id": "51955675746",
-  "sha": "ae31b5ed9f61e77f4d255b9fa75862a5a3ce21c5",
-  "event": "push",
-  "recorded_at": "2026-12-26T13:40:05.676085+00:00",
+  "run_id": "52423080134",
+  "sha": "6a4eb85e37d1d8fa5b5aa0c0fd47ad9ff33d0ae8",
+  "event": "workflow_dispatch",
+  "recorded_at": "2026-12-29T01:21:01.889289+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
-  "publish": "skipped",
+  "publish": "success",
   "summary": {
-    "asof": "2026-12-25",
+    "asof": "2026-12-28",
     "quality": "DIAGNOSTIC_ONLY",
     "universe": 3689,
-    "attempted": 40,
-    "shared_price_usable": 40,
-    "usable": 40,
-    "unavailable": 0,
-    "watch_count": 30,
+    "attempted": 3689,
+    "shared_price_usable": 0,
+    "usable": 3637,
+    "unavailable": 52,
+    "watch_count": 2534,
     "categories": {
-      "breakout_watch": 1,
-      "compression_watch": 17,
-      "trend_watch": 8,
-      "swing_pattern_watch": 16,
-      "p5_research": 0
+      "breakout_watch": 206,
+      "compression_watch": 1067,
+      "trend_watch": 822,
+      "swing_pattern_watch": 1454,
+      "p5_research": 113
     },
     "market": {
-      "asof": "2026-12-25",
-      "close": 60245.0390625,
+      "asof": "2026-12-28",
+      "close": 59947.27,
       "ma": {
-        "5": 60701.884375,
-        "25": 59438.36265625,
-        "75": 62642.58359375,
-        "200": 62690.67259765625
+        "5": 60403.585999999996,
+        "25": 59578.787599999996,
+        "75": 62574.934799999995,
+        "200": 62719.18135
       },
       "slope5": {
-        "5": 0.028276664271672747,
-        "25": 0.0036310893298066027,
-        "75": -0.005074700737407123,
-        "200": 0.0010368221907115505
+        "5": 0.013760614106433477,
+        "25": 0.005800837185014451,
+        "75": -0.005102698300815334,
+        "200": 0.0012637639814643276
       },
       "raw_grade": "B",
-      "prior20_high": 61609.8984375,
-      "prior20_low": 57564.609375,
+      "prior20_high": 61609.9,
+      "prior20_low": 57564.61,
       "official_grade": null,
       "quality": "PRICE_ONLY_NO_HYSTERESIS",
-      "history_request": "period_2y",
+      "history_request": "same_session_probe_artifact",
       "momentum": {
-        "rsi14": 50.632898605284176,
-        "macd": -31.114958645724982,
-        "macd_signal": -302.32792359596976,
-        "macd_hist": 271.2129649502448,
+        "rsi14": 49.295357271840814,
+        "macd": -36.76658727010363,
+        "macd_signal": -249.2157669095677,
+        "macd_hist": 212.44917963946406,
         "divergence": {
           "long": {
-            "rsi": false,
-            "macd": false
+            "rsi": null,
+            "macd": null
           },
           "short": {
-            "rsi": false,
-            "macd": false
+            "rsi": null,
+            "macd": null
           }
         },
-        "quality": "OHLC",
-        "decision": "diagnostic_only"
+        "quality": "CLOSE_ONLY",
+        "decision": "diagnostic_only",
+        "ohlc_unavailable_reason": "\"['High', 'Low'] not in index\""
       },
       "hysteresis": {
-        "asof": "2026-12-25",
+        "asof": "2026-12-28",
         "quality": "PRICE_ONLY_HYSTERESIS",
         "research_grade": "B",
         "official_grade": null,
         "history": [
-          {
-            "date": "2026-12-14",
-            "raw": "C",
-            "grade": "C",
-            "pending": null,
-            "count": 0
-          },
           {
             "date": "2026-12-15",
             "raw": "C",
@@ -137,57 +131,142 @@
             "grade": "B",
             "pending": null,
             "count": 0
+          },
+          {
+            "date": "2026-12-28",
+            "raw": "B",
+            "grade": "B",
+            "pending": null,
+            "count": 0
           }
         ]
       }
     },
-    "tdnet_run_id": "51863632255",
-    "tdnet_event_verified": 4,
-    "avwap_history_usable": 28,
-    "avwap_position_usable": 40,
-    "relative_strength_usable": 35,
+    "tdnet_run_id": "52406438451",
+    "tdnet_event_verified": 244,
+    "avwap_history_usable": 2067,
+    "avwap_position_usable": 3217,
+    "relative_strength_usable": 3637,
     "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
     "two_week_operational_counts": {
-      "NOT_EVALUABLE": 40
+      "FAIL": 2256,
+      "NOT_EVALUABLE": 1196,
+      "WATCH": 235,
+      "PASS": 2
     },
-    "two_week_operational_grades": {},
-    "two_week_operational_timing": {},
-    "two_week_usable": 40,
-    "two_week_watch": 0,
+    "two_week_operational_grades": {
+      "A+": 2
+    },
+    "two_week_operational_timing": {
+      "WATCH_AVWAP": 2
+    },
+    "two_week_usable": 3625,
+    "two_week_watch": 16,
     "financial_rows": 3689,
     "financial_error": null,
     "kabuoji_operational_version": "KABUOJI_PROXY_V1",
     "kabuoji_operational_counts": {
-      "NOT_EVALUABLE": 40
+      "FAIL": 2365,
+      "NOT_EVALUABLE": 1168,
+      "EXCLUDED": 122,
+      "PASS": 34
     },
-    "kabuoji_operational_grades": {},
-    "kabuoji_operational_timing": {},
-    "kabuoji_usable": 29,
+    "kabuoji_operational_grades": {
+      "S_PROXY": 8,
+      "A_PROXY": 26
+    },
+    "kabuoji_operational_timing": {
+      "WATCH_AVWAP": 34
+    },
+    "kabuoji_usable": 2506,
     "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
-    "fujiko_operational_usable": 40,
+    "fujiko_operational_usable": 3625,
     "fujiko_operational_counts": {
-      "NOT_EVALUABLE": 40
+      "FAIL": 3200,
+      "PASS": 425,
+      "NOT_EVALUABLE": 64
     },
-    "fujiko_operational_grades": {},
-    "fujiko_operational_timing": {},
-    "fujiko_usable": 40,
-    "fujiko_fresh": 0,
-    "fujiko_watch": 0,
+    "fujiko_operational_grades": {
+      "A": 186,
+      "ACE": 239
+    },
+    "fujiko_operational_timing": {
+      "WATCH_A": 186,
+      "WATCH_SETUP": 204,
+      "WATCH_FRESHNESS": 11,
+      "REVIEW_ENTRY": 24
+    },
+    "fujiko_usable": 3625,
+    "fujiko_fresh": 67,
+    "fujiko_watch": 93,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
-      "NOT_EVALUABLE": 40
+      "NO_PASS": 3637,
+      "NOT_EVALUABLE": 52
     },
     "pattern_operational_stages": {},
     "pattern_operational_timing": {},
-    "pattern_usable": 40,
+    "pattern_usable": 3637,
     "official_pass_count": null,
-    "coverage": "PILOT",
+    "coverage": "FULL_ATTEMPT",
     "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
     "parts": [
-      "part-000.json"
+      "part-000.json",
+      "part-001.json",
+      "part-002.json",
+      "part-003.json",
+      "part-004.json",
+      "part-005.json",
+      "part-006.json",
+      "part-007.json",
+      "part-008.json",
+      "part-009.json",
+      "part-010.json",
+      "part-011.json",
+      "part-012.json",
+      "part-013.json",
+      "part-014.json",
+      "part-015.json",
+      "part-016.json",
+      "part-017.json",
+      "part-018.json",
+      "part-019.json",
+      "part-020.json",
+      "part-021.json",
+      "part-022.json",
+      "part-023.json",
+      "part-024.json",
+      "part-025.json",
+      "part-026.json",
+      "part-027.json",
+      "part-028.json",
+      "part-029.json",
+      "part-030.json",
+      "part-031.json",
+      "part-032.json",
+      "part-033.json",
+      "part-034.json",
+      "part-035.json",
+      "part-036.json",
+      "part-037.json",
+      "part-038.json",
+      "part-039.json",
+      "part-040.json",
+      "part-041.json",
+      "part-042.json",
+      "part-043.json",
+      "part-044.json",
+      "part-045.json",
+      "part-046.json",
+      "part-047.json",
+      "part-048.json",
+      "part-049.json",
+      "part-050.json"
     ],
-    "failure_reasons": {},
+    "failure_reasons": {
+      "short or stale history": 52
+    },
     "provider_outage": false
   }
 }
