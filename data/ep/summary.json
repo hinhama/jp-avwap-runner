@@ -10,13 +10,13 @@
   "status": {
     "ok": 2507,
     "unavailable": 480,
-    "proxy_shares": 261,
+    "proxy_shares": 262,
     "excluded_financial": 170,
-    "special_capital": 126,
+    "special_capital": 125,
     "short_history": 96,
     "partial_cf": 56
   },
   "asof": [
-    "2026-12-25"
+    "2026-12-28"
   ]
 }
