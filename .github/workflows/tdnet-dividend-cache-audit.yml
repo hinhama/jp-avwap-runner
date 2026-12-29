@@ -1,0 +1,41 @@
+name: TDnet full archive comparison (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tdnet_dividend_cache_audit.py'
+      - 'test_tdnet_dividend_cache_audit.py'
+      - '.github/workflows/tdnet-dividend-cache-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_tdnet_dividend_cache_audit
+      - name: Compare two pinned completed full-run archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for run in 51840178193 52412324406; do
+            gh run view "$run" --json conclusion,headBranch --jq 'select(.conclusion=="success" and .headBranch=="main") | .conclusion' | grep -qx success
+            gh run download "$run" --name dividend-tdnet-candidates --dir "archive-$run"
+          done
+          python tdnet_dividend_cache_audit.py archive-51840178193 archive-52412324406 report/tdnet-cache-audit.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: tdnet-cache-audit
+          path: report/tdnet-cache-audit.json
+          if-no-files-found: error
+          retention-days: 30
