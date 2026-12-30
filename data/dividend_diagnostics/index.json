@@ -14,7 +14,8 @@
   "failure_reasons": {
     "stale close": 9,
     "no complete annual yield window": 49,
-    "short price history": 55
+    "short price history": 53,
+    "missing price/distribution fields": 2
   },
   "provider_outage": false,
   "market_overlay_error": "[Errno 2] No such file or directory: 'shared_technical/index.json'",
@@ -61,7 +62,7 @@
   "history_saved": 3576,
   "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
   "observed_batch_last_dates": {
-    "2026-12-29": 3680,
+    "2026-12-29": 3678,
     "2026-12-15": 1,
     "2026-12-28": 1,
     "2026-12-10": 3,
