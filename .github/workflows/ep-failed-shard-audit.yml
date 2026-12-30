@@ -1,0 +1,44 @@
+name: EP failed shard arithmetic and source audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ep_failed_shard_audit.py
+      - test_ep_failed_shard_audit.py
+      - .github/workflows/ep-failed-shard-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_ep_failed_shard_audit
+      - name: Inspect exact failed full producer runs without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir report
+          for run in 52578990636 52603735735 52604739586; do
+            gh run view "$run" --json conclusion,headBranch --jq 'select(.conclusion=="failure" and .headBranch=="main") | .conclusion' | grep -qx failure
+            gh run download "$run" --pattern 'ep-v8-part-*' --dir "archive-$run"
+            python ep_failed_shard_audit.py "archive-$run" "$run" > "report/$run.json"
+            python -c 'import json,sys; d=json.load(open(sys.argv[1])); print({k:v for k,v in d.items() if k!="shards"}); print("shards:",len([s for s in d["shards"] if s.get("attempted")]))' "report/$run.json"
+          done
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-failed-shard-audit
+          path: report/
+          if-no-files-found: error
+          retention-days: 30
