@@ -4,6 +4,7 @@ import pandas as pd
 import yfinance as yf
 import requests
 from ep_verified_operating_income import reviewed_operating_income
+from ep_failed_shard_audit import classify
 
 def val(frame, names, date):
     for n in names:
@@ -67,6 +68,10 @@ def valid_price_window(hist,asof):
     h=h.sort_index().loc[:pd.Timestamp(asof)].tail(20)
     if len(h)!=20 or h.index.has_duplicates or h.index[-1]!=pd.Timestamp(asof):
         raise ValueError('missing reference-date raw close or price history')
+    import exchange_calendars as xc
+    expected=xc.get_calendar('XTKS').sessions_in_range(pd.Timestamp(asof)-pd.Timedelta(days=75),pd.Timestamp(asof))[-20:]
+    if expected.tz is not None: expected=expected.tz_localize(None)
+    if list(h.index.date)!=list(expected.date): raise ValueError('missing exact 20-session raw price history')
     h=h.apply(pd.to_numeric,errors='coerce')
     if not h.apply(lambda col:col.map(math.isfinite)).all().all() or (h.Close<=0).any() or (h.Volume<0).any():
         raise ValueError('missing or invalid raw close/volume')
@@ -74,16 +79,35 @@ def valid_price_window(hist,asof):
     if not math.isfinite(turnover):raise ValueError('nonfinite turnover')
     return close,turnover
 
-def acquire_price_window(t,asof):
+def acquire_price_evidence(t,asof,download=None):
     day=pd.Timestamp(asof)
     primary=dict(start=(day-pd.Timedelta(days=90)).strftime('%Y-%m-%d'),
                  end=(day+pd.Timedelta(days=1)).strftime('%Y-%m-%d'))
-    for kwargs in (primary,dict(period='3mo')):
+    for method,kwargs in (('history_exact',primary),('history_period',dict(period='3mo'))):
         try:
-            return valid_price_window(t.history(**kwargs,auto_adjust=False,timeout=20),asof)
+            close,turnover=valid_price_window(t.history(**kwargs,auto_adjust=False,timeout=20),asof)
+            return close,turnover,method
+        except (KeyError,TypeError,ValueError) as exc:
+            error=exc
+    # One bounded alternative client/window. The extra end day is never consumed:
+    # validation truncates at asof and requires the exact 20 XTKS sessions.
+    if download is not None:
+        try:
+            end=(day+pd.Timedelta(days=2)).strftime('%Y-%m-%d')
+            h=download(start=primary['start'],end=end,auto_adjust=False,timeout=20)
+            close,turnover=valid_price_window(h,asof)
+            return close,turnover,'download_extended_end'
         except (KeyError,TypeError,ValueError) as exc:
             error=exc
     raise ValueError('raw price evidence unavailable: '+str(error)) from error
+
+def acquire_price_window(t,asof,download=None):
+    return acquire_price_evidence(t,asof,download)[:2]
+
+def download_raw(code,**kwargs):
+    h=yf.download(code+'.T',threads=False,progress=False,group_by='column',
+                  multi_level_index=False,**kwargs)
+    return h
 
 def calculate(nopat, capital, ev, wacc):
     if not all(math.isfinite(x) for x in (nopat,capital,ev,wacc)):
@@ -143,7 +167,7 @@ def inspect(code, asof, official=None, sector=None):
         n=read('op',d,lambda: val(inc,['Operating Income'],d))*.7; c=(cap(d)+cap(dates[i+1]))/2
         if c<=0: raise ValueError('nonpositive capital')
         eps.append(n-.06*c); nops.append(n); caps.append(c)
-    close,turnover=acquire_price_window(t,asof)
+    close,turnover,price_source=acquire_price_evidence(t,asof,lambda **kw:download_raw(code,**kw))
     shares,shares_date,shares_source=dated_shares(t,bs,asof)
     latest_debt=debt(bs,dates[0]); latest_cash=cash(dates[0])
     ev=close*shares+latest_debt-latest_cash
@@ -164,7 +188,7 @@ def inspect(code, asof, official=None, sector=None):
             research[key]=x if math.isfinite(x) else None
         except ValueError: research[key]=None
     research['market_cap']=close*shares
-    return dict(**research,edinet_fields=';'.join(sorted(set(sources))),status='proxy_shares' if shares_source=='annual_shares_proxy' else ('ok' if None not in cf_values else 'partial_cf'),interest_debt=latest_debt,cash=latest_cash,nopat=nops[0],capital=caps[0],shares=shares,shares_date=shares_date,shares_source=shares_source,cf_complete=None not in cf_values,sector=info['sector'],financial_date=str(dates[0].date()),price_date=asof,close=close,turnover20=turnover,ep=ep,ep_previous=eps[1],ep_two_years_ago=eps[2],ep_growth=growth,ev=ev,ep_ev=ratio,spread=spread,ep_wacc8=nops[0]-.08*caps[0],base_pass=base,classification='turnaround_watch' if ep>0 and eps[1]<=0 and liquid and robust and cf_ok else 'review',basis='annual; fixed tax30%; fixed WACC6%; sensitivity8%')
+    return dict(**research,edinet_fields=';'.join(sorted(set(sources))),status='proxy_shares' if shares_source=='annual_shares_proxy' else ('ok' if None not in cf_values else 'partial_cf'),interest_debt=latest_debt,cash=latest_cash,nopat=nops[0],capital=caps[0],shares=shares,shares_date=shares_date,shares_source=shares_source,cf_complete=None not in cf_values,sector=info['sector'],financial_date=str(dates[0].date()),price_date=asof,price_source=price_source,close=close,turnover20=turnover,ep=ep,ep_previous=eps[1],ep_two_years_ago=eps[2],ep_growth=growth,ev=ev,ep_ev=ratio,spread=spread,ep_wacc8=nops[0]-.08*caps[0],base_pass=base,classification='turnaround_watch' if ep>0 and eps[1]<=0 and liquid and robust and cf_ok else 'review',basis='annual; fixed tax30%; fixed WACC6%; sensitivity8%')
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--avwap-file',default='https://raw.githubusercontent.com/hinhama/jp-avwap-data/main/data/avwap_market_latest.csv'); p.add_argument('--limit',type=int,default=10); p.add_argument('--shard',type=int,default=0); p.add_argument('--shards',type=int,default=1); a=p.parse_args(); assert 0<=a.shard<a.shards
@@ -197,11 +221,17 @@ def main():
         out.loc[out.status.eq('proxy_shares'),'classification']='shares_proxy_review'
         out.loc[mask,'classification']='provisional_pass'
     out.to_csv(dest/'ep_latest.csv',index=False,encoding='utf-8-sig')
+    from collections import Counter
+    summary={'asof':asof,'universe':len(df),'attempted':len(out),'cache':CACHE,'status':out.status.value_counts().to_dict(),
+             'error_counts':dict(Counter(classify(r.get('error')) for r in rows if r.get('error'))),
+             'price_source_counts':dict(Counter(r['price_source'] for r in rows if r.get('price_source'))),
+             'basis':'annual fixed WACC proxy; not TTM or final screening'}
+    (dest/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+    print(summary,flush=True)
     if not out.status.isin(['ok','proxy_shares','partial_cf']).any(): raise RuntimeError('no successful EP calculations')
     try:
         merged=out.merge(av,on='code',how='left',suffixes=('','_avwap'),validate='one_to_one')
         merged['avwap_aligned']=merged.get('price_date',pd.Series(index=merged.index,dtype=str)).eq(merged['price_date_avwap']) & merged['status_avwap'].eq('ok')
         merged.to_csv(dest/'ep_avwap.csv',index=False,encoding='utf-8-sig')
     except Exception as e: raise RuntimeError('AVWAP merge unavailable') from e
-    (dest/'summary.json').write_text(json.dumps({'asof':asof,'universe':len(df),'attempted':len(out),'cache':CACHE,'status':out.status.value_counts().to_dict(),'basis':'annual fixed WACC proxy; not TTM or final screening'},ensure_ascii=False,indent=2))
 if __name__=='__main__': main()

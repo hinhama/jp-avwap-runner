@@ -1,0 +1,42 @@
+name: EP raw price fallback validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ep_market_v8.py
+      - test_ep_market_price_window.py
+      - ep_raw_price_fallback_probe.py
+      - .github/workflows/ep-raw-price-fallback.yml
+      - .github/workflows/ep-v10-daily.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests yfinance exchange-calendars
+      - run: python -m unittest -v test_ep_market_price_window test_ep_failed_shard_audit test_ep_verified_operating_income
+      - name: Eight-code prospective method diagnostic using pinned historical failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 52604739586 --json conclusion,headBranch --jq 'select(.conclusion=="failure" and .headBranch=="main") | .conclusion' | grep -qx failure
+          gh run download 52604739586 --pattern 'ep-v8-part-*' --dir failed
+          python ep_raw_price_fallback_probe.py failed probe.json
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ep-raw-price-fallback-probe
+          path: probe.json
+          if-no-files-found: error
+          retention-days: 30
