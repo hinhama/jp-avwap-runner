@@ -8,6 +8,10 @@ from screening_readiness_manifest import expected_session,JST
 from signal_performance import evaluate
 VERSION="PATTERN_RR_SHADOW_V1"
 
+class UpstreamNotReady(ValueError):
+    """Expected waiting state; never capture or publish a replacement snapshot."""
+    pass
+
 def read(p):return json.loads(Path(p).read_text(encoding="utf-8"))
 def write(p,x):
     p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
@@ -37,11 +41,14 @@ def capture(root,now):
     asof=expected_session(now);root=Path(root)
     folder=root/"pattern_rr/snapshots";target=folder/(asof+".json")
     if target.exists():return read(target)
-    idx=read(root/"technical_diagnostics/index.json")
-    if idx["asof"]!=asof or idx["coverage"]!="FULL_ATTEMPT" or idx["attempted"]!=idx["universe"] or idx.get("provider_outage"):
-        raise ValueError("stale or incomplete technical source")
+    try:
+        idx=read(root/"technical_diagnostics/index.json")
+    except FileNotFoundError as e:raise UpstreamNotReady("missing technical source") from e
+    if idx["asof"]!=asof:raise UpstreamNotReady("stale technical source: "+str(idx["asof"]))
+    if idx["coverage"]!="FULL_ATTEMPT" or idx["attempted"]!=idx["universe"] or idx.get("provider_outage"):
+        raise UpstreamNotReady("incomplete technical source")
     regime=idx["market"]["hysteresis"]["research_grade"]
-    if regime not in ("A","B","C"):raise ValueError("unknown regime")
+    if regime not in ("A","B","C"):raise UpstreamNotReady("unknown regime")
     rows=[r for p in idx["parts"] for r in read(root/"technical_diagnostics"/p)]
     if len(rows)!=idx["watch_count"] or len({r["code"] for r in rows})!=len(rows):raise ValueError("watch mismatch")
     seen={r["id"] for f in folder.glob("*.json") for r in read(f)["rows"]}
@@ -136,7 +143,16 @@ def forward(root,now):
                      "New cohorts only; comparison is prospective, not authority to change live rules."])
     write(dest,x);return x
 
+def run(root,now):
+    try:c=capture(root,now)
+    except UpstreamNotReady as e:
+        return dict(status="WAITING_FOR_UPSTREAM",asof=expected_session(now),reason=str(e),published=False)
+    x=forward(root,now)
+    return dict(status="READY",asof=c["asof"],counts=c["counts"],signals=x["signals"],groups=x["groups"],published=False)
+
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--root",default="data");a=p.parse_args()
-    now=datetime.now(JST);c=capture(a.root,now);x=forward(a.root,now)
-    print(json.dumps(dict(asof=c["asof"],counts=c["counts"],signals=x["signals"],groups=x["groups"]),ensure_ascii=False))
+    p=argparse.ArgumentParser();p.add_argument("--root",default="data");p.add_argument("--status-file",default="pattern_rr_status.json");a=p.parse_args()
+    report=run(a.root,datetime.now(JST))
+    write(a.status_file,report)
+    print(json.dumps(report,ensure_ascii=False))
+
