@@ -159890,8 +159890,8 @@
   ],
   "price_recovery": {
     "attempted": 24,
-    "recovered_sessions": 0,
-    "failed": 24,
+    "recovered_sessions": 8,
+    "failed": 23,
     "budget_exhausted": 630
   },
   "limitations": [
