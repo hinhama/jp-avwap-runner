@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: '55 22 * * 0-4'
   push:
+    branches: [main]
     paths:
       - pattern_rr_shadow.py
       - test_pattern_rr_shadow.py
@@ -31,12 +32,29 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas yfinance exchange-calendars
       - run: python -m unittest -v test_pattern_rr_shadow test_signal_performance
-      - run: python pattern_rr_shadow.py
+      - id: compare
+        run: |
+          set -euo pipefail
+          python pattern_rr_shadow.py --status-file pattern_rr_status.json
+          status=$(python -c 'import json; print(json.load(open("pattern_rr_status.json"))["status"])')
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "Pattern RR: $status" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" = WAITING_FOR_UPSTREAM ]; then
+            python -c 'import json; print(json.load(open("pattern_rr_status.json"))["reason"])' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: pattern-rr-status
+          path: pattern_rr_status.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v5
+        if: steps.compare.outputs.status == 'READY'
         with:
           name: pattern-rr-shadow
           path: data/pattern_rr/
       - name: Publish shadow comparison
+        if: steps.compare.outputs.status == 'READY'
         run: |
           set -euo pipefail
           git config user.name github-actions

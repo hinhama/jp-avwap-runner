@@ -1,0 +1,40 @@
+name: Pattern RR readiness validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - pattern_rr_shadow.py
+      - test_pattern_rr_shadow.py
+      - .github/workflows/pattern-rr-shadow.yml
+      - .github/workflows/pattern-rr-readiness-validation.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pandas yfinance exchange-calendars
+      - run: python -m unittest -v test_pattern_rr_shadow test_signal_performance
+      - name: Read-only exact stale source replay
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import tempfile,json
+          from datetime import datetime
+          from pathlib import Path
+          from pattern_rr_shadow import run,JST
+          with tempfile.TemporaryDirectory() as d:
+              p=Path(d)
+              (p/'technical_diagnostics').mkdir()
+              (p/'technical_diagnostics/index.json').write_text(json.dumps({'asof':'2026-12-28','coverage':'FULL_ATTEMPT','attempted':3689,'universe':3689}))
+              report=run(p,datetime(2026,12,30,12,tzinfo=JST))
+              print(report)
+              assert report['status']=='WAITING_FOR_UPSTREAM' and not report['published'] and not (p/'pattern_rr').exists()
+          PY
