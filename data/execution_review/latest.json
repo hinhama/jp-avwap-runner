@@ -1,15 +1,16 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-30",
-  "observed_at": "2026-12-31T10:51:45.007572+09:00",
+  "observed_at": "2026-12-31T10:52:16.388352+09:00",
   "regime": "B",
   "attempted": 34,
   "raw_usable": 34,
   "raw_plan_count": 0,
   "raw_intake_counts": {
-    "BATCH": 34
+    "SINGLE_RETRY": 1,
+    "BATCH": 33
   },
-  "raw_retry_attempted": 0,
+  "raw_retry_attempted": 1,
   "earnings_counts": {
     "VENDOR_DATE_OUTSIDE_10_SESSIONS": 13,
     "UNKNOWN": 20,
@@ -51,7 +52,8 @@
       "buy_permission": false,
       "broker_price_verified": false,
       "official_earnings_verified": false,
-      "raw_intake": "BATCH"
+      "raw_intake": "SINGLE_RETRY",
+      "raw_batch_error": "missing_raw_fields"
     },
     {
       "code": "6785",
@@ -220,7 +222,8 @@
       "buy_permission": false,
       "broker_price_verified": false,
       "official_earnings_verified": false,
-      "raw_intake": "BATCH"
+      "raw_intake": "SINGLE_RETRY",
+      "raw_batch_error": "missing_raw_fields"
     },
     {
       "code": "6785",
