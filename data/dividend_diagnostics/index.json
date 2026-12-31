@@ -17,9 +17,11 @@
     "short price history": 55
   },
   "provider_outage": false,
-  "market_overlay_error": "[Errno 2] No such file or directory: 'shared_technical/index.json'",
+  "market_overlay_error": null,
   "market_overlay_counts": {
-    "HOLD_MISSING_REGIME": 3689
+    "HOLD_MISSING_AVWAP": 3378,
+    "WATCH_CONFIRMATION_REQUIRED": 160,
+    "DEFER_NEW_BUY_WEAK_AVWAP": 151
   },
   "candidate_source_coverage": {
     "tdnet": "FULL_ELIGIBLE_ATTEMPT",
@@ -27,28 +29,27 @@
   },
   "candidate_source_errors": {},
   "candidate_join_counts": {
-    "tdnet_documents": 3204,
-    "annual_documents": 3165,
-    "annual_candidate": 3165,
+    "tdnet_documents": 2814,
+    "annual_documents": 3366,
+    "annual_candidate": 3366,
     "forecast_conflict": 9,
     "component_candidates": 58,
-    "forecast_total_dps_candidate": 1144
+    "forecast_total_dps_candidate": 1010
   },
   "readiness": {
     "official_pass_count": null,
     "review_required": 3689,
     "observed_counts": {
       "price_history": 3575,
-      "tdnet_document": 3204,
-      "annual_report": 3165,
-      "total_forecast": 1144,
-      "cashflow_candidate": 1758,
-      "policy_candidate": 1204
+      "tdnet_document": 2814,
+      "annual_report": 3366,
+      "total_forecast": 1010,
+      "cashflow_candidate": 1869,
+      "policy_candidate": 1251
     },
     "missing_counts": {
-      "aligned_avwap": 3689,
+      "aligned_avwap": 3378,
       "formal_rule_and_market_gate_validation": 3689,
-      "same_session_regime": 3689,
       "verified_current_company_disclosure": 3689,
       "verified_dividend_safety": 3689,
       "verified_latest_ordinary_dps": 3689,
@@ -56,7 +57,7 @@
       "resolve_forecast_conflict": 9,
       "valid_price_history": 114
     },
-    "three_source_overlap": 2880
+    "three_source_overlap": 2527
   },
   "history_saved": 3575,
   "history_basis": "Yahoo auto_adjust=False close and vendor distributions; revised history, not point-in-time",
