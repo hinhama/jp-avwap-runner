@@ -4,48 +4,47 @@
   "quality": "FULL_UNIVERSE_CANDIDATE_PROXY",
   "universe": 3689,
   "attempted": 3689,
-  "dividend_source_run_id": "52872608847",
+  "dividend_source_run_id": "53040219738",
   "counts": {
-    "NOT_EVALUABLE": 2987,
+    "NOT_EVALUABLE": 3029,
     "EXCLUDED": 120,
-    "FAIL": 275,
-    "WATCH": 298,
-    "PASS": 9
+    "FAIL": 239,
+    "WATCH": 294,
+    "PASS": 7
   },
   "reasons": {
-    "latest_current_forecast_missing": 1213,
+    "tdnet_disclosure_missing": 533,
     "same_session_financial_missing": 771,
-    "tdnet_disclosure_missing": 271,
+    "latest_current_forecast_missing": 1039,
     "annual_financial_incomplete": 290,
-    "annual_filing_candidate_missing": 94,
-    "cashflow_fact_ambiguity": 137,
+    "cashflow_fact_ambiguity": 118,
+    "annual_filing_candidate_missing": 79,
     "special_sector": 120,
-    "annual_safety_or_liquidity": 158,
-    "special_dividend_review": 202,
-    "no_dividend_or_forecast_cut": 29,
-    "capex_fact_ambiguity": 85,
-    "policy_change_review": 56,
-    "cashflow_or_nopat_payout_proxy": 46,
-    "pass": 9,
-    "distribution_or_share_basis_anomaly": 40,
-    "yield_gate": 42,
+    "annual_safety_or_liquidity": 133,
+    "special_dividend_review": 201,
+    "no_dividend_or_forecast_cut": 27,
+    "capex_fact_ambiguity": 71,
+    "policy_change_review": 57,
+    "cashflow_or_nopat_payout_proxy": 39,
+    "distribution_or_share_basis_anomaly": 36,
+    "yield_gate": 40,
     "missing_or_conflicting_source": 7,
     "price_history_missing": 114,
+    "pass": 7,
     "distinct_yield_band_missing": 1,
-    "dated_evidence_mismatch": 3,
-    "missing_numeric_input": 1
+    "dated_evidence_mismatch": 6
   },
   "grades": {
-    "STRONG_PROXY": 2,
-    "START_PROXY": 7
+    "STRONG_PROXY": 1,
+    "START_PROXY": 6
   },
   "timing": {
-    "WATCH_AVWAP": 9
+    "WATCH_AVWAP": 7
   },
   "regime": "B",
   "technical_run_id": "53035698682",
   "market_overlay_source": "MATCHING_FULL_TECHNICAL_PUBLICATION",
-  "operational_pass_count": 9,
+  "operational_pass_count": 7,
   "official_pass_count": null,
   "buy_permission": false,
   "candidates": [
@@ -101,62 +100,6 @@
         },
         {
           "price": 1324.3996843410616,
-          "allocation": 0.3
-        }
-      ]
-    },
-    {
-      "code": "9247",
-      "name": "ＴＲＥホールディングス",
-      "close": 1363.0,
-      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
-      "status": "PASS",
-      "grade": "STRONG_PROXY",
-      "timing": "WATCH_AVWAP",
-      "official_pass": null,
-      "buy_permission": false,
-      "original_missing": [
-        "verified_latest_ordinary_dps",
-        "verified_ordinary_yield_history",
-        "verified_earnings_payout_ratio",
-        "verified_cashflow",
-        "verified_current_policy",
-        "debt_growth_and_structural_earnings_review",
-        "share_basis_verification"
-      ],
-      "forecast_total_dps": 50.0,
-      "prior_total_dps": 50.0,
-      "forecast_total_yield": 0.036683785766691124,
-      "historical_distribution_mean_max": 0.029574515202057828,
-      "historical_distribution_p90": 0.0348827124709577,
-      "projected_cash_dividend_proxy": 2226000000.0,
-      "nopat_payout_proxy": 0.142364686394771,
-      "fcf_coverage_proxy": 5.371069182389937,
-      "ocf_coverage_proxy": 12.821203953279426,
-      "annual_period": "2026-03-31",
-      "tdnet_date": "2026-11-13",
-      "entry_start": 1690.6447885414852,
-      "entry_strong": 1433.3747710023554,
-      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
-      "stages": [
-        {
-          "price": 1690.6447885414852,
-          "allocation": 0.1
-        },
-        {
-          "price": 1626.3272841567027,
-          "allocation": 0.15
-        },
-        {
-          "price": 1562.0097797719204,
-          "allocation": 0.2
-        },
-        {
-          "price": 1497.692275387138,
-          "allocation": 0.25
-        },
-        {
-          "price": 1433.3747710023554,
           "allocation": 0.3
         }
       ]
@@ -493,62 +436,6 @@
         },
         {
           "price": 2049.0502329117053,
-          "allocation": 0.3
-        }
-      ]
-    },
-    {
-      "code": "1952",
-      "name": "新日本空調",
-      "close": 3420.0,
-      "rule_version": "HIGH_DIVIDEND_PROXY_V1",
-      "status": "PASS",
-      "grade": "START_PROXY",
-      "timing": "WATCH_AVWAP",
-      "official_pass": null,
-      "buy_permission": false,
-      "original_missing": [
-        "verified_latest_ordinary_dps",
-        "verified_ordinary_yield_history",
-        "verified_earnings_payout_ratio",
-        "verified_cashflow",
-        "verified_current_policy",
-        "debt_growth_and_structural_earnings_review",
-        "share_basis_verification"
-      ],
-      "forecast_total_dps": 120.0,
-      "prior_total_dps": 110.0,
-      "forecast_total_yield": 0.03508771929824561,
-      "historical_distribution_mean_max": 0.03472245131339737,
-      "historical_distribution_p90": 0.041484596529719725,
-      "projected_cash_dividend_proxy": 4454181818.181818,
-      "nopat_payout_proxy": 0.42050732772382254,
-      "fcf_coverage_proxy": 2.4071760960078374,
-      "ocf_coverage_proxy": 2.609008898685607,
-      "annual_period": "2026-03-31",
-      "tdnet_date": "2026-11-12",
-      "entry_start": 3455.9771980643254,
-      "entry_strong": 2892.6399203143155,
-      "source_quality": "EXTRACTED_TOTAL_DPS_AND_ANNUAL_CF_CANDIDATES",
-      "stages": [
-        {
-          "price": 3455.9771980643254,
-          "allocation": 0.1
-        },
-        {
-          "price": 3315.142878626823,
-          "allocation": 0.15
-        },
-        {
-          "price": 3174.3085591893205,
-          "allocation": 0.2
-        },
-        {
-          "price": 3033.474239751818,
-          "allocation": 0.25
-        },
-        {
-          "price": 2892.6399203143155,
           "allocation": 0.3
         }
       ]
