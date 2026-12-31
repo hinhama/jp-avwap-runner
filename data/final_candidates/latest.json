@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-30",
   "regime": "B",
-  "input_count": 38,
-  "watch_count": 34,
+  "input_count": 37,
+  "watch_count": 33,
   "exclusions": {
     "missing_chart": 1,
     "overheat": 3
@@ -38,38 +38,6 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "overhead_resistance",
-      "timing": "WATCH_AVWAP",
-      "price_basis": "YAHOO_UNADJUSTED",
-      "price_verified": false
-    },
-    {
-      "code": "2317",
-      "name": "システナ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 56,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 10,
-        "relative_strength": 15,
-        "liquidity": 7,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 493.0,
-      "turnover20": 529854820.0,
-      "relative_strength20": 0.09030405197651414,
-      "rsi14": 68.42591815560245,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": false,
-      "levels": null,
-      "plan_blocker": "risk_width",
       "timing": "WATCH_AVWAP",
       "price_basis": "YAHOO_UNADJUSTED",
       "price_verified": false
@@ -169,6 +137,38 @@
       "timing": "WATCH_AVWAP",
       "price_basis": "YAHOO_UNADJUSTED",
       "price_verified": false
+    },
+    {
+      "code": "3046",
+      "name": "ジンズホールディングス",
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 54,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 10,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 7280.0,
+      "turnover20": 1232905200.0,
+      "relative_strength20": 0.13663574979801218,
+      "rsi14": 54.29033171077256,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "YAHOO_UNADJUSTED",
+      "price_verified": false
     }
   ],
   "rows": [
@@ -200,38 +200,6 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "overhead_resistance",
-      "timing": "WATCH_AVWAP",
-      "price_basis": "YAHOO_UNADJUSTED",
-      "price_verified": false
-    },
-    {
-      "code": "2317",
-      "name": "システナ",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 56,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 10,
-        "relative_strength": 15,
-        "liquidity": 7,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 493.0,
-      "turnover20": 529854820.0,
-      "relative_strength20": 0.09030405197651414,
-      "rsi14": 68.42591815560245,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": false,
-      "levels": null,
-      "plan_blocker": "risk_width",
       "timing": "WATCH_AVWAP",
       "price_basis": "YAHOO_UNADJUSTED",
       "price_verified": false
@@ -461,8 +429,8 @@
       "price_verified": false
     },
     {
-      "code": "1926",
-      "name": "ライト工業",
+      "code": "4396",
+      "name": "システムサポートホールディングス",
       "methods": [
         "EP",
         "Fujiko4"
@@ -479,47 +447,15 @@
         "avwap": 4,
         "plan": 0
       },
-      "close": 1100.0,
-      "turnover20": 469106075.0,
-      "relative_strength20": 0.055356971065840366,
-      "rsi14": 67.69494227311611,
+      "close": 1426.0,
+      "turnover20": 100073490.0,
+      "relative_strength20": 0.11496915330406887,
+      "rsi14": 58.010319750286044,
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
       "levels": null,
-      "plan_blocker": "risk_width",
-      "timing": "WATCH_AVWAP",
-      "price_basis": "YAHOO_UNADJUSTED",
-      "price_verified": false
-    },
-    {
-      "code": "1930",
-      "name": "北陸電気工事",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 53,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 10,
-        "relative_strength": 15,
-        "liquidity": 4,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 1767.0,
-      "turnover20": 161318720.0,
-      "relative_strength20": 0.15511659569627545,
-      "rsi14": 71.63108551552656,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": false,
-      "levels": null,
-      "plan_blocker": "risk_width",
+      "plan_blocker": "overhead_resistance",
       "timing": "WATCH_AVWAP",
       "price_basis": "YAHOO_UNADJUSTED",
       "price_verified": false
@@ -547,6 +483,38 @@
       "turnover20": 331081800.0,
       "relative_strength20": 0.08861670591155146,
       "rsi14": 59.14935213809753,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "YAHOO_UNADJUSTED",
+      "price_verified": false
+    },
+    {
+      "code": "2317",
+      "name": "システナ",
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 51,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 7,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 493.0,
+      "turnover20": 529854820.0,
+      "relative_strength20": 0.09030405197651414,
+      "rsi14": 68.42591815560245,
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
@@ -685,8 +653,8 @@
       "price_verified": false
     },
     {
-      "code": "4658",
-      "name": "日本空調サービス",
+      "code": "1926",
+      "name": "ライト工業",
       "methods": [
         "EP",
         "Fujiko4"
@@ -703,15 +671,47 @@
         "avwap": 4,
         "plan": 0
       },
-      "close": 1758.0,
-      "turnover20": 242969290.0,
-      "relative_strength20": 0.1763377049518673,
-      "rsi14": 73.35086363802145,
+      "close": 1100.0,
+      "turnover20": 469106075.0,
+      "relative_strength20": 0.055356971065840366,
+      "rsi14": 67.69494227311611,
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
       "levels": null,
-      "plan_blocker": "overhead_resistance",
+      "plan_blocker": "risk_width",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "YAHOO_UNADJUSTED",
+      "price_verified": false
+    },
+    {
+      "code": "1930",
+      "name": "北陸電気工事",
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 48,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 5,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1767.0,
+      "turnover20": 161318720.0,
+      "relative_strength20": 0.15511659569627545,
+      "rsi14": 71.63108551552656,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "risk_width",
       "timing": "WATCH_AVWAP",
       "price_basis": "YAHOO_UNADJUSTED",
       "price_verified": false
@@ -941,6 +941,38 @@
       "price_verified": false
     },
     {
+      "code": "4658",
+      "name": "日本空調サービス",
+      "methods": [
+        "EP",
+        "Fujiko4"
+      ],
+      "operational_count": 2,
+      "status": "WATCH",
+      "score": 43,
+      "buy_permission": false,
+      "points": {
+        "overlap": 20,
+        "quality": 0,
+        "relative_strength": 15,
+        "liquidity": 4,
+        "avwap": 4,
+        "plan": 0
+      },
+      "close": 1758.0,
+      "turnover20": 242969290.0,
+      "relative_strength20": 0.1763377049518673,
+      "rsi14": 73.35086363802145,
+      "avwap_grade": null,
+      "avwap_above_count": 3,
+      "tdnet_event_verified": false,
+      "levels": null,
+      "plan_blocker": "overhead_resistance",
+      "timing": "WATCH_AVWAP",
+      "price_basis": "YAHOO_UNADJUSTED",
+      "price_verified": false
+    },
+    {
       "code": "6745",
       "name": "ホーチキ",
       "methods": [
@@ -1037,38 +1069,6 @@
       "price_verified": false
     },
     {
-      "code": "2264",
-      "name": "森永乳業",
-      "methods": [
-        "AnalystHunter",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 39,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 5,
-        "relative_strength": 0,
-        "liquidity": 10,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 1235.0,
-      "turnover20": 1671334842.5,
-      "relative_strength20": -0.004990843193336869,
-      "rsi14": 51.798276575911366,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": false,
-      "levels": null,
-      "plan_blocker": "support_or_overheat",
-      "timing": "WATCH_AVWAP",
-      "price_basis": "YAHOO_UNADJUSTED",
-      "price_verified": false
-    },
-    {
       "code": "3569",
       "name": "セーレン",
       "methods": [
@@ -1091,38 +1091,6 @@
       "turnover20": 366099925.0,
       "relative_strength20": 0.019605552710205476,
       "rsi14": 61.1189532318545,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": false,
-      "levels": null,
-      "plan_blocker": "overhead_resistance",
-      "timing": "WATCH_AVWAP",
-      "price_basis": "YAHOO_UNADJUSTED",
-      "price_verified": false
-    },
-    {
-      "code": "4326",
-      "name": "インテージホールディングス",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 38,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 0,
-        "relative_strength": 10,
-        "liquidity": 4,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 1956.0,
-      "turnover20": 125609125.0,
-      "relative_strength20": 0.004290671074528074,
-      "rsi14": 57.13807511575922,
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
@@ -1165,33 +1133,33 @@
       "price_verified": false
     },
     {
-      "code": "7419",
-      "name": "ノジマ",
+      "code": "2264",
+      "name": "森永乳業",
       "methods": [
-        "EP",
+        "AnalystHunter",
         "Fujiko4"
       ],
       "operational_count": 2,
       "status": "WATCH",
-      "score": 36,
+      "score": 34,
       "buy_permission": false,
       "points": {
         "overlap": 20,
-        "quality": 5,
+        "quality": 0,
         "relative_strength": 0,
-        "liquidity": 7,
+        "liquidity": 10,
         "avwap": 4,
         "plan": 0
       },
-      "close": 1328.0,
-      "turnover20": 555398545.0,
-      "relative_strength20": -0.009986998641430489,
-      "rsi14": 55.01341161495324,
+      "close": 1235.0,
+      "turnover20": 1671334842.5,
+      "relative_strength20": -0.004990843193336869,
+      "rsi14": 51.798276575911366,
       "avwap_grade": null,
       "avwap_above_count": 3,
       "tdnet_event_verified": false,
       "levels": null,
-      "plan_blocker": "overhead_resistance",
+      "plan_blocker": "support_or_overheat",
       "timing": "WATCH_AVWAP",
       "price_basis": "YAHOO_UNADJUSTED",
       "price_verified": false
