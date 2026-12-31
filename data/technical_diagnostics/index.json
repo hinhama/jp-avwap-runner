@@ -4,8 +4,8 @@
   "universe": 3689,
   "attempted": 3689,
   "shared_price_usable": 0,
-  "usable": 3636,
-  "unavailable": 53,
+  "usable": 3635,
+  "unavailable": 54,
   "watch_count": 2516,
   "categories": {
     "breakout_watch": 136,
@@ -135,24 +135,24 @@
   "tdnet_run_id": "53023928871",
   "tdnet_event_verified": 236,
   "avwap_history_usable": 2110,
-  "avwap_position_usable": 3622,
-  "relative_strength_usable": 3636,
+  "avwap_position_usable": 3621,
+  "relative_strength_usable": 3635,
   "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
   "two_week_operational_counts": {
-    "FAIL": 2325,
-    "NOT_EVALUABLE": 1199,
+    "FAIL": 2324,
+    "NOT_EVALUABLE": 1200,
     "WATCH": 165
   },
   "two_week_operational_grades": {},
   "two_week_operational_timing": {},
-  "two_week_usable": 3624,
+  "two_week_usable": 3623,
   "two_week_watch": 8,
   "financial_rows": 3689,
   "financial_error": null,
   "kabuoji_operational_version": "KABUOJI_PROXY_V1",
   "kabuoji_operational_counts": {
-    "FAIL": 2373,
-    "NOT_EVALUABLE": 1162,
+    "FAIL": 2372,
+    "NOT_EVALUABLE": 1163,
     "EXCLUDED": 120,
     "PASS": 34
   },
@@ -163,14 +163,14 @@
   "kabuoji_operational_timing": {
     "WATCH_AVWAP": 34
   },
-  "kabuoji_usable": 2512,
+  "kabuoji_usable": 2511,
   "kabuoji_fujiko_overlap": 0,
   "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
-  "fujiko_operational_usable": 3624,
+  "fujiko_operational_usable": 3623,
   "fujiko_operational_counts": {
-    "FAIL": 3175,
+    "FAIL": 3174,
     "PASS": 449,
-    "NOT_EVALUABLE": 65
+    "NOT_EVALUABLE": 66
   },
   "fujiko_operational_grades": {
     "A": 189,
@@ -181,17 +181,17 @@
     "WATCH_SETUP": 229,
     "WATCH_FRESHNESS": 31
   },
-  "fujiko_usable": 3624,
+  "fujiko_usable": 3623,
   "fujiko_fresh": 0,
   "fujiko_watch": 76,
   "pattern_operational_version": "PATTERN_0_APPROX_V1",
   "pattern_operational_counts": {
-    "NO_PASS": 3636,
-    "NOT_EVALUABLE": 53
+    "NO_PASS": 3635,
+    "NOT_EVALUABLE": 54
   },
   "pattern_operational_stages": {},
   "pattern_operational_timing": {},
-  "pattern_usable": 3636,
+  "pattern_usable": 3635,
   "official_pass_count": null,
   "coverage": "FULL_ATTEMPT",
   "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -249,7 +249,7 @@
     "part-050.json"
   ],
   "failure_reasons": {
-    "short or stale history": 53
+    "short or stale history": 54
   },
   "provider_outage": false
 }
