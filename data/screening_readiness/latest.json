@@ -32,8 +32,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3636,
-        "p5_research": 98
+        "usable": 3635,
+        "p5_research": 109
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -50,8 +50,8 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 3622,
-        "watch": 9
+        "usable": 3623,
+        "watch": 8
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
@@ -68,8 +68,8 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3622,
-        "watch": 80,
+        "usable": 3623,
+        "watch": 76,
         "fresh": 0
       },
       "formal_status": "NOT_EVALUABLE",
