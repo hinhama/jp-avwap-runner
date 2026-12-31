@@ -1,6 +1,6 @@
 {
   "version": "PATTERN_RR_SHADOW_V1",
-  "price_cutoff": "2026-12-30",
+  "price_cutoff": "2026-12-31",
   "signals": 336,
   "groups": {
     "all": {
