@@ -134,13 +134,13 @@
   },
   "tdnet_run_id": "53023928871",
   "tdnet_event_verified": 236,
-  "avwap_history_usable": 2110,
+  "avwap_history_usable": 2109,
   "avwap_position_usable": 3621,
   "relative_strength_usable": 3635,
   "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
   "two_week_operational_counts": {
-    "FAIL": 2324,
-    "NOT_EVALUABLE": 1200,
+    "FAIL": 2325,
+    "NOT_EVALUABLE": 1199,
     "WATCH": 165
   },
   "two_week_operational_grades": {},
@@ -151,8 +151,8 @@
   "financial_error": null,
   "kabuoji_operational_version": "KABUOJI_PROXY_V1",
   "kabuoji_operational_counts": {
-    "FAIL": 2372,
-    "NOT_EVALUABLE": 1163,
+    "FAIL": 2373,
+    "NOT_EVALUABLE": 1162,
     "EXCLUDED": 120,
     "PASS": 34
   },
@@ -163,7 +163,7 @@
   "kabuoji_operational_timing": {
     "WATCH_AVWAP": 34
   },
-  "kabuoji_usable": 2511,
+  "kabuoji_usable": 2512,
   "kabuoji_fujiko_overlap": 0,
   "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
   "fujiko_operational_usable": 3623,
