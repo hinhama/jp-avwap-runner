@@ -1,0 +1,67 @@
+name: TDnet missing document cache validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - dividend_tdnet_candidates.py
+      - test_dividend_tdnet_cache.py
+      - .github/workflows/dividend-tdnet-candidates.yml
+      - .github/workflows/tdnet-rolling-cache-validation.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pymupdf
+      - run: python -m unittest -v test_dividend_tdnet_cache test_dividend_table_parser test_dividend_policy_candidates test_dividend_component_candidates test_tdnet_dividend_cache_audit
+      - name: Compare pinned full source archives and prove absent extracts are cache-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for run in 52837471532 53037344790; do
+            gh run view "$run" --json conclusion,headBranch --jq 'select(.conclusion=="success" and .headBranch=="main") | .conclusion' | grep -qx success
+            gh run download "$run" --name dividend-tdnet-candidates --dir "archive-$run"
+          done
+          python - <<'PY'
+          import json
+          from datetime import date
+          from pathlib import Path
+          from tdnet_dividend_cache_audit import read,compare,parsed
+          from dividend_tdnet_candidates import cache_records,historical_cache,read_historical_cache,extractor_fingerprint
+          old=read('archive-52837471532'); new=read('archive-53037344790')
+          audit=compare(old,new)
+          fp=extractor_fingerprint()
+          prior=cache_records('archive-52837471532',fp)
+          current=cache_records('archive-53037344790',fp)
+          assert prior and current
+          history=historical_cache({**prior,**current},new.keys(),date(2027,1,1),fp)
+          path=Path('historical_cache.json')
+          path.write_text(json.dumps(history,ensure_ascii=False))
+          retained=read_historical_cache(path,fp)
+          expected=prior.keys()-new.keys()
+          assert expected==retained.keys()
+          assert not (retained.keys() & new.keys())
+          assert all(retained[k]==prior[k] for k in expected)
+          print('Pinned full comparison',audit['counts'])
+          print('Retained absent exact extracts',len(retained),'with parsed DPS',sum(bool(parsed(r)) for r in retained.values()))
+          print('Current candidate rows unchanged',len(new),'intersection',len(retained.keys()&new.keys()))
+          # Only diagnostic output; no current or historical production publication.
+          Path('audit.json').write_text(json.dumps({"comparison":audit["counts"],"absent_retained":len(retained),"absent_parsed":sum(bool(parsed(r)) for r in retained.values()),"current":len(new),"intersection":0,"publication":False}))
+          PY
+      - uses: actions/upload-artifact@v5
+        with:
+          name: tdnet-rolling-cache-proof
+          path: audit.json
+          if-no-files-found: error

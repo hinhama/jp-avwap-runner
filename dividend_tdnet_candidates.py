@@ -1,5 +1,7 @@
 """Collect dividend table text from verified TDnet PDFs; candidates only."""
 import argparse,csv,json,re,hashlib,unicodedata
+from datetime import datetime,date
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import urlopen,Request
@@ -52,13 +54,21 @@ def extractor_fingerprint():
     return h.hexdigest()
 
 LEGACY_DIVIDEND_FINGERPRINT = '6989669a838780f08d35fa141ad1da1efed2301e0eef67624e652aea6a464249'
+# Cache-only migration: extraction/parsing code is unchanged from this exact build.
+PREVIOUS_CACHE_FINGERPRINT = '705045bee261994ad57fd47b75b887e27e18ec8367b419b698b46d550d90784a'
+
+def known_fingerprints(fingerprint):
+    return (fingerprint, LEGACY_DIVIDEND_FINGERPRINT, PREVIOUS_CACHE_FINGERPRINT)
+
+def document_key(r):
+    return tuple(r[k] for k in ('code','disclosure_date','source_url','pdf_sha256'))
 
 def cache_records(root,fingerprint):
     try:
         root=Path(root)
         idx=json.loads((root/'index.json').read_text())
         rows=json.loads((root/'by_code.json').read_text())
-        if idx.get('extractor_fingerprint') not in (fingerprint, LEGACY_DIVIDEND_FINGERPRINT) or idx.get('quality')!='CANDIDATE_ONLY' or idx.get('coverage')!='FULL_ELIGIBLE_ATTEMPT': return {}
+        if idx.get('extractor_fingerprint') not in known_fingerprints(fingerprint) or idx.get('quality')!='CANDIDATE_ONLY' or idx.get('coverage')!='FULL_ELIGIBLE_ATTEMPT': return {}
         if sum(map(len,rows.values()))!=idx.get('attempted'): return {}
         result={}
         for code,records in rows.items():
@@ -100,15 +110,51 @@ def select_record(r,cache,replayed,fingerprint):
     prior=cache.get(key)
     if prior:
         parsed=any(p.get('forecast_total_dps') is not None for p in prior['total_dps_candidates'])
-        if prior['source_extractor_fingerprint']==fingerprint or parsed or prior['status']=='no_dividend_text':
+        if prior['source_extractor_fingerprint'] in (fingerprint,PREVIOUS_CACHE_FINGERPRINT) or parsed or prior['status']=='no_dividend_text':
             return {**prior,'acquisition':'reused_exact_hash'}
     fresh=collect(r)
     if fresh['status']=='unavailable' and prior:
         return {**prior,'acquisition':'retained_exact_hash_after_unavailable'}
     return {**fresh,'acquisition':'fresh','source_extractor_fingerprint':fingerprint}
 
+def read_historical_cache(path,fingerprint):
+    """Exact cached extracts, never a substitute for the current verification set."""
+    p=Path(path)
+    if not p.exists():return {}
+    data=json.loads(p.read_text())
+    if (data.get('quality')!='HISTORICAL_EXACT_CACHE_ONLY' or data.get('official_pass_count','missing') is not None
+        or data.get('extractor_fingerprint') not in known_fingerprints(fingerprint)
+        or data.get('count')!=len(data.get('records',[]))):
+        raise ValueError('invalid historical cache archive')
+    result={}
+    for r in data['records']:
+        key=document_key(r)
+        if (key in result or not re.fullmatch('[0-9A-Z]{4}',key[0]) or not re.fullmatch('[0-9a-f]{64}',key[3])
+            or r.get('verified') is not False or r.get('quality')!='CANDIDATE_ONLY'
+            or r.get('status') not in ('candidate','no_dividend_text')
+            or r.get('source_extractor_fingerprint') not in known_fingerprints(fingerprint)
+            or not all(isinstance(r.get(k),list) for k in ('total_dps_candidates','policy_candidates','component_candidates'))):
+            raise ValueError('invalid or duplicate historical cache record')
+        date.fromisoformat(key[1])
+        result[key]=r
+    return result
+
+def historical_cache(cache,current_keys,today,fingerprint):
+    """Keep absent, previously extracted exact documents in a separate 125-day cache.
+    They can be reused only if a future current verified document has the same exact key.
+    """
+    retained=[]
+    for key,r in sorted(cache.items()):
+        age=(today-date.fromisoformat(key[1])).days
+        if (key not in current_keys and 0<=age<=125 and re.fullmatch('[0-9A-Z]{4}',key[0])
+            and re.fullmatch('[0-9a-f]{64}',key[3]) and r.get('source_extractor_fingerprint') in known_fingerprints(fingerprint)):
+            retained.append(r)
+    return dict(quality='HISTORICAL_EXACT_CACHE_ONLY',official_pass_count=None,
+                asof=today.isoformat(),extractor_fingerprint=fingerprint,
+                count=len(retained),records=retained)
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=40);p.add_argument('--cache',default='previous_tdnet_index');p.add_argument('--excerpt-cache',default='previous_tdnet_candidates');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=40);p.add_argument('--cache',default='previous_tdnet_index');p.add_argument('--excerpt-cache',default='previous_tdnet_candidates');p.add_argument('--rolling-cache',default='previous_tdnet_rolling_cache/historical_cache.json');p.add_argument('--history-seed',default='previous_tdnet_seed');a=p.parse_args()
     with open('data/tdnet/verification.csv',encoding='utf-8-sig') as f:
         rows=[r for r in csv.DictReader(f) if r['verification']=='E2' and re.fullmatch('[0-9a-f]{64}',r['pdf_sha256'])]
     # Deduplicate exact documents; do not treat an older filing as the latest disclosure.
@@ -116,8 +162,10 @@ def main():
     eligible=len(rows)
     if a.limit: rows=rows[:a.limit]
     fingerprint=extractor_fingerprint()
-    cache=cache_records(a.cache,fingerprint)
-    replayed=migrate_excerpt_cache(a.excerpt_cache,cache,fingerprint)
+    # Precedence: current previous full index > already archived extracts > one-time bootstrap.
+    prior=cache_records(a.cache,fingerprint)
+    cache={**cache_records(a.history_seed,fingerprint),**read_historical_cache(a.rolling_cache,fingerprint),**prior}
+    replayed=migrate_excerpt_cache(a.excerpt_cache,prior,fingerprint)
     def collect_or_reuse(r): return select_record(r,cache,replayed,fingerprint)
     with ThreadPoolExecutor(max_workers=3) as pool: result=list(pool.map(collect_or_reuse,rows))
     dest=Path('dividend_tdnet_results');dest.mkdir(exist_ok=True)
@@ -134,6 +182,10 @@ def main():
     summary['replayed_documents']=sum(r['acquisition']=='replayed_exact_excerpt' for r in result)
     summary['retained_documents']=sum(r['acquisition']=='retained_exact_hash_after_unavailable' for r in result)
     summary['fresh_documents']=sum(r['acquisition']=='fresh' for r in result)
+    if summary['coverage']=='FULL_ELIGIBLE_ATTEMPT':
+        history=historical_cache(cache,{document_key(r) for r in rows},datetime.now(ZoneInfo('Asia/Tokyo')).date(),fingerprint)
+        (dest/'historical_cache.json').write_text(json.dumps(history,ensure_ascii=False))
+        summary['historical_exact_cache_count']=history['count']
     (dest/'index.json').write_text(json.dumps(summary,indent=2))
     print(summary)
     if not summary['candidate']: raise SystemExit('No dividend evidence candidates')
