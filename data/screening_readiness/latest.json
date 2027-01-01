@@ -139,8 +139,8 @@
       ],
       "research_observations": {
         "eligible": 3661,
-        "basic_gate": 41,
-        "consensus_usable": 256,
+        "basic_gate": 91,
+        "consensus_usable": 562,
         "revision_1m": 0,
         "revision_3m": 0
       },
