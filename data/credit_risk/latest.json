@@ -21,9 +21,9 @@
   "account_data_status": "NOT_PROVIDED",
   "new_credit_capacity": null,
   "new_order_notional": 0,
-  "attempted": 33,
+  "attempted": 32,
   "timing_counts": {
-    "DEFER_MARKET_OR_CREDIT_UNKNOWN": 33
+    "DEFER_MARKET_OR_CREDIT_UNKNOWN": 32
   },
   "rows": [
     {
@@ -141,20 +141,6 @@
     {
       "code": "4396",
       "name": "システムサポートホールディングス",
-      "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
-      "sizing": {
-        "status": "HOLD",
-        "shares": null,
-        "notional": null,
-        "planned_loss": null,
-        "buy_permission": false,
-        "reason": "market_gate"
-      },
-      "buy_permission": false
-    },
-    {
-      "code": "6284",
-      "name": "日精エー・エス・ビー機械",
       "timing": "DEFER_MARKET_OR_CREDIT_UNKNOWN",
       "sizing": {
         "status": "HOLD",
