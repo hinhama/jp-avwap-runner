@@ -1,22 +1,22 @@
 {
   "version": "EXECUTION_REVIEW_V1",
   "asof": "2026-12-30",
-  "observed_at": "2027-01-01T13:01:08.130509+09:00",
+  "observed_at": "2027-01-02T05:58:56.226483+09:00",
   "regime": "B",
-  "attempted": 33,
-  "raw_usable": 33,
+  "attempted": 32,
+  "raw_usable": 32,
   "raw_plan_count": 0,
   "raw_intake_counts": {
-    "BATCH": 33
+    "BATCH": 32
   },
   "raw_retry_attempted": 0,
   "earnings_counts": {
     "VENDOR_DATE_OUTSIDE_10_SESSIONS": 12,
-    "UNKNOWN": 20,
+    "UNKNOWN": 19,
     "NEAR_EARNINGS": 1
   },
   "timing_counts": {
-    "WATCH_RAW_PRICE": 33
+    "WATCH_RAW_PRICE": 32
   },
   "top5": [
     {
@@ -478,38 +478,6 @@
       },
       "raw_levels": null,
       "plan_blocker": "overhead_resistance",
-      "earnings": {
-        "status": "UNKNOWN",
-        "source": "Yahoo Finance calendar; not primary IR",
-        "dates": [],
-        "sessions_to_earliest": null
-      },
-      "timing": "WATCH_RAW_PRICE",
-      "buy_permission": false,
-      "broker_price_verified": false,
-      "official_earnings_verified": false,
-      "raw_intake": "BATCH"
-    },
-    {
-      "code": "6284",
-      "name": "日精エー・エス・ビー機械",
-      "rank_score": 53,
-      "raw_price_status": "VENDOR_RAW_ALIGNED",
-      "raw_close": 8880.0,
-      "raw_features": {
-        "close": 8880.0,
-        "atr14": 213.57142857142858,
-        "prior10_low": 8100.0,
-        "prior20_high": 9050.0,
-        "ma": {
-          "25": 8439.6
-        },
-        "turnover20": 331081800.0,
-        "price_basis": "VENDOR_RAW_OHLC",
-        "dividend_events_35_sessions": 0
-      },
-      "raw_levels": null,
-      "plan_blocker": "risk_width",
       "earnings": {
         "status": "UNKNOWN",
         "source": "Yahoo Finance calendar; not primary IR",
