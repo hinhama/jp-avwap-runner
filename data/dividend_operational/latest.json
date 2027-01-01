@@ -15,8 +15,8 @@
   "reasons": {
     "tdnet_disclosure_missing": 533,
     "same_session_financial_missing": 771,
-    "latest_current_forecast_missing": 1039,
-    "annual_financial_incomplete": 290,
+    "latest_current_forecast_missing": 1038,
+    "annual_financial_incomplete": 291,
     "cashflow_fact_ambiguity": 118,
     "annual_filing_candidate_missing": 79,
     "special_sector": 120,
@@ -42,7 +42,7 @@
     "WATCH_AVWAP": 7
   },
   "regime": "B",
-  "technical_run_id": "53035698682",
+  "technical_run_id": "53197882113",
   "market_overlay_source": "MATCHING_FULL_TECHNICAL_PUBLICATION",
   "operational_pass_count": 7,
   "official_pass_count": null,
