@@ -6,7 +6,7 @@
     "technical": {
       "state": "READY",
       "asof": "2026-12-30",
-      "rows": 2516,
+      "rows": 2515,
       "scope": "PUBLISHED_WATCH_ROWS",
       "universe": 3689,
       "note": "Non-watch technical rows are not stored; missing prices and overlays remain unknown."
@@ -31,7 +31,7 @@
       "state": "READY",
       "asof": "2026-12-30",
       "rows": 7,
-      "technical_run_id": "53035698682",
+      "technical_run_id": "53197882113",
       "dividend_source_run_id": "53065939606"
     }
   },
@@ -547,14 +547,14 @@
       }
     ]
   },
-  "overlap_count": 358,
+  "overlap_count": 357,
   "method_counts": {
     "EP": 81,
     "Fujiko4": 184,
     "AnalystHunter": 56,
-    "HighDividend": 265,
+    "HighDividend": 264,
     "Kabu-oji": 16,
-    "Pattern-0": 170,
+    "Pattern-0": 169,
     "2W": 2
   },
   "top10": [
@@ -9489,37 +9489,6 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.004162671715381316,
       "turnover20": 1647386345.0,
-      "buy_permission": false
-    },
-    {
-      "code": "1377",
-      "name": "サカタのタネ",
-      "close": 4160.0,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 2.5092250922509227
-            }
-          ]
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.021634615384615384
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.0038539654525753253,
-      "turnover20": 583936775.0,
       "buy_permission": false
     },
     {
