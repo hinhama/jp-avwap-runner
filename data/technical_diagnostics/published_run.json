@@ -1,6 +1,6 @@
 {
-  "run_id": "53197882113",
-  "sha": "7d667daa261bf21185f388a1243dc5eeb820cf06",
+  "run_id": "53198309149",
+  "sha": "6277246199c420ea169cc830ba976da448866e3d",
   "collector": "success",
   "publish": "success",
   "summary": {
@@ -9,14 +9,14 @@
     "universe": 3689,
     "attempted": 3689,
     "shared_price_usable": 0,
-    "usable": 3635,
-    "unavailable": 54,
-    "watch_count": 2515,
+    "usable": 3636,
+    "unavailable": 53,
+    "watch_count": 2516,
     "categories": {
       "breakout_watch": 136,
       "compression_watch": 956,
       "trend_watch": 927,
-      "swing_pattern_watch": 1454,
+      "swing_pattern_watch": 1455,
       "p5_research": 109
     },
     "market": {
@@ -139,9 +139,9 @@
     },
     "tdnet_run_id": "53186404626",
     "tdnet_event_verified": 243,
-    "avwap_history_usable": 2109,
-    "avwap_position_usable": 3621,
-    "relative_strength_usable": 3635,
+    "avwap_history_usable": 2110,
+    "avwap_position_usable": 3622,
+    "relative_strength_usable": 3636,
     "two_week_operational_version": "TWO_WEEK_DAILY_PROXY_V1",
     "two_week_operational_counts": {
       "FAIL": 2324,
@@ -150,7 +150,7 @@
     },
     "two_week_operational_grades": {},
     "two_week_operational_timing": {},
-    "two_week_usable": 3623,
+    "two_week_usable": 3624,
     "two_week_watch": 8,
     "financial_rows": 3689,
     "financial_error": null,
@@ -171,11 +171,11 @@
     "kabuoji_usable": 2511,
     "kabuoji_fujiko_overlap": 0,
     "fujiko_operational_version": "FUJIKO_4_APPROX_V1",
-    "fujiko_operational_usable": 3623,
+    "fujiko_operational_usable": 3624,
     "fujiko_operational_counts": {
-      "FAIL": 3174,
-      "NOT_EVALUABLE": 66,
-      "PASS": 449
+      "FAIL": 3175,
+      "PASS": 449,
+      "NOT_EVALUABLE": 65
     },
     "fujiko_operational_grades": {
       "A": 189,
@@ -186,17 +186,17 @@
       "WATCH_SETUP": 229,
       "WATCH_FRESHNESS": 31
     },
-    "fujiko_usable": 3623,
+    "fujiko_usable": 3624,
     "fujiko_fresh": 0,
     "fujiko_watch": 76,
     "pattern_operational_version": "PATTERN_0_APPROX_V1",
     "pattern_operational_counts": {
-      "NO_PASS": 3635,
-      "NOT_EVALUABLE": 54
+      "NO_PASS": 3636,
+      "NOT_EVALUABLE": 53
     },
     "pattern_operational_stages": {},
     "pattern_operational_timing": {},
-    "pattern_usable": 3635,
+    "pattern_usable": 3636,
     "official_pass_count": null,
     "coverage": "FULL_ATTEMPT",
     "basis": "OHLCV proxies; not 2W, Pattern-0 or Fujiko formal conditions",
@@ -254,7 +254,7 @@
       "part-050.json"
     ],
     "failure_reasons": {
-      "short or stale history": 54
+      "short or stale history": 53
     },
     "provider_outage": false
   }
