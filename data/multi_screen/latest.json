@@ -6,7 +6,7 @@
     "technical": {
       "state": "READY",
       "asof": "2026-12-30",
-      "rows": 2515,
+      "rows": 2516,
       "scope": "PUBLISHED_WATCH_ROWS",
       "universe": 3689,
       "note": "Non-watch technical rows are not stored; missing prices and overlays remain unknown."
@@ -31,7 +31,7 @@
       "state": "READY",
       "asof": "2026-12-30",
       "rows": 7,
-      "technical_run_id": "53197882113",
+      "technical_run_id": "53198309149",
       "dividend_source_run_id": "53065939606"
     }
   },
@@ -547,14 +547,14 @@
       }
     ]
   },
-  "overlap_count": 357,
+  "overlap_count": 358,
   "method_counts": {
     "EP": 81,
     "Fujiko4": 184,
     "AnalystHunter": 56,
-    "HighDividend": 264,
+    "HighDividend": 265,
     "Kabu-oji": 16,
-    "Pattern-0": 169,
+    "Pattern-0": 170,
     "2W": 2
   },
   "top10": [
@@ -574,7 +574,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 89.67706320728678
+          "rsr_proxy": 89.67991169977924
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -610,7 +610,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 86.53049958597848
+          "rsr_proxy": 86.53421633554083
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -643,7 +643,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 86.17168092740822
+          "rsr_proxy": 86.17549668874173
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -676,7 +676,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.12917471708529
+          "rsr_proxy": 84.13355408388522
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -709,7 +709,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.31382831907258
+          "rsr_proxy": 81.31898454746137
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -742,7 +742,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 96.19100193210048
+          "rsr_proxy": 96.19205298013244
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -783,7 +783,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 77.8636489097433
+          "rsr_proxy": 77.86975717439294
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -816,7 +816,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 93.07203974606679
+          "rsr_proxy": 93.0739514348786
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -860,7 +860,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 90.5051062655258
+          "rsr_proxy": 90.50772626931567
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -893,7 +893,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 80.15456803753796
+          "rsr_proxy": 80.16004415011038
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -928,7 +928,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 89.67706320728678
+          "rsr_proxy": 89.67991169977924
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -964,7 +964,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 86.53049958597848
+          "rsr_proxy": 86.53421633554083
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -997,7 +997,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 86.17168092740822
+          "rsr_proxy": 86.17549668874173
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1030,7 +1030,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.12917471708529
+          "rsr_proxy": 84.13355408388522
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1063,7 +1063,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.31382831907258
+          "rsr_proxy": 81.31898454746137
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1096,7 +1096,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 96.19100193210048
+          "rsr_proxy": 96.19205298013244
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -1137,7 +1137,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 77.8636489097433
+          "rsr_proxy": 77.86975717439294
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1170,7 +1170,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 93.07203974606679
+          "rsr_proxy": 93.0739514348786
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -1214,7 +1214,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 90.5051062655258
+          "rsr_proxy": 90.50772626931567
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1247,7 +1247,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 80.15456803753796
+          "rsr_proxy": 80.16004415011038
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1274,7 +1274,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 80.04416229643941
+          "rsr_proxy": 80.04966887417218
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -1324,7 +1324,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 90.00828043058239
+          "rsr_proxy": 90.01103752759381
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -1351,7 +1351,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 91.0571349710185
+          "rsr_proxy": 91.05960264900662
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -1446,7 +1446,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 99.36516698868341
+          "rsr_proxy": 99.36534216335541
         }
       },
       "formal_count": 0,
@@ -1474,7 +1474,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 85.70245652773944
+          "rsr_proxy": 85.70640176600442
         }
       },
       "formal_count": 0,
@@ -1502,7 +1502,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 82.2798785536848
+          "rsr_proxy": 82.28476821192054
         }
       },
       "formal_count": 0,
@@ -1530,7 +1530,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 96.02539332045266
+          "rsr_proxy": 96.02649006622516
         }
       },
       "formal_count": 0,
@@ -1558,7 +1558,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 98.09550096605022
+          "rsr_proxy": 98.09602649006622
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -1594,7 +1594,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 87.55175269113994
+          "rsr_proxy": 87.55518763796908
         }
       },
       "formal_count": 0,
@@ -1622,7 +1622,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 93.37565553408777
+          "rsr_proxy": 93.37748344370861
         }
       },
       "formal_count": 0,
@@ -1650,7 +1650,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 92.38200386420094
+          "rsr_proxy": 92.3841059602649
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -1686,7 +1686,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 88.54540436102677
+          "rsr_proxy": 88.5485651214128
         }
       },
       "formal_count": 0,
@@ -1714,7 +1714,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 93.90008280430582
+          "rsr_proxy": 93.90176600441501
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -1750,7 +1750,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 83.77035605851503
+          "rsr_proxy": 83.77483443708608
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -1786,7 +1786,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 84.32238476400772
+          "rsr_proxy": 84.32671081677704
         }
       },
       "formal_count": 0,
@@ -1808,7 +1808,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 75.6003312172233
+          "rsr_proxy": 75.60706401766004
         },
         "HighDividend": {
           "tier": "OPERATIONAL",
@@ -1846,7 +1846,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 85.23323212807065
+          "rsr_proxy": 85.2373068432671
         }
       },
       "formal_count": 0,
@@ -1874,7 +1874,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 83.6599503174165
+          "rsr_proxy": 83.6644591611479
         }
       },
       "formal_count": 0,
@@ -1896,7 +1896,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.70024841291747
+          "rsr_proxy": 81.70529801324503
         },
         "HighDividend": {
           "tier": "OPERATIONAL",
@@ -1934,7 +1934,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 75.51752691139939
+          "rsr_proxy": 75.5242825607064
         }
       },
       "formal_count": 0,
@@ -1962,7 +1962,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 88.84902014904775
+          "rsr_proxy": 88.85209713024283
         }
       },
       "formal_count": 0,
@@ -1990,7 +1990,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 79.13331493237649
+          "rsr_proxy": 79.13907284768213
         }
       },
       "formal_count": 0,
@@ -2018,7 +2018,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 85.509246480817
+          "rsr_proxy": 85.51324503311258
         }
       },
       "formal_count": 0,
@@ -2046,7 +2046,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 90.53270770080044
+          "rsr_proxy": 90.53532008830022
         }
       },
       "formal_count": 0,
@@ -2074,7 +2074,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 76.980402980955
+          "rsr_proxy": 76.98675496688742
         }
       },
       "formal_count": 0,
@@ -2096,7 +2096,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.21197902290919
+          "rsr_proxy": 84.21633554083886
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -2131,7 +2131,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 79.43693072039746
+          "rsr_proxy": 79.44260485651215
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2211,7 +2211,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 79.82335081424235
+          "rsr_proxy": 79.8289183222958
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2249,7 +2249,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.43279050510627
+          "rsr_proxy": 84.43708609271523
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2287,7 +2287,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 78.88490201490478
+          "rsr_proxy": 78.8907284768212
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2362,7 +2362,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 84.48799337565553
+          "rsr_proxy": 84.49227373068433
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2442,7 +2442,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 88.65581010212532
+          "rsr_proxy": 88.65894039735099
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2480,7 +2480,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 90.72591774772289
+          "rsr_proxy": 90.72847682119205
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2518,7 +2518,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 85.92326800993652
+          "rsr_proxy": 85.9271523178808
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2559,7 +2559,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 76.7319900634833
+          "rsr_proxy": 76.73841059602648
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2600,7 +2600,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 87.24813690311896
+          "rsr_proxy": 87.25165562913907
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2638,7 +2638,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 93.95528567485509
+          "rsr_proxy": 93.95695364238411
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2676,7 +2676,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.76400772840188
+          "rsr_proxy": 84.76821192052981
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2714,7 +2714,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.58984267181893
+          "rsr_proxy": 81.59492273730685
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -2749,7 +2749,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 90.22909191277947
+          "rsr_proxy": 90.23178807947019
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2824,7 +2824,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 88.95942589014629
+          "rsr_proxy": 88.96247240618102
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -2862,7 +2862,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 78.13966326248965
+          "rsr_proxy": 78.1456953642384
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -3084,7 +3084,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 99.14435550648633
+          "rsr_proxy": 99.14459161147903
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3111,7 +3111,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 94.59011868617168
+          "rsr_proxy": 94.59161147902869
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -3144,7 +3144,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 98.81313828319072
+          "rsr_proxy": 98.81346578366445
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3171,7 +3171,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 99.44797129450731
+          "rsr_proxy": 99.44812362030905
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3198,7 +3198,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 95.22495169748827
+          "rsr_proxy": 95.22626931567328
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -3228,7 +3228,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 98.95114545956389
+          "rsr_proxy": 98.9514348785872
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3255,7 +3255,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 96.27380623792438
+          "rsr_proxy": 96.27483443708608
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3282,7 +3282,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 97.3502622136351
+          "rsr_proxy": 97.35099337748345
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3309,7 +3309,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 95.94258901462877
+          "rsr_proxy": 95.94370860927152
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3336,7 +3336,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.5622412365443
+          "rsr_proxy": 81.56732891832229
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3389,7 +3389,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 92.82362682859508
+          "rsr_proxy": 92.82560706401766
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -3422,7 +3422,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 95.9701904499034
+          "rsr_proxy": 95.97130242825607
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -3486,7 +3486,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 98.31631244824732
+          "rsr_proxy": 98.3167770419426
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3513,7 +3513,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 71.46011592602815
+          "rsr_proxy": 71.46799116997794
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -3546,7 +3546,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.78305271874137
+          "rsr_proxy": 81.78807947019867
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3573,7 +3573,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 97.9022909191278
+          "rsr_proxy": 97.90286975717439
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -3603,7 +3603,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 93.34805409881314
+          "rsr_proxy": 93.34988962472406
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -3633,7 +3633,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 83.79795749378968
+          "rsr_proxy": 83.80242825607064
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3660,7 +3660,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 89.73226607783604
+          "rsr_proxy": 89.73509933774835
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3716,7 +3716,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 83.4943417057687
+          "rsr_proxy": 83.49889624724062
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3743,7 +3743,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 88.076179961358
+          "rsr_proxy": 88.0794701986755
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3827,7 +3827,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 83.02511730609992
+          "rsr_proxy": 83.02980132450331
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -3860,7 +3860,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 89.45625172508971
+          "rsr_proxy": 89.45916114790286
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3887,7 +3887,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 97.433066519459
+          "rsr_proxy": 97.43377483443709
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3945,7 +3945,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 84.84681203422578
+          "rsr_proxy": 84.85099337748345
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3972,7 +3972,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 92.49240960529947
+          "rsr_proxy": 92.49448123620309
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -3999,7 +3999,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 88.3245928788297
+          "rsr_proxy": 88.32781456953643
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -4026,7 +4026,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 90.06348330113167
+          "rsr_proxy": 90.06622516556291
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -4053,7 +4053,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 76.31796853436379
+          "rsr_proxy": 76.32450331125827
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -4195,7 +4195,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 86.64090532707701
+          "rsr_proxy": 86.64459161147903
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -4225,7 +4225,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 92.63041678167264
+          "rsr_proxy": 92.63245033112582
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -4255,7 +4255,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 86.50289815070383
+          "rsr_proxy": 86.50662251655629
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -4285,7 +4285,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 97.73668230748
+          "rsr_proxy": 97.7373068432671
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -4315,7 +4315,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 71.12889870273254
+          "rsr_proxy": 71.13686534216336
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -4348,7 +4348,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 90.4223019597019
+          "rsr_proxy": 90.42494481236203
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -4381,7 +4381,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 92.3544024289263
+          "rsr_proxy": 92.35651214128036
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -4463,7 +4463,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.3966326248965
+          "rsr_proxy": 81.40176600441501
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -4496,7 +4496,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 98.42671818934583
+          "rsr_proxy": 98.4271523178808
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -4529,7 +4529,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 93.12724261661607
+          "rsr_proxy": 93.12913907284768
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -4562,7 +4562,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.34142975434723
+          "rsr_proxy": 81.34657836644593
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -4615,7 +4615,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 75.62793265249793
+          "rsr_proxy": 75.63465783664459
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -4752,7 +4752,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 98.1507038365995
+          "rsr_proxy": 98.15121412803532
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -4790,7 +4790,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 86.42009384487993
+          "rsr_proxy": 86.42384105960265
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -4817,7 +4817,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 91.9403808998068
+          "rsr_proxy": 91.94260485651215
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -4847,7 +4847,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 85.12282638697212
+          "rsr_proxy": 85.12693156732892
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -4880,7 +4880,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 96.4670162848468
+          "rsr_proxy": 96.46799116997794
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -4907,7 +4907,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 80.4305823902843
+          "rsr_proxy": 80.43598233995584
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -4960,7 +4960,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 97.1846536019873
+          "rsr_proxy": 97.18543046357617
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5039,7 +5039,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 87.22053546784433
+          "rsr_proxy": 87.22406181015452
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -5072,7 +5072,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 87.44134695004139
+          "rsr_proxy": 87.44481236203092
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5151,7 +5151,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 90.58791057134971
+          "rsr_proxy": 90.59050772626932
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5178,7 +5178,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 80.45818382555893
+          "rsr_proxy": 80.4635761589404
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5205,7 +5205,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 86.58570245652774
+          "rsr_proxy": 86.58940397350993
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5232,7 +5232,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 96.99144355506486
+          "rsr_proxy": 96.99227373068433
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5259,7 +5259,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 71.7361302787745
+          "rsr_proxy": 71.7439293598234
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5286,7 +5286,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 89.42865028981507
+          "rsr_proxy": 89.43156732891833
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -5319,7 +5319,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 71.84653601987303
+          "rsr_proxy": 71.8543046357616
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5372,7 +5372,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 83.99116754071213
+          "rsr_proxy": 83.99558498896246
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -5405,7 +5405,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 72.50897046646425
+          "rsr_proxy": 72.51655629139073
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -5438,7 +5438,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 80.70659674303063
+          "rsr_proxy": 80.71192052980133
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5465,7 +5465,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 92.9892354402429
+          "rsr_proxy": 92.99116997792495
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -5530,7 +5530,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.20342257797405
+          "rsr_proxy": 81.20860927152319
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5557,7 +5557,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 80.92740822522771
+          "rsr_proxy": 80.93267108167771
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5584,7 +5584,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 88.51780292575214
+          "rsr_proxy": 88.52097130242825
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5611,7 +5611,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 72.03974606679547
+          "rsr_proxy": 72.04746136865342
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5638,7 +5638,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 83.13552304719846
+          "rsr_proxy": 83.1401766004415
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5665,7 +5665,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.09301683687552
+          "rsr_proxy": 81.09823399558499
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -5695,7 +5695,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 94.86613303891802
+          "rsr_proxy": 94.86754966887418
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5748,7 +5748,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 73.22660778360475
+          "rsr_proxy": 73.23399558498896
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5775,7 +5775,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 86.08887662158432
+          "rsr_proxy": 86.09271523178808
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -5805,7 +5805,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 71.37731162020425
+          "rsr_proxy": 71.38520971302428
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5832,7 +5832,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_FRESHNESS",
-          "rsr_proxy": 91.60916367651117
+          "rsr_proxy": 91.61147902869757
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -5911,7 +5911,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 89.64946177201215
+          "rsr_proxy": 89.65231788079471
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -5944,7 +5944,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 88.02097709080873
+          "rsr_proxy": 88.0242825607064
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -5977,7 +5977,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 97.95749378967706
+          "rsr_proxy": 97.95805739514348
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -6004,7 +6004,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.40518906983164
+          "rsr_proxy": 84.40949227373068
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -6031,7 +6031,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 99.1995583770356
+          "rsr_proxy": 99.19977924944813
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6064,7 +6064,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 84.07397184653603
+          "rsr_proxy": 84.07836644591612
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -6091,7 +6091,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 78.77449627380624
+          "rsr_proxy": 78.780353200883
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6124,7 +6124,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 94.17609715705217
+          "rsr_proxy": 94.17770419426049
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6157,7 +6157,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 86.75131106817554
+          "rsr_proxy": 86.75496688741721
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6190,7 +6190,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 83.30113165884626
+          "rsr_proxy": 83.30573951434879
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -6220,7 +6220,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.45183549544576
+          "rsr_proxy": 81.45695364238411
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6284,7 +6284,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 82.11426994203698
+          "rsr_proxy": 82.11920529801324
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6317,7 +6317,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 87.74496273806238
+          "rsr_proxy": 87.74834437086093
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6350,7 +6350,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 83.08032017664918
+          "rsr_proxy": 83.08498896247241
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -6403,7 +6403,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 76.20756279326525
+          "rsr_proxy": 76.21412803532009
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6436,7 +6436,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 92.71322108749655
+          "rsr_proxy": 92.71523178807946
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6482,7 +6482,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 91.41595362958874
+          "rsr_proxy": 91.41832229580574
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6515,7 +6515,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 86.86171680927409
+          "rsr_proxy": 86.86534216335541
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -6545,7 +6545,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 73.14380347778085
+          "rsr_proxy": 73.15121412803532
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6578,7 +6578,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 77.36682307479988
+          "rsr_proxy": 77.37306843267108
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6611,7 +6611,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 90.31189621860337
+          "rsr_proxy": 90.31456953642383
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6649,7 +6649,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 90.47750483025118
+          "rsr_proxy": 90.48013245033113
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -6679,7 +6679,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 90.75351918299751
+          "rsr_proxy": 90.7560706401766
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6720,7 +6720,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 94.03808998067899
+          "rsr_proxy": 94.03973509933775
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6779,7 +6779,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 87.66215843223848
+          "rsr_proxy": 87.66556291390728
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6812,7 +6812,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 79.24372067347501
+          "rsr_proxy": 79.24944812362031
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -6850,7 +6850,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 77.94645321556722
+          "rsr_proxy": 77.95253863134658
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6888,7 +6888,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 87.5241512558653
+          "rsr_proxy": 87.52759381898456
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -6941,7 +6941,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 85.4264421749931
+          "rsr_proxy": 85.43046357615894
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -6982,7 +6982,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 74.02704940656915
+          "rsr_proxy": 74.03421633554083
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7009,7 +7009,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 80.56858956665747
+          "rsr_proxy": 80.5739514348786
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -7042,7 +7042,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 86.2268837979575
+          "rsr_proxy": 86.23068432671081
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -7075,7 +7075,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 95.44576317968534
+          "rsr_proxy": 95.44701986754967
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7102,7 +7102,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 85.73005796301408
+          "rsr_proxy": 85.73399558498896
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7129,7 +7129,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 92.52001104057412
+          "rsr_proxy": 92.52207505518764
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7156,7 +7156,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 81.61744410709358
+          "rsr_proxy": 81.62251655629139
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7183,7 +7183,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 89.53905603091361
+          "rsr_proxy": 89.54194260485652
         },
         "AnalystHunter": {
           "tier": "RESEARCH",
@@ -7239,7 +7239,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 93.4032569693624
+          "rsr_proxy": 93.40507726269315
         },
         "Kabu-oji": {
           "tier": "OPERATIONAL",
@@ -7277,7 +7277,7 @@
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 90.91912779464533
+          "rsr_proxy": 90.92163355408388
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -7341,7 +7341,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.04637041126138
+          "rsr_proxy": 84.05077262693158
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -7374,7 +7374,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 90.03588186585702
+          "rsr_proxy": 90.03863134657837
         },
         "Pattern-0": {
           "tier": "RESEARCH",
@@ -7433,7 +7433,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 82.1970742478609
+          "rsr_proxy": 82.20198675496688
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7460,7 +7460,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 84.10157328181064
+          "rsr_proxy": 84.10596026490066
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7487,7 +7487,7 @@
           "label": "A",
           "sepa_count": 7,
           "timing": "WATCH_A",
-          "rsr_proxy": 95.0869445211151
+          "rsr_proxy": 95.08830022075055
         },
         "HighDividend": {
           "tier": "RESEARCH",
@@ -7865,7 +7865,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "K_PLUS_PROXY",
-          "rsr_proxy": 67.4027049406569,
+          "rsr_proxy": 67.41169977924945,
           "freshness": "UNKNOWN"
         },
         "Pattern-0": {
@@ -8039,7 +8039,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 84.7088048578526,
+          "rsr_proxy": 84.71302428256071,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -8096,7 +8096,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "ACE_PROXY",
-          "rsr_proxy": 78.02925752139112,
+          "rsr_proxy": 78.03532008830022,
           "freshness": "UNKNOWN"
         },
         "HighDividend": {
@@ -8122,7 +8122,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "ACE_PROXY",
-          "rsr_proxy": 84.68120342257798,
+          "rsr_proxy": 84.68543046357617,
           "freshness": "UNKNOWN"
         },
         "AnalystHunter": {
@@ -8303,7 +8303,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "ACE_PROXY",
-          "rsr_proxy": 74.08225227711841,
+          "rsr_proxy": 74.08940397350993,
           "freshness": "UNKNOWN"
         },
         "Pattern-0": {
@@ -8335,7 +8335,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 75.48992547612477,
+          "rsr_proxy": 75.49668874172185,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -8420,7 +8420,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 77.20121446315208,
+          "rsr_proxy": 77.2075055187638,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -8533,7 +8533,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 81.70024841291747,
+          "rsr_proxy": 81.70529801324503,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -8618,7 +8618,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 79.65774220259453,
+          "rsr_proxy": 79.66335540838853,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -8706,7 +8706,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 77.42202594534916,
+          "rsr_proxy": 77.42825607064017,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -8794,7 +8794,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 69.22439966878278,
+          "rsr_proxy": 69.23289183222958,
           "freshness": "INACTIVE"
         },
         "2W": {
@@ -8819,7 +8819,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 83.13552304719846,
+          "rsr_proxy": 83.1401766004415,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -8897,7 +8897,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 65.24979298923544,
+          "rsr_proxy": 65.25938189845475,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -9199,7 +9199,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 83.02511730609992,
+          "rsr_proxy": 83.02980132450331,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -9380,7 +9380,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 68.09274082252277,
+          "rsr_proxy": 68.10154525386314,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
@@ -9489,6 +9489,37 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.004162671715381316,
       "turnover20": 1647386345.0,
+      "buy_permission": false
+    },
+    {
+      "code": "1377",
+      "name": "サカタのタネ",
+      "close": 4160.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.5092250922509227
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.021634615384615384
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 0,
+      "research_count": 2,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.0038539654525753253,
+      "turnover20": 583936775.0,
       "buy_permission": false
     },
     {
@@ -10437,7 +10468,7 @@
         "Fujiko4": {
           "tier": "RESEARCH",
           "label": "WATCH",
-          "rsr_proxy": 78.49848192105989,
+          "rsr_proxy": 78.50441501103754,
           "freshness": "INACTIVE"
         },
         "HighDividend": {
