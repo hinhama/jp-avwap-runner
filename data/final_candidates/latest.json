@@ -2,8 +2,8 @@
   "version": "FINAL_CANDIDATE_V1",
   "asof": "2026-12-30",
   "regime": "B",
-  "input_count": 37,
-  "watch_count": 33,
+  "input_count": 36,
+  "watch_count": 32,
   "exclusions": {
     "missing_chart": 1,
     "overheat": 3
@@ -456,38 +456,6 @@
       "tdnet_event_verified": false,
       "levels": null,
       "plan_blocker": "overhead_resistance",
-      "timing": "WATCH_AVWAP",
-      "price_basis": "YAHOO_UNADJUSTED",
-      "price_verified": false
-    },
-    {
-      "code": "6284",
-      "name": "日精エー・エス・ビー機械",
-      "methods": [
-        "EP",
-        "Fujiko4"
-      ],
-      "operational_count": 2,
-      "status": "WATCH",
-      "score": 53,
-      "buy_permission": false,
-      "points": {
-        "overlap": 20,
-        "quality": 10,
-        "relative_strength": 15,
-        "liquidity": 4,
-        "avwap": 4,
-        "plan": 0
-      },
-      "close": 8880.0,
-      "turnover20": 331081800.0,
-      "relative_strength20": 0.08861670591155146,
-      "rsi14": 59.14935213809753,
-      "avwap_grade": null,
-      "avwap_above_count": 3,
-      "tdnet_event_verified": false,
-      "levels": null,
-      "plan_blocker": "risk_width",
       "timing": "WATCH_AVWAP",
       "price_basis": "YAHOO_UNADJUSTED",
       "price_verified": false
