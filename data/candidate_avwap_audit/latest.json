@@ -5,8 +5,8 @@
   "public_sha": "e0b7c13e54d7d2d3aa882767759ceaffd2b6387d",
   "public_total": 3689,
   "chunks_total": 87,
-  "chunks_fetched": 28,
-  "public_rows_fetched": 1438,
+  "chunks_fetched": 27,
+  "public_rows_fetched": 1379,
   "chunk_counts": {
     "19": 48,
     "22": 34,
@@ -24,7 +24,6 @@
     "46": 54,
     "47": 47,
     "60": 57,
-    "62": 59,
     "67": 47,
     "68": 52,
     "70": 63,
@@ -37,11 +36,11 @@
     "98": 38,
     "99": 42
   },
-  "tdnet_run_id": "53023928871",
-  "attempted": 33,
-  "position_aligned": 33,
-  "event_aligned": 33,
-  "technical_aligned": 33,
+  "tdnet_run_id": "53186404626",
+  "attempted": 32,
+  "position_aligned": 32,
+  "event_aligned": 32,
+  "technical_aligned": 32,
   "official_anchor_verified": 0,
   "buy_permission": false,
   "rows": [
@@ -126,7 +125,7 @@
         "s": "2026-07-13"
       },
       "e_source": "tdnet_api_candidate_unverified",
-      "e_event_grade": "UNMATCHED",
+      "e_event_grade": "E2",
       "event_match": true,
       "above_count": 3,
       "price_basis": "auto_adjusted_daily_typical_price_volume",
@@ -182,7 +181,7 @@
         "s": "2026-11-06"
       },
       "e_source": "tdnet_api_candidate_unverified",
-      "e_event_grade": "UNMATCHED",
+      "e_event_grade": "E2",
       "event_match": true,
       "above_count": 3,
       "price_basis": "auto_adjusted_daily_typical_price_volume",
@@ -545,62 +544,6 @@
           "quality": null,
           "history_quality": "UNAVAILABLE",
           "history_reason": "endpoint mismatch or ambiguous price basis"
-        }
-      },
-      "research_grade": null
-    },
-    {
-      "code": "6284",
-      "name": "日精エー・エス・ビー機械",
-      "status": "POSITION_EVENT_ALIGNED",
-      "buy_permission": false,
-      "official_grade": null,
-      "latest_release_verified": false,
-      "trade_eligible": false,
-      "close": 8880.0,
-      "values": {
-        "y": 8218.6357,
-        "e": 8361.5072,
-        "s": 8306.6029
-      },
-      "gap_pct": {
-        "y": 8.047130012101643,
-        "e": 6.200949034642944,
-        "s": 6.902907324485197
-      },
-      "anchors": {
-        "y": "2026-01-05",
-        "e": "2026-11-12",
-        "s": "2026-11-06"
-      },
-      "e_source": "tdnet_api_candidate_unverified",
-      "e_event_grade": "E2",
-      "event_match": true,
-      "above_count": 3,
-      "price_basis": "auto_adjusted_daily_typical_price_volume",
-      "official_time": "",
-      "technical_position_match": true,
-      "history_research": {
-        "y": {
-          "slope5": null,
-          "retest_long": null,
-          "quality": null,
-          "history_quality": "UNAVAILABLE",
-          "history_reason": "endpoint mismatch or ambiguous price basis"
-        },
-        "e": {
-          "slope5": 0.004460144574713221,
-          "retest_long": false,
-          "quality": "ENDPOINT_MATCH_RESEARCH",
-          "history_quality": null,
-          "history_reason": null
-        },
-        "s": {
-          "slope5": 0.004584214899628458,
-          "retest_long": false,
-          "quality": "ENDPOINT_MATCH_RESEARCH",
-          "history_quality": null,
-          "history_reason": null
         }
       },
       "research_grade": null
@@ -1526,7 +1469,7 @@
         "s": "2026-11-06"
       },
       "e_source": "tdnet_api_candidate_unverified",
-      "e_event_grade": "UNMATCHED",
+      "e_event_grade": "E2",
       "event_match": true,
       "above_count": 3,
       "price_basis": "auto_adjusted_daily_typical_price_volume",
