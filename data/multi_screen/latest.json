@@ -30,9 +30,9 @@
     "dividend_operational": {
       "state": "READY",
       "asof": "2026-12-30",
-      "rows": 7,
+      "rows": 8,
       "technical_run_id": "53198309149",
-      "dividend_source_run_id": "53065939606"
+      "dividend_source_run_id": "53203752295"
     }
   },
   "universe": 3689,
@@ -6506,6 +6506,42 @@
       "buy_permission": false
     },
     {
+      "code": "9247",
+      "name": "ＴＲＥホールディングス",
+      "close": 1363.0,
+      "evidence": {
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P3_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "double_bottom",
+              "stage": "P3_RESEARCH",
+              "rr": 2.257655372350063
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "OPERATIONAL",
+          "label": "STRONG_PROXY",
+          "forecast_total_yield": 0.036683785766691124,
+          "entry_start": 1690.6447885414852,
+          "entry_strong": 1433.3747710023554,
+          "timing": "WATCH_AVWAP",
+          "nopat_payout_proxy": 0.142364686394771,
+          "fcf_coverage_proxy": 5.371069182389937
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 1,
+      "overlap_count": 2,
+      "avwap_research_grade": null,
+      "relative_strength20": -0.011357091528364283,
+      "turnover20": 320234140.0,
+      "buy_permission": false
+    },
+    {
       "code": "6758",
       "name": "ソニーグループ",
       "close": 4284.0,
@@ -10272,37 +10308,6 @@
       "avwap_research_grade": null,
       "relative_strength20": -0.011131049643400948,
       "turnover20": 2865060.0,
-      "buy_permission": false
-    },
-    {
-      "code": "9247",
-      "name": "ＴＲＥホールディングス",
-      "close": 1363.0,
-      "evidence": {
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P3_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "double_bottom",
-              "stage": "P3_RESEARCH",
-              "rr": 2.257655372350063
-            }
-          ]
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.04035216434336023
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 0,
-      "research_count": 2,
-      "overlap_count": 2,
-      "avwap_research_grade": null,
-      "relative_strength20": -0.011357091528364283,
-      "turnover20": 320234140.0,
       "buy_permission": false
     },
     {
