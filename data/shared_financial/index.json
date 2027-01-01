@@ -57,7 +57,7 @@
     {
       "path": "part-21.csv",
       "count": 44,
-      "sha256": "932a88869ee069937d2fdd1fcc7ba1b706405e1f2009ab572fcbc8e363f10420"
+      "sha256": "fc35d4203d4850ef6200dd671db34074bd9de0bfa22d2fe8da4458c98d95280c"
     },
     {
       "path": "part-22.csv",
@@ -67,7 +67,7 @@
     {
       "path": "part-23.csv",
       "count": 44,
-      "sha256": "724485115a6573539359631e85fe4e61c61b220e3fb3f30c58e67429041ad7df"
+      "sha256": "6686592e7e78cfc38f20b68e7b4d759ddf499ab81d38e85ff5ab83c4c1b43487"
     },
     {
       "path": "part-24.csv",
@@ -87,12 +87,12 @@
     {
       "path": "part-27.csv",
       "count": 43,
-      "sha256": "f7faf78a3cb9722ec65a88d6f69419471a5557124017329dbed37914436d54dd"
+      "sha256": "ad6a5f5f85ff608d17be53db000e257de867e4a4e4c4abe0d77f117399f53158"
     },
     {
       "path": "part-28.csv",
       "count": 34,
-      "sha256": "63fed30bba3d6e25128ff36ddea301927ea4c57b17d5a5a884440cf9e69b6221"
+      "sha256": "e4b2be933b1be234186b02fa78075cddbc566eed6fcfdb453ff55eb2f11007da"
     },
     {
       "path": "part-29.csv",
@@ -112,7 +112,7 @@
     {
       "path": "part-32.csv",
       "count": 36,
-      "sha256": "868b073ac8e03dc915c3f39cbabedb83c81f55ff6dab13d9a51da4efc33de0b8"
+      "sha256": "9a1f9f92a38ba6236efd35422fdcdad58df67f13b5d33d6541a82fee7f2a243b"
     },
     {
       "path": "part-33.csv",
@@ -127,12 +127,12 @@
     {
       "path": "part-35.csv",
       "count": 38,
-      "sha256": "3de55a90601c99456525a3c91c74b8d90886782fd2f3112f5e6e0f30f95f7dd5"
+      "sha256": "4b3c9a6181c890be7e6f051a5e2b9ca9cae18800514f1c99a42ac894dd45306e"
     },
     {
       "path": "part-36.csv",
       "count": 64,
-      "sha256": "c821288f592c0a085baca16d2c488b8967349fe3ef026dc21edd778c60c8f2a0"
+      "sha256": "de5b367a14a452b5ca0367126e489a94b43f24572caec301baaa897038a18dd8"
     },
     {
       "path": "part-37.csv",
@@ -167,7 +167,7 @@
     {
       "path": "part-43.csv",
       "count": 60,
-      "sha256": "1e037ffd677932500fd90c24f1fc3cbb14fb1c0f654e94682475044cf20b3bce"
+      "sha256": "ba0c03880744ac89d523ccbf6f6241421598b25857d15dfb1f26f6f9f01b8918"
     },
     {
       "path": "part-44.csv",
@@ -187,7 +187,7 @@
     {
       "path": "part-47.csv",
       "count": 47,
-      "sha256": "2b018868abe16112a2d0544d12e61b0df86908f9efe69f232fba528e4a2be4a1"
+      "sha256": "14c197039e9ff2b0c6b99ccc54bf8cde5109881cddfdf9af0e243d2e833070f4"
     },
     {
       "path": "part-48.csv",
@@ -262,7 +262,7 @@
     {
       "path": "part-62.csv",
       "count": 59,
-      "sha256": "2b756aa6742458773855552b7c14d5d16dab6f5a31a4408145e8003ecee1df5d"
+      "sha256": "b1d55f9bd0f25b2d71beb017d4c0b7818e91076bea01fcc9254804f397ddedd4"
     },
     {
       "path": "part-63.csv",
@@ -332,7 +332,7 @@
     {
       "path": "part-76.csv",
       "count": 46,
-      "sha256": "950b0a18e44a6932070039f78bc63565b89eecd0ed709b6b5c4533d192b20bc0"
+      "sha256": "af4a32284c5310cfa09f7f2261c3309e4b2d83b3628d9caa5fd91b588dca5e9e"
     },
     {
       "path": "part-77.csv",
@@ -417,7 +417,7 @@
     {
       "path": "part-93.csv",
       "count": 50,
-      "sha256": "2aee59d83044551d55b967fb952e2e0174566db63947109c7d14be5499d17f1a"
+      "sha256": "2a1cfd48a53fc1666f3ea05348334848704ee43d471c71f99a9d2b428d02e7e1"
     },
     {
       "path": "part-94.csv",
@@ -427,17 +427,17 @@
     {
       "path": "part-95.csv",
       "count": 35,
-      "sha256": "0ff8cc3aa5d2b10be435dd7750c4a19de7d6401dcab85772c1c4718bb0bfc3ac"
+      "sha256": "023183007de6645b721875769b41403e13789a13c413380fa02af0713f745577"
     },
     {
       "path": "part-96.csv",
       "count": 39,
-      "sha256": "1e8ba58128602f3f6b916c3311c156f993b639d8f4c936a0616b14dc5cccc6f3"
+      "sha256": "4764c1f53a6eeff8b04c50f72a0ec558fba3b6354b5fd0c505da8f5aea6d1986"
     },
     {
       "path": "part-97.csv",
       "count": 44,
-      "sha256": "62d604870bbc73182c965453c6d13858f49932847a44e804e7b58f0472ebacef"
+      "sha256": "d6ea7c4cb6ad1a24b0a5f2ac3caa8e6a762a3ed72f4c74854fce0c4317866a18"
     },
     {
       "path": "part-98.csv",
@@ -451,9 +451,9 @@
     }
   ],
   "statuses": {
-    "ok": 2512,
+    "ok": 2511,
     "unavailable": 482,
-    "proxy_shares": 251,
+    "proxy_shares": 252,
     "excluded_financial": 170,
     "special_capital": 124,
     "short_history": 94,
