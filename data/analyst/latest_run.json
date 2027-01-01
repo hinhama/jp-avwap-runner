@@ -1,9 +1,9 @@
 {
-  "run_id": "53041710740",
+  "run_id": "53204827825",
   "attempt": "1",
-  "sha": "7899ce4024cb1c8e33ad519baece563503374ca7",
+  "sha": "0933fc6ba71e87adf5485577e28bef42668bd2ff",
   "event": "schedule",
-  "recorded_at": "2026-12-31T22:25:00.283114+00:00",
+  "recorded_at": "2027-01-01T22:42:15.502617+00:00",
   "tests": "success",
   "universe": "success",
   "collector": "success",
@@ -16,11 +16,11 @@
     "history_codes": 981,
     "history_observations": 16425,
     "usable": 3661,
-    "basic_gate": 91,
+    "basic_gate": 89,
     "official_pass_count": null,
     "field_coverage": {
       "analyst_count": 966,
-      "consensus_5_bullish": 566,
+      "consensus_5_bullish": 549,
       "target_mean": 965,
       "target_revision_1m": 0,
       "target_revision_3m": 0,
@@ -29,7 +29,7 @@
       "downgrades": 3
     },
     "split_evidence_usable": 964,
-    "consensus_usable": 562,
+    "consensus_usable": 545,
     "coverage": "ELIGIBLE_ATTEMPT"
   }
 }
