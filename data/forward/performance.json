@@ -167743,7 +167743,7 @@
   ],
   "price_recovery": {
     "attempted": 2,
-    "recovered_sessions": 9,
+    "recovered_sessions": 6,
     "failed": 1,
     "budget_exhausted": 0
   },
