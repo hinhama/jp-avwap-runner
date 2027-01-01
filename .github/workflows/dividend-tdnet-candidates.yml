@@ -39,11 +39,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p previous_tdnet_index
           run=$(gh run list --workflow dividend-tdnet-candidates.yml --branch main --status success --limit 30 --json databaseId,event,displayTitle | jq -r '[.[] | select(.event=="schedule" or .event=="workflow_dispatch" or (.displayTitle|contains("Start verified TDnet all-document evidence acquisition")))][0].databaseId // empty')
           if [ -n "$run" ]; then
             gh run download "$run" --name dividend-tdnet-index --dir previous_tdnet_index || echo 'Prior index unavailable; fresh acquisition'
             gh run download "$run" --name dividend-tdnet-candidates --dir previous_tdnet_candidates || echo 'Prior source excerpts unavailable; exact-hash cache still available'
+            artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[].name')
+            if grep -qx dividend-tdnet-rolling-cache <<< "$artifacts"; then
+              gh run download "$run" --name dividend-tdnet-rolling-cache --dir previous_tdnet_rolling_cache
+            else
+              # One-time migration: last full source before the documented provider gap.
+              gh run download 52837471532 --name dividend-tdnet-index --dir previous_tdnet_seed
+            fi
           fi
       - run: python dividend_tdnet_candidates.py --limit "$LIMIT"
         env:
@@ -70,3 +78,10 @@ jobs:
             dividend_tdnet_results/index.json
             dividend_tdnet_results/by_code.json
           if-no-files-found: error
+      - uses: actions/upload-artifact@v5
+        if: success()
+        with:
+          name: dividend-tdnet-rolling-cache
+          path: dividend_tdnet_results/historical_cache.json
+          retention-days: 90
+          if-no-files-found: ignore
