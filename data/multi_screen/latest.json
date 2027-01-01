@@ -14,7 +14,7 @@
     "EP": {
       "state": "READY",
       "asof": "2026-12-30",
-      "rows": 112
+      "rows": 111
     },
     "dividend": {
       "state": "READY",
@@ -549,59 +549,15 @@
   },
   "overlap_count": 358,
   "method_counts": {
-    "EP": 82,
+    "EP": 81,
     "Fujiko4": 184,
-    "Pattern-0": 170,
-    "HighDividend": 265,
     "AnalystHunter": 56,
+    "HighDividend": 265,
     "Kabu-oji": 16,
+    "Pattern-0": 170,
     "2W": 2
   },
   "top10": [
-    {
-      "code": "6284",
-      "name": "日精エー・エス・ビー機械",
-      "close": 8880.0,
-      "evidence": {
-        "EP": {
-          "tier": "OPERATIONAL",
-          "label": "S",
-          "ep_ev": 0.05163934205497812,
-          "roic": 0.23093879828858435
-        },
-        "Fujiko4": {
-          "tier": "OPERATIONAL",
-          "label": "ACE",
-          "sepa_count": 8,
-          "timing": "WATCH_SETUP",
-          "rsr_proxy": 79.82335081424235
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P4_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P4_RESEARCH",
-              "rr": 2.5076039202433225
-            }
-          ]
-        },
-        "HighDividend": {
-          "tier": "RESEARCH",
-          "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.02927927927927928
-        }
-      },
-      "formal_count": 0,
-      "operational_count": 2,
-      "research_count": 2,
-      "overlap_count": 4,
-      "avwap_research_grade": null,
-      "relative_strength20": 0.08861670591155146,
-      "turnover20": 331081800.0,
-      "buy_permission": false
-    },
     {
       "code": "3046",
       "name": "ジンズホールディングス",
@@ -920,53 +876,42 @@
       "relative_strength20": 0.04407570172901831,
       "turnover20": 807193375.0,
       "buy_permission": false
-    }
-  ],
-  "rows": [
+    },
     {
-      "code": "6284",
-      "name": "日精エー・エス・ビー機械",
-      "close": 8880.0,
+      "code": "6845",
+      "name": "アズビル",
+      "close": 1667.5,
       "evidence": {
         "EP": {
           "tier": "OPERATIONAL",
-          "label": "S",
-          "ep_ev": 0.05163934205497812,
-          "roic": 0.23093879828858435
+          "label": "A",
+          "ep_ev": 0.032150073567236044,
+          "roic": 0.20587736069013754
         },
         "Fujiko4": {
           "tier": "OPERATIONAL",
           "label": "ACE",
           "sepa_count": 8,
           "timing": "WATCH_SETUP",
-          "rsr_proxy": 79.82335081424235
-        },
-        "Pattern-0": {
-          "tier": "RESEARCH",
-          "label": "P4_RESEARCH",
-          "patterns": [
-            {
-              "pattern": "cup_handle",
-              "stage": "P4_RESEARCH",
-              "rr": 2.5076039202433225
-            }
-          ]
+          "rsr_proxy": 80.15456803753796
         },
         "HighDividend": {
           "tier": "RESEARCH",
           "label": "TRAILING_YIELD_WATCH",
-          "trailing_yield": 0.02927927927927928
+          "trailing_yield": 0.029985007496251874
         }
       },
       "formal_count": 0,
       "operational_count": 2,
-      "research_count": 2,
-      "overlap_count": 4,
+      "research_count": 1,
+      "overlap_count": 3,
       "avwap_research_grade": null,
-      "relative_strength20": 0.08861670591155146,
-      "turnover20": 331081800.0,
+      "relative_strength20": 0.026546255129413776,
+      "turnover20": 1842781512.5,
       "buy_permission": false
-    },
+    }
+  ],
+  "rows": [
     {
       "code": "3046",
       "name": "ジンズホールディングス",
@@ -2254,6 +2199,44 @@
       "avwap_research_grade": null,
       "relative_strength20": 0.09503849259920383,
       "turnover20": 9193582300.0,
+      "buy_permission": false
+    },
+    {
+      "code": "6284",
+      "name": "日精エー・エス・ビー機械",
+      "close": 8880.0,
+      "evidence": {
+        "Fujiko4": {
+          "tier": "OPERATIONAL",
+          "label": "ACE",
+          "sepa_count": 8,
+          "timing": "WATCH_SETUP",
+          "rsr_proxy": 79.82335081424235
+        },
+        "Pattern-0": {
+          "tier": "RESEARCH",
+          "label": "P4_RESEARCH",
+          "patterns": [
+            {
+              "pattern": "cup_handle",
+              "stage": "P4_RESEARCH",
+              "rr": 2.5076039202433225
+            }
+          ]
+        },
+        "HighDividend": {
+          "tier": "RESEARCH",
+          "label": "TRAILING_YIELD_WATCH",
+          "trailing_yield": 0.02927927927927928
+        }
+      },
+      "formal_count": 0,
+      "operational_count": 1,
+      "research_count": 2,
+      "overlap_count": 3,
+      "avwap_research_grade": null,
+      "relative_strength20": 0.08861670591155146,
+      "turnover20": 331081800.0,
       "buy_permission": false
     },
     {
@@ -7228,7 +7211,7 @@
         "EP": {
           "tier": "OPERATIONAL",
           "label": "A",
-          "ep_ev": 0.11296663493911543,
+          "ep_ev": 0.11298538310407372,
           "roic": 3.503483870967742
         },
         "HighDividend": {
@@ -7690,7 +7673,7 @@
         "EP": {
           "tier": "OPERATIONAL",
           "label": "S",
-          "ep_ev": 0.06547329348626468,
+          "ep_ev": 0.06596588564917652,
           "roic": 1.1605021332458156
         },
         "HighDividend": {
