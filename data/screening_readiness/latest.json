@@ -32,7 +32,7 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3635,
+        "usable": 3636,
         "p5_research": 109
       },
       "formal_status": "NOT_EVALUABLE",
@@ -50,7 +50,7 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 3623,
+        "usable": 3624,
         "watch": 8
       },
       "formal_status": "NOT_EVALUABLE",
@@ -68,7 +68,7 @@
         "technical"
       ],
       "research_observations": {
-        "usable": 3623,
+        "usable": 3624,
         "watch": 76,
         "fresh": 0
       },
@@ -86,7 +86,7 @@
         "financial"
       ],
       "research_observations": {
-        "usable": 2512,
+        "usable": 2511,
         "overlap": 0
       },
       "formal_status": "NOT_EVALUABLE",
@@ -103,7 +103,7 @@
         "financial"
       ],
       "research_observations": {
-        "annual_proxy_ok": 2512
+        "annual_proxy_ok": 2511
       },
       "formal_status": "NOT_EVALUABLE",
       "official_pass_count": null,
