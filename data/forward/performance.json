@@ -167742,8 +167742,8 @@
     }
   ],
   "price_recovery": {
-    "attempted": 3,
-    "recovered_sessions": 18,
+    "attempted": 1,
+    "recovered_sessions": 0,
     "failed": 1,
     "budget_exhausted": 0
   },
