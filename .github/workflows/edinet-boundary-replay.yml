@@ -1,0 +1,59 @@
+name: EDINET submission-boundary replay (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - edinet_history.py
+      - test_edinet_history_range.py
+      - .github/workflows/edinet-boundary-replay.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python -m unittest -v test_edinet_history_range test_edinet_dividend_index test_edinet_dividend_archive test_edinet_month_plan
+      - name: Compare the exact failed October artifact with source daily listings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 53268130944 --name EDINET-history-pilot --dir original
+          gh run download 53113424684 --name edinet-rolling-index --dir prior
+          python - <<'PY'
+          import datetime as dt,json
+          from collections import Counter
+          from pathlib import Path
+          from edinet_history import partition_submission_range
+          root=Path('original')
+          meta=json.loads((root/'summary.json').read_text())
+          assert meta['start']=='2026-10-01' and meta['end']=='2026-10-31' and not meta['errors']
+          rows=json.loads((root/'reports.json').read_text())
+          included,outside=partition_submission_range(rows,dt.date.fromisoformat(meta['start']),dt.date.fromisoformat(meta['end']))
+          bycode=json.loads((root/'dividend_by_code.json').read_text())
+          index=json.loads((root/'dividend_index.json').read_text())
+          assert index['source_coverage']=='FULL_ELIGIBLE_ATTEMPT' and index['indexed']==index['attempted'] and index['rejected']==0
+          old_ids={r['doc_id'] for rs in json.loads(Path('prior/dividend_by_code.json').read_text()).values() for r in rs}
+          out_ids={r['docID'] for r in outside}
+          indexed={r['doc_id']:r for rs in bycode.values() for r in rs}
+          assert len(indexed)==index['indexed']
+          details=[]
+          for r in outside:
+              days=[json.loads(p.read_text())['date'] for p in sorted((root/'daily').glob('*.json')) if any(x['docID']==r['docID'] for x in json.loads(p.read_text())['records'])]
+              details.append(dict(docID=r['docID'],submitted=r['submitDateTime'],edit=r.get('docInfoEditStatus'),listed_days=days,indexed=r['docID'] in indexed,prior_archived=r['docID'] in old_ids))
+          print('Actual October boundary audit',json.dumps(dict(metadata=len(rows),included=len(included),outside=details,indexed_months=Counter(r['submitted_jst'][:7] for r in indexed.values()),retained_indexed=len(set(indexed)-out_ids)),ensure_ascii=False))
+          assert outside and all(x['listed_days'] for x in details)
+          assert {r['submitted_jst'][:7] for doc,r in indexed.items() if doc not in out_ids}=={'2026-10'}
+          assert all(doc in out_ids for doc,r in indexed.items() if r['submitted_jst'][:7]!='2026-10')
+          PY
