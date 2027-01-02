@@ -1,0 +1,72 @@
+name: Annual source and dated share audit 6284 (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/annual-source-share-audit-6284.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 8af2b697e0050be3bdcec278ad4bf9d085820950
+          path: pinned
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests pandas yfinance
+      - run: python -m unittest -v test_audit_annual_source_lag
+      - name: Verify exact 6284 EDINET filing and the three vendor statement periods
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: |
+          cd pinned
+          python ../audit_annual_source_lag.py --code 6284 --doc-id S100ZMZX --filing-date 2026-12-11 --period 2026-09-30 --output ../report/annual-source-6284.json
+      - name: Inspect exact-session dated shares without publishing market inputs
+        run: |
+          python - <<'PY'
+          import csv,hashlib,io,json
+          from pathlib import Path
+          import pandas as pd
+          import yfinance as yf
+          root=Path('pinned/data/shared_financial')
+          idx=json.loads((root/'index.json').read_text())
+          raw=(root/'part-62.csv').read_bytes()
+          assert idx['asof']=='2026-12-30'
+          assert [p['sha256'] for p in idx['parts'] if p['path']=='part-62.csv']==[hashlib.sha256(raw).hexdigest()]
+          rows=[r for r in csv.DictReader(io.StringIO(raw.decode('utf-8'))) if r['code']=='6284']
+          assert len(rows)==1 and rows[0]['price_date']==idx['asof']
+          fields=('code','status','financial_date','price_date','close','shares','shares_date','shares_source','operating_income')
+          stored={k:rows[0].get(k) for k in fields}
+          result={'quality':'SOURCE_LAG_AUDIT_ONLY','stored':stored,'official_pass_count':None,'buy_permission':False}
+          try:
+              ref=pd.Timestamp(idx['asof'])
+              shares=yf.Ticker('6284.T').get_shares_full(start=(ref-pd.Timedelta(days=365)).strftime('%Y-%m-%d'),end=(ref+pd.Timedelta(days=1)).strftime('%Y-%m-%d'))
+              result['provider_type']=type(shares).__name__
+              if isinstance(shares,pd.Series):
+                  shares=shares[shares.index.date<=ref.date()].dropna().sort_index()
+                  shares=shares[shares>0]
+                  result['dated_samples']=[{'date':str(d.date()),'shares':float(s)} for d,s in shares.tail(5).items()]
+              else:
+                  result['dated_samples']=[]
+          except Exception as exc:
+              result['provider_error']=type(exc).__name__
+          Path('report/dated-share-6284.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+          print('6284 dated share diagnostic',json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v5
+        with:
+          name: annual-source-share-audit-6284
+          path: report/
+          if-no-files-found: error
+          retention-days: 30
